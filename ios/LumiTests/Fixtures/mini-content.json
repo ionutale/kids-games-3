@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "ui": {
+    "values": {
+      "level": "Level",
+      "locked": "Locked"
+    }
+  },
+  "games": [
+    {
+      "id": "count-fruit",
+      "area": "numbers",
+      "isFree": true,
+      "title": "Count the fruit",
+      "kind": "choice",
+      "levels": [
+        {
+          "level": 1,
+          "rounds": [
+            {
+              "id": "count-fruit-1-1",
+              "prompt": "How many apples?",
+              "voiceKey": "count-fruit-1-1-prompt",
+              "hint": {
+                "text": "Count each apple once.",
+                "voiceKey": "count-fruit-1-1-hint"
+              },
+              "scene": {
+                "layout": "fruitGroup",
+                "assetKey": "scene.count-fruit.apples",
+                "background": "cream",
+                "items": [
+                  {
+                    "id": "apple-1",
+                    "art": { "key": "fruit.apple" },
+                    "label": null,
+                    "x": 0.25,
+                    "y": 0.45,
+                    "scale": 1.0
+                  },
+                  {
+                    "id": "apple-2",
+                    "art": { "key": "fruit.apple" },
+                    "label": null,
+                    "x": 0.5,
+                    "y": 0.45,
+                    "scale": 1.0
+                  },
+                  {
+                    "id": "apple-3",
+                    "art": { "key": "fruit.apple" },
+                    "label": null,
+                    "x": 0.75,
+                    "y": 0.45,
+                    "scale": 1.0
+                  }
+                ]
+              },
+              "payload": {
+                "kind": "choice",
+                "payload": {
+                  "options": [
+                    {
+                      "id": "two",
+                      "label": "2",
+                      "art": null,
+                      "accessibilityLabel": "Two"
+                    },
+                    {
+                      "id": "three",
+                      "label": "3",
+                      "art": null,
+                      "accessibilityLabel": "Three"
+                    },
+                    {
+                      "id": "four",
+                      "label": "4",
+                      "art": null,
+                      "accessibilityLabel": "Four"
+                    }
+                  ],
+                  "correctOptionID": "three",
+                  "optionLayout": "row"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
