@@ -54,6 +54,23 @@ import {
 	pickRounds as pickNumBeforeAfterRounds
 } from '../../../src/lib/num-before-after.ts';
 
+/** The manifest layouts the first Numbers half is allowed to render. */
+const NUMBERS_A_SCENE_LAYOUTS = new Set(['fruitGroup', 'numberRow', 'numberCard']);
+
+function assertNumbersASceneLayout(id, spec) {
+	if (!NUMBERS_A_SCENE_LAYOUTS.has(spec.sceneLayout)) {
+		throw new Error(
+			`Game '${id}' uses scene layout '${spec.sceneLayout}'; Numbers A supports ` +
+				[...NUMBERS_A_SCENE_LAYOUTS].join(', ')
+		);
+	}
+}
+
+/** Every Numbers A scene takes its layout from the manifest, never a literal. */
+function numbersScene(spec, items) {
+	return scene(spec.sceneLayout, items);
+}
+
 /** Fall back to the manifest description when a page has no dedicated prompt. */
 function localizedPrompt(locale, key, spec, values) {
 	const table = readMessages(locale);
@@ -65,10 +82,10 @@ function leadWordTail(locale, leadKey, wordKey, tailKey) {
 	return `${message(locale, leadKey)}${message(locale, wordKey)}${message(locale, tailKey)}`;
 }
 
-function countFruitScene(config, count, level, roundIndex) {
+function countFruitScene(spec, config, count, level, roundIndex) {
 	if (config.layout === 'row') {
-		return scene(
-			'fruitGroup',
+		return numbersScene(
+			spec,
 			Array.from({ length: count }, (_, index) => ({
 				id: `fruit-${index + 1}`,
 				art: { key: `fruit.${config.fruit}` },
@@ -80,8 +97,8 @@ function countFruitScene(config, count, level, roundIndex) {
 	}
 
 	const spots = scatterPositions(count, level * 100 + roundIndex, config.overlap);
-	return scene(
-		'fruitGroup',
+	return numbersScene(
+		spec,
 		spots.map((spot, index) => ({
 			id: `fruit-${index + 1}`,
 			art: { key: `fruit.${config.fruit}` },
@@ -92,8 +109,8 @@ function countFruitScene(config, count, level, roundIndex) {
 	);
 }
 
-function shownFruitScene(fruit, count) {
-	return scene('fruitGroup', pileItems('fruit', `fruit.${fruit}`, count, 0.5, 0.55));
+function shownFruitScene(spec, fruit, count) {
+	return numbersScene(spec, pileItems('fruit', `fruit.${fruit}`, count, 0.5, 0.55));
 }
 
 function buildCountFruit(locale, id, spec) {
@@ -112,7 +129,7 @@ function buildCountFruit(locale, id, spec) {
 				roundIndex,
 				prompt,
 				hint,
-				scene: countFruitScene(config, count, level, roundIndex),
+				scene: countFruitScene(spec, config, count, level, roundIndex),
 				payload: choicePayload(numberOptions(options), `n${count}`)
 			});
 		});
@@ -158,7 +175,7 @@ function buildMoreLess(locale, id, spec) {
 				roundIndex,
 				prompt,
 				hint,
-				scene: scene('fruitGroup', [
+				scene: numbersScene(spec, [
 					...pileItems('left', artKey, pair.left, 0.25, 0.3),
 					...pileItems('right', artKey, pair.right, 0.75, 0.3)
 				]),
@@ -184,7 +201,7 @@ function buildMissing(locale, id, spec) {
 				roundIndex,
 				prompt,
 				hint,
-				scene: scene('numberRow', numberRowItems(round.slots)),
+				scene: numbersScene(spec, numberRowItems(round.slots)),
 				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
 			})
 		);
@@ -224,7 +241,7 @@ function buildMatchCount(locale, id, spec) {
 				roundIndex,
 				prompt: `${round.target} — ${message(locale, 'match_tap')}`,
 				hint,
-				scene: scene('fruitGroup', items),
+				scene: numbersScene(spec, items),
 				payload: choicePayload(options, `pile-${correctPile}`)
 			});
 		});
@@ -247,7 +264,7 @@ function buildNextNumber(locale, id, spec) {
 				roundIndex,
 				prompt,
 				hint,
-				scene: scene('numberRow', numberRowItems([...round.shown, null])),
+				scene: numbersScene(spec, numberRowItems([...round.shown, null])),
 				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
 			})
 		);
@@ -275,7 +292,7 @@ function buildOneLess(locale, id, spec) {
 				roundIndex,
 				prompt,
 				hint,
-				scene: shownFruitScene(config.fruit, round.shown),
+				scene: shownFruitScene(spec, config.fruit, round.shown),
 				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
 			})
 		);
@@ -303,7 +320,7 @@ function buildOneMore(locale, id, spec) {
 				roundIndex,
 				prompt,
 				hint,
-				scene: shownFruitScene(config.fruit, round.shown),
+				scene: shownFruitScene(spec, config.fruit, round.shown),
 				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
 			})
 		);
@@ -324,7 +341,7 @@ function buildSkipCount(locale, id, spec) {
 				roundIndex,
 				prompt: message(locale, 'skip_prompt', { n: round.step }),
 				hint: message(locale, 'skip_hint', { n: round.step }),
-				scene: scene('numberRow', numberRowItems([...round.shown, null])),
+				scene: numbersScene(spec, numberRowItems([...round.shown, null])),
 				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
 			})
 		);
@@ -351,7 +368,7 @@ function buildCompareNumbers(locale, id, spec) {
 					'cmp_prompt_tail'
 				),
 				hint: message(locale, bigger ? 'cmp_hint_bigger' : 'cmp_hint_smaller'),
-				scene: scene('numberCard', numberCardItems(round.left, round.right)),
+				scene: numbersScene(spec, numberCardItems(round.left, round.right)),
 				payload: choicePayload(numberOptions([round.left, round.right]), `n${round.answer}`)
 			});
 		});
@@ -384,7 +401,7 @@ function buildSameNumber(locale, id, spec) {
 				roundIndex,
 				prompt,
 				hint,
-				scene: scene('fruitGroup', [
+				scene: numbersScene(spec, [
 					...pileItems('left', 'fruit.apple', round.left, 0.3, 0.25),
 					...pileItems('right', 'fruit.apple', round.right, 0.7, 0.25)
 				]),
@@ -410,7 +427,7 @@ function buildNumBeforeAfter(locale, id, spec) {
 					n: round.anchor
 				}),
 				hint: message(locale, 'numba_hint'),
-				scene: scene('numberCard', [{ id: 'anchor', label: String(round.anchor), x: 0.5, y: 0.5 }]),
+				scene: numbersScene(spec, [{ id: 'anchor', label: String(round.anchor), x: 0.5, y: 0.5 }]),
 				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
 			})
 		);
@@ -458,6 +475,7 @@ export function buildNumberGame(locale, id) {
 	if (!builder) throw new Error(`No Numbers builder registered for '${id}'`);
 	const spec = GAME_SPECS[id];
 	if (!spec) throw new Error(`Game '${id}' is not in the manifest`);
+	assertNumbersASceneLayout(id, spec);
 	return builder(locale, id, spec);
 }
 

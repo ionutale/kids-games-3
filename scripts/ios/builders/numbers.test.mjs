@@ -26,20 +26,6 @@ const NUMBERS_A_IDS = [
 	'num-before-after'
 ];
 
-const EXPECTED_LAYOUTS = {
-	'count-fruit': 'fruitGroup',
-	'more-less': 'fruitGroup',
-	missing: 'numberRow',
-	'match-count': 'fruitGroup',
-	'next-number': 'numberRow',
-	'one-less': 'fruitGroup',
-	'one-more': 'fruitGroup',
-	'skip-count': 'numberRow',
-	'compare-numbers': 'numberCard',
-	'same-number': 'fruitGroup',
-	'num-before-after': 'numberCard'
-};
-
 function readMessages(locale) {
 	return JSON.parse(fs.readFileSync(path.join(ROOT, 'messages', `${locale}.json`), 'utf8'));
 }
@@ -111,7 +97,11 @@ for (const locale of LOCALES) {
 						assertNonEmpty(round.hint.voiceKey, `${round.id}: hint voiceKey`);
 					}
 
-					assert.equal(round.scene.layout, EXPECTED_LAYOUTS[game.id], `${round.id}: scene layout`);
+					assert.equal(
+						round.scene.layout,
+						spec.sceneLayout,
+						`${round.id}: scene layout must come from the manifest`
+					);
 					assert.ok(Array.isArray(round.scene.items), `${round.id}: scene items`);
 					const itemIDs = round.scene.items.map((item) => item.id);
 					assert.equal(
