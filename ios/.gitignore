@@ -1,5 +1,6 @@
 Lumi.xcodeproj/
 build/
+Generated/Content/
 .DS_Store
 xcuserdata/
 *.xcresult
