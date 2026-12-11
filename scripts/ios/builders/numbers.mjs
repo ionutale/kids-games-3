@@ -2,10 +2,8 @@
  * Native round builders for the Numbers games.
  *
  * Each entry in `NUMBER_BUILDERS` turns one web game's pure rules into the
- * Swift `GameContent` JSON contract. The second half of the Numbers area only
- * needs to add its builder functions to this registry and its ids to
- * `NUMBER_GAME_IDS` (which is derived from the registry); the pack writer and
- * tests already iterate the registry.
+ * Swift `GameContent` JSON contract. `NUMBER_GAME_IDS` is derived from the
+ * registry, so the pack writer and tests pick up a new game automatically.
  */
 
 import { GAME_SPECS } from '../game-specs.mjs';
@@ -21,6 +19,7 @@ import {
 	pileItems,
 	readMessages,
 	scene,
+	sequencePayload,
 	SUPPORTED_LOCALES
 } from '../round-utils.mjs';
 
@@ -53,20 +52,61 @@ import {
 	getNumBeforeAfterLevel,
 	pickRounds as pickNumBeforeAfterRounds
 } from '../../../src/lib/num-before-after.ts';
+import { getAddingLevel, makeTotalOptions, pickSums, totalOf } from '../../../src/lib/adding.ts';
+import {
+	getSubtractLevel,
+	makeRemainOptions,
+	pickDifferences,
+	remainOf
+} from '../../../src/lib/subtract.ts';
+import { getSmallBigLevel, pickRounds as pickSmallBigRounds } from '../../../src/lib/small-big.ts';
+import { getHalfLevel, pickRounds as pickHalfRounds } from '../../../src/lib/half-share.ts';
+import { getPlaceLevel, pickRounds as pickPlaceRounds } from '../../../src/lib/place-value.ts';
+import {
+	getDoubleNumberLevel,
+	pickRounds as pickDoubleNumberRounds
+} from '../../../src/lib/double-number.ts';
+import { getEvenOddLevel, pickRounds as pickEvenOddRounds } from '../../../src/lib/even-odd.ts';
+import {
+	getHowManyMoreLevel,
+	pickRounds as pickHowManyMoreRounds
+} from '../../../src/lib/how-many-more.ts';
+import { getMakeTenLevel, pickRounds as pickMakeTenRounds } from '../../../src/lib/make-ten.ts';
+import { getMoneyLevel, pickRounds as pickMoneyRounds } from '../../../src/lib/money-coins.ts';
 
-/** The manifest layouts the first Numbers half is allowed to render. */
-const NUMBERS_A_SCENE_LAYOUTS = new Set(['fruitGroup', 'numberRow', 'numberCard']);
+/** The manifest layouts the whole Numbers area is allowed to render. */
+const NUMBER_SCENE_LAYOUTS = new Set([
+	'fruitGroup',
+	'numberRow',
+	'numberCard',
+	'placeValue',
+	'coin'
+]);
 
-function assertNumbersASceneLayout(id, spec) {
-	if (!NUMBERS_A_SCENE_LAYOUTS.has(spec.sceneLayout)) {
+function assertNumbersSceneLayout(id, spec) {
+	if (!NUMBER_SCENE_LAYOUTS.has(spec.sceneLayout)) {
 		throw new Error(
-			`Game '${id}' uses scene layout '${spec.sceneLayout}'; Numbers A supports ` +
-				[...NUMBERS_A_SCENE_LAYOUTS].join(', ')
+			`Game '${id}' uses scene layout '${spec.sceneLayout}'; Numbers supports ` +
+				[...NUMBER_SCENE_LAYOUTS].join(', ')
 		);
 	}
 }
 
-/** Every Numbers A scene takes its layout from the manifest, never a literal. */
+/** The choice contract caps a round at four options; keep the answer when capping. */
+const MAX_CHOICE_OPTIONS = 4;
+
+function cappedOptions(options, answer) {
+	if (options.length <= MAX_CHOICE_OPTIONS) return options;
+	const distractors = options
+		.filter((option) => option !== answer)
+		.slice(0, MAX_CHOICE_OPTIONS - 1);
+	const answerIndex = Math.min(options.indexOf(answer), MAX_CHOICE_OPTIONS - 1);
+	const capped = [...distractors];
+	capped.splice(answerIndex, 0, answer);
+	return capped;
+}
+
+/** Every Numbers scene takes its layout from the manifest, never a literal. */
 function numbersScene(spec, items) {
 	return scene(spec.sceneLayout, items);
 }
@@ -435,10 +475,333 @@ function buildNumBeforeAfter(locale, id, spec) {
 	return buildGame(locale, { id, spec, levels });
 }
 
+function buildAdding(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getAddingLevel(level);
+		if (!config) throw new Error(`adding has no level ${level}`);
+		const sums = pickSums(config, rand);
+		const prompt = message(locale, 'adding_name');
+		const hint = message(locale, 'adding_hint_count');
+
+		return sums.map((sum, roundIndex) => {
+			const artKey = `fruit.${config.fruit}`;
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt,
+				hint,
+				scene: numbersScene(spec, [
+					...pileItems('left', artKey, sum.left, 0.3, 0.26, 0.45),
+					...pileItems('right', artKey, sum.right, 0.7, 0.26, 0.45)
+				]),
+				payload: choicePayload(
+					numberOptions(makeTotalOptions(config, sum, rand)),
+					`n${totalOf(sum)}`
+				)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+function buildSubtract(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getSubtractLevel(level);
+		if (!config) throw new Error(`subtract has no level ${level}`);
+		const problems = pickDifferences(config, rand);
+		const prompt = message(locale, 'subtract_prompt');
+		const hint = message(locale, 'subtract_hint');
+
+		return problems.map((problem, roundIndex) => {
+			const artKey = `fruit.${config.fruit}`;
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt,
+				hint,
+				scene: numbersScene(spec, [
+					...pileItems('start', artKey, problem.start, 0.32, 0.34, 0.45),
+					...pileItems('taken', artKey, problem.taken, 0.75, 0.2, 0.45)
+				]),
+				payload: choicePayload(
+					numberOptions(makeRemainOptions(config, problem, rand)),
+					`n${remainOf(problem)}`
+				)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+function buildSmallBig(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getSmallBigLevel(level);
+		if (!config) throw new Error(`small-big has no level ${level}`);
+		const rounds = pickSmallBigRounds(config, rand);
+		const prompt = message(locale, 'order_prompt');
+		const hint = message(locale, 'order_hint');
+		const centers = [0.2, 0.5, 0.8];
+
+		return rounds.map((round, roundIndex) => {
+			const artKey = `fruit.${config.fruit}`;
+			const items = round.counts.map((count, pileIndex) => ({
+				id: `pile-${pileIndex}`,
+				label: String(count),
+				art: { key: artKey }
+			}));
+			const correctOrder = round.counts
+				.map((count, pileIndex) => ({ count, pileIndex }))
+				.sort((left, right) => left.count - right.count)
+				.map(({ pileIndex }) => `pile-${pileIndex}`);
+			const sceneItems = round.counts.flatMap((count, pileIndex) =>
+				pileItems(`pile-${pileIndex}`, artKey, count, centers[pileIndex], 0.16, 0.5)
+			);
+
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt,
+				hint,
+				scene: numbersScene(spec, sceneItems),
+				payload: sequencePayload(items, correctOrder)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+function buildHalfShare(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getHalfLevel(level);
+		if (!config) throw new Error(`half-share has no level ${level}`);
+		const rounds = pickHalfRounds(config, rand);
+		const prompt = leadWordTail(locale, 'half_prompt_lead', 'half_prompt_word', 'half_prompt_tail');
+		const hint = message(locale, 'half_hint');
+
+		return rounds.map((round, roundIndex) => {
+			const artKey = `fruit.${config.fruit}`;
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt,
+				hint,
+				scene: numbersScene(spec, pileItems('half', artKey, round.shown, 0.5, 0.56, 0.42)),
+				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+/** Tens rods and ones cubes, one scene item per unit, encoded in the item ids. */
+function placeValueScene(spec, round) {
+	const items = [];
+	for (let index = 0; index < round.tens; index += 1) {
+		items.push({
+			id: `tens-${index + 1}`,
+			label: '10',
+			x: Number((0.2 + (index % 4) * 0.07).toFixed(4)),
+			y: Number((0.35 + Math.floor(index / 4) * 0.16).toFixed(4))
+		});
+	}
+	for (let index = 0; index < round.ones; index += 1) {
+		items.push({
+			id: `ones-${index + 1}`,
+			label: '1',
+			x: Number((0.56 + (index % 5) * 0.07).toFixed(4)),
+			y: Number((0.35 + Math.floor(index / 5) * 0.16).toFixed(4))
+		});
+	}
+	return numbersScene(spec, items);
+}
+
+function buildPlaceValue(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getPlaceLevel(level);
+		if (!config) throw new Error(`place-value has no level ${level}`);
+		const rounds = pickPlaceRounds(config, rand);
+
+		return rounds.map((round, roundIndex) =>
+			makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt: message(locale, `place_prompt_${round.ask}`),
+				hint: message(locale, `place_hint_${round.ask}`),
+				scene: placeValueScene(spec, round),
+				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
+			})
+		);
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+function buildDoubleNumber(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getDoubleNumberLevel(level);
+		if (!config) throw new Error(`double-number has no level ${level}`);
+		const rounds = pickDoubleNumberRounds(config, rand);
+		const prompt = message(locale, 'doublenum_prompt');
+		const hint = message(locale, 'doublenum_hint');
+
+		return rounds.map((round, roundIndex) =>
+			makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt,
+				hint,
+				scene: numbersScene(spec, [
+					{ id: 'shown', label: String(round.shown), x: 0.28, y: 0.5 },
+					{ id: 'times', label: '× 2', x: 0.5, y: 0.5 },
+					{ id: 'answer', label: '?', x: 0.72, y: 0.5 }
+				]),
+				payload: choicePayload(
+					numberOptions(cappedOptions(round.options, round.answer)),
+					`n${round.answer}`
+				)
+			})
+		);
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+function buildEvenOdd(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getEvenOddLevel(level);
+		if (!config) throw new Error(`even-odd has no level ${level}`);
+		const rounds = pickEvenOddRounds(config, rand);
+		const prompt = message(locale, 'evenodd_prompt');
+		const hint = message(locale, 'evenodd_hint');
+		const labels = {
+			even: message(locale, 'evenodd_even'),
+			odd: message(locale, 'evenodd_odd')
+		};
+
+		return rounds.map((round, roundIndex) => {
+			const options = round.options.map((value) => ({
+				id: value,
+				label: labels[value],
+				art: null,
+				accessibilityLabel: labels[value]
+			}));
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt,
+				hint,
+				scene: numbersScene(spec, pileItems('fruit', 'fruit.apple', round.count, 0.5, 0.42, 0.45)),
+				payload: choicePayload(options, round.answer)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+function buildHowManyMore(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getHowManyMoreLevel(level);
+		if (!config) throw new Error(`how-many-more has no level ${level}`);
+		const rounds = pickHowManyMoreRounds(config, rand);
+		const prompt = message(locale, 'howmore_prompt');
+		const hint = message(locale, 'howmore_hint');
+
+		return rounds.map((round, roundIndex) =>
+			makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt,
+				hint,
+				scene: numbersScene(spec, [
+					...pileItems('left', 'fruit.apple', round.left, 0.3, 0.28, 0.45),
+					...pileItems('right', 'fruit.apple', round.right, 0.7, 0.28, 0.45)
+				]),
+				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
+			})
+		);
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+function buildMakeTen(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getMakeTenLevel(level);
+		if (!config) throw new Error(`make-ten has no level ${level}`);
+		const rounds = pickMakeTenRounds(config, rand);
+		const prompt = message(locale, 'maketen_prompt');
+		const hint = message(locale, 'maketen_hint');
+
+		return rounds.map((round, roundIndex) =>
+			makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt,
+				hint,
+				scene: numbersScene(spec, [
+					{ id: 'shown', label: String(round.shown), x: 0.18, y: 0.5 },
+					{ id: 'plus', label: '+', x: 0.36, y: 0.5 },
+					{ id: 'answer', label: '?', x: 0.52, y: 0.5 },
+					{ id: 'total', label: '= 10', x: 0.74, y: 0.5 }
+				]),
+				payload: choicePayload(
+					numberOptions(cappedOptions(round.options, round.answer)),
+					`n${round.answer}`
+				)
+			})
+		);
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+function coinOption(value) {
+	return {
+		id: `coin-${value}`,
+		label: String(value),
+		art: { key: `coin.${value}` },
+		accessibilityLabel: String(value)
+	};
+}
+
+function buildMoneyCoins(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getMoneyLevel(level);
+		if (!config) throw new Error(`money-coins has no level ${level}`);
+		const rounds = pickMoneyRounds(config, rand);
+
+		return rounds.map((round, roundIndex) => {
+			const coinToValue = round.mode === 'coin-to-value';
+			const prompt = message(locale, coinToValue ? 'money_prompt_value' : 'money_prompt_coin');
+			const hint = message(locale, 'money_hint');
+			const sceneItems = coinToValue
+				? [{ id: 'coin', art: { key: `coin.${round.answer}` }, x: 0.5, y: 0.45, scale: 1.4 }]
+				: [{ id: 'value', label: String(round.answer), x: 0.5, y: 0.45 }];
+			const options = coinToValue ? numberOptions(round.options) : round.options.map(coinOption);
+			const correctOptionID = coinToValue ? `n${round.answer}` : `coin-${round.answer}`;
+
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt,
+				hint,
+				scene: numbersScene(spec, sceneItems),
+				payload: choicePayload(options, correctOptionID)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
 /**
  * Per-game registry. Adding a builder here automatically adds the game to
- * `NUMBER_GAME_IDS`, so the second Numbers half does not touch the pack
- * writer, the CLI or the loop below.
+ * `NUMBER_GAME_IDS`; the pack writer and the loop below iterate the registry.
  */
 const NUMBER_BUILDERS = {
 	'count-fruit': buildCountFruit,
@@ -451,31 +814,27 @@ const NUMBER_BUILDERS = {
 	'skip-count': buildSkipCount,
 	'compare-numbers': buildCompareNumbers,
 	'same-number': buildSameNumber,
-	'num-before-after': buildNumBeforeAfter
+	'num-before-after': buildNumBeforeAfter,
+	adding: buildAdding,
+	subtract: buildSubtract,
+	'small-big': buildSmallBig,
+	'half-share': buildHalfShare,
+	'place-value': buildPlaceValue,
+	'double-number': buildDoubleNumber,
+	'even-odd': buildEvenOdd,
+	'how-many-more': buildHowManyMore,
+	'make-ten': buildMakeTen,
+	'money-coins': buildMoneyCoins
 };
 
 export const NUMBER_GAME_IDS = Object.freeze(Object.keys(NUMBER_BUILDERS));
-
-/** The ten Numbers games reserved for the second half. */
-export const PENDING_NUMBER_GAME_IDS = Object.freeze([
-	'adding',
-	'subtract',
-	'small-big',
-	'half-share',
-	'place-value',
-	'double-number',
-	'even-odd',
-	'how-many-more',
-	'make-ten',
-	'money-coins'
-]);
 
 export function buildNumberGame(locale, id) {
 	const builder = NUMBER_BUILDERS[id];
 	if (!builder) throw new Error(`No Numbers builder registered for '${id}'`);
 	const spec = GAME_SPECS[id];
 	if (!spec) throw new Error(`Game '${id}' is not in the manifest`);
-	assertNumbersASceneLayout(id, spec);
+	assertNumbersSceneLayout(id, spec);
 	return builder(locale, id, spec);
 }
 

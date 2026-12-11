@@ -78,6 +78,12 @@ export function choicePayload(options, correctOptionID, optionLayout = 'row') {
 	};
 }
 
+export function sequencePayload(items, correctOrder, mode = 'order', slots) {
+	const payload = { items, correctOrder, mode };
+	if (slots !== undefined) payload.slots = slots;
+	return { kind: 'sequence', payload };
+}
+
 export function scene(layout, items) {
 	return { layout, assetKey: null, items };
 }
