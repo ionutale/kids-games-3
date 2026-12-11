@@ -2,7 +2,18 @@ import SwiftUI
 
 struct RootView: View {
     var body: some View {
-        Text("Lumi")
-            .font(.system(size: 48, weight: .bold, design: .rounded))
+        ZStack {
+            CreamBackground()
+            VStack(spacing: 20) {
+                LumiSun(size: 132)
+                Text("Lumi")
+                    .font(Theme.font(56, weight: .heavy))
+                    .foregroundStyle(Theme.ink)
+            }
+        }
     }
+}
+
+#Preview {
+    RootView()
 }
