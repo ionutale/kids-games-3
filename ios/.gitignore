@@ -1,0 +1,5 @@
+Lumi.xcodeproj/
+build/
+.DS_Store
+xcuserdata/
+*.xcresult

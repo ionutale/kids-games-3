@@ -1,0 +1,82 @@
+name: Lumi
+options:
+  bundleIdPrefix: com.aiu-media
+  deploymentTarget:
+    iOS: '17.0'
+  createIntermediateGroups: true
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: V3YLAFRD23
+    SWIFT_VERSION: '6.0'
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: '17.0'
+    GENERATE_INFOPLIST_FILE: NO
+    MARKETING_VERSION: '1.0.0'
+    CURRENT_PROJECT_VERSION: '1'
+    CODE_SIGNING_ALLOWED: 'NO'
+    CODE_SIGNING_REQUIRED: 'NO'
+    CODE_SIGN_IDENTITY: ''
+
+targets:
+  Lumi:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lumi
+        excludes:
+          - Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiu-media.lumi
+        PRODUCT_NAME: Lumi
+        INFOPLIST_FILE: Lumi/Resources/Info.plist
+        TARGETED_DEVICE_FAMILY: '1,2'
+      configs:
+        Release:
+          CODE_SIGNING_ALLOWED: 'YES'
+          CODE_SIGNING_REQUIRED: 'YES'
+          CODE_SIGN_STYLE: Automatic
+
+  LumiTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [LumiTests]
+    dependencies:
+      - target: Lumi
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiu-media.lumi.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  LumiUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [LumiUITests]
+    dependencies:
+      - target: Lumi
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiu-media.lumi.uitests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Lumi:
+    build:
+      targets:
+        Lumi: all
+        LumiTests: [test]
+        LumiUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LumiTests
+        - LumiUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
