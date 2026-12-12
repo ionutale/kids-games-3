@@ -87,7 +87,7 @@ const SPEC_ROWS = [
 	['word-or-picture', 'letters', 'choice', 'wordOrPicture', null],
 	['last-sound', 'letters', 'choice', 'image', 'FirstSoundArt'],
 	['opposites', 'letters', 'choice', 'wordPair', null],
-	['sentence-order', 'letters', 'sequence', 'image', 'SentenceOrderArt'],
+	['sentence-order', 'letters', 'choice', 'itemRow', null],
 
 	// Logic (21)
 	['color-shapes', 'logic', 'choice', 'shapeGroup', null],

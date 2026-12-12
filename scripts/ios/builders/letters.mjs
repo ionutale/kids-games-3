@@ -16,7 +16,6 @@ import {
 	makeRound,
 	numberOptions,
 	scene,
-	sequencePayload,
 	SUPPORTED_LOCALES
 } from '../round-utils.mjs';
 import { enableTypeScriptSourceResolution } from '../ts-resolve.mjs';
@@ -69,6 +68,7 @@ const { getReadLevel, makeRounds: makeReadRounds } = await import('../../../src/
 const LETTER_SCENE_LAYOUTS = new Set([
 	'fruitGroup',
 	'image',
+	'itemRow',
 	'word',
 	'wordParts',
 	'letterCard',
@@ -699,16 +699,17 @@ function buildSyllable(locale, id, spec) {
 	return buildGame(locale, { id, spec, levels });
 }
 
-function sentenceOrderSceneItems(round) {
-	return round.display.map((step, index) => ({
-		id: `step-${step}`,
-		art: { key: `sentence-order.${round.story}.${step}` },
-		x: Number(((index + 0.5) / round.display.length).toFixed(4)),
-		y: 0.5,
-		scale: 1
-	}));
+function sentenceOrderStepLabel(locale, step) {
+	const key = step === 0 ? 'pos_first' : step === 1 ? 'pos_middle' : 'pos_last';
+	return message(locale, key);
 }
 
+/**
+ * The web round asks first/next/last and the child taps one of the three
+ * displayed picture cards, so native uses a choice payload over the same
+ * cards. `display` holds story step indices in shuffled display order; the
+ * correct card is the one whose story step is the asked slot (`answer`).
+ */
 function buildSentenceOrder(locale, id, spec) {
 	const levels = buildLevels(id, (level, rand) => {
 		const config = getSentenceOrderLevel(level);
@@ -716,19 +717,22 @@ function buildSentenceOrder(locale, id, spec) {
 		const rounds = pickSentenceOrderRounds(config, rand);
 
 		return rounds.map((round, roundIndex) => {
-			const sceneItems = sentenceOrderSceneItems(round);
+			const options = round.display.map((step, displayIndex) => ({
+				id: `card-${displayIndex}`,
+				label: null,
+				art: { key: `sentence-order.${round.story}.${step}` },
+				accessibilityLabel: sentenceOrderStepLabel(locale, step)
+			}));
+			const correctIndex = round.display.indexOf(round.answer);
+
 			return makeRound({
 				gameId: id,
 				level,
 				roundIndex,
-				prompt: message(locale, 'sentord_desc'),
+				prompt: message(locale, `sentord_ask_${round.ask}`),
 				hint: message(locale, 'sentord_hint'),
-				scene: imageScene(spec, `scene.sentence-order.${round.story}`, sceneItems),
-				payload: sequencePayload(
-					sceneItems.map((item) => ({ id: item.id, art: item.art })),
-					round.display.map((_, index) => `step-${index}`),
-					'order'
-				)
+				scene: lettersScene(spec, []),
+				payload: choicePayload(options, `card-${correctIndex}`)
 			});
 		});
 	});

@@ -128,38 +128,6 @@ function assertSpellRound(round) {
 	}
 }
 
-function assertSequenceRound(round) {
-	const { payload } = round.payload;
-	assert.equal(round.payload.kind, 'sequence', `${round.id}: payload kind`);
-	assert.ok(
-		Array.isArray(payload.items) && payload.items.length > 0,
-		`${round.id}: sequence items`
-	);
-
-	const ids = payload.items.map((item) => item.id);
-	assert.equal(new Set(ids).size, ids.length, `${round.id}: sequence item ids must be unique`);
-	for (const item of payload.items) {
-		assertNonEmpty(item.id, `${round.id}: sequence item id`);
-		assert.ok(
-			item.label || item.art,
-			`${round.id}: sequence item '${item.id}' needs a label or art`
-		);
-		if (item.art) assertNonEmpty(item.art.key, `${round.id}: sequence item '${item.id}' art key`);
-	}
-
-	assert.ok(Array.isArray(payload.correctOrder), `${round.id}: correctOrder array`);
-	assert.equal(
-		new Set(payload.correctOrder).size,
-		payload.correctOrder.length,
-		`${round.id}: correctOrder must not repeat ids`
-	);
-	assert.deepEqual(
-		[...payload.correctOrder].sort(),
-		[...ids].sort(),
-		`${round.id}: correctOrder must cover every sequence item exactly once`
-	);
-}
-
 /**
  * The web level tables decide how many rounds a level plays. `abc-order` is the
  * only Letters game with a variable count (3–5); every Letters B game is fixed
@@ -233,7 +201,6 @@ function assertGameStructure(game, messages) {
 			assert.equal(round.payload.kind, game.kind, `${round.id}: payload kind matches game kind`);
 			if (game.kind === 'choice') assertChoiceRound(round);
 			else if (game.kind === 'spell') assertSpellRound(round);
-			else if (game.kind === 'sequence') assertSequenceRound(round);
 			else assert.fail(`${game.id}: unsupported Letters kind '${game.kind}'`);
 		}
 	}
@@ -293,6 +260,10 @@ for (const locale of LOCALES) {
 			LETTERS_IDS,
 			`${locale}: all 16 game ids and order`
 		);
+
+		const kinds = {};
+		for (const game of games) kinds[game.kind] = (kinds[game.kind] ?? 0) + 1;
+		assert.deepEqual(kinds, { choice: 15, spell: 1 }, `${locale}: 15 choice, 1 spell`);
 
 		for (const game of games) assertGameStructure(game, messages);
 	});
@@ -628,33 +599,57 @@ test('syllable renders wordParts and number options', () => {
 	}
 });
 
-test('sentence-order emits an image scene and the story order', () => {
+test('sentence-order asks first/next/last over three choice cards', () => {
 	const [game] = buildLetters('en', ['sentence-order']);
+	const messages = readMessages('en');
+
+	assert.equal(game.kind, 'choice', 'sentence-order is a choice game');
 
 	for (const level of game.levels) {
 		const config = getSentenceOrderLevel(level.level);
 		assert.ok(config, `sentence-order has a level ${level.level} config`);
 
 		for (const round of level.rounds) {
-			assert.equal(round.scene.layout, 'image', `${round.id}: image scene`);
-			assertNonEmpty(round.scene.assetKey, `${round.id}: scene asset key`);
-			assert.equal(round.scene.items.length, 3, `${round.id}: three scene pictures`);
-			for (const item of round.scene.items) {
-				assertNonEmpty(item.art?.key, `${round.id}: scene picture art key`);
-			}
+			assert.equal(round.scene.layout, 'itemRow', `${round.id}: item row scene`);
+			assert.equal(round.scene.assetKey, null, `${round.id}: no composite scene asset`);
+			assert.deepEqual(round.scene.items, [], `${round.id}: cards live on the options`);
 
 			const { payload } = round.payload;
-			assert.equal(payload.mode, 'order', `${round.id}: order mode`);
-			assert.equal(payload.items.length, 3, `${round.id}: three sequence pictures`);
+			assert.equal(round.payload.kind, 'choice', `${round.id}: choice payload`);
+			assert.equal(payload.optionLayout, 'row', `${round.id}: row options`);
+			assert.equal(payload.options.length, 3, `${round.id}: three picture cards`);
 			assert.deepEqual(
-				payload.correctOrder,
-				['step-0', 'step-1', 'step-2'],
-				`${round.id}: story order`
+				payload.options.map((option) => option.id),
+				['card-0', 'card-1', 'card-2'],
+				`${round.id}: display-order card ids`
 			);
+
+			const parsed = payload.options.map((option) => {
+				assertNonEmpty(option.art?.key, `${round.id}: card art key`);
+				assertNonEmpty(option.accessibilityLabel, `${round.id}: card accessibility label`);
+				const match = /^sentence-order\.([a-z]+)\.([0-2])$/.exec(option.art.key);
+				assert.ok(match, `${round.id}: card art key '${option.art.key}'`);
+				return { id: option.id, story: match[1], step: Number(match[2]) };
+			});
+
+			const story = parsed[0].story;
+			assert.ok(
+				parsed.every((card) => card.story === story),
+				`${round.id}: every card shows the same story`
+			);
+			assert.deepEqual(
+				parsed.map((card) => card.step).sort(),
+				[0, 1, 2],
+				`${round.id}: every story step appears once`
+			);
+
+			const correct = parsed.find((card) => card.id === payload.correctOptionID);
+			assert.ok(correct, `${round.id}: correct card is an option`);
+			const asked = ['first', 'next', 'last'][correct.step];
 			assert.equal(
-				new Set(payload.items.map((item) => item.id)).size,
-				3,
-				`${round.id}: every picture appears once`
+				round.prompt,
+				messages[`sentord_ask_${asked}`],
+				`${round.id}: prompt asks for the card's story step`
 			);
 		}
 	}

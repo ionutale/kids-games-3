@@ -67,11 +67,28 @@ function readMessages(locale) {
 test('manifest covers all 101 games and 15 free', () => {
 	assert.equal(Object.keys(GAME_SPECS).length, 101);
 	assert.equal(Object.values(GAME_SPECS).filter((g) => g.isFree).length, 15);
+	const kinds = {};
 	for (const [id, spec] of Object.entries(GAME_SPECS)) {
 		assert.ok(spec.nameKey.endsWith('_name'), id);
 		assert.ok(spec.descKey.endsWith('_desc'), id);
 		assert.ok(KINDS.includes(spec.kind), id);
+		kinds[spec.kind] = (kinds[spec.kind] ?? 0) + 1;
 	}
+	assert.deepEqual(kinds, {
+		choice: 89,
+		sequence: 6,
+		sort: 3,
+		memory: 1,
+		jigsaw: 1,
+		spell: 1
+	});
+});
+
+test('sentence-order is a choice itemRow with no scene art component', () => {
+	const spec = GAME_SPECS['sentence-order'];
+	assert.equal(spec.kind, 'choice');
+	assert.equal(spec.sceneLayout, 'itemRow');
+	assert.equal(spec.artComponent, null);
 });
 
 test('every spec uses a known area and one of the 21 scene layouts', () => {
