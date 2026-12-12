@@ -125,8 +125,8 @@ export function writeWorldPack(locale, file = worldContentPath(locale), gameIds 
 }
 
 /**
- * The Daily partial pack. This dispatch writes the eight Daily A games; the
- * next one registers the seven Daily B games without touching this writer.
+ * The Daily partial pack (all 15 games). Task 10 merges the area packs into
+ * the full 101-game pack.
  */
 export function buildDailyPack(locale, gameIds = DAILY_GAME_IDS) {
 	return buildPack(locale, buildDaily(locale, gameIds));

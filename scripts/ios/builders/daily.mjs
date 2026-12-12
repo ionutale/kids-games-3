@@ -3,14 +3,13 @@
  *
  * Each entry in `DAILY_BUILDERS` turns one web game's pure rules into the
  * Swift `GameContent` JSON contract. `DAILY_GAME_IDS` is derived from the
- * registry, so the pack writer and tests pick up a new game automatically;
- * `PENDING_DAILY_GAME_IDS` lists the games the next dispatch appends.
+ * registry, so the pack writer and tests pick up a new game automatically.
  *
- * Daily A (this dispatch) is the eight games in manifest order: the three
- * hygiene sequences (`wash-hands`, `brush-teeth`, `bath`) and the five choice
- * games (`feelings`, `share-keep`, `ask-grab`, `morning-evening`, `clean-dirty`).
- * Every round uses the manifest `image` layout; the art component each game
- * declares in the manifest is asserted here, never hard-coded into a scene.
+ * All 15 Daily games are implemented here, in manifest order: the three
+ * hygiene sequences (`wash-hands`, `brush-teeth`, `bath`), the eleven choice
+ * games and `recycle-sort`. Every round uses the manifest `image` layout; the
+ * art component each game declares in the manifest is asserted here, never
+ * hard-coded into a scene.
  */
 
 import { GAME_SPECS } from '../game-specs.mjs';
@@ -42,6 +41,22 @@ import {
 	getCleanDirtyLevel,
 	pickRounds as pickCleanDirtyRounds
 } from '../../../src/lib/clean-dirty.ts';
+import {
+	getHealthyLevel,
+	pickRounds as pickHealthyRounds
+} from '../../../src/lib/healthy-choice.ts';
+import { getDressLevel, pickRounds as pickDressRounds } from '../../../src/lib/dress-weather.ts';
+import { getDayJobsLevel, pickRounds as pickDayJobsRounds } from '../../../src/lib/day-jobs.ts';
+import { getRecycleLevel, pickRounds as pickRecycleRounds } from '../../../src/lib/recycle-sort.ts';
+import {
+	getHungryThirstyLevel,
+	pickRounds as pickHungryThirstyRounds
+} from '../../../src/lib/hungry-thirsty.ts';
+import {
+	getSafeChoiceLevel,
+	pickRounds as pickSafeChoiceRounds
+} from '../../../src/lib/safe-choice.ts';
+import { getStopGoLevel, pickRounds as pickStopGoRounds } from '../../../src/lib/stop-go.ts';
 
 /**
  * The manifest layouts the whole Daily area is allowed to render. Every layout
@@ -59,6 +74,13 @@ const DAILY_ART_COMPONENTS = Object.freeze({
 	'brush-teeth': 'BrushArt',
 	bath: 'BathArt',
 	feelings: 'BunnyFace',
+	'healthy-choice': 'FoodArt',
+	'dress-weather': 'WeatherArt',
+	'day-jobs': 'DayJobsArt',
+	'recycle-sort': 'RecycleArt',
+	'hungry-thirsty': 'HungryThirstyArt',
+	'safe-choice': 'SafeChoiceArt',
+	'stop-go': 'BatchSceneArt',
 	'share-keep': 'BatchSceneArt',
 	'ask-grab': 'BatchSceneArt',
 	'morning-evening': 'BatchSceneArt',
@@ -269,6 +291,21 @@ function wordOption(id, label) {
 	return { id, label, art: null, accessibilityLabel: label };
 }
 
+/** Picture answers show the art plus the visible word the web card prints. */
+function pictureOption(prefix, value, artKey, label) {
+	return {
+		id: `${prefix}-${value}`,
+		label,
+		art: { key: artKey },
+		accessibilityLabel: label
+	};
+}
+
+/** The healthy-choice page maps `ice-cream` to the `healthy_icecream` key. */
+function healthyLabelKey(food) {
+	return `healthy_${food.replaceAll('-', '')}`;
+}
+
 function buildBatchChoice(locale, id, spec, config) {
 	const levels = buildLevels(id, (level, rand) => {
 		const levelConfig = config.getLevel(level);
@@ -323,6 +360,205 @@ function buildCleanDirty(locale, id, spec) {
 }
 
 /**
+ * Healthy choice pairs one healthy food with one treat. The web prints each
+ * FoodArt card's word, so both the art key and the label ride on the option.
+ * The page draws no prompt picture: the two cards are the whole round.
+ */
+function buildHealthyChoice(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getHealthyLevel(level);
+		if (!config) throw new Error(`healthy-choice has no level ${level}`);
+		const rounds = pickHealthyRounds(config, rand);
+
+		return rounds.map((round, roundIndex) => {
+			const options = round.options.map((food) =>
+				pictureOption('healthy', food, `food.${food}`, message(locale, healthyLabelKey(food)))
+			);
+
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt: message(locale, 'healthy_prompt'),
+				hint: message(locale, 'healthy_hint'),
+				scene: bareImageScene(id, spec),
+				payload: choicePayload(options, `healthy-${round.answer}`)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+/**
+ * Dress for weather shows one WeatherArt scene and the ClothesArt answer cards
+ * (each with the word the web prints). The prompt names the weather.
+ */
+function buildDressWeather(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getDressLevel(level);
+		if (!config) throw new Error(`dress-weather has no level ${level}`);
+		const rounds = pickDressRounds(config, rand);
+
+		return rounds.map((round, roundIndex) => {
+			const options = round.options.map((clothes) =>
+				pictureOption('dress', clothes, `clothes.${clothes}`, message(locale, `dress_${clothes}`))
+			);
+
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt: message(locale, 'dress_prompt', {
+					weather: message(locale, `weather_${round.weather}`)
+				}),
+				hint: message(locale, 'dress_hint'),
+				scene: imageScene(id, spec, `weather.${round.weather}`),
+				payload: choicePayload(options, `dress-${round.answer}`)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+/** Day jobs shows one helper scene; the six jobs are word answers. */
+function buildDayJobs(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getDayJobsLevel(level);
+		if (!config) throw new Error(`day-jobs has no level ${level}`);
+		const rounds = pickDayJobsRounds(config, rand);
+
+		return rounds.map((round, roundIndex) => {
+			const options = round.options.map((job) =>
+				wordOption(`dayjobs-${job}`, message(locale, `dayjobs_${job}`))
+			);
+
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt: message(locale, 'dayjobs_prompt'),
+				hint: message(locale, 'dayjobs_hint'),
+				scene: imageScene(id, spec, `dayjobs.${round.scene}`),
+				payload: choicePayload(options, `dayjobs-${round.answer}`)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+/**
+ * Recycle sort is the Daily sort game. Each web round shows one item and the
+ * level's bins; the native payload keeps both (one item, every bucket, the
+ * item's bin) and the scene is the same RecycleArt item the web draws.
+ */
+function buildRecycleSort(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getRecycleLevel(level);
+		if (!config) throw new Error(`recycle-sort has no level ${level}`);
+		const rounds = pickRecycleRounds(config, rand);
+
+		return rounds.map((round, roundIndex) => {
+			const items = [{ id: round.item, label: null, art: { key: `recycle.item.${round.item}` } }];
+			const buckets = round.options.map((bin) => ({
+				id: bin,
+				label: message(locale, `recycle_${bin}`),
+				art: null
+			}));
+			const correctBucket = { [round.item]: round.answer };
+
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt: message(locale, 'recycle_prompt'),
+				hint: message(locale, 'recycle_hint'),
+				scene: imageScene(id, spec, `recycle.item.${round.item}`),
+				payload: { kind: 'sort', payload: { items, buckets, correctBucket } }
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+/** Hungry or thirsty shows one food/drink cue; the two answers are words. */
+function buildHungryThirsty(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getHungryThirstyLevel(level);
+		if (!config) throw new Error(`hungry-thirsty has no level ${level}`);
+		const rounds = pickHungryThirstyRounds(config, rand);
+
+		return rounds.map((round, roundIndex) => {
+			const options = round.options.map((value) =>
+				wordOption(`hunger-${value}`, message(locale, `hunger_${value}`))
+			);
+
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt: message(locale, 'hunger_prompt'),
+				hint: message(locale, 'hunger_hint'),
+				scene: imageScene(id, spec, `hunger.${round.cue}`),
+				payload: choicePayload(options, `hunger-${round.answer}`)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+/** Safe or not shows one street scene; the two answers are words. */
+function buildSafeChoice(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getSafeChoiceLevel(level);
+		if (!config) throw new Error(`safe-choice has no level ${level}`);
+		const rounds = pickSafeChoiceRounds(config, rand);
+
+		return rounds.map((round, roundIndex) => {
+			const options = round.options.map((value) =>
+				wordOption(`safe-${value}`, message(locale, `safe_${value}`))
+			);
+
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt: message(locale, 'safe_prompt'),
+				hint: message(locale, 'safe_hint'),
+				scene: imageScene(id, spec, `safe.${round.scene}`),
+				payload: choicePayload(options, `safe-${round.answer}`)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+/** Stop or go shows one BatchSceneArt light/sign; the two answers are words. */
+function buildStopGo(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getStopGoLevel(level);
+		if (!config) throw new Error(`stop-go has no level ${level}`);
+		const rounds = pickStopGoRounds(config, rand);
+
+		return rounds.map((round, roundIndex) => {
+			const options = round.options.map((value) =>
+				wordOption(`stopgo-${value}`, message(locale, `stopgo_${value}`))
+			);
+
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt: message(locale, 'stopgo_prompt'),
+				hint: message(locale, 'stopgo_hint'),
+				scene: imageScene(id, spec, `batch.stop-go.${round.scene}`),
+				payload: choicePayload(options, `stopgo-${round.answer}`)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+/**
  * Per-game registry, in manifest order. Adding a builder here automatically
  * adds the game to `DAILY_GAME_IDS`; the pack writer and the tests iterate it.
  */
@@ -331,6 +567,13 @@ const DAILY_BUILDERS = {
 	'brush-teeth': buildBrushTeeth,
 	bath: buildBath,
 	feelings: buildFeelings,
+	'healthy-choice': buildHealthyChoice,
+	'dress-weather': buildDressWeather,
+	'day-jobs': buildDayJobs,
+	'recycle-sort': buildRecycleSort,
+	'hungry-thirsty': buildHungryThirsty,
+	'safe-choice': buildSafeChoice,
+	'stop-go': buildStopGo,
 	'share-keep': buildShareKeep,
 	'ask-grab': buildAskGrab,
 	'morning-evening': buildMorningEvening,
@@ -339,20 +582,8 @@ const DAILY_BUILDERS = {
 
 export const DAILY_GAME_IDS = Object.freeze(Object.keys(DAILY_BUILDERS));
 
-/**
- * The remaining seven Daily games, in manifest order. The next dispatch moves
- * each id into `DAILY_BUILDERS` and this list shrinks to empty; no rewrite of
- * the registry, pack writer or tests is needed.
- */
-export const PENDING_DAILY_GAME_IDS = Object.freeze([
-	'healthy-choice',
-	'dress-weather',
-	'day-jobs',
-	'recycle-sort',
-	'hungry-thirsty',
-	'safe-choice',
-	'stop-go'
-]);
+/** No Daily game is pending: all 15 are implemented. */
+export const PENDING_DAILY_GAME_IDS = Object.freeze([]);
 
 export function buildDailyGame(locale, id) {
 	const builder = DAILY_BUILDERS[id];

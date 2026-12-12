@@ -56,6 +56,42 @@ import {
 	getCleanDirtyLevel,
 	pickRounds as pickCleanDirtyRounds
 } from '../../../src/lib/clean-dirty.ts';
+import {
+	HEALTHY_ROUNDS,
+	getHealthyLevel,
+	pickRounds as pickHealthyRounds
+} from '../../../src/lib/healthy-choice.ts';
+import {
+	DRESS_ROUNDS,
+	getDressLevel,
+	pickRounds as pickDressRounds
+} from '../../../src/lib/dress-weather.ts';
+import {
+	DAY_JOBS_ROUNDS,
+	getDayJobsLevel,
+	pickRounds as pickDayJobsRounds
+} from '../../../src/lib/day-jobs.ts';
+import {
+	ITEM_BIN,
+	RECYCLE_ROUNDS,
+	getRecycleLevel,
+	pickRounds as pickRecycleRounds
+} from '../../../src/lib/recycle-sort.ts';
+import {
+	HUNGRY_THIRSTY_ROUNDS,
+	getHungryThirstyLevel,
+	pickRounds as pickHungryThirstyRounds
+} from '../../../src/lib/hungry-thirsty.ts';
+import {
+	SAFE_CHOICE_ROUNDS,
+	getSafeChoiceLevel,
+	pickRounds as pickSafeChoiceRounds
+} from '../../../src/lib/safe-choice.ts';
+import {
+	STOP_GO_ROUNDS,
+	getStopGoLevel,
+	pickRounds as pickStopGoRounds
+} from '../../../src/lib/stop-go.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const LOCALES = ['it', 'ro', 'en', 'de'];
@@ -175,6 +211,13 @@ const ART_COMPONENTS = {
 	'brush-teeth': 'BrushArt',
 	bath: 'BathArt',
 	feelings: 'BunnyFace',
+	'healthy-choice': 'FoodArt',
+	'dress-weather': 'WeatherArt',
+	'day-jobs': 'DayJobsArt',
+	'recycle-sort': 'RecycleArt',
+	'hungry-thirsty': 'HungryThirstyArt',
+	'safe-choice': 'SafeChoiceArt',
+	'stop-go': 'BatchSceneArt',
 	'share-keep': 'BatchSceneArt',
 	'ask-grab': 'BatchSceneArt',
 	'morning-evening': 'BatchSceneArt',
@@ -182,6 +225,12 @@ const ART_COMPONENTS = {
 };
 
 const IMAGE_KEY_PATTERNS = {
+	'dress-weather': /^weather\.(sunny|rainy|snowy|cloudy)$/,
+	'day-jobs': /^dayjobs\.(bandage|book|fire|kitchen|crops|bricks)$/,
+	'recycle-sort': /^recycle\.item\.(newspaper|cardboard|bottle|cup|banana|wrapper)$/,
+	'hungry-thirsty': /^hunger\.(apple|bread|cookie|water|juice|milk)$/,
+	'safe-choice': /^safe\.(crosswalk|helmet|hand-adult|mid-street|no-helmet|alone-road)$/,
+	'stop-go': /^batch\.stop-go\.(red-light|hand-stop|closed-gate|green-light|walk|open-gate)$/,
 	'share-keep':
 		/^batch\.share-keep\.(two-kids-toy|split-snack|pass-ball|hug-teddy|own-cup|private-box)$/,
 	'ask-grab': /^batch\.ask-grab\.(raise-hand|please-cup|wait-turn|snatch|push-in|take-without)$/,
@@ -191,7 +240,14 @@ const IMAGE_KEY_PATTERNS = {
 		/^batch\.clean-dirty\.(clean-plate|clean-shirt|soap|messy-plate|muddy-shoes|stain)$/
 };
 
-const FREE_DAILY_A = new Set(['feelings', 'wash-hands', 'share-keep']);
+/**
+ * The web draws no prompt picture for these games: feelings names the emotion
+ * and healthy-choice shows two food cards. Their scene is a bare `image` with
+ * no asset key instead of an invented picture.
+ */
+const BARE_IMAGE_GAMES = new Set(['feelings', 'healthy-choice']);
+
+const FREE_DAILY_IDS = new Set(['feelings', 'wash-hands', 'share-keep']);
 
 function readMessages(locale) {
 	return JSON.parse(fs.readFileSync(path.join(ROOT, 'messages', `${locale}.json`), 'utf8'));
@@ -200,6 +256,11 @@ function readMessages(locale) {
 function assertNonEmpty(value, label) {
 	assert.equal(typeof value, 'string', `${label} must be a string`);
 	assert.ok(value.trim().length > 0, `${label} must not be empty`);
+}
+
+/** The healthy-choice page maps `ice-cream` to the `healthy_icecream` key. */
+function healthyLabelKey(food) {
+	return `healthy_${food.replaceAll('-', '')}`;
 }
 
 function assertOption(option, roundID) {
@@ -286,6 +347,20 @@ function assertGameStructure(game, messages) {
 			assertSequenceGameLevel(game, level, messages);
 		} else if (game.id === 'feelings') {
 			assertFeelingsLevel(level, messages);
+		} else if (game.id === 'healthy-choice') {
+			assertHealthyLevel(level, messages);
+		} else if (game.id === 'dress-weather') {
+			assertDressLevel(level, messages);
+		} else if (game.id === 'day-jobs') {
+			assertDayJobsLevel(level, messages);
+		} else if (game.id === 'recycle-sort') {
+			assertRecycleLevel(level, messages);
+		} else if (game.id === 'hungry-thirsty') {
+			assertHungryThirstyLevel(level, messages);
+		} else if (game.id === 'safe-choice') {
+			assertSafeChoiceLevel(level, messages);
+		} else if (game.id === 'stop-go') {
+			assertStopGoLevel(level, messages);
 		} else {
 			assertBatchGameLevel(game, level, messages);
 		}
@@ -300,10 +375,10 @@ function assertGameStructure(game, messages) {
 			assert.ok(round.hint, `${round.id}: hint`);
 			assertNonEmpty(round.hint.text, `${round.id}: hint text`);
 			assert.equal(round.hint.voiceKey, `${round.id}-hint`, `${round.id}: hint voice key`);
-			if (game.id === 'feelings') {
+			if (BARE_IMAGE_GAMES.has(game.id)) {
 				// The web draws no picture prompt; a bare image scene is the faithful shape.
 				assert.equal(round.scene.layout, 'image', `${round.id}: image scene`);
-				assert.equal(round.scene.assetKey, null, `${round.id}: no invented feelings asset`);
+				assert.equal(round.scene.assetKey, null, `${round.id}: no invented scene asset`);
 				assert.deepEqual(round.scene.items, [], `${round.id}: no scene items`);
 			} else {
 				assertImageScene(round);
@@ -425,6 +500,292 @@ function assertFeelingsLevel(level, messages) {
 	}
 }
 
+function assertHealthyLevel(level, messages) {
+	const config = getHealthyLevel(level.level);
+	assert.ok(config, `healthy-choice has no level ${level.level} config`);
+	const webRounds = pickHealthyRounds(config, createRng(`healthy-choice:${level.level}`));
+
+	assert.equal(level.rounds.length, HEALTHY_ROUNDS, `healthy-choice level ${level.level}: rounds`);
+	for (const [roundIndex, round] of level.rounds.entries()) {
+		const webRound = webRounds[roundIndex];
+		assertChoiceRound(round);
+
+		const payload = round.payload.payload;
+		assert.equal(round.prompt, messages.healthy_prompt, `${round.id}: web prompt`);
+		assert.equal(round.hint.text, messages.healthy_hint, `${round.id}: web hint`);
+		// The web draws no prompt picture; the two FoodArt cards are the answers.
+		assert.equal(round.scene.assetKey, null, `${round.id}: no invented healthy-choice asset`);
+
+		assert.deepEqual(
+			payload.options.map((option) => option.id),
+			webRound.options.map((food) => `healthy-${food}`),
+			`${round.id}: the web food options and order`
+		);
+		for (const [optionIndex, option] of payload.options.entries()) {
+			const food = webRound.options[optionIndex];
+			const label = messages[healthyLabelKey(food)];
+			assert.equal(option.label, label, `${round.id}: localized food label`);
+			assert.equal(option.art.key, `food.${food}`, `${round.id}: FoodArt key`);
+			assert.equal(option.accessibilityLabel, label, `${round.id}: accessible food name`);
+		}
+		assert.equal(
+			payload.correctOptionID,
+			`healthy-${webRound.answer}`,
+			`${round.id}: the web answer`
+		);
+	}
+}
+
+function assertDressLevel(level, messages) {
+	const config = getDressLevel(level.level);
+	assert.ok(config, `dress-weather has no level ${level.level} config`);
+	const webRounds = pickDressRounds(config, createRng(`dress-weather:${level.level}`));
+
+	assert.equal(level.rounds.length, DRESS_ROUNDS, `dress-weather level ${level.level}: rounds`);
+	for (const [roundIndex, round] of level.rounds.entries()) {
+		const webRound = webRounds[roundIndex];
+		assertChoiceRound(round);
+
+		const payload = round.payload.payload;
+		assert.equal(
+			round.prompt,
+			messages.dress_prompt.replace('{weather}', messages[`weather_${webRound.weather}`]),
+			`${round.id}: the web prompt names the weather`
+		);
+		assert.equal(round.hint.text, messages.dress_hint, `${round.id}: web hint`);
+		assert.equal(
+			round.scene.assetKey,
+			`weather.${webRound.weather}`,
+			`${round.id}: the WeatherArt scene`
+		);
+
+		assert.deepEqual(
+			payload.options.map((option) => option.id),
+			webRound.options.map((clothes) => `dress-${clothes}`),
+			`${round.id}: the web clothes options and order`
+		);
+		for (const [optionIndex, option] of payload.options.entries()) {
+			const clothes = webRound.options[optionIndex];
+			const label = messages[`dress_${clothes}`];
+			assert.equal(option.label, label, `${round.id}: localized clothes label`);
+			assert.equal(option.art.key, `clothes.${clothes}`, `${round.id}: ClothesArt key`);
+			assert.equal(option.accessibilityLabel, label, `${round.id}: accessible clothes name`);
+		}
+		assert.equal(
+			payload.correctOptionID,
+			`dress-${webRound.answer}`,
+			`${round.id}: the web answer`
+		);
+	}
+}
+
+function assertDayJobsLevel(level, messages) {
+	const config = getDayJobsLevel(level.level);
+	assert.ok(config, `day-jobs has no level ${level.level} config`);
+	const webRounds = pickDayJobsRounds(config, createRng(`day-jobs:${level.level}`));
+
+	assert.equal(level.rounds.length, DAY_JOBS_ROUNDS, `day-jobs level ${level.level}: rounds`);
+	for (const [roundIndex, round] of level.rounds.entries()) {
+		const webRound = webRounds[roundIndex];
+		assertChoiceRound(round);
+
+		const payload = round.payload.payload;
+		assert.equal(round.prompt, messages.dayjobs_prompt, `${round.id}: web prompt`);
+		assert.equal(round.hint.text, messages.dayjobs_hint, `${round.id}: web hint`);
+		assert.equal(
+			round.scene.assetKey,
+			`dayjobs.${webRound.scene}`,
+			`${round.id}: the DayJobsArt scene`
+		);
+
+		assert.deepEqual(
+			payload.options.map((option) => option.id),
+			webRound.options.map((job) => `dayjobs-${job}`),
+			`${round.id}: the web job options and order`
+		);
+		for (const [optionIndex, option] of payload.options.entries()) {
+			const job = webRound.options[optionIndex];
+			assert.equal(option.art, null, `${round.id}: the answers are words`);
+			assert.equal(option.label, messages[`dayjobs_${job}`], `${round.id}: localized job label`);
+		}
+		assert.equal(
+			payload.correctOptionID,
+			`dayjobs-${webRound.answer}`,
+			`${round.id}: the web answer`
+		);
+	}
+}
+
+function assertRecycleLevel(level, messages) {
+	const config = getRecycleLevel(level.level);
+	assert.ok(config, `recycle-sort has no level ${level.level} config`);
+	const webRounds = pickRecycleRounds(config, createRng(`recycle-sort:${level.level}`));
+
+	assert.equal(level.rounds.length, RECYCLE_ROUNDS, `recycle-sort level ${level.level}: rounds`);
+	for (const [roundIndex, round] of level.rounds.entries()) {
+		const webRound = webRounds[roundIndex];
+		const payload = round.payload.payload;
+		assert.equal(round.payload.kind, 'sort', `${round.id}: payload kind`);
+		assert.equal(round.prompt, messages.recycle_prompt, `${round.id}: web prompt`);
+		assert.equal(round.hint.text, messages.recycle_hint, `${round.id}: web hint`);
+		assert.equal(
+			round.scene.assetKey,
+			`recycle.item.${webRound.item}`,
+			`${round.id}: the RecycleArt scene`
+		);
+
+		// The web shows one item and the level's bins; every item maps to a bin.
+		assert.equal(payload.items.length, 1, `${round.id}: one item per web round`);
+		assert.deepEqual(
+			payload.items.map((item) => item.id),
+			[webRound.item],
+			`${round.id}: the web item`
+		);
+		assert.equal(
+			payload.items[0].art.key,
+			`recycle.item.${webRound.item}`,
+			`${round.id}: RecycleArt item key`
+		);
+		assert.deepEqual(
+			payload.buckets.map((bucket) => bucket.id),
+			webRound.options,
+			`${round.id}: the web bin options and order`
+		);
+		// Every bucket in the level is present, not just the answer's bucket.
+		assert.deepEqual(
+			[...new Set(payload.buckets.map((bucket) => bucket.id))].sort(),
+			[...config.bins].sort(),
+			`${round.id}: every level bucket is offered`
+		);
+		for (const bucket of payload.buckets) {
+			assert.equal(bucket.art, null, `${round.id}: bins are words`);
+			assert.equal(bucket.label, messages[`recycle_${bucket.id}`], `${round.id}: bin label`);
+		}
+
+		assert.deepEqual(
+			Object.keys(payload.correctBucket),
+			[webRound.item],
+			`${round.id}: the mapping covers the item`
+		);
+		assert.equal(payload.correctBucket[webRound.item], webRound.answer, `${round.id}: the web bin`);
+		assert.ok(
+			payload.buckets.some((bucket) => bucket.id === webRound.answer),
+			`${round.id}: the answer bucket is offered`
+		);
+	}
+}
+
+function assertHungryThirstyLevel(level, messages) {
+	const config = getHungryThirstyLevel(level.level);
+	assert.ok(config, `hungry-thirsty has no level ${level.level} config`);
+	const webRounds = pickHungryThirstyRounds(config, createRng(`hungry-thirsty:${level.level}`));
+
+	assert.equal(
+		level.rounds.length,
+		HUNGRY_THIRSTY_ROUNDS,
+		`hungry-thirsty level ${level.level}: rounds`
+	);
+	for (const [roundIndex, round] of level.rounds.entries()) {
+		const webRound = webRounds[roundIndex];
+		assertChoiceRound(round);
+
+		const payload = round.payload.payload;
+		assert.equal(round.prompt, messages.hunger_prompt, `${round.id}: web prompt`);
+		assert.equal(round.hint.text, messages.hunger_hint, `${round.id}: web hint`);
+		assert.equal(
+			round.scene.assetKey,
+			`hunger.${webRound.cue}`,
+			`${round.id}: the HungryThirstyArt scene`
+		);
+
+		assert.deepEqual(
+			payload.options.map((option) => option.id),
+			webRound.options.map((value) => `hunger-${value}`),
+			`${round.id}: the web options and order`
+		);
+		for (const [optionIndex, option] of payload.options.entries()) {
+			const value = webRound.options[optionIndex];
+			assert.equal(option.art, null, `${round.id}: the answers are words`);
+			assert.equal(option.label, messages[`hunger_${value}`], `${round.id}: answer label`);
+		}
+		assert.equal(
+			payload.correctOptionID,
+			`hunger-${webRound.answer}`,
+			`${round.id}: the web answer`
+		);
+	}
+}
+
+function assertSafeChoiceLevel(level, messages) {
+	const config = getSafeChoiceLevel(level.level);
+	assert.ok(config, `safe-choice has no level ${level.level} config`);
+	const webRounds = pickSafeChoiceRounds(config, createRng(`safe-choice:${level.level}`));
+
+	assert.equal(level.rounds.length, SAFE_CHOICE_ROUNDS, `safe-choice level ${level.level}: rounds`);
+	for (const [roundIndex, round] of level.rounds.entries()) {
+		const webRound = webRounds[roundIndex];
+		assertChoiceRound(round);
+
+		const payload = round.payload.payload;
+		assert.equal(round.prompt, messages.safe_prompt, `${round.id}: web prompt`);
+		assert.equal(round.hint.text, messages.safe_hint, `${round.id}: web hint`);
+		assert.equal(
+			round.scene.assetKey,
+			`safe.${webRound.scene}`,
+			`${round.id}: the SafeChoiceArt scene`
+		);
+
+		assert.deepEqual(
+			payload.options.map((option) => option.id),
+			webRound.options.map((value) => `safe-${value}`),
+			`${round.id}: the web options and order`
+		);
+		for (const [optionIndex, option] of payload.options.entries()) {
+			const value = webRound.options[optionIndex];
+			assert.equal(option.art, null, `${round.id}: the answers are words`);
+			assert.equal(option.label, messages[`safe_${value}`], `${round.id}: answer label`);
+		}
+		assert.equal(payload.correctOptionID, `safe-${webRound.answer}`, `${round.id}: the web answer`);
+	}
+}
+
+function assertStopGoLevel(level, messages) {
+	const config = getStopGoLevel(level.level);
+	assert.ok(config, `stop-go has no level ${level.level} config`);
+	const webRounds = pickStopGoRounds(config, createRng(`stop-go:${level.level}`));
+
+	assert.equal(level.rounds.length, STOP_GO_ROUNDS, `stop-go level ${level.level}: rounds`);
+	for (const [roundIndex, round] of level.rounds.entries()) {
+		const webRound = webRounds[roundIndex];
+		assertChoiceRound(round);
+
+		const payload = round.payload.payload;
+		assert.equal(round.prompt, messages.stopgo_prompt, `${round.id}: web prompt`);
+		assert.equal(round.hint.text, messages.stopgo_hint, `${round.id}: web hint`);
+		assert.equal(
+			round.scene.assetKey,
+			`batch.stop-go.${webRound.scene}`,
+			`${round.id}: the BatchSceneArt scene`
+		);
+
+		assert.deepEqual(
+			payload.options.map((option) => option.id),
+			webRound.options.map((value) => `stopgo-${value}`),
+			`${round.id}: the web options and order`
+		);
+		for (const [optionIndex, option] of payload.options.entries()) {
+			const value = webRound.options[optionIndex];
+			assert.equal(option.art, null, `${round.id}: the answers are words`);
+			assert.equal(option.label, messages[`stopgo_${value}`], `${round.id}: answer label`);
+		}
+		assert.equal(
+			payload.correctOptionID,
+			`stopgo-${webRound.answer}`,
+			`${round.id}: the web answer`
+		);
+	}
+}
+
 function assertBatchGameLevel(game, level, messages) {
 	const config = BATCH_GAMES[game.id];
 	const levelConfig = config.getLevel(level.level);
@@ -474,22 +835,26 @@ function assertBatchGameLevel(game, level, messages) {
 	}
 }
 
-test('the Daily registry covers the eight Daily A games in manifest order', () => {
-	assert.equal(DAILY_GAME_IDS.length, 8);
-	assert.deepEqual(DAILY_GAME_IDS, DAILY_A_IDS, 'Daily A follows manifest order');
+test('the Daily registry covers all fifteen Daily games in manifest order', () => {
+	assert.equal(DAILY_GAME_IDS.length, 15);
+	assert.deepEqual(DAILY_GAME_IDS, MANIFEST_DAILY_IDS, 'every Daily game follows manifest order');
 	assert.deepEqual(
-		DAILY_GAME_IDS,
-		MANIFEST_DAILY_IDS.filter((id) => DAILY_A_IDS.includes(id)),
+		DAILY_GAME_IDS.filter((id) => DAILY_A_IDS.includes(id)),
+		DAILY_A_IDS,
 		'Daily A is a manifest-order subset'
 	);
-
-	assert.equal(PENDING_DAILY_GAME_IDS.length, 7);
-	assert.deepEqual(PENDING_DAILY_GAME_IDS, DAILY_B_IDS, 'Daily B is pending in manifest order');
 	assert.deepEqual(
-		[...DAILY_GAME_IDS, ...PENDING_DAILY_GAME_IDS].sort(),
-		[...MANIFEST_DAILY_IDS].sort(),
-		'Daily A and B partition the 15 manifest Daily games'
+		DAILY_GAME_IDS.filter((id) => DAILY_B_IDS.includes(id)),
+		DAILY_B_IDS,
+		'Daily B is a manifest-order subset'
 	);
+	assert.deepEqual(
+		[...DAILY_GAME_IDS].sort(),
+		[...DAILY_A_IDS, ...DAILY_B_IDS].sort(),
+		'Daily A and B are exactly the 15 manifest Daily games'
+	);
+
+	assert.equal(PENDING_DAILY_GAME_IDS.length, 0, 'no Daily game is still pending');
 });
 
 test('an unsupported Daily scene layout fails loudly', () => {
@@ -520,7 +885,7 @@ test('a Daily game whose manifest art component is unknown fails loudly', () => 
 
 test('buildDaily rejects unknown ids, empty lists and unsupported locales', () => {
 	assert.throws(() => buildDaily('en', []), /at least one game id/);
-	assert.throws(() => buildDaily('en', ['healthy-choice']), /No Daily builder registered/);
+	assert.throws(() => buildDaily('en', ['not-a-game']), /No Daily builder registered/);
 	assert.throws(() => buildDaily('xx'), /Unsupported locale/);
 });
 
@@ -542,16 +907,38 @@ for (const locale of LOCALES) {
 		for (const game of games) assertGameStructure(game, messages);
 	});
 
-	test(`Daily ${locale}: all eight games, kinds and every round payload`, () => {
+	test(`Daily B ${locale}: 7 games, 10 levels, web rounds`, () => {
+		const messages = readMessages(locale);
+		const games = buildDaily(locale, DAILY_B_IDS);
+
+		assert.deepEqual(
+			games.map((game) => game.id),
+			DAILY_B_IDS,
+			`${locale}: game ids and order`
+		);
+
+		const kinds = {};
+		for (const game of games) kinds[game.kind] = (kinds[game.kind] ?? 0) + 1;
+		assert.deepEqual(kinds, { choice: 6, sort: 1 }, `${locale}: 6 choice, 1 sort`);
+
+		for (const game of games) assertGameStructure(game, messages);
+	});
+
+	test(`Daily ${locale}: all fifteen games, kinds and every round payload`, () => {
 		const messages = readMessages(locale);
 		const games = buildDaily(locale);
 
-		assert.equal(games.length, 8, `${locale}: 8-game payload`);
+		assert.equal(games.length, 15, `${locale}: 15-game payload`);
 		assert.deepEqual(
 			games.map((game) => game.id),
-			MANIFEST_DAILY_IDS.filter((id) => DAILY_A_IDS.includes(id)),
+			MANIFEST_DAILY_IDS,
 			`${locale}: manifest order`
 		);
+
+		const kinds = {};
+		for (const game of games) kinds[game.kind] = (kinds[game.kind] ?? 0) + 1;
+		assert.deepEqual(kinds, { sequence: 3, choice: 11, sort: 1 }, `${locale}: game kinds`);
+
 		for (const game of games) {
 			assert.equal(game.kind, GAME_SPECS[game.id].kind, `${game.id}: kind after building`);
 			assertGameStructure(game, messages);
@@ -580,6 +967,91 @@ test('feelings is the only three-face choice game; batch games keep the web word
 					assert.equal(option.art, null, `${round.id}: text answers only`);
 				}
 			}
+		}
+	}
+});
+
+test('healthy-choice keeps two food cards and no scene; dress-weather draws the weather', () => {
+	const messages = readMessages('en');
+
+	const [healthy] = buildDaily('en', ['healthy-choice']);
+	for (const level of healthy.levels) {
+		const config = getHealthyLevel(level.level);
+		const webRounds = pickHealthyRounds(config, createRng(`healthy-choice:${level.level}`));
+		for (const [roundIndex, round] of level.rounds.entries()) {
+			assert.equal(round.scene.assetKey, null, `${round.id}: no invented scene asset`);
+			assert.equal(round.payload.payload.options.length, 2, `${round.id}: two foods`);
+			for (const option of round.payload.payload.options) {
+				assert.ok(option.art, `${round.id}: the food cards are pictures`);
+				assert.ok(option.label, `${round.id}: the food cards print their word`);
+			}
+			const correct = webRounds[roundIndex].answer;
+			assert.equal(
+				round.payload.payload.options.find(
+					(option) => option.id === round.payload.payload.correctOptionID
+				).art.key,
+				`food.${correct}`,
+				`${round.id}: the healthy food is the answer`
+			);
+		}
+	}
+
+	const [dress] = buildDaily('en', ['dress-weather']);
+	for (const level of dress.levels) {
+		for (const round of level.rounds) {
+			assert.equal(GAME_SPECS['dress-weather'].sceneLayout, 'image', 'dress-weather layout');
+			assert.match(round.scene.assetKey, /^weather\./, `${round.id}: the weather scene`);
+			for (const option of round.payload.payload.options) {
+				assert.match(option.art.key, /^clothes\./, `${round.id}: ClothesArt option`);
+				assert.ok(option.label, `${round.id}: the clothes card prints its word`);
+				assert.ok(option.accessibilityLabel, `${round.id}: accessible clothes name`);
+			}
+		}
+	}
+	assert.ok(messages.weather_sunny, 'the weather labels stay the shared World words');
+});
+
+test('every Daily choice round offers 2 to 5 unique options with exactly one correct', () => {
+	let choiceRounds = 0;
+	for (const game of buildDaily('en')) {
+		if (game.kind !== 'choice') continue;
+		for (const level of game.levels) {
+			for (const round of level.rounds) {
+				assertChoiceRound(round);
+				choiceRounds += 1;
+			}
+		}
+	}
+	assert.equal(choiceRounds, 330, '11 choice games x 10 levels x 3 rounds');
+});
+
+test('recycle-sort maps every item into the web bins and offers the whole level bin set', () => {
+	const [game] = buildDaily('en', ['recycle-sort']);
+	for (const level of game.levels) {
+		const config = getRecycleLevel(level.level);
+		const webRounds = pickRecycleRounds(config, createRng(`recycle-sort:${level.level}`));
+		assert.equal(level.rounds.length, 3, `recycle-sort level ${level.level}: three web rounds`);
+
+		for (const [roundIndex, round] of level.rounds.entries()) {
+			const webRound = webRounds[roundIndex];
+			const payload = round.payload.payload;
+			assert.ok(ITEM_BIN[webRound.item], 'the item has a web bin');
+			assert.deepEqual(Object.keys(payload.correctBucket), [webRound.item], `${round.id}: mapping`);
+			assert.equal(payload.correctBucket[webRound.item], webRound.answer, `${round.id}: web bin`);
+			assert.deepEqual(
+				[...new Set(payload.buckets.map((bucket) => bucket.id))].sort(),
+				[...config.bins].sort(),
+				`${round.id}: every level bucket is offered`
+			);
+			assert.equal(
+				new Set(payload.buckets.map((bucket) => bucket.id)).size,
+				payload.buckets.length,
+				`${round.id}: bucket ids are unique`
+			);
+			assert.ok(
+				payload.buckets.some((bucket) => bucket.id === webRound.answer),
+				`${round.id}: the answer bucket is offered`
+			);
 		}
 	}
 });
@@ -628,6 +1100,33 @@ for (const locale of LOCALES) {
 }
 
 test('the four locales share one round structure', () => {
+	const skeletonPayload = (round) => {
+		if (round.payload.kind === 'choice') {
+			return {
+				kind: 'choice',
+				ids: round.payload.payload.options.map((option) => option.id),
+				art: round.payload.payload.options.map((option) => option.art?.key ?? null),
+				correct: round.payload.payload.correctOptionID
+			};
+		}
+		if (round.payload.kind === 'sort') {
+			return {
+				kind: 'sort',
+				ids: round.payload.payload.items.map((item) => item.id),
+				art: round.payload.payload.items.map((item) => item.art?.key ?? null),
+				buckets: round.payload.payload.buckets.map((bucket) => bucket.id),
+				correct: round.payload.payload.correctBucket
+			};
+		}
+		return {
+			kind: 'sequence',
+			ids: round.payload.payload.items.map((item) => item.id),
+			art: round.payload.payload.items.map((item) => item.art?.key ?? null),
+			order: round.payload.payload.correctOrder,
+			mode: round.payload.payload.mode
+		};
+	};
+
 	const skeleton = (games) =>
 		games.map((game) => ({
 			id: game.id,
@@ -642,21 +1141,7 @@ test('the four locales share one round structure', () => {
 						assetKey: round.scene.assetKey,
 						items: round.scene.items.map((item) => item.id)
 					},
-					payload:
-						round.payload.kind === 'choice'
-							? {
-									kind: 'choice',
-									ids: round.payload.payload.options.map((option) => option.id),
-									art: round.payload.payload.options.map((option) => option.art?.key ?? null),
-									correct: round.payload.payload.correctOptionID
-								}
-							: {
-									kind: 'sequence',
-									ids: round.payload.payload.items.map((item) => item.id),
-									art: round.payload.payload.items.map((item) => item.art?.key ?? null),
-									order: round.payload.payload.correctOrder,
-									mode: round.payload.payload.mode
-								}
+					payload: skeletonPayload(round)
 				}))
 			}))
 		}));
@@ -667,9 +1152,9 @@ test('the four locales share one round structure', () => {
 	}
 });
 
-test('feelings, wash-hands and share-keep are the only free Daily A games', () => {
+test('feelings, wash-hands and share-keep are the only free Daily games', () => {
 	for (const game of buildDaily('en')) {
-		assert.equal(game.isFree, FREE_DAILY_A.has(game.id), `${game.id}: free flag`);
+		assert.equal(game.isFree, FREE_DAILY_IDS.has(game.id), `${game.id}: free flag`);
 		assert.equal(game.isFree, GAME_SPECS[game.id].isFree, `${game.id}: manifest free flag`);
 	}
 });
@@ -685,8 +1170,8 @@ test('Daily uses only the image layout and every drawn image scene carries an as
 		for (const level of game.levels) {
 			for (const round of level.rounds) {
 				layouts.add(round.scene.layout);
-				if (game.id === 'feelings') {
-					assert.equal(round.scene.assetKey, null, `${round.id}: no invented feelings asset`);
+				if (BARE_IMAGE_GAMES.has(game.id)) {
+					assert.equal(round.scene.assetKey, null, `${round.id}: no invented scene asset`);
 					continue;
 				}
 				assertNonEmpty(round.scene.assetKey, `${round.id}: image assetKey`);
@@ -704,8 +1189,20 @@ test('Daily uses only the image layout and every drawn image scene carries an as
 	assert.deepEqual([...layouts], ['image']);
 	assert.deepEqual(
 		[...artComponents].sort(),
-		['BatchSceneArt', 'BathArt', 'BrushArt', 'BunnyFace', 'StepArt'],
-		'the five daily art components'
+		[
+			'BatchSceneArt',
+			'BathArt',
+			'BrushArt',
+			'BunnyFace',
+			'DayJobsArt',
+			'FoodArt',
+			'HungryThirstyArt',
+			'RecycleArt',
+			'SafeChoiceArt',
+			'StepArt',
+			'WeatherArt'
+		],
+		'the eleven daily art components'
 	);
 });
 
@@ -726,10 +1223,10 @@ test('the daily partial pack is separate from the numbers, letters, logic and wo
 		assert.equal(pack.locale, locale);
 		assert.deepEqual(
 			pack.games.map((game) => game.id),
-			DAILY_A_IDS
+			MANIFEST_DAILY_IDS
 		);
 		assert.ok(pack.ui.values.level, `${locale}: level UI string`);
-		assert.equal(pack.games.length, 8, `${locale}: 8-game Daily pack`);
+		assert.equal(pack.games.length, 15, `${locale}: 15-game Daily pack`);
 	}
 
 	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lumi-daily-'));
@@ -767,6 +1264,17 @@ test('Numbers, Letters, Logic, World and the manifest are unchanged by the Daily
 	assert.equal(manifest.games['wash-hands'].artComponent, 'StepArt');
 	assert.equal(manifest.games.feelings.artComponent, 'BunnyFace');
 	assert.equal(manifest.games['share-keep'].artComponent, 'BatchSceneArt');
+	assert.equal(manifest.games['healthy-choice'].artComponent, 'FoodArt');
+	assert.equal(manifest.games['dress-weather'].artComponent, 'WeatherArt');
+	assert.equal(manifest.games['day-jobs'].artComponent, 'DayJobsArt');
+	assert.equal(manifest.games['recycle-sort'].kind, 'sort');
+	assert.equal(manifest.games['recycle-sort'].artComponent, 'RecycleArt');
+	assert.equal(manifest.games['hungry-thirsty'].artComponent, 'HungryThirstyArt');
+	assert.equal(manifest.games['safe-choice'].artComponent, 'SafeChoiceArt');
+	assert.equal(manifest.games['stop-go'].artComponent, 'BatchSceneArt');
 	assert.equal(manifest.games.feelings.isFree, true);
 	assert.equal(manifest.games.bath.isFree, false);
+	for (const id of DAILY_B_IDS) {
+		assert.equal(manifest.games[id].isFree, false, `${id}: Daily B stays locked`);
+	}
 });
