@@ -2,25 +2,36 @@ import SwiftUI
 
 /// A scene that cannot be rendered as requested.
 ///
-/// Task 12 implements the Numbers and Letters layouts only. A layout that the
-/// generator can emit but the app cannot draw yet fails validation loudly and
-/// renders a visible failure state instead of crashing or showing a blank card.
+/// Task 13 implements every layout the generator can emit. A genuinely unknown
+/// layout still fails validation loudly and renders a visible failure state
+/// instead of crashing or showing a blank card. Payload-backed scenes
+/// (`memoryGrid`, `jigsaw`) and cue-driven scenes (`clock`, `scale`) also fail
+/// loudly when their required item or payload is missing.
 enum SceneViewError: Error, Equatable, LocalizedError {
     case unsupportedLayout(SceneLayout)
     case emptyScene(SceneLayout)
     case missingAssetKey(SceneLayout)
     case missingArt(String)
+    case missingPayload(SceneLayout)
+    case invalidPayload(SceneLayout)
+    case invalidSceneItem(SceneLayout, String)
 
     var errorDescription: String? {
         switch self {
         case .unsupportedLayout(let layout):
-            return "The '\(layout.rawValue)' scene layout is not implemented yet."
+            return "The '\(layout.rawValue)' scene layout is not implemented."
         case .emptyScene(let layout):
             return "The '\(layout.rawValue)' scene has no renderable items."
         case .missingAssetKey(let layout):
             return "The '\(layout.rawValue)' scene has no assetKey."
         case .missingArt(let key):
             return "No bundled art imageset exists for '\(key.isEmpty ? "<empty>" : key)'."
+        case .missingPayload(let layout):
+            return "The '\(layout.rawValue)' scene needs its round payload."
+        case .invalidPayload(let layout):
+            return "The '\(layout.rawValue)' scene has the wrong round payload."
+        case .invalidSceneItem(let layout, let reason):
+            return "The '\(layout.rawValue)' scene is invalid: \(reason)."
         }
     }
 }
@@ -65,14 +76,33 @@ struct SceneModel: Equatable {
     let imageKey: String?
     /// The accessible name of the whole-scene asset.
     let imageLabel: String?
+    /// How many items the source scene declared. An `image` scene may be empty
+    /// (the options carry the pictures) but must not silently drop items.
+    let sourceItemCount: Int
+    /// The payload kind handed to the scene, used for loud payload validation.
+    let payloadKind: GameKind?
+    /// The memory board when the scene is `memoryGrid`.
+    let memory: MemorySceneModel?
+    /// The jigsaw board when the scene is `jigsaw`.
+    let jigsaw: JigsawSceneModel?
+    /// The clock face when the scene is `clock`.
+    let clock: ClockSceneModel?
+    /// The balance cue when the scene is `scale`.
+    let scale: ScaleSceneModel?
 
-    init(spec: SceneSpec) {
+    init(spec: SceneSpec, payload: RoundPayload? = nil) {
         layout = spec.layout
+        sourceItemCount = spec.items.count
+        payloadKind = payload?.kind
 
         if spec.layout == .image {
             nodes = []
             imageKey = spec.assetKey
             imageLabel = spec.items.compactMap(\.label).first
+            memory = nil
+            jigsaw = nil
+            clock = nil
+            scale = nil
             return
         }
 
@@ -99,6 +129,21 @@ struct SceneModel: Equatable {
                 accessibilityLabel: item.label
             )
         }
+
+        memory = {
+            guard spec.layout == .memoryGrid, case .memory(let payload)? = payload else {
+                return nil
+            }
+            return MemorySceneModel(payload: payload)
+        }()
+        jigsaw = {
+            guard spec.layout == .jigsaw, case .jigsaw(let payload)? = payload else {
+                return nil
+            }
+            return JigsawSceneModel(payload: payload)
+        }()
+        clock = spec.layout == .clock ? ClockSceneModel(spec: spec) : nil
+        scale = spec.layout == .scale ? ScaleSceneModel(spec: spec) : nil
     }
 
     var artNodes: [Node] { nodes.filter { $0.artKey != nil } }
@@ -118,21 +163,33 @@ struct SceneModel: Equatable {
 
 /// The native scene renderer.
 ///
-/// The view is valid for every layout Task 12 implements; anything else is
-/// rejected during init and shows `SceneFailureView`. Call `validate(_:)` from
-/// the round router if the failure needs to be surfaced before navigation.
+/// The view is valid for every layout the generator emits (21 cases). A genuine
+/// layout gap is rejected during init and shows `SceneFailureView`. Call
+/// `validate(_:payload:)` from the round router if the failure needs to be
+/// surfaced before navigation.
 struct SceneView: View {
     let spec: SceneSpec
     private let model: SceneModel
     private let storedValidationError: SceneViewError?
+    private let flippedMemoryCardIDs: Set<String>
+    private let scaleTip: ScaleTip
 
-    /// The layouts this task can draw. Task 13 grows this set.
+    /// The layouts this renderer implements. Keep this explicit: the coverage
+    /// test proves the four shipped packs only use this set, so a new layout
+    /// cannot slip through as an empty card.
     static let supportedLayouts: Set<SceneLayout> = [
         .fruitGroup,
         .numberRow,
         .numberCard,
         .shapeGroup,
+        .pattern,
+        .memoryGrid,
+        .jigsaw,
         .itemRow,
+        .itemColumn,
+        .path,
+        .clock,
+        .scale,
         .placeValue,
         .coin,
         .word,
@@ -144,9 +201,25 @@ struct SceneView: View {
         .image
     ]
 
-    init(spec: SceneSpec) {
+    /// - Parameters:
+    ///   - spec: The scene to draw.
+    ///   - payload: The round payload. Required by `memoryGrid` (card art,
+    ///     `pairID` and `columns`) and `jigsaw` (board grid and piece art).
+    ///   - flippedMemoryCardIDs: Cards the future memory engine has turned face
+    ///     up. Empty means a fresh board; the engine owns flipping.
+    ///   - scaleTip: The balance state. `.rest` is the static scene; the shell
+    ///     passes `.left`/`.right` only after correct feedback or the stage-2
+    ///     hint, so the beam never gives the answer away up front.
+    init(
+        spec: SceneSpec,
+        payload: RoundPayload? = nil,
+        flippedMemoryCardIDs: Set<String> = [],
+        scaleTip: ScaleTip = .rest
+    ) {
         self.spec = spec
-        let model = SceneModel(spec: spec)
+        self.flippedMemoryCardIDs = flippedMemoryCardIDs
+        self.scaleTip = scaleTip
+        let model = SceneModel(spec: spec, payload: payload)
         self.model = model
 
         var sceneError: SceneViewError?
@@ -179,23 +252,35 @@ struct SceneView: View {
             FruitScene(model: model)
         case .shapeGroup:
             ShapeScene(model: model)
+        case .pattern:
+            PatternScene(model: model)
+        case .memoryGrid:
+            MemoryScene(model: model, flippedCardIDs: flippedMemoryCardIDs)
+        case .jigsaw:
+            JigsawScene(model: model)
         case .numberRow, .numberCard, .placeValue, .coin:
             NumberScene(model: model)
         case .word, .wordParts, .letterCard, .wordPair, .wordOrPicture, .letterRow:
             WordScene(model: model)
         case .itemRow:
             ItemRowScene(model: model)
+        case .itemColumn:
+            ItemColumnScene(model: model)
+        case .path:
+            PathScene(model: model)
+        case .clock:
+            ClockScene(model: model)
+        case .scale:
+            ScaleScene(tip: scaleTip)
         case .image:
             ImageScene(model: model)
-        case .pattern, .memoryGrid, .jigsaw, .itemColumn, .path, .clock, .scale:
-            SceneFailureView(error: .unsupportedLayout(spec.layout))
         }
     }
 
     // MARK: - Validation
 
-    static func validate(_ spec: SceneSpec) throws {
-        try validate(SceneModel(spec: spec))
+    static func validate(_ spec: SceneSpec, payload: RoundPayload? = nil) throws {
+        try validate(SceneModel(spec: spec, payload: payload))
     }
 
     static func validate(_ model: SceneModel) throws {
@@ -205,16 +290,67 @@ struct SceneView: View {
 
         switch model.layout {
         case .image:
-            guard let key = model.imageKey, !key.isEmpty else {
+            if let key = model.imageKey, !key.isEmpty {
+                guard ArtCatalog.image(for: key) != nil else {
+                    throw SceneViewError.missingArt(key)
+                }
+            } else if model.sourceItemCount == 0 {
+                // feelings, healthy-choice and recycle-sort keep the question
+                // scene empty: the choice/sort options carry the pictures.
+                break
+            } else {
                 throw SceneViewError.missingAssetKey(.image)
             }
-            guard ArtCatalog.image(for: key) != nil else {
-                throw SceneViewError.missingArt(key)
-            }
         case .itemRow, .shapeGroup:
-            // These two are empty-tolerant: sentence-order and color-shapes
-            // show their answers as choice options only (Task 7A/6B ruling).
+            // These two are empty-tolerant: sentence-order, odd-one, sort-color
+            // and color-shapes show their answers as choice options only.
             break
+        case .memoryGrid:
+            guard let memory = model.memory else {
+                throw model.payloadKind == nil
+                    ? SceneViewError.missingPayload(.memoryGrid)
+                    : SceneViewError.invalidPayload(.memoryGrid)
+            }
+            try validate(memory)
+        case .jigsaw:
+            guard let jigsaw = model.jigsaw else {
+                throw model.payloadKind == nil
+                    ? SceneViewError.missingPayload(.jigsaw)
+                    : SceneViewError.invalidPayload(.jigsaw)
+            }
+            try validate(jigsaw)
+        case .clock:
+            guard let clock = model.clock else {
+                throw SceneViewError.invalidSceneItem(
+                    .clock,
+                    "'hour' and 'minute' must be whole numbers"
+                )
+            }
+            guard (1...12).contains(clock.hour) else {
+                throw SceneViewError.invalidSceneItem(.clock, "'hour' must be 1 to 12")
+            }
+            guard (0...59).contains(clock.minute) else {
+                throw SceneViewError.invalidSceneItem(.clock, "'minute' must be 0 to 59")
+            }
+            if let part = clock.part, !ClockSceneModel.validParts.contains(part) {
+                throw SceneViewError.invalidSceneItem(
+                    .clock,
+                    "'part' must be morning, day or night"
+                )
+            }
+        case .scale:
+            guard let scale = model.scale else {
+                throw SceneViewError.invalidSceneItem(
+                    .scale,
+                    "'heavier' must be left or right"
+                )
+            }
+            guard scale.heavier != .rest else {
+                throw SceneViewError.invalidSceneItem(
+                    .scale,
+                    "'heavier' must be left or right"
+                )
+            }
         default:
             guard !model.nodes.isEmpty else {
                 throw SceneViewError.emptyScene(model.layout)
@@ -224,6 +360,44 @@ struct SceneView: View {
         for node in model.artNodes {
             guard let key = node.artKey, ArtCatalog.image(for: key) != nil else {
                 throw SceneViewError.missingArt(node.artKey ?? "")
+            }
+        }
+    }
+
+    private static func validate(_ memory: MemorySceneModel) throws {
+        guard !memory.cards.isEmpty else {
+            throw SceneViewError.emptyScene(.memoryGrid)
+        }
+        guard memory.columns > 0 else {
+            throw SceneViewError.invalidPayload(.memoryGrid)
+        }
+
+        for card in memory.cards {
+            guard let artKey = card.artKey else { continue }
+            guard ArtCatalog.image(for: artKey) != nil else {
+                throw SceneViewError.missingArt(artKey)
+            }
+        }
+    }
+
+    private static func validate(_ jigsaw: JigsawSceneModel) throws {
+        guard jigsaw.rows > 0, jigsaw.columns > 0, !jigsaw.pieces.isEmpty else {
+            throw SceneViewError.invalidPayload(.jigsaw)
+        }
+        guard jigsaw.slotIDs.count == jigsaw.rows * jigsaw.columns else {
+            throw SceneViewError.invalidPayload(.jigsaw)
+        }
+        guard jigsaw.pieces.count == jigsaw.slotIDs.count,
+              Set(jigsaw.pieces.map(\.slotID)) == Set(jigsaw.slotIDs) else {
+            throw SceneViewError.invalidPayload(.jigsaw)
+        }
+
+        for piece in jigsaw.pieces {
+            guard let artKey = piece.artKey else {
+                throw SceneViewError.missingArt("")
+            }
+            guard ArtCatalog.image(for: artKey) != nil else {
+                throw SceneViewError.missingArt(artKey)
             }
         }
     }

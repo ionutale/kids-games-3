@@ -18,6 +18,8 @@ enum Theme {
     static let line = Color(hex: Palette.line)
     /// Lighter amber on the sun's face.
     static let sun = Color(hex: Palette.sun)
+    /// The night sky behind the what-time clock.
+    static let nightSky = Color(hex: Palette.nightSky)
 
     /// The rounded system font. It is the only type used in the app.
     static func font(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {

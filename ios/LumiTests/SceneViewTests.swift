@@ -289,13 +289,19 @@ import UIKit
         try SceneView.validate(scene)
     }
 
-    @Test func imageSceneWithoutAKeyFailsValidation() {
-        let scene = scene(.image)
+    @Test func emptyImageSceneIsValidBecauseTheOptionsCarryTheArt() {
+        // feelings, healthy-choice and recycle-sort ship an empty `image`
+        // scene: the choice/sort options are the picture.
+        let empty = scene(.image)
 
+        try? SceneView.validate(empty)
+        #expect(SceneView(spec: empty).validationError == nil)
+
+        let broken = scene(.image, items: [text("picture", "moon", x: 0.5, y: 0.5)])
         #expect(throws: SceneViewError.self) {
-            try SceneView.validate(scene)
+            try SceneView.validate(broken)
         }
-        #expect(SceneView(spec: scene).validationError == .missingAssetKey(.image))
+        #expect(SceneView(spec: broken).validationError == .missingAssetKey(.image))
     }
 
     // MARK: - Full pack
@@ -325,22 +331,282 @@ import UIKit
         #expect(validated > 0, "The full pack should contain Numbers and Letters rounds")
     }
 
-    // MARK: - Unsupported layouts
+    // MARK: - Logic layouts
 
-    @Test func unimplementedLayoutFailsValidationWithoutCrashing() {
-        let clock = scene(.clock, items: [text("time", "12", x: 0.5, y: 0.5)])
+    @Test func patternSceneKeepsItsArtAndItsBlank() throws {
+        let scene = scene(
+            .pattern,
+            items: [
+                art("color-1", "shape.red.circle", x: 0.1, y: 0.42),
+                art("color-2", "shape.yellow.circle", x: 0.3, y: 0.42),
+                art("color-3", "shape.red.circle", x: 0.5, y: 0.42),
+                art("color-4", "shape.yellow.circle", x: 0.7, y: 0.42),
+                text("blank", "?", x: 0.9, y: 0.42)
+            ]
+        )
+        let model = SceneModel(spec: scene)
 
-        do {
-            try SceneView.validate(clock)
-            Issue.record("Expected the clock layout to fail validation in Task 12")
-        } catch let error as SceneViewError {
-            #expect(error == .unsupportedLayout(.clock))
-        } catch {
-            Issue.record("Expected SceneViewError, got \(error)")
+        #expect(model.artNodes.count == 4)
+        #expect(model.texts == ["?"])
+        try SceneView.validate(scene)
+        #expect(SceneView(spec: scene).validationError == nil)
+    }
+
+    @Test func itemColumnAndPathScenesValidateTheirArt() throws {
+        let column = scene(
+            .itemColumn,
+            items: [
+                art("fruit-1", "fruit.apple", x: 0.5, y: 0.22, scale: 1.2),
+                art("fruit-2", "fruit.banana", x: 0.5, y: 0.5, scale: 1.2),
+                art("fruit-3", "fruit.pear", x: 0.5, y: 0.78, scale: 1.2)
+            ]
+        )
+        #expect(SceneModel(spec: column).artNodes.count == 3)
+        try SceneView.validate(column)
+        #expect(SceneView(spec: column).validationError == nil)
+
+        let path = scene(
+            .path,
+            items: [art("fork", "path.straight-left", x: 0.5, y: 0.5, scale: 1.2)]
+        )
+        #expect(SceneModel(spec: path).artNodes.first?.artKey == "path.straight-left")
+        try SceneView.validate(path)
+        #expect(SceneView(spec: path).validationError == nil)
+    }
+
+    @Test func memorySceneReadsItsCardsAndNeedsThePayload() throws {
+        let scene = scene(.memoryGrid)
+        let payload = RoundPayload.memory(
+            MemoryPayload(
+                cards: [
+                    MemoryCard(
+                        id: "card-1",
+                        pairID: "fruit:apple",
+                        label: "Apple",
+                        art: ArtRef(key: "fruit.apple")
+                    ),
+                    MemoryCard(
+                        id: "card-2",
+                        pairID: "fruit:pear",
+                        label: "Pear",
+                        art: ArtRef(key: "fruit.pear")
+                    ),
+                    MemoryCard(
+                        id: "card-3",
+                        pairID: "fruit:apple",
+                        label: "Apple",
+                        art: ArtRef(key: "fruit.apple")
+                    ),
+                    MemoryCard(
+                        id: "card-4",
+                        pairID: "fruit:pear",
+                        label: "Pear",
+                        art: ArtRef(key: "fruit.pear")
+                    )
+                ],
+                columns: 2,
+                pairs: 2
+            )
+        )
+
+        let model = SceneModel(spec: scene, payload: payload)
+        #expect(model.layout == .memoryGrid)
+        #expect(model.memory?.columns == 2)
+        #expect(model.memory?.rows == 2)
+        #expect(model.memory?.cards.map(\.id) == ["card-1", "card-2", "card-3", "card-4"])
+        #expect(model.memory?.cards.map(\.pairID) == ["fruit:apple", "fruit:pear", "fruit:apple", "fruit:pear"])
+        #expect(model.nodes.isEmpty, "A memory board is drawn from its payload, not scene items")
+
+        try SceneView.validate(scene, payload: payload)
+        #expect(SceneView(spec: scene, payload: payload).validationError == nil)
+
+        // The scene alone cannot render a board; the shell must hand over the payload.
+        #expect(SceneView(spec: scene).validationError == .missingPayload(.memoryGrid))
+    }
+
+    @Test func jigsawSceneReadsItsBoardAndPieces() throws {
+        let slotIDs = ["0-0", "0-1", "1-0", "1-1"]
+        let payload = RoundPayload.jigsaw(
+            JigsawPayload(
+                pieces: [
+                    JigsawPiece(id: "0-0", slotID: "0-0", art: ArtRef(key: "jigsaw.sun.2x2.0-0")),
+                    JigsawPiece(id: "0-1", slotID: "0-1", art: ArtRef(key: "jigsaw.sun.2x2.0-1")),
+                    JigsawPiece(id: "1-0", slotID: "1-0", art: ArtRef(key: "jigsaw.sun.2x2.1-0")),
+                    JigsawPiece(id: "1-1", slotID: "1-1", art: ArtRef(key: "jigsaw.sun.2x2.1-1"))
+                ],
+                board: JigsawBoard(columns: 2, rows: 2, slotIDs: slotIDs)
+            )
+        )
+        let scene = scene(.jigsaw)
+        let model = SceneModel(spec: scene, payload: payload)
+
+        #expect(model.jigsaw?.rows == 2)
+        #expect(model.jigsaw?.columns == 2)
+        #expect(model.jigsaw?.slotIDs == slotIDs)
+        #expect(model.jigsaw?.pieces.count == 4)
+        #expect(model.jigsaw?.piece(forSlot: "1-0")?.artKey == "jigsaw.sun.2x2.1-0")
+        #expect(model.nodes.isEmpty, "A jigsaw board is drawn from its payload, not scene items")
+
+        try SceneView.validate(scene, payload: payload)
+        #expect(SceneView(spec: scene, payload: payload).validationError == nil)
+        #expect(SceneView(spec: scene).validationError == .missingPayload(.jigsaw))
+    }
+
+    // MARK: - World and daily layouts
+
+    @Test func clockSceneReadsHourAndMinuteAndKeepsThePartAsACue() throws {
+        let scene = scene(
+            .clock,
+            items: [
+                text("hour", "8"),
+                text("minute", "0"),
+                text("part", "morning")
+            ]
+        )
+        let model = SceneModel(spec: scene)
+
+        #expect(model.clock?.hour == 8)
+        #expect(model.clock?.minute == 0)
+        #expect(model.clock?.part == "morning", "The part stays available as a sky cue")
+        #expect(model.clock?.hourAngle == 240)
+
+        let spoken = model.clock?.accessibilityLabel ?? ""
+        #expect(spoken.contains("8"))
+        #expect(
+            !spoken.lowercased().contains("morning"),
+            "The machine day-part label must never be spoken or printed"
+        )
+
+        try SceneView.validate(scene)
+        #expect(SceneView(spec: scene).validationError == nil)
+    }
+
+    @Test func clockSceneRejectsAMissingOrInvalidTime() {
+        let missingHour = scene(
+            .clock,
+            items: [text("minute", "0"), text("part", "morning")]
+        )
+        #expect(throws: SceneViewError.self) {
+            try SceneView.validate(missingHour)
+        }
+        guard case .invalidSceneItem(.clock, _)? = SceneView(spec: missingHour).validationError else {
+            Issue.record("Expected the clock scene to fail loudly")
+            return
         }
 
-        let view = SceneView(spec: clock)
-        #expect(view.validationError == .unsupportedLayout(.clock))
+        let invalidPart = scene(
+            .clock,
+            items: [text("hour", "8"), text("minute", "0"), text("part", "afternoon")]
+        )
+        #expect(throws: SceneViewError.self) {
+            try SceneView.validate(invalidPart)
+        }
+    }
+
+    @Test func scaleSceneStaysAtRestAndExposesTheHeavierCue() throws {
+        let scene = scene(.scale, items: [text("heavier", "left")])
+        let model = SceneModel(spec: scene)
+
+        #expect(model.scale?.heavier == .left)
+        try SceneView.validate(scene)
+        #expect(SceneView(spec: scene).validationError == nil)
+        #expect(
+            SceneView(spec: scene, scaleTip: .left).validationError == nil,
+            "The shell can tip the beam after feedback or the stage-2 hint"
+        )
+    }
+
+    @Test func scaleSceneRejectsAnUnknownCue() {
+        let scene = scene(.scale, items: [text("heavier", "up")])
+
+        #expect(throws: SceneViewError.self) {
+            try SceneView.validate(scene)
+        }
+        guard case .invalidSceneItem(.scale, _)? = SceneView(spec: scene).validationError else {
+            Issue.record("Expected the scale scene to fail loudly")
+            return
+        }
+    }
+
+    // MARK: - All layouts
+
+    @Test func everySceneLayoutHasANativeRenderer() {
+        #expect(SceneView.supportedLayouts == Set(SceneLayout.allCases))
+        #expect(SceneView.supportedLayouts.count == 21)
+    }
+
+    @Test @MainActor func newLayoutsRenderAtPhoneSize() throws {
+        let memoryPayload = RoundPayload.memory(
+            MemoryPayload(
+                cards: [
+                    MemoryCard(id: "card-1", pairID: "a", label: "Apple", art: ArtRef(key: "fruit.apple")),
+                    MemoryCard(id: "card-2", pairID: "a", label: "Apple", art: ArtRef(key: "fruit.apple"))
+                ],
+                columns: 2,
+                pairs: 1
+            )
+        )
+        let jigsawPayload = RoundPayload.jigsaw(
+            JigsawPayload(
+                pieces: [
+                    JigsawPiece(id: "0-0", slotID: "0-0", art: ArtRef(key: "jigsaw.sun.2x2.0-0")),
+                    JigsawPiece(id: "0-1", slotID: "0-1", art: ArtRef(key: "jigsaw.sun.2x2.0-1")),
+                    JigsawPiece(id: "1-0", slotID: "1-0", art: ArtRef(key: "jigsaw.sun.2x2.1-0")),
+                    JigsawPiece(id: "1-1", slotID: "1-1", art: ArtRef(key: "jigsaw.sun.2x2.1-1"))
+                ],
+                board: JigsawBoard(columns: 2, rows: 2, slotIDs: ["0-0", "0-1", "1-0", "1-1"])
+            )
+        )
+
+        let scenes: [(SceneSpec, RoundPayload?, ScaleTip, Set<String>)] = [
+            (
+                scene(.pattern, items: [
+                    art("color-1", "shape.red.circle", x: 0.1, y: 0.42),
+                    text("blank", "?", x: 0.3, y: 0.42)
+                ]),
+                nil,
+                .rest,
+                []
+            ),
+            (scene(.memoryGrid), memoryPayload, .rest, ["card-1"]),
+            (scene(.jigsaw), jigsawPayload, .rest, []),
+            (
+                scene(.itemColumn, items: [
+                    art("fruit-1", "fruit.apple", x: 0.5, y: 0.25),
+                    art("fruit-2", "fruit.pear", x: 0.5, y: 0.75)
+                ]),
+                nil,
+                .rest,
+                []
+            ),
+            (scene(.path, items: [art("fork", "path.straight-left", x: 0.5, y: 0.5)]), nil, .rest, []),
+            (
+                scene(.clock, items: [
+                    text("hour", "8"), text("minute", "0"), text("part", "morning")
+                ]),
+                nil,
+                .rest,
+                []
+            ),
+            (scene(.scale, items: [text("heavier", "right")]), nil, .right, [])
+        ]
+
+        for (spec, payload, tip, flipped) in scenes {
+            let view = SceneView(
+                spec: spec,
+                payload: payload,
+                flippedMemoryCardIDs: flipped,
+                scaleTip: tip
+            )
+            #expect(view.validationError == nil)
+
+            let host = UIHostingController(
+                rootView: view.frame(width: 320, height: 240)
+            )
+            host.view.frame = CGRect(x: 0, y: 0, width: 320, height: 240)
+            host.view.layoutIfNeeded()
+            #expect(host.view.bounds.size == CGSize(width: 320, height: 240))
+        }
     }
 
     // MARK: - Options

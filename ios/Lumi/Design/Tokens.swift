@@ -17,6 +17,8 @@ enum Palette {
     static let lilac: UInt32 = 0x9B7ED9
     static let blush: UInt32 = 0xF4A3A3
     static let line: UInt32 = 0xF0DFC8
+    /// The night sky behind the `what-time` clock (`#2c3a66` on the web).
+    static let nightSky: UInt32 = 0x2C3A66
     /// Background washes from the web's three radial gradients.
     static let honeyWash: UInt32 = 0xFFE9C9
     static let skyWash: UInt32 = 0xDCEFFF
