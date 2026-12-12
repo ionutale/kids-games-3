@@ -9,6 +9,7 @@ import { buildLogic, LOGIC_GAME_IDS } from './builders/logic.mjs';
 import { buildNumbers, NUMBER_GAME_IDS } from './builders/numbers.mjs';
 import { buildWorld, WORLD_GAME_IDS } from './builders/world.mjs';
 import { message, SUPPORTED_LOCALES } from './round-utils.mjs';
+import { voiceFilePath } from './voice-manifest.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const CONTENT_DIR = path.join(ROOT, 'ios/Generated/Content');
@@ -235,7 +236,7 @@ export function buildVoiceEntries(locale, pack = buildFullContentPack(locale)) {
 		if (typeof text !== 'string' || text.trim().length === 0) {
 			throw new Error(`Voice key '${key}' has no text for '${locale}'`);
 		}
-		entries.push({ key, locale, text });
+		entries.push({ key, locale, text, file: voiceFilePath(locale, text) });
 	};
 
 	for (const game of pack.games) {
