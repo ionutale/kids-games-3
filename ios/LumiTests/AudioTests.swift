@@ -216,6 +216,33 @@ struct AudioTests {
         #expect(graph.sfxBatches.count == batchesBefore + 1)
     }
 
+    @Test func engineConstructedWhileSessionMutedStaysSilent() {
+        let center = NotificationCenter()
+        let controller = FakeAudioSessionController()
+        let session = AudioSession(controller: controller, notificationCenter: center)
+        session.setMuted(true)
+
+        let graph = FakeAudioGraph()
+        let engine = AudioEngine(session: session, graph: graph)
+
+        #expect(engine.isMuted, "the engine adopts the session's mute at construction")
+        #expect(graph.masterVolume == 0)
+
+        #expect(!engine.start())
+        engine.switchTrack(.home)
+        #expect(!engine.playSfx(.tap))
+
+        #expect(graph.startCount == 0)
+        #expect(graph.musicPlayCount == 0)
+        #expect(graph.sfxBatches.isEmpty)
+
+        session.setMuted(false)
+        #expect(!engine.isMuted)
+        #expect(graph.startCount == 1)
+        #expect(graph.musicPlayCount == 1)
+        #expect(graph.masterVolume == 1)
+    }
+
     // MARK: - Music
 
     @Test func startIsIdempotent() {

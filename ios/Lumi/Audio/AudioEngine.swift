@@ -349,6 +349,12 @@ final class AudioEngine {
         self.music = MusicPlayer(graph: graph)
         self.sfx = SfxPlayer(graph: graph)
 
+        // The engine can be built after the session was already muted (the
+        // shared engine is lazy, so "mute, then open a game" is a real order).
+        // Seed the shadow instead of assuming audio starts unmuted.
+        isMuted = session.isMuted
+        graph.masterVolume = isMuted ? 0 : 1
+
         // The closure captures self weakly: the session outlives test engines and
         // the app engine, so no token cleanup is required in deinit.
         observerToken = session.observe { [weak self] event in
@@ -380,8 +386,10 @@ final class AudioEngine {
 
     /// The master mute. Also mutes the voice player through `AudioSession`.
     func setMuted(_ muted: Bool) {
-        applyMuted(muted)
+        // Update the session first: its observer applies the same change here,
+        // and an unmute then sees `session.isMuted == false` before resuming.
         session.setMuted(muted)
+        applyMuted(muted)
     }
 
     // MARK: - Music and effects
@@ -402,7 +410,12 @@ final class AudioEngine {
     /// Plays one short effect. Returns false when muted or unavailable.
     @discardableResult
     func playSfx(_ name: SfxName) -> Bool {
-        guard !isMuted, !session.isInBackground, !session.isInterrupted else {
+        guard
+            !isMuted,
+            !session.isMuted,
+            !session.isInBackground,
+            !session.isInterrupted
+        else {
             return false
         }
         wantsAudio = true
@@ -467,7 +480,12 @@ final class AudioEngine {
 
     /// Activates the session and starts the graph exactly once.
     private func ensureRunning() -> Bool {
-        guard !session.isInBackground, !session.isInterrupted else { return false }
+        guard
+            !isMuted,
+            !session.isMuted,
+            !session.isInBackground,
+            !session.isInterrupted
+        else { return false }
         guard session.start() else { return false }
 
         if !graph.isRunning {
