@@ -90,7 +90,7 @@ export function writeLettersPack(
 	return file;
 }
 
-/** The Logic partial pack (Logic A; 8 of 21 games), written to `logic.<locale>.json`. */
+/** The Logic partial pack (all 21 games), written to `logic.<locale>.json`. */
 export function buildLogicPack(locale, gameIds = LOGIC_GAME_IDS) {
 	return buildPack(locale, buildLogic(locale, gameIds));
 }
