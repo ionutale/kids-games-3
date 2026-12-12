@@ -121,6 +121,15 @@ const SEQUENCE_GAMES = {
 	}
 };
 
+/**
+ * The pages show the start hint only when the expected step is the level's real
+ * start step: brush gates on `expected === 'wet'` and bath on
+ * `expected === 'water'`; wash always starts at the beginning. Brush levels 1,
+ * 3 and 6 start with paste instead.
+ */
+const PAGE_START_STEP = { 'wash-hands': 'wet', 'brush-teeth': 'wet', bath: 'water' };
+const BRUSH_PASTE_LEVELS = new Set([1, 3, 6]);
+
 /** The four BatchSceneArt choice games: one scene picture, two word answers. */
 const BATCH_GAMES = {
 	'share-keep': {
@@ -319,27 +328,29 @@ function assertSequenceGameLevel(game, level, messages) {
 	const config = SEQUENCE_GAMES[game.id];
 	const levelConfig = config.getLevel(level.level);
 	assert.ok(levelConfig, `${game.id} has no level ${level.level} config`);
-	assert.equal(level.rounds.length, 3, `${game.id} level ${level.level}: 3 sequence rounds`);
 
 	const rand = createRng(`${game.id}:${level.level}`);
 	const steps = [...levelConfig.steps];
-	// The controller's Daily A shape plays three deals of the web level, so the
-	// level's step set and real order come straight from the web module.
+	// The web deals one sequence for the whole level; the level's step set and
+	// real order come straight from the web module.
+	assert.equal(level.rounds.length, 1, `${game.id} level ${level.level}: one sequence round`);
 	assert.deepEqual(
 		steps,
 		config.order.filter((step) => steps.includes(step)),
 		`${game.id} level ${level.level}: web real order`
 	);
 
-	for (const [roundIndex, round] of level.rounds.entries()) {
+	for (const round of level.rounds) {
 		const deck = config.deal(steps, rand);
 		assertSequenceRound(round);
 
 		const payload = round.payload.payload;
 		assert.equal(round.prompt, messages[config.promptKey], `${round.id}: web prompt`);
+		// The pages gate the start hint on the expected step (brush: `expected ===
+		// 'wet'`, bath: `expected === 'water'`; wash always starts on `wet`).
 		assert.equal(
 			round.hint.text,
-			messages[roundIndex === 0 ? config.firstHintKey : config.nextHintKey],
+			messages[steps[0] === PAGE_START_STEP[game.id] ? config.firstHintKey : config.nextHintKey],
 			`${round.id}: web hint`
 		);
 		assert.equal(
@@ -569,6 +580,39 @@ test('feelings is the only three-face choice game; batch games keep the web word
 					assert.equal(option.art, null, `${round.id}: text answers only`);
 				}
 			}
+		}
+	}
+});
+
+test('hygiene levels play the web single sequence and page hint rule', () => {
+	const messages = readMessages('en');
+	for (const [id, config] of Object.entries(SEQUENCE_GAMES)) {
+		const [game] = buildDaily('en', [id]);
+		for (const level of game.levels) {
+			const steps = config.getLevel(level.level).steps;
+			assert.equal(
+				level.rounds.length,
+				1,
+				`${id} level ${level.level}: the web deals one sequence`
+			);
+
+			if (id === 'brush-teeth') {
+				assert.equal(
+					steps[0] === 'paste',
+					BRUSH_PASTE_LEVELS.has(level.level),
+					`${id} level ${level.level}: paste means the non-start hint`
+				);
+			}
+			const wantsStartHint =
+				id === 'brush-teeth'
+					? !BRUSH_PASTE_LEVELS.has(level.level)
+					: steps[0] === PAGE_START_STEP[id];
+
+			assert.equal(
+				level.rounds[0].hint.text,
+				messages[wantsStartHint ? config.firstHintKey : config.nextHintKey],
+				`${id} level ${level.level}: the page's hint rule`
+			);
 		}
 	}
 });

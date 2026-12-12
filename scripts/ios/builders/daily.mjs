@@ -65,8 +65,8 @@ const DAILY_ART_COMPONENTS = Object.freeze({
 	'clean-dirty': 'BatchSceneArt'
 });
 
-/** The app plays every hygiene sequence three times per level. */
-const SEQUENCE_ROUNDS = 3;
+/** The web deals one sequence for the whole hygiene level. */
+const SEQUENCE_ROUNDS = 1;
 
 function assertDailySpec(id, spec) {
 	if (!DAILY_SCENE_LAYOUTS.has(spec.sceneLayout)) {
@@ -114,16 +114,17 @@ function bareImageScene(id, spec) {
 
 /**
  * The three hygiene games share the web shape: a level is a subset of steps,
- * the real order is the web's `steps` array, and the web shuffles the deck.
- * The app plays three rounds per level, each dealt from the web deck function,
- * and the scene shows the level's first canonical step (which is also what the
- * web level tile draws). The payload carries every step's label and art key so
- * the sequence engine (Task 21) and the art exporter (Task 11) need no lookup.
+ * the real order is the web's `steps` array, and one deal is the whole level.
+ * The web level tile and the deal both draw the level's first canonical step,
+ * so that step is the scene asset key. The payload carries every step's label
+ * and art key so the sequence engine (Task 21) and the art exporter (Task 11)
+ * need no lookup.
  */
 const SEQUENCE_GAMES = {
 	'wash-hands': {
 		prefix: 'wash',
 		labelPrefix: 'step',
+		startStep: 'wet',
 		promptKey: 'wash_prompt',
 		firstHintKey: 'wash_hint_first',
 		nextHintKey: 'wash_hint_next',
@@ -133,6 +134,7 @@ const SEQUENCE_GAMES = {
 	'brush-teeth': {
 		prefix: 'brush',
 		labelPrefix: 'tooth',
+		startStep: 'wet',
 		promptKey: 'brush_prompt',
 		firstHintKey: 'brush_hint_first',
 		nextHintKey: 'brush_hint_next',
@@ -142,6 +144,7 @@ const SEQUENCE_GAMES = {
 	bath: {
 		prefix: 'bath',
 		labelPrefix: 'bath',
+		startStep: 'water',
 		promptKey: 'bath_prompt',
 		firstHintKey: 'bath_hint_first',
 		nextHintKey: 'bath_hint_next',
@@ -157,7 +160,7 @@ function buildSequence(locale, id, spec, config) {
 		const steps = [...levelConfig.steps];
 
 		return Array.from({ length: SEQUENCE_ROUNDS }, (_, roundIndex) => {
-			// The web deals the steps; the child taps them in the real order.
+			// The web deals the steps once; the child taps them in the real order.
 			const deck = config.deal(steps, rand);
 			const items = deck.map((step) => ({
 				id: step,
@@ -170,7 +173,12 @@ function buildSequence(locale, id, spec, config) {
 				level,
 				roundIndex,
 				prompt: message(locale, config.promptKey),
-				hint: message(locale, roundIndex === 0 ? config.firstHintKey : config.nextHintKey),
+				// The page shows the start hint only when the expected step is the
+				// level's real start step; otherwise it shows the "what next" hint.
+				hint: message(
+					locale,
+					steps[0] === config.startStep ? config.firstHintKey : config.nextHintKey
+				),
 				scene: imageScene(id, spec, `${config.prefix}.step.${steps[0]}`),
 				payload: sequencePayload(items, steps, 'order')
 			});
