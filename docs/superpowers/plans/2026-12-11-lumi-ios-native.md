@@ -586,15 +586,16 @@ git commit -m "feat(ios): export web art as vector assets"
 - Create: `ios/Lumi/Art/NumberScene.swift`
 - Create: `ios/Lumi/Art/WordScene.swift`
 - Create: `ios/Lumi/Art/ImageScene.swift`
+- Create: `ios/Lumi/Art/ItemRowScene.swift`
 - Create: `ios/LumiTests/SceneViewTests.swift`
 
 **Interfaces:**
 - Consumes: `SceneSpec`, `ArtRef`, `ArtCatalog`.
-- Produces: `SceneView(spec:)` handling `fruitGroup`, `numberRow`, `numberCard`, `placeValue`, `coin`, `word`, `wordParts`, `letterCard`, `wordPair`, `wordOrPicture`, `letterRow`, `image`; `OptionArtView`.
+- Produces: `SceneView(spec:)` handling `fruitGroup`, `numberRow`, `numberCard`, `placeValue`, `coin`, `word`, `wordParts`, `letterCard`, `wordPair`, `wordOrPicture`, `letterRow`, `itemRow`, `image`; `OptionArtView`.
 
 - [ ] **Step 1: Write the failing scene tests**
 
-Assert a fruit scene builds N items; a number card renders its digits; a word scene renders the word; an image scene resolves its asset; unknown layout fails validation (not a crash).
+Assert a fruit scene builds N items; a number card renders its digits; a word scene renders the word; an empty `itemRow` scene renders (sentence-order card options); an image scene resolves its asset; unknown layout fails validation (not a crash).
 
 - [ ] **Step 2: Run them to verify they fail**
 
@@ -624,7 +625,6 @@ git commit -m "feat(ios): add number and letter scene rendering"
 - Create: `ios/Lumi/Art/PatternScene.swift`
 - Create: `ios/Lumi/Art/MemoryScene.swift`
 - Create: `ios/Lumi/Art/JigsawScene.swift`
-- Create: `ios/Lumi/Art/ItemRowScene.swift`
 - Create: `ios/Lumi/Art/ItemColumnScene.swift`
 - Create: `ios/Lumi/Art/PathScene.swift`
 - Create: `ios/Lumi/Art/ClockScene.swift`
