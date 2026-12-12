@@ -85,6 +85,51 @@ import UIKit
         try SceneView.validate(scene)
     }
 
+    @Test func densePileFramesRespectTheirSpacing() {
+        // `subtract-9-1` puts eleven start peaches 0.034 apart (12.2 pt at a
+        // 360 pt canvas). The span is under 40% of the width, so this is the
+        // non-linear pile branch, not a counting row.
+        let scene = scene(
+            .fruitGroup,
+            items: (1...11).map { index in
+                art(
+                    "start-\(index)",
+                    "fruit.peach",
+                    x: 0.15 + Double(index - 1) * 0.034,
+                    y: 0.45,
+                    scale: 1
+                )
+            }
+        )
+        let placements = SceneGeometry.artPlacements(
+            nodes: SceneModel(spec: scene).nodes,
+            in: CGSize(width: 360, height: 260)
+        )
+
+        #expect(placements.count == 11)
+        #expect(worstCentreDistanceToSizeRatio(placements) <= 0.91)
+    }
+
+    private func worstCentreDistanceToSizeRatio(
+        _ placements: [SceneGeometry.Placement]
+    ) -> CGFloat {
+        var worst: CGFloat = 0
+
+        for (index, placement) in placements.enumerated() {
+            var nearest = CGFloat.greatestFiniteMagnitude
+            for (otherIndex, other) in placements.enumerated() where otherIndex != index {
+                let dx = other.point.x - placement.point.x
+                let dy = other.point.y - placement.point.y
+                nearest = min(nearest, (dx * dx + dy * dy).squareRoot())
+            }
+            if nearest.isFinite, nearest > 0 {
+                worst = max(worst, placement.size / nearest)
+            }
+        }
+
+        return worst
+    }
+
     @Test func shapeGroupRendersItsArtAndToleratesZeroItems() throws {
         let sides = scene(
             .shapeGroup,

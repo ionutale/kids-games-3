@@ -270,8 +270,8 @@ enum SceneGeometry {
     }
 
     /// Places art nodes at their x/y hints and sizes them from their nearest
-    /// neighbour: a counting row gets one slot per item while a deliberate pile
-    /// overlaps like the web.
+    /// neighbour: a counting row gets one slot per item while a pile keeps the
+    /// spacing the content supplied.
     static func artPlacements(nodes: [SceneModel.Node], in size: CGSize) -> [Placement] {
         let artNodes = nodes.filter { $0.artKey != nil }
         guard !artNodes.isEmpty, size.width > 0, size.height > 0 else { return [] }
@@ -289,7 +289,10 @@ enum SceneGeometry {
             } else if linear {
                 diameter = min(max((nearest ?? size.width) * 0.88, minSide * 0.09), minSide * 0.36)
             } else {
-                diameter = min(max((nearest ?? size.width) * 1.15, minSide * 0.17), minSide * 0.36)
+                // A pile's x/y hints are the only truthful spacing signal. Cap
+                // the frame just under the nearest centre distance instead of
+                // forcing a minimum size, so dense counting piles stay legible.
+                diameter = min((nearest ?? size.width) * 0.9, minSide * 0.36)
             }
 
             let scaled = diameter * CGFloat(node.scale)
