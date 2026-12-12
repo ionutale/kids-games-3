@@ -55,6 +55,58 @@ struct JigsawSceneModel: Equatable {
     }
 }
 
+/// The square geometry of a jigsaw board.
+///
+/// The exporter renders every scene into a **480 × 480** square and crops one
+/// proportional fragment per cell (`cellWidth = 480 / columns`,
+/// `cellHeight = 480 / rows`). A 2×3 board therefore has portrait 160 × 240
+/// pieces, not square ones. The board itself stays square inside the available
+/// canvas; deriving both cell dimensions from `boardSide` preserves each
+/// fragment's aspect exactly, so the resolved images assemble without crop or
+/// stretch.
+///
+/// This is deliberately a pure value type: `JigsawScene` renders through it, and
+/// the non-square regression test asserts the aspect without a snapshot.
+struct JigsawBoardGeometry: Equatable {
+    /// The square board's side in points.
+    let boardSide: CGFloat
+    let cellWidth: CGFloat
+    let cellHeight: CGFloat
+    /// The board's top-left corner in the scene canvas.
+    let origin: CGPoint
+
+    init?(columns: Int, rows: Int, in size: CGSize) {
+        guard columns > 0, rows > 0, size.width > 0, size.height > 0 else {
+            return nil
+        }
+
+        boardSide = min(size.width, size.height) * 0.94
+        cellWidth = boardSide / CGFloat(columns)
+        cellHeight = boardSide / CGFloat(rows)
+        origin = CGPoint(
+            x: (size.width - boardSide) / 2,
+            y: (size.height - boardSide) / 2
+        )
+    }
+
+    var boardFrame: CGRect {
+        CGRect(
+            origin: origin,
+            size: CGSize(width: boardSide, height: boardSide)
+        )
+    }
+
+    /// The exact-aspect frame for one board slot.
+    func frame(row: Int, column: Int) -> CGRect {
+        CGRect(
+            x: origin.x + CGFloat(column) * cellWidth,
+            y: origin.y + CGFloat(row) * cellHeight,
+            width: cellWidth,
+            height: cellHeight
+        )
+    }
+}
+
 /// A `jigsaw` scene: the solved board assembled from its payload fragments.
 ///
 /// The static scene shows the finished picture so the layout can be reviewed
@@ -67,32 +119,23 @@ struct JigsawScene: View {
         GeometryReader { proxy in
             let size = proxy.size
 
-            if let jigsaw = model.jigsaw {
-                let gap = min(size.width, size.height) * 0.012
-                let cell = max(
-                    min(
-                        (size.width - gap * CGFloat(jigsaw.columns - 1)) / CGFloat(jigsaw.columns),
-                        (size.height - gap * CGFloat(jigsaw.rows - 1)) / CGFloat(jigsaw.rows)
-                    ) * 0.94,
-                    0
-                )
-                let boardWidth = cell * CGFloat(jigsaw.columns) + gap * CGFloat(jigsaw.columns - 1)
-                let boardHeight = cell * CGFloat(jigsaw.rows) + gap * CGFloat(jigsaw.rows - 1)
-                let originX = (size.width - boardWidth) / 2
-                let originY = (size.height - boardHeight) / 2
-
+            if let jigsaw = model.jigsaw,
+               let geometry = JigsawBoardGeometry(
+                   columns: jigsaw.columns,
+                   rows: jigsaw.rows,
+                   in: size
+               ) {
                 ZStack {
                     ForEach(Array(jigsaw.slotIDs.enumerated()), id: \.element) { index, slotID in
                         let position = jigsaw.coordinate(forSlot: slotID, at: index)
+                        let frame = geometry.frame(row: position.row, column: position.column)
 
                         JigsawPieceView(
                             piece: jigsaw.piece(forSlot: slotID),
-                            side: cell
+                            width: frame.width,
+                            height: frame.height
                         )
-                        .position(
-                            x: originX + CGFloat(position.column) * (cell + gap) + cell / 2,
-                            y: originY + CGFloat(position.row) * (cell + gap) + cell / 2
-                        )
+                        .position(x: frame.midX, y: frame.midY)
                     }
                 }
             }
@@ -104,30 +147,28 @@ struct JigsawScene: View {
 
 private struct JigsawPieceView: View {
     let piece: JigsawSceneModel.Piece?
-    let side: CGFloat
+    let width: CGFloat
+    let height: CGFloat
 
     var body: some View {
-        ZStack {
+        // The frame matches the exported fragment aspect exactly
+        // (`boardSide / columns × boardSide / rows`), so fill cannot crop.
+        Group {
             if let key = piece?.artKey, let image = ArtCatalog.image(for: key) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFill()
-                    .frame(width: side, height: side)
+                    .frame(width: width, height: height)
                     .clipped()
             } else {
-                RoundedRectangle(cornerRadius: side * 0.08, style: .continuous)
+                Rectangle()
                     .fill(Theme.card)
                     .overlay {
-                        RoundedRectangle(cornerRadius: side * 0.08, style: .continuous)
-                            .stroke(Theme.line, lineWidth: max(1.5, side * 0.04))
+                        Rectangle()
+                            .stroke(Theme.line, lineWidth: max(1.5, min(width, height) * 0.04))
                     }
+                    .frame(width: width, height: height)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: side * 0.08, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: side * 0.08, style: .continuous)
-                .stroke(Theme.card, lineWidth: max(1, side * 0.025))
-        }
-        .frame(width: side, height: side)
     }
 }

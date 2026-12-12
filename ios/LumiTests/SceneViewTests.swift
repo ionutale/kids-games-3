@@ -452,6 +452,40 @@ import UIKit
         #expect(SceneView(spec: scene).validationError == .missingPayload(.jigsaw))
     }
 
+    @Test func nonSquareJigsawBoardKeepsTheFragmentAspect() throws {
+        // The exporter draws every scene in a 480 × 480 square and crops one
+        // proportional fragment per cell. A 2-row × 3-column board therefore
+        // has 160 × 240 portrait fragments; square cells would crop them.
+        let canvas = CGSize(width: 360, height: 280)
+        let geometry = try #require(
+            JigsawBoardGeometry(columns: 3, rows: 2, in: canvas)
+        )
+
+        #expect(abs(geometry.boardSide - 280 * 0.94) < 0.001)
+        #expect(abs(geometry.cellWidth - geometry.boardSide / 3) < 0.001)
+        #expect(abs(geometry.cellHeight - geometry.boardSide / 2) < 0.001)
+        #expect(
+            abs(geometry.cellWidth / geometry.cellHeight - 2.0 / 3.0) < 0.001,
+            "The 480/3 × 480/2 fragment is portrait; width / height must be rows / columns"
+        )
+        #expect(
+            geometry.cellWidth < geometry.cellHeight,
+            "A 2×3 board must not use square cells"
+        )
+
+        let bottomRight = geometry.frame(row: 1, column: 2)
+        #expect(abs(bottomRight.maxX - geometry.boardFrame.maxX) < 0.001)
+        #expect(abs(bottomRight.maxY - geometry.boardFrame.maxY) < 0.001)
+        #expect(
+            abs(bottomRight.width / bottomRight.height - 2.0 / 3.0) < 0.001
+        )
+
+        let square = try #require(
+            JigsawBoardGeometry(columns: 4, rows: 4, in: canvas)
+        )
+        #expect(abs(square.cellWidth - square.cellHeight) < 0.001)
+    }
+
     // MARK: - World and daily layouts
 
     @Test func clockSceneReadsHourAndMinuteAndKeepsThePartAsACue() throws {
