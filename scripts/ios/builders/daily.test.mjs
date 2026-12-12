@@ -227,7 +227,6 @@ const ART_COMPONENTS = {
 const IMAGE_KEY_PATTERNS = {
 	'dress-weather': /^weather\.(sunny|rainy|snowy|cloudy)$/,
 	'day-jobs': /^dayjobs\.(bandage|book|fire|kitchen|crops|bricks)$/,
-	'recycle-sort': /^recycle\.item\.(newspaper|cardboard|bottle|cup|banana|wrapper)$/,
 	'hungry-thirsty': /^hunger\.(apple|bread|cookie|water|juice|milk)$/,
 	'safe-choice': /^safe\.(crosswalk|helmet|hand-adult|mid-street|no-helmet|alone-road)$/,
 	'stop-go': /^batch\.stop-go\.(red-light|hand-stop|closed-gate|green-light|walk|open-gate)$/,
@@ -241,11 +240,12 @@ const IMAGE_KEY_PATTERNS = {
 };
 
 /**
- * The web draws no prompt picture for these games: feelings names the emotion
- * and healthy-choice shows two food cards. Their scene is a bare `image` with
- * no asset key instead of an invented picture.
+ * The web draws no prompt picture for these games: feelings names the emotion,
+ * healthy-choice shows two food cards, and recycle-sort's item is a payload
+ * draggable. Their scene is a bare `image` with no asset key instead of an
+ * invented or duplicated picture.
  */
-const BARE_IMAGE_GAMES = new Set(['feelings', 'healthy-choice']);
+const BARE_IMAGE_GAMES = new Set(['feelings', 'healthy-choice', 'recycle-sort']);
 
 const FREE_DAILY_IDS = new Set(['feelings', 'wash-hands', 'share-keep']);
 
@@ -628,11 +628,9 @@ function assertRecycleLevel(level, messages) {
 		assert.equal(round.payload.kind, 'sort', `${round.id}: payload kind`);
 		assert.equal(round.prompt, messages.recycle_prompt, `${round.id}: web prompt`);
 		assert.equal(round.hint.text, messages.recycle_hint, `${round.id}: web hint`);
-		assert.equal(
-			round.scene.assetKey,
-			`recycle.item.${webRound.item}`,
-			`${round.id}: the RecycleArt scene`
-		);
+		// The item is a payload draggable, never a whole-scene picture.
+		assert.equal(round.scene.assetKey, null, `${round.id}: no duplicated scene item`);
+		assert.deepEqual(round.scene.items, [], `${round.id}: the item lives in the payload`);
 
 		// The web shows one item and the level's bins; every item maps to a bin.
 		assert.equal(payload.items.length, 1, `${round.id}: one item per web round`);
@@ -1036,6 +1034,8 @@ test('recycle-sort maps every item into the web bins and offers the whole level 
 			const webRound = webRounds[roundIndex];
 			const payload = round.payload.payload;
 			assert.ok(ITEM_BIN[webRound.item], 'the item has a web bin');
+			assert.equal(round.scene.assetKey, null, `${round.id}: payload-only item`);
+			assert.deepEqual(round.scene.items, [], `${round.id}: bare sort scene`);
 			assert.deepEqual(Object.keys(payload.correctBucket), [webRound.item], `${round.id}: mapping`);
 			assert.equal(payload.correctBucket[webRound.item], webRound.answer, `${round.id}: web bin`);
 			assert.deepEqual(

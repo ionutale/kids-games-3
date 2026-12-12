@@ -449,7 +449,8 @@ function buildDayJobs(locale, id, spec) {
 /**
  * Recycle sort is the Daily sort game. Each web round shows one item and the
  * level's bins; the native payload keeps both (one item, every bucket, the
- * item's bin) and the scene is the same RecycleArt item the web draws.
+ * item's bin). The scene stays bare so the payload's item is the only
+ * draggable, matching the Logic sort contract; the item art lives in `items`.
  */
 function buildRecycleSort(locale, id, spec) {
 	const levels = buildLevels(id, (level, rand) => {
@@ -472,7 +473,7 @@ function buildRecycleSort(locale, id, spec) {
 				roundIndex,
 				prompt: message(locale, 'recycle_prompt'),
 				hint: message(locale, 'recycle_hint'),
-				scene: imageScene(id, spec, `recycle.item.${round.item}`),
+				scene: bareImageScene(id, spec),
 				payload: { kind: 'sort', payload: { items, buckets, correctBucket } }
 			});
 		});
