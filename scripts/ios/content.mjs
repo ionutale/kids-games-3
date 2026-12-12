@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { GAME_SPECS } from './game-specs.mjs';
 import { buildLetters, LETTER_GAME_IDS } from './builders/letters.mjs';
+import { buildLogic, LOGIC_GAME_IDS } from './builders/logic.mjs';
 import { buildNumbers, NUMBER_GAME_IDS } from './builders/numbers.mjs';
 import { message, SUPPORTED_LOCALES } from './round-utils.mjs';
 
@@ -31,6 +32,11 @@ export function contentPath(locale) {
 /** Letters packs live beside, never on top of, the Numbers packs. */
 export function lettersContentPath(locale) {
 	return path.join(CONTENT_DIR, `letters.${locale}.json`);
+}
+
+/** Logic packs live beside, never on top of, the Numbers and Letters packs. */
+export function logicContentPath(locale) {
+	return path.join(CONTENT_DIR, `logic.${locale}.json`);
 }
 
 function assertLocale(locale) {
@@ -84,6 +90,17 @@ export function writeLettersPack(
 	return file;
 }
 
+/** The Logic partial pack (Logic A; 8 of 21 games), written to `logic.<locale>.json`. */
+export function buildLogicPack(locale, gameIds = LOGIC_GAME_IDS) {
+	return buildPack(locale, buildLogic(locale, gameIds));
+}
+
+export function writeLogicPack(locale, file = logicContentPath(locale), gameIds = LOGIC_GAME_IDS) {
+	fs.mkdirSync(path.dirname(file), { recursive: true });
+	fs.writeFileSync(file, `${JSON.stringify(buildLogicPack(locale, gameIds), null, 2)}\n`);
+	return file;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	if (process.argv.includes('--numbers')) {
 		for (const locale of SUPPORTED_LOCALES) {
@@ -92,6 +109,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 	} else if (process.argv.includes('--letters')) {
 		for (const locale of SUPPORTED_LOCALES) {
 			console.log(`Wrote ${writeLettersPack(locale)}`);
+		}
+	} else if (process.argv.includes('--logic')) {
+		for (const locale of SUPPORTED_LOCALES) {
+			console.log(`Wrote ${writeLogicPack(locale)}`);
 		}
 	} else {
 		const file = writeManifest();
