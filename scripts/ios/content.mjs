@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { GAME_SPECS } from './game-specs.mjs';
+import { buildDaily, DAILY_GAME_IDS } from './builders/daily.mjs';
 import { buildLetters, LETTER_GAME_IDS } from './builders/letters.mjs';
 import { buildLogic, LOGIC_GAME_IDS } from './builders/logic.mjs';
 import { buildNumbers, NUMBER_GAME_IDS } from './builders/numbers.mjs';
@@ -43,6 +44,11 @@ export function logicContentPath(locale) {
 /** World packs live beside the other areas; Task 10 merges them into the full pack. */
 export function worldContentPath(locale) {
 	return path.join(CONTENT_DIR, `world.${locale}.json`);
+}
+
+/** Daily packs live beside the other areas; Task 10 merges them into the full pack. */
+export function dailyContentPath(locale) {
+	return path.join(CONTENT_DIR, `daily.${locale}.json`);
 }
 
 function assertLocale(locale) {
@@ -118,6 +124,20 @@ export function writeWorldPack(locale, file = worldContentPath(locale), gameIds 
 	return file;
 }
 
+/**
+ * The Daily partial pack. This dispatch writes the eight Daily A games; the
+ * next one registers the seven Daily B games without touching this writer.
+ */
+export function buildDailyPack(locale, gameIds = DAILY_GAME_IDS) {
+	return buildPack(locale, buildDaily(locale, gameIds));
+}
+
+export function writeDailyPack(locale, file = dailyContentPath(locale), gameIds = DAILY_GAME_IDS) {
+	fs.mkdirSync(path.dirname(file), { recursive: true });
+	fs.writeFileSync(file, `${JSON.stringify(buildDailyPack(locale, gameIds), null, 2)}\n`);
+	return file;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	if (process.argv.includes('--numbers')) {
 		for (const locale of SUPPORTED_LOCALES) {
@@ -134,6 +154,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 	} else if (process.argv.includes('--world')) {
 		for (const locale of SUPPORTED_LOCALES) {
 			console.log(`Wrote ${writeWorldPack(locale)}`);
+		}
+	} else if (process.argv.includes('--daily')) {
+		for (const locale of SUPPORTED_LOCALES) {
+			console.log(`Wrote ${writeDailyPack(locale)}`);
 		}
 	} else {
 		const file = writeManifest();
