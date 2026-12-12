@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] These games generate 10 levels × 3 rounds for all four locales with validated answers: color-shapes, memory, odd-one, pattern, sides, shape-pattern, same-pair, shadow-match.
+- [ ] These games generate 10 levels with the web's per-level round counts for all four locales with validated answers: color-shapes, memory, odd-one, pattern, sides, shape-pattern, same-pair, shadow-match.
 - [ ] The memory engine flips pairs; the shape and pattern scenes render on iPhone and iPad; each game saves progress.
 - [ ] Voice and art are bundled; the free games color-shapes, memory and pattern are marked in the catalog (lock/paywall behavior is ticket 14).
 - [ ] Content validation and a one-level UI smoke test pass for every game in the slice.

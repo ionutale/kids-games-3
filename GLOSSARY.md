@@ -11,7 +11,7 @@ One of the 101 independent learning activities in the catalog, each with its own
 _Avoid_: mini-game, exercise, screen
 
 **Level**:
-One of the ten stages inside a game. A level has three rounds; clearing it unlocks the next level.
+One of the ten stages inside a game. A level usually has three rounds; a few games, such as `abc-order`, follow the web's longer counts (3–5). Clearing the level unlocks the next one.
 _Avoid_: stage, step, difficulty
 
 **Round**:

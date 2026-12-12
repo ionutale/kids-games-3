@@ -8,7 +8,7 @@
 
 ## Goal
 
-Ship a native SwiftUI edition of Lumi: 101 calm learning games, ten levels of three rounds each, four languages, bundled voice-over, fully offline, with no ads, analytics, accounts or tracking. The app is free with 15 complete games and a one-time €4.99 non-consumable unlock for the other 86.
+Ship a native SwiftUI edition of Lumi: 101 calm learning games, ten levels each, with the web's per-level round counts (three by default; `abc-order` has 3–5), four languages, bundled voice-over, fully offline, with no ads, analytics, accounts or tracking. The app is free with 15 complete games and a one-time €4.99 non-consumable unlock for the other 86.
 
 The web app remains the canonical source of truth. The iOS app is a native player for a content pack generated from the web, so the two editions cannot drift.
 
@@ -17,7 +17,7 @@ The web app remains the canonical source of truth. The iOS app is a native playe
 | Area | Decision |
 |---|---|
 | Approach | Native SwiftUI. No WebView, Capacitor, SceneKit or browser fallback. |
-| Scope | All 101 games, 10 levels × 3 rounds, exact web parity. |
+| Scope | All 101 games, 10 levels, per-level rounds matching the web (3 by default; `abc-order` 3–5), exact web parity. |
 | Languages | Italian, Romanian, English, German. English (US) is the App Store primary language. |
 | Devices | iPhone + iPad, portrait, iOS 17.0 minimum. |
 | Monetization | Free download + €4.99 / $4.99 non-consumable unlock. Family Sharing and Restore required. No ads, subscriptions or consumables. |
@@ -128,8 +128,8 @@ The pack is generated, not hand-edited. `pnpm ios:content` regenerates it. The i
 
 - 101 games.
 - 10 levels per game.
-- 3 rounds per level.
-- 3,030 rounds.
+- 3 rounds per level by default; `abc-order` has 3–5.
+- 3,039 rounds.
 - 4 locales.
 
 ### Free set (15)
@@ -272,7 +272,7 @@ No data collection, no tracking, no third-party SDKs, no accounts, no network ca
 
 ## Testing
 
-- Content validation: 101 games, 10 levels, 3 rounds, 4 locales, 15 free, answer membership, art refs, voice keys, area/kind coverage.
+- Content validation: 101 games, 10 levels, web round counts (3,039 total), 4 locales, 15 free, answer membership, art refs, voice keys, area/kind coverage.
 - Parity fixtures: generated web outputs compared with the committed pack; no hand-edited rounds.
 - Unit: progress round-trip/corruption, level open, session state machine, hints, StoreKit entitlement, gate, localization parity, voice manifest, audio mute.
 - UI: launch, home, continue, free game flow, locked game → gate → paywall, purchase/restore with StoreKit test session, language switch, settings, progress reset, iPad layout, reduced motion, VoiceOver labels.

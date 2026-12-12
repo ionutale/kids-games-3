@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] These games generate 10 levels × 3 rounds for all four locales with locale-correct words and validated answers: letters, first-sound, last-sound, blend-sounds, letter-case, abc-order, before-after, rhyme.
+- [ ] These games generate 10 levels with the web's per-level round counts for all four locales with locale-correct words and validated answers: letters, first-sound, last-sound, blend-sounds, letter-case, abc-order, before-after, rhyme.
 - [ ] Each game opens from the Letters row, plays a full round and saves progress.
 - [ ] Letter and word art, letter rows and voice are bundled; changing locale changes the words and the voice.
 - [ ] The free game letters is marked in the catalog (lock/paywall behavior is ticket 14).
