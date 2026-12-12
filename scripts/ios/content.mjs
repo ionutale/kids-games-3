@@ -6,6 +6,7 @@ import { GAME_SPECS } from './game-specs.mjs';
 import { buildLetters, LETTER_GAME_IDS } from './builders/letters.mjs';
 import { buildLogic, LOGIC_GAME_IDS } from './builders/logic.mjs';
 import { buildNumbers, NUMBER_GAME_IDS } from './builders/numbers.mjs';
+import { buildWorld, WORLD_GAME_IDS } from './builders/world.mjs';
 import { message, SUPPORTED_LOCALES } from './round-utils.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -37,6 +38,11 @@ export function lettersContentPath(locale) {
 /** Logic packs live beside, never on top of, the Numbers and Letters packs. */
 export function logicContentPath(locale) {
 	return path.join(CONTENT_DIR, `logic.${locale}.json`);
+}
+
+/** World packs live beside the other areas; Task 10 merges them into the full pack. */
+export function worldContentPath(locale) {
+	return path.join(CONTENT_DIR, `world.${locale}.json`);
 }
 
 function assertLocale(locale) {
@@ -101,6 +107,17 @@ export function writeLogicPack(locale, file = logicContentPath(locale), gameIds 
 	return file;
 }
 
+/** The World partial pack (World A: 14 games), written to `world.<locale>.json`. */
+export function buildWorldPack(locale, gameIds = WORLD_GAME_IDS) {
+	return buildPack(locale, buildWorld(locale, gameIds));
+}
+
+export function writeWorldPack(locale, file = worldContentPath(locale), gameIds = WORLD_GAME_IDS) {
+	fs.mkdirSync(path.dirname(file), { recursive: true });
+	fs.writeFileSync(file, `${JSON.stringify(buildWorldPack(locale, gameIds), null, 2)}\n`);
+	return file;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	if (process.argv.includes('--numbers')) {
 		for (const locale of SUPPORTED_LOCALES) {
@@ -113,6 +130,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 	} else if (process.argv.includes('--logic')) {
 		for (const locale of SUPPORTED_LOCALES) {
 			console.log(`Wrote ${writeLogicPack(locale)}`);
+		}
+	} else if (process.argv.includes('--world')) {
+		for (const locale of SUPPORTED_LOCALES) {
+			console.log(`Wrote ${writeWorldPack(locale)}`);
 		}
 	} else {
 		const file = writeManifest();

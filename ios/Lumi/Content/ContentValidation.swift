@@ -2,8 +2,8 @@ import Foundation
 
 /// Counts the full content pack must satisfy. `nil` means "do not check".
 ///
-/// Task 3 validates structure with the defaults; the full pack in Task 10 passes
-/// `ContentExpectations(games: 101, levels: 10, rounds: 3)`.
+/// Task 3 validates structure with the defaults; Task 10 passes per-game
+/// expectations or nil (the docs model variable rounds: abc-order 3–5, memory 1).
 struct ContentExpectations: Equatable {
     var games: Int? = nil
     var levels: Int? = nil
@@ -44,9 +44,10 @@ extension ContentError: LocalizedError {
 /// Structural validation for a decoded content pack.
 ///
 /// The checks here are about relationships inside the pack (answers exist, ids are
-/// unique, refs are non-empty, payload kind matches game kind). Expected counts are
-/// opt-in through `ContentExpectations`, so a small fixture can use the defaults
-/// while the shipped packs pass 101/10/3.
+/// unique, refs are non-empty, payload kind matches game kind — except a `mixed`
+/// game, whose rounds are `choice` or `sequence`). Expected counts are opt-in
+/// through `ContentExpectations`, so a small fixture can use the defaults while
+/// the shipped packs pass per-game counts or nil.
 enum ContentValidation {
     static let supportedSchemaVersion = 1
     static let supportedLocales = ["en", "de", "it", "ro"]
@@ -156,10 +157,17 @@ enum ContentValidation {
         }
 
         try validate(round.scene, context: context)
-        try require(
-            round.payload.kind == game.kind,
-            "\(context) payload kind '\(round.payload.kind.rawValue)' does not match game kind '\(game.kind.rawValue)'"
-        )
+        if game.kind == .mixed {
+            try require(
+                round.payload.kind == .choice || round.payload.kind == .sequence,
+                "\(context) mixed game payload kind '\(round.payload.kind.rawValue)' must be choice or sequence"
+            )
+        } else {
+            try require(
+                round.payload.kind == game.kind,
+                "\(context) payload kind '\(round.payload.kind.rawValue)' does not match game kind '\(game.kind.rawValue)'"
+            )
+        }
 
         switch round.payload {
         case .choice(let payload):
@@ -271,19 +279,50 @@ enum ContentValidation {
             Set(payload.correctOrder).count == payload.correctOrder.count,
             "\(context) correctOrder contains duplicate ids"
         )
-        for id in payload.correctOrder {
-            try require(itemIDs.contains(id), "\(context) correctOrder references unknown item '\(id)'")
-        }
-        try require(
-            Set(payload.correctOrder) == itemIDs,
-            "\(context) correctOrder must contain every sequence item exactly once"
-        )
 
-        if let slots = payload.slots {
-            for slot in slots {
-                if let slot {
-                    try require(itemIDs.contains(slot), "\(context) slot references unknown item '\(slot)'")
+        switch payload.mode {
+        case .order:
+            for id in payload.correctOrder {
+                try require(itemIDs.contains(id), "\(context) correctOrder references unknown item '\(id)'")
+            }
+            try require(
+                Set(payload.correctOrder) == itemIDs,
+                "\(context) correctOrder must contain every sequence item exactly once"
+            )
+
+            if let slots = payload.slots {
+                for slot in slots {
+                    if let slot {
+                        try require(itemIDs.contains(slot), "\(context) slot references unknown item '\(slot)'")
+                    }
                 }
+            }
+        case .fill:
+            // A fill tray starts with the blanks and may carry one decoy, so
+            // `correctOrder` is only a subset of `items`; the board lives in
+            // `slots` and may name fixed positions that are not tray items.
+            for id in payload.correctOrder {
+                try require(itemIDs.contains(id), "\(context) correctOrder references unknown item '\(id)'")
+            }
+
+            guard let slots = payload.slots else {
+                throw failure("\(context) fill sequence needs board slots")
+            }
+            try require(!slots.isEmpty, "\(context) fill sequence has an empty board")
+
+            var slotIDs = Set<String>()
+            for slot in slots {
+                guard let slot else {
+                    throw failure("\(context) fill sequence board has an empty position")
+                }
+                try nonEmpty(slot, "\(context) fill sequence board slot id")
+                try require(
+                    slotIDs.insert(slot).inserted,
+                    "\(context) fill sequence board has duplicate slot '\(slot)'"
+                )
+            }
+            for id in payload.correctOrder {
+                try require(slotIDs.contains(id), "\(context) blank '\(id)' is not on the board")
             }
         }
     }

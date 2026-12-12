@@ -1,7 +1,15 @@
 import { GAME_NAMES } from './names.mjs';
 
 export const AREAS = Object.freeze(['numbers', 'letters', 'logic', 'world', 'daily']);
-export const KINDS = Object.freeze(['choice', 'sequence', 'sort', 'memory', 'jigsaw', 'spell']);
+export const KINDS = Object.freeze([
+	'choice',
+	'sequence',
+	'sort',
+	'memory',
+	'jigsaw',
+	'spell',
+	'mixed'
+]);
 export const SCENE_LAYOUTS = Object.freeze([
 	'fruitGroup',
 	'numberRow',
@@ -116,8 +124,8 @@ const SPEC_ROWS = [
 	['seasons', 'world', 'choice', 'image', 'SeasonArt'],
 	['weather', 'world', 'choice', 'image', 'WeatherArt'],
 	['what-time', 'world', 'choice', 'clock', null],
-	['days-week', 'world', 'sequence', 'itemRow', null],
-	['months', 'world', 'sequence', 'itemRow', null],
+	['days-week', 'world', 'mixed', 'itemRow', null],
+	['months', 'world', 'mixed', 'itemRow', null],
 	['body-parts', 'world', 'choice', 'image', 'BodyArt'],
 	['animal-homes', 'world', 'choice', 'image', 'HomeAnimalArt'],
 	['day-night', 'world', 'choice', 'image', 'DayNightArt'],

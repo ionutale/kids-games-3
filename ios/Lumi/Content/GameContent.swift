@@ -15,6 +15,10 @@ enum GameKind: String, Codable {
     case memory
     case jigsaw
     case spell
+    /// A game whose levels switch between payload kinds. `days-week` and `months`
+    /// ask a choice in levels 1–5 and fill a board in levels 6–10, so the round
+    /// payload — not the game — decides which engine runs.
+    case mixed
 }
 
 /// One of the 101 games: identity, area, free/unlocked state and all ten levels.

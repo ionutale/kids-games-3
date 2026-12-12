@@ -100,6 +100,7 @@ struct SpellPayload: Codable, Equatable {
 /// ```
 ///
 /// `kind` is one of `choice`, `sequence`, `sort`, `memory`, `jigsaw`, `spell`.
+/// `mixed` is a game kind only: a single round is never mixed.
 enum RoundPayload: Codable, Equatable {
     case choice(ChoicePayload)
     case sequence(SequencePayload)
@@ -141,6 +142,12 @@ enum RoundPayload: Codable, Equatable {
             self = .jigsaw(try container.decode(JigsawPayload.self, forKey: .payload))
         case .spell:
             self = .spell(try container.decode(SpellPayload.self, forKey: .payload))
+        case .mixed:
+            throw DecodingError.dataCorruptedError(
+                forKey: .kind,
+                in: container,
+                debugDescription: "A round payload cannot be 'mixed'; use choice or sequence."
+            )
         }
     }
 

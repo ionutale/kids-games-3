@@ -252,6 +252,89 @@ private final class FixtureBundleToken: NSObject {}
         }
     }
 
+    @Test func validationAcceptsAMixedGameChoiceRound() throws {
+        let original = try fixturePack()
+        let round = try #require(original.games.first?.levels.first?.rounds.first)
+        guard case .choice = round.payload else {
+            Issue.record("Expected a choice payload")
+            return
+        }
+        let mixed = try pack(original, replacing: round.payload, gameKind: .mixed)
+
+        try ContentValidation.validate(mixed)
+        #expect(mixed.games.first?.kind == .mixed)
+    }
+
+    @Test func validationAcceptsAMixedGameFillSequenceWithADecoy() throws {
+        let original = try fixturePack()
+        let payload = SequencePayload(
+            items: [
+                SequenceItem(id: "mon", label: "Monday", art: nil),
+                SequenceItem(id: "wed", label: "Wednesday", art: nil),
+                SequenceItem(id: "sun", label: "Sunday", art: nil)
+            ],
+            correctOrder: ["mon", "wed"],
+            mode: .fill,
+            slots: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+        )
+        let mixed = try pack(original, replacing: .sequence(payload), gameKind: .mixed)
+
+        try ContentValidation.validate(mixed)
+        #expect(mixed.games.first?.kind == .mixed)
+        guard case .sequence(let round) = mixed.games.first?.levels.first?.rounds.first?.payload else {
+            Issue.record("Expected a sequence payload")
+            return
+        }
+        #expect(round.mode == .fill)
+        #expect(round.items.count == 3)
+        #expect(round.correctOrder == ["mon", "wed"])
+    }
+
+    @Test func validationAcceptsAFillSequenceWhoseOrderIsASubsetWithADecoy() throws {
+        let original = try fixturePack()
+        let payload = SequencePayload(
+            items: [
+                SequenceItem(id: "first", label: "First", art: nil),
+                SequenceItem(id: "decoy", label: "Decoy", art: nil)
+            ],
+            correctOrder: ["first"],
+            mode: .fill,
+            slots: ["first", "second", "third"]
+        )
+        let built = try pack(original, replacing: .sequence(payload), gameKind: .sequence)
+
+        try ContentValidation.validate(built)
+    }
+
+    @Test func validationRejectsAFillSequenceWhoseBlankIsNotInTheTray() throws {
+        let original = try fixturePack()
+        let payload = SequencePayload(
+            items: [SequenceItem(id: "first", label: "First", art: nil)],
+            correctOrder: ["missing"],
+            mode: .fill,
+            slots: ["first", "second"]
+        )
+        let broken = try pack(original, replacing: .sequence(payload), gameKind: .sequence)
+
+        #expect(throws: ContentError.self) {
+            try ContentValidation.validate(broken)
+        }
+    }
+
+    @Test func validationRejectsAMixedGameWithASortRound() throws {
+        let original = try fixturePack()
+        let payload = SortPayload(
+            items: [SortItem(id: "apple", label: "Apple", art: nil)],
+            buckets: [SortBucket(id: "fruit", label: "Fruit", art: nil)],
+            correctBucket: ["apple": "fruit"]
+        )
+        let broken = try pack(original, replacing: .sort(payload), gameKind: .mixed)
+
+        #expect(throws: ContentError.self) {
+            try ContentValidation.validate(broken)
+        }
+    }
+
     @Test func validationRejectsSequenceOrderMissingAnItem() throws {
         let original = try fixturePack()
         let payload = SequencePayload(

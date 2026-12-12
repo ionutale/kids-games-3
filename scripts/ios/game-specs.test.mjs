@@ -10,7 +10,7 @@ import { buildManifest, writeManifest } from './content.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const LOCALES = ['it', 'ro', 'en', 'de'];
-const KINDS = ['choice', 'sequence', 'sort', 'memory', 'jigsaw', 'spell'];
+const KINDS = ['choice', 'sequence', 'sort', 'memory', 'jigsaw', 'spell', 'mixed'];
 const AREAS = ['numbers', 'letters', 'logic', 'world', 'daily'];
 const SCENE_LAYOUTS = [
 	'fruitGroup',
@@ -76,11 +76,12 @@ test('manifest covers all 101 games and 15 free', () => {
 	}
 	assert.deepEqual(kinds, {
 		choice: 89,
-		sequence: 6,
+		sequence: 4,
 		sort: 3,
 		memory: 1,
 		jigsaw: 1,
-		spell: 1
+		spell: 1,
+		mixed: 2
 	});
 });
 
@@ -89,6 +90,15 @@ test('sentence-order is a choice itemRow with no scene art component', () => {
 	assert.equal(spec.kind, 'choice');
 	assert.equal(spec.sceneLayout, 'itemRow');
 	assert.equal(spec.artComponent, null);
+});
+
+test('days-week and months are mixed itemRow games', () => {
+	for (const id of ['days-week', 'months']) {
+		const spec = GAME_SPECS[id];
+		assert.equal(spec.kind, 'mixed', id);
+		assert.equal(spec.sceneLayout, 'itemRow', id);
+		assert.equal(spec.artComponent, null, id);
+	}
 });
 
 test('every spec uses a known area and one of the 21 scene layouts', () => {
