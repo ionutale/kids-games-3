@@ -321,11 +321,10 @@ test('color-shapes level 1 shows three colored circles, one per option', () => {
 			`${round.id}: every level 1 color appears once`
 		);
 
-		assert.equal(round.scene.items.length, 3, `${round.id}: scene emits the three figures`);
-		assert.deepEqual(
-			round.scene.items.map((item) => item.art.key),
-			payload.options.map((option) => option.art.key),
-			`${round.id}: scene figures mirror the options`
+		assert.deepEqual(round.scene.items, [], `${round.id}: figures live only on the options`);
+		assert.ok(
+			payload.options.every((option) => option.art?.key?.startsWith('shape.')),
+			`${round.id}: every option carries the answer art`
 		);
 
 		const correct = payload.options.find((option) => option.id === payload.correctOptionID);
@@ -380,7 +379,11 @@ test('odd-one always lays out four cards with exactly one different', () => {
 			const { payload } = round.payload;
 			assert.equal(payload.options.length, 4, `${round.id}: four cards`);
 			assert.equal(payload.optionLayout, 'grid', `${round.id}: web 2x2 quad grid`);
-			assert.equal(round.scene.items.length, 4, `${round.id}: scene shows four cards`);
+			assert.equal(round.scene.items.length, 0, `${round.id}: cards live only on the options`);
+			assert.ok(
+				payload.options.every((option) => option.art?.key),
+				`${round.id}: every option carries the card art`
+			);
 			assert.equal(round.prompt, messages.odd_prompt);
 			assert.equal(round.hint?.text, messages.odd_hint);
 

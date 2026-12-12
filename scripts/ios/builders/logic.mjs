@@ -134,17 +134,7 @@ function buildColorShapes(locale, id, spec) {
 				roundIndex,
 				prompt,
 				hint: message(locale, 'shapes_hint_look'),
-				scene: logicScene(
-					spec,
-					options.map((option, index) => ({
-						id: option.id,
-						label: null,
-						art: option.art,
-						x: rowPosition(index, options.length),
-						y: 0.5,
-						scale: 1
-					}))
-				),
+				scene: logicScene(spec, []),
 				payload: choicePayload(options, `figure-${target.color}-${target.shape}`)
 			});
 		});
@@ -212,17 +202,7 @@ function buildOddOne(locale, id, spec) {
 				roundIndex,
 				prompt: message(locale, 'odd_prompt'),
 				hint: message(locale, 'odd_hint'),
-				scene: logicScene(
-					spec,
-					options.map((option, index) => ({
-						id: option.id,
-						label: null,
-						art: option.art,
-						x: rowPosition(index, options.length),
-						y: 0.5,
-						scale: 1
-					}))
-				),
+				scene: logicScene(spec, []),
 				payload: choicePayload(options, `card-${answerIndex}`, 'grid')
 			});
 		});
