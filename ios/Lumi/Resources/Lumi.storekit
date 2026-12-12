@@ -1,0 +1,50 @@
+{
+  "identifier" : "6C1D9A2E",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "9F4B7E21",
+      "localizations" : [
+        {
+          "description" : "Unlock every game in Lumi.",
+          "displayName" : "Lumi Full",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Sblocca tutti i giochi di Lumi.",
+          "displayName" : "Lumi Completo",
+          "locale" : "it_IT"
+        },
+        {
+          "description" : "Alle Spiele in Lumi freischalten.",
+          "displayName" : "Lumi Vollständig",
+          "locale" : "de_DE"
+        },
+        {
+          "description" : "Deblochează toate jocurile din Lumi.",
+          "displayName" : "Lumi Complet",
+          "locale" : "ro_RO"
+        }
+      ],
+      "productID" : "com.aiu-media.lumi.full",
+      "referenceName" : "Lumi Full",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

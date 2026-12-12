@@ -58,7 +58,12 @@ targets:
   LumiTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [LumiTests]
+    sources:
+      - LumiTests
+      # StoreKitTest resolves the configuration by name from the bundle, so the
+      # test bundle carries its own copy of the same file the app ships.
+      - path: Lumi/Resources/Lumi.storekit
+        buildPhase: resources
     dependencies:
       - target: Lumi
     settings:
@@ -86,6 +91,9 @@ schemes:
         LumiUITests: [test]
     run:
       config: Debug
+      # Lets `Run` exercise purchases locally with the same catalogue the
+      # StoreKitTest unit tests use.
+      storeKitConfiguration: Lumi/Resources/Lumi.storekit
     test:
       config: Debug
       targets:
