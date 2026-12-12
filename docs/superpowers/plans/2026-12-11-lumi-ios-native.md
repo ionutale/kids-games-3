@@ -215,7 +215,7 @@ git commit -m "feat(ios): add Lumi design tokens and sun"
 - Consumes: nothing.
 - Produces:
   - `enum Area: String, Codable, CaseIterable { case numbers, letters, logic, world, daily }`
-  - `enum GameKind: String, Codable { case choice, sequence, sort, memory, jigsaw, spell }`
+  - `enum GameKind: String, Codable { case choice, sequence, sort, memory, jigsaw, spell, mixed }`
   - `struct ContentPack: Codable { let schemaVersion: Int; let locale: String; let games: [GameContent]; let ui: UIStrings }`
   - `struct GameContent: Codable, Identifiable { let id: String; let area: Area; let isFree: Bool; let title: String; let kind: GameKind; let levels: [LevelContent] }`
   - `struct LevelContent: Codable { let level: Int; let rounds: [RoundContent] }`
@@ -236,7 +236,7 @@ Expected: FAIL because the content types do not exist.
 
 - [ ] **Step 3: Implement the Codable models and validation**
 
-Use explicit `CodingKeys` for the tagged payloads and scene layouts. `RoundPayload` encodes `kind` plus the payload object. `ContentValidation` checks: 101 games, 10 levels per game, web round counts per level (3 by default; `abc-order` 3–5; `ContentExpectations.rounds` opt-in), unique game ids, valid area/kind, answer membership, non-empty art refs, non-empty prompt/voice key, 4 locales at the catalog level.
+Use explicit `CodingKeys` for the tagged payloads and scene layouts. `RoundPayload` encodes `kind` plus the payload object. `ContentValidation` checks: 101 games, 10 levels per game, web round counts per level (3 by default; `abc-order` 3–5; `ContentExpectations.rounds` opt-in), unique game ids, valid area/kind (mixed games may carry choice or sequence rounds; fill sequences may carry decoy tray items), answer membership, non-empty art refs, non-empty prompt/voice key, 4 locales at the catalog level.
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
@@ -290,7 +290,7 @@ Expected: FAIL because `game-specs.mjs` does not exist.
 
 - [ ] **Step 3: Implement the 101-row spec table**
 
-Use the spec's area table and free set. Map each game to its kind from the spec (`89 choice`, `6 sequence`, `3 sort`, `1 memory`, `1 jigsaw`, `1 spell`) and its scene layout/art component from the web page imports. `names.mjs` scans `src/routes/play/<id>/{+page.svelte,[level]/+page.svelte}` for `m.<key>_name()` and derives `descKey` by replacing `_name` with `_desc`; assert every key exists in all four message files.
+Use the spec's area table and free set. Map each game to its kind from the spec (`89 choice`, `4 sequence`, `3 sort`, `1 memory`, `1 jigsaw`, `1 spell`, `2 mixed`) and its scene layout/art component from the web page imports. `names.mjs` scans `src/routes/play/<id>/{+page.svelte,[level]/+page.svelte}` for `m.<key>_name()` and derives `descKey` by replacing `_name` with `_desc`; assert every key exists in all four message files.
 
 - [ ] **Step 4: Run the test and generate the manifest**
 
@@ -920,7 +920,7 @@ git commit -m "feat(ios): add home, areas and level picker"
 
 **Interfaces:**
 - Consumes: `GameSession`, `SceneView`, `VoicePlayer`, `AudioEngine`.
-- Produces: the shared shell and a `ChoiceGameView` for the 89 `choice` games.
+- Produces: the shared shell and a `ChoiceGameView` for the 89 `choice` games plus the next rounds of the mixed games (`days-week`/`months`); the screen dispatches by round payload.
 
 - [ ] **Step 1: Write the failing choice/game-flow tests**
 
@@ -958,7 +958,7 @@ git commit -m "feat(ios): add game shell and choice engine"
 
 **Interfaces:**
 - Consumes: `GameSession`, `SceneView`.
-- Produces: order mode (tap items in order) and fill mode (drag/tap into slots) for wash-hands, brush-teeth, bath, days-week, months, small-big.
+- Produces: order mode (tap items in order) and fill mode (drag/tap into slots) for wash-hands, brush-teeth, bath, small-big, and the fill levels of days-week/months.
 
 - [ ] **Step 1: Write the failing sequence tests**
 

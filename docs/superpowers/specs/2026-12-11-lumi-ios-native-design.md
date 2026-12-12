@@ -156,12 +156,13 @@ All ten levels of each free game are playable without the unlock. The other 86 g
 
 ### Interaction kinds
 
-Six native engines cover all 101 games:
+Six native engines cover 99 games; two mixed games switch per level between choice and sequence:
 
 | Kind | Games | Engine |
 |---|---|---|
 | `choice` | 89 games | A scene plus 2–5 tappable options (art, number or word). One correct option id. |
-| `sequence` | wash-hands, brush-teeth, bath, days-week, months, small-big | Order items; optional fill-in slots for days/months. |
+| `sequence` | wash-hands, brush-teeth, bath, small-big | Order items. The mixed games’ fill levels also use this engine. |
+| `mixed` | days-week, months | Per-level switch: early levels tap the next day/month (choice); later levels fill the board (sequence). |
 | `sort` | sort-color, sort-kind, recycle-sort | Move items into labeled buckets. |
 | `memory` | memory | Flip pairs on a grid. |
 | `jigsaw` | jigsaw | Drag pieces into a board. |
