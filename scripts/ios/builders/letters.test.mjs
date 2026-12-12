@@ -514,9 +514,10 @@ test('real-word renders the word and two localized answer labels', () => {
 	}
 });
 
-test('word-or-picture renders wordOrPicture and mode-specific options', () => {
+test('word-or-picture shows a word or a picture, never both', () => {
 	const [game] = buildLetters('en', ['word-or-picture']);
 	const messages = readMessages('en');
+	const seenModes = new Set();
 
 	for (const level of game.levels) {
 		const config = getWordOrPictureLevel(level.level);
@@ -527,16 +528,35 @@ test('word-or-picture renders wordOrPicture and mode-specific options', () => {
 			const { payload } = round.payload;
 			assert.equal(payload.options.length, config.optionCount, `${round.id}: web option count`);
 
-			for (const option of payload.options) {
-				assertNonEmpty(option.label, `${round.id}: option label`);
-				if (round.prompt === readMessages('en').wop_prompt_word) {
+			const prompt = round.scene.items.find((item) => item.id === 'prompt');
+			assert.ok(prompt, `${round.id}: prompt item`);
+
+			if (round.prompt === messages.wop_prompt_word) {
+				seenModes.add('word-to-pic');
+				assertNonEmpty(prompt.label, `${round.id}: word prompt label`);
+				assert.equal(prompt.art, null, `${round.id}: word prompt has no art`);
+
+				for (const option of payload.options) {
+					assert.equal(option.label, null, `${round.id}: picture options carry no word`);
 					assertNonEmpty(option.art?.key, `${round.id}: picture option art`);
-				} else {
+					assertNonEmpty(option.accessibilityLabel, `${round.id}: picture option a11y label`);
+				}
+			} else {
+				assert.equal(round.prompt, messages.wop_prompt_pic, `${round.id}: picture prompt`);
+				seenModes.add('pic-to-word');
+				assert.equal(prompt.label, null, `${round.id}: picture prompt carries no word`);
+				assertNonEmpty(prompt.art?.key, `${round.id}: picture prompt art`);
+
+				for (const option of payload.options) {
+					assertNonEmpty(option.label, `${round.id}: word option label`);
 					assert.equal(option.art, null, `${round.id}: word option has no art`);
+					assertNonEmpty(option.accessibilityLabel, `${round.id}: word option a11y label`);
 				}
 			}
 		}
 	}
+
+	assert.deepEqual([...seenModes].sort(), ['pic-to-word', 'word-to-pic'], 'both modes appear');
 });
 
 test('opposites is free and renders a wordPair of picture cards', () => {

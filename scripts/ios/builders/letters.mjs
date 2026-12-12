@@ -579,7 +579,7 @@ function buildWordOrPicture(locale, id, spec) {
 				scene: lettersScene(spec, [
 					{
 						id: 'prompt',
-						label: round.item,
+						label: picturePrompt ? null : round.item,
 						art: picturePrompt ? { key: `kind.${wopFace(round.item)}` } : null,
 						x: 0.5,
 						y: 0.45,
@@ -597,7 +597,7 @@ function buildWordOrPicture(locale, id, spec) {
 								}
 							: {
 									id: `wop-${item}`,
-									label: item,
+									label: null,
 									art: { key: `kind.${wopFace(item)}` },
 									accessibilityLabel: item
 								}
