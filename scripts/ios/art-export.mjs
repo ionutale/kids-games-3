@@ -211,6 +211,50 @@ async function mapLimit(items, limit, worker) {
 	await Promise.all(runners);
 }
 
+/** Families whose variants must not render the same SVG. */
+const DISTINCT_RENDERED_FAMILIES = [
+	{
+		name: 'opposite.way',
+		keys: ['opposite.way.up', 'opposite.way.down', 'opposite.way.left', 'opposite.way.side']
+	}
+];
+
+/**
+ * Guards against a harness remount/prop-snapshot bug: every member of a
+ * distinct family must produce different SVG. `OppositeArt` snapshots `turn`,
+ * so a reused component instance made down/left/side identical to up.
+ */
+function assertDistinctRenderedFamilies(rendered) {
+	const byKey = new Map(rendered.map((item) => [item.key, item.svg]));
+	for (const family of DISTINCT_RENDERED_FAMILIES) {
+		const svgs = family.keys.map((key) => byKey.get(key));
+		if (svgs.some((svg) => !svg)) {
+			fail(`Distinct-family check could not find every ${family.name} key`);
+		}
+		if (new Set(svgs).size !== svgs.length) {
+			fail(`Distinct-family check failed: ${family.name} variants rendered identical SVG`);
+		}
+	}
+}
+
+/**
+ * Swaps a fully written staging directory into place. The old catalog is only
+ * moved aside after every render and PDF conversion succeeded, and restored if
+ * the final rename fails.
+ */
+function replaceDirectory(staging, target) {
+	const backup = `${target}.backup-${process.pid}-${Date.now()}`;
+	const hadTarget = fs.existsSync(target);
+	if (hadTarget) fs.renameSync(target, backup);
+	try {
+		fs.renameSync(staging, target);
+	} catch (error) {
+		if (hadTarget) fs.renameSync(backup, target);
+		throw error;
+	}
+	if (hadTarget) fs.rmSync(backup, { recursive: true, force: true });
+}
+
 export async function exportArt({ root = repoRoot(), log = console.log } = {}) {
 	const registry = buildArtRegistry({ root });
 	const counts = registryCounts(registry);
@@ -224,20 +268,17 @@ export async function exportArt({ root = repoRoot(), log = console.log } = {}) {
 
 	const catalogRoot = path.join(root, ASSET_CATALOG);
 	const artRoot = path.join(catalogRoot, ART_GROUP);
-	fs.mkdirSync(path.join(catalogRoot, ART_GROUP), { recursive: true });
+	fs.mkdirSync(catalogRoot, { recursive: true });
 	readOrCreate(path.join(catalogRoot, 'Contents.json'), {
 		info: { author: 'xcode', version: 1 }
 	});
-	readOrCreate(path.join(artRoot, 'Contents.json'), {
-		info: { author: 'xcode', version: 1 }
-	});
 
-	// Remove only the generated Art group; AppIcon and launch assets (Task 26)
-	// are outside it.
-	fs.rmSync(artRoot, { recursive: true, force: true });
-	fs.mkdirSync(artRoot, { recursive: true });
+	// Render into a sibling staging directory on the same volume. The committed
+	// Art group is only replaced after every render/PDF succeeded, so a failed
+	// export leaves the previous catalog intact.
+	let stagingRoot = fs.mkdtempSync(path.join(catalogRoot, '.Art-staging-'));
 	writeIfChanged(
-		path.join(artRoot, 'Contents.json'),
+		path.join(stagingRoot, 'Contents.json'),
 		`${JSON.stringify({ info: { author: 'xcode', version: 1 } }, null, 2)}\n`
 	);
 
@@ -267,6 +308,7 @@ export async function exportArt({ root = repoRoot(), log = console.log } = {}) {
 		}
 
 		if (pageErrors.length > 0) fail(`Page errors while rendering:\n${pageErrors.join('\n')}`);
+		assertDistinctRenderedFamilies(rendered);
 
 		const tempFiles = new Map();
 		for (const item of rendered) {
@@ -279,7 +321,7 @@ export async function exportArt({ root = repoRoot(), log = console.log } = {}) {
 		let written = 0;
 		await mapLimit(rendered, CONCURRENCY, async (item) => {
 			const assetName = assetNameForKey(item.key);
-			const directory = path.join(artRoot, `${assetName}.imageset`);
+			const directory = path.join(stagingRoot, `${assetName}.imageset`);
 			fs.mkdirSync(directory, { recursive: true });
 			const pdfName = `${assetName}.pdf`;
 			execFileSync('rsvg-convert', [
@@ -307,21 +349,29 @@ export async function exportArt({ root = repoRoot(), log = console.log } = {}) {
 		}
 
 		const manifestPath = path.join(root, MANIFEST);
+		const manifestContents = `${JSON.stringify(
+			{
+				schemaVersion: 1,
+				assetType: 'pdf',
+				generatedBy: 'scripts/ios/art-export.mjs',
+				counts,
+				assets
+			},
+			null,
+			2
+		)}\n`;
 		fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
-		writeIfChanged(
-			manifestPath,
-			`${JSON.stringify(
-				{
-					schemaVersion: 1,
-					assetType: 'pdf',
-					generatedBy: 'scripts/ios/art-export.mjs',
-					counts,
-					assets
-				},
-				null,
-				2
-			)}\n`
-		);
+		const manifestTemp = `${manifestPath}.tmp-${process.pid}`;
+		fs.writeFileSync(manifestTemp, manifestContents);
+
+		try {
+			replaceDirectory(stagingRoot, artRoot);
+			stagingRoot = null;
+			fs.renameSync(manifestTemp, manifestPath);
+		} catch (error) {
+			fs.rmSync(manifestTemp, { force: true });
+			throw error;
+		}
 
 		log(`Exported ${written} imagesets to ${ASSET_CATALOG}/${ART_GROUP}`);
 		log(`Wrote ${MANIFEST}`);
@@ -330,6 +380,9 @@ export async function exportArt({ root = repoRoot(), log = console.log } = {}) {
 		if (browser) await browser.close();
 		server.child.kill('SIGTERM');
 		fs.rmSync(tempRoot, { recursive: true, force: true });
+		if (stagingRoot && fs.existsSync(stagingRoot)) {
+			fs.rmSync(stagingRoot, { recursive: true, force: true });
+		}
 	}
 }
 

@@ -126,19 +126,24 @@
 		<p>Dev-only. The exporter calls <code>window.__renderArtKey(key)</code>.</p>
 	</header>
 	<div class="stage" data-art-stage data-art-key={key}>
-		{#if error}
-			<p class="error" data-art-error>{error}</p>
-		{:else if variant}
-			{#if variant.kind === 'native'}
-				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-				{@html variant.native.svg}
-			{:else if COMPONENTS[variant.component as keyof typeof COMPONENTS]}
-				{@const Component = COMPONENTS[variant.component as keyof typeof COMPONENTS]}
-				<Component {...variant.props} />
-			{:else}
-				<p class="error" data-art-error>Unknown component {variant.component}</p>
+		<!-- Remount per key: some web components snapshot props as plain consts
+		     (OppositeArt's `turn`), so reusing one instance would leak the first
+		     key's artwork into later keys. -->
+		{#key variant?.key}
+			{#if error}
+				<p class="error" data-art-error>{error}</p>
+			{:else if variant}
+				{#if variant.kind === 'native'}
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+					{@html variant.native.svg}
+				{:else if COMPONENTS[variant.component as keyof typeof COMPONENTS]}
+					{@const Component = COMPONENTS[variant.component as keyof typeof COMPONENTS]}
+					<Component {...variant.props} />
+				{:else}
+					<p class="error" data-art-error>Unknown component {variant.component}</p>
+				{/if}
 			{/if}
-		{/if}
+		{/key}
 	</div>
 </main>
 
