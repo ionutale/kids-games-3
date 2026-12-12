@@ -2,8 +2,10 @@ import Foundation
 
 /// Counts the full content pack must satisfy. `nil` means "do not check".
 ///
-/// Task 3 validates structure with the defaults; Task 10 passes per-game
-/// expectations or nil (the docs model variable rounds: abc-order 3–5, memory 1).
+/// Task 3 validates structure with the defaults; Task 10 passes the shared
+/// `games`/`levels` expectations and asserts the per-game round counts in
+/// `ContentCatalogTests` (2,959 rounds: three per level by default, `abc-order`
+/// 3–5, and one for `memory` plus the three hygiene games).
 struct ContentExpectations: Equatable {
     var games: Int? = nil
     var levels: Int? = nil
