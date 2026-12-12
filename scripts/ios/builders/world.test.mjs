@@ -594,7 +594,7 @@ test('days-week and months fill payloads match the web tray, blanks and board', 
 	}
 });
 
-test('picture-option World games carry option art and accessible names', () => {
+test('picture-option World games carry visible labels, art and accessible names', () => {
 	const expected = {
 		'animal-homes':
 			/^(homeanimal\.(bird|fish|bunny|dog|bear|bee|cat)|home\.(nest|water|burrow|kennel|cave|hive|cushion))$/,
@@ -606,10 +606,13 @@ test('picture-option World games carry option art and accessible names', () => {
 			for (const round of level.rounds) {
 				for (const option of round.payload.payload.options) {
 					assert.match(option.art?.key ?? '', expected[game.id], `${round.id}: option art`);
+					assertNonEmpty(option.label, `${round.id}: visible option label`);
 					assertNonEmpty(option.accessibilityLabel, `${round.id}: option accessible name`);
-					if (game.id === 'map-places') {
-						assertNonEmpty(option.label, `${round.id}: visible place label`);
-					}
+					assert.equal(
+						option.label,
+						option.accessibilityLabel,
+						`${round.id}: visible word and accessible name agree`
+					);
 				}
 			}
 		}
@@ -643,13 +646,24 @@ test('text-option World games keep the answer as a localized word', () => {
 
 test('animal-homes shows the animal with home options, or the home with animal options', () => {
 	const [game] = buildWorld('en', ['animal-homes']);
+	const messages = readMessages('en');
 	let animalToHome = 0;
 	let homeToAnimal = 0;
 
 	for (const level of game.levels) {
 		for (const round of level.rounds) {
 			const sceneKey = round.scene.assetKey;
-			const optionKeys = round.payload.payload.options.map((option) => option.art?.key ?? '');
+			const options = round.payload.payload.options;
+			const optionKeys = options.map((option) => option.art?.key ?? '');
+			for (const option of options) {
+				const [, , value] = /^(homeanimal|home)\.([a-z]+)$/.exec(option.art.key);
+				assert.equal(
+					option.label,
+					messages[`homes_${value}`],
+					`${round.id}: the web prints the home/animal word`
+				);
+				assert.equal(option.accessibilityLabel, option.label, `${round.id}: accessible name`);
+			}
 			if (/^homeanimal\./.test(sceneKey)) {
 				animalToHome += 1;
 				assert.ok(

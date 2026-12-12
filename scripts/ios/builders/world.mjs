@@ -95,13 +95,13 @@ function textOption(prefix, value, label) {
 	return { id: `${prefix}-${value}`, label, art: null, accessibilityLabel: label };
 }
 
-/** Picture answers show the art and keep the word as the accessible name. */
-function pictureOption(prefix, value, artKey, accessibilityLabel) {
+/** Picture answers show the art plus the visible word the web card prints. */
+function pictureOption(prefix, value, artKey, label) {
 	return {
 		id: `${prefix}-${value}`,
-		label: null,
+		label,
 		art: { key: artKey },
-		accessibilityLabel
+		accessibilityLabel: label
 	};
 }
 
