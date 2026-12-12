@@ -160,8 +160,8 @@ Six native engines cover all 101 games:
 
 | Kind | Games | Engine |
 |---|---|---|
-| `choice` | 88 games | A scene plus 2–5 tappable options (art, number or word). One correct option id. |
-| `sequence` | wash-hands, brush-teeth, bath, days-week, months, sentence-order, small-big | Order items; optional fill-in slots for days/months. |
+| `choice` | 89 games | A scene plus 2–5 tappable options (art, number or word). One correct option id. |
+| `sequence` | wash-hands, brush-teeth, bath, days-week, months, small-big | Order items; optional fill-in slots for days/months. |
 | `sort` | sort-color, sort-kind, recycle-sort | Move items into labeled buckets. |
 | `memory` | memory | Flip pairs on a grid. |
 | `jigsaw` | jigsaw | Drag pieces into a board. |

@@ -290,7 +290,7 @@ Expected: FAIL because `game-specs.mjs` does not exist.
 
 - [ ] **Step 3: Implement the 101-row spec table**
 
-Use the spec's area table and free set. Map each game to its kind from the spec (`88 choice`, `7 sequence`, `3 sort`, `1 memory`, `1 jigsaw`, `1 spell`) and its scene layout/art component from the web page imports. `names.mjs` scans `src/routes/play/<id>/{+page.svelte,[level]/+page.svelte}` for `m.<key>_name()` and derives `descKey` by replacing `_name` with `_desc`; assert every key exists in all four message files.
+Use the spec's area table and free set. Map each game to its kind from the spec (`89 choice`, `6 sequence`, `3 sort`, `1 memory`, `1 jigsaw`, `1 spell`) and its scene layout/art component from the web page imports. `names.mjs` scans `src/routes/play/<id>/{+page.svelte,[level]/+page.svelte}` for `m.<key>_name()` and derives `descKey` by replacing `_name` with `_desc`; assert every key exists in all four message files.
 
 - [ ] **Step 4: Run the test and generate the manifest**
 
@@ -358,7 +358,7 @@ git commit -m "feat(ios): generate number round content"
 
 - [ ] **Step 1: Write the failing letters test**
 
-Assert 10 levels and the web's per-level round counts (3, or 3–5 for `abc-order`); letter/word options are non-empty; spell rounds have `word`, `letters` and `tray` with every letter available; sentence-order sequences contain every picture once; locale-specific words are not empty in all four locales.
+Assert 10 levels and the web's per-level round counts (3, or 3–5 for `abc-order`); letter/word options are non-empty; spell rounds have `word`, `letters` and `tray` with every letter available; sentence-order is a choice: three picture cards with a first/next/last ask; locale-specific words are not empty in all four locales.
 
 - [ ] **Step 2: Run it to verify it fails**
 
@@ -920,7 +920,7 @@ git commit -m "feat(ios): add home, areas and level picker"
 
 **Interfaces:**
 - Consumes: `GameSession`, `SceneView`, `VoicePlayer`, `AudioEngine`.
-- Produces: the shared shell and a `ChoiceGameView` for the 88 `choice` games.
+- Produces: the shared shell and a `ChoiceGameView` for the 89 `choice` games.
 
 - [ ] **Step 1: Write the failing choice/game-flow tests**
 
@@ -958,7 +958,7 @@ git commit -m "feat(ios): add game shell and choice engine"
 
 **Interfaces:**
 - Consumes: `GameSession`, `SceneView`.
-- Produces: order mode (tap items in order) and fill mode (drag/tap into slots) for wash-hands, brush-teeth, bath, days-week, months, sentence-order, small-big.
+- Produces: order mode (tap items in order) and fill mode (drag/tap into slots) for wash-hands, brush-teeth, bath, days-week, months, small-big.
 
 - [ ] **Step 1: Write the failing sequence tests**
 
