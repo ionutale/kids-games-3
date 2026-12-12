@@ -151,8 +151,11 @@ function figureArt(figure) {
  * `leftright.<side>.<cue>.<subtle|bold>` (LeftRightArt),
  * `batch.<game>.<scene>` (BatchSceneArt, in-on-under/front-behind),
  * `nearfar.<scene>` (NearFarArt), `insideoutside.<scene>` (InsideOutsideArt),
- * `updown.<scene>` (UpDownArt) and `jigsaw.<scene>.<row>-<col>` (the picture
- * fragment behind one JigsawPiece). Image scenes put those keys in `assetKey`.
+ * `updown.<scene>` (UpDownArt) and
+ * `jigsaw.<scene>.<rows>x<cols>.<row>-<col>` (the picture fragment behind one
+ * JigsawPiece). The grid is part of the key because the web crops the scene
+ * proportionally to the board, so the same scene/slot on a different grid is a
+ * different image. Image scenes put those keys in `assetKey`.
  */
 
 function rowPosition(index, count) {
@@ -482,9 +485,10 @@ function buildShadowMatch(locale, id, spec) {
 /**
  * Jigsaw is the only free Logic B game. The payload carries one piece per board
  * slot (the web deals the same pieces into a tray), in the web's scrambled tray
- * order, and each piece art key is `jigsaw.<scene>.<row>-<col>` so Task 13 can
- * draw the matching picture fragment behind native tabs. The board slots use the
- * web's `<row>-<col>` ids.
+ * order. Each piece art key is `jigsaw.<scene>.<rows>x<cols>.<row>-<col>` so
+ * Task 13 can draw the matching picture fragment behind native tabs; the grid is
+ * in the key because the fragment is a proportional crop of the scene. The board
+ * slots use the web's `<row>-<col>` ids.
  */
 function buildJigsaw(locale, id, spec) {
 	if (spec.sceneLayout !== 'jigsaw') {
@@ -504,7 +508,7 @@ function buildJigsaw(locale, id, spec) {
 				return {
 					id: piece.id,
 					slotID: piece.id,
-					art: { key: `jigsaw.${round.scene}.${piece.id}` }
+					art: { key: `jigsaw.${round.scene}.${round.rows}x${round.cols}.${piece.id}` }
 				};
 			});
 

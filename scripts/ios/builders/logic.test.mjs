@@ -306,9 +306,11 @@ function assertJigsawRound(round, level) {
 		assertNonEmpty(piece.slotID, `${round.id}: piece slotID`);
 		assert.ok(piece.art, `${round.id}: piece '${piece.id}' art`);
 		assertNonEmpty(piece.art.key, `${round.id}: piece '${piece.id}' art key`);
-		const match = /^jigsaw\.([a-z]+)\.(\d+-\d+)$/.exec(piece.art.key);
+		const match = /^jigsaw\.([a-z]+)\.(\d+)x(\d+)\.(\d+-\d+)$/.exec(piece.art.key);
 		assert.ok(match, `${round.id}: piece '${piece.id}' art '${piece.art.key}'`);
-		assert.equal(match[2], piece.slotID, `${round.id}: piece art matches its slot`);
+		assert.equal(Number(match[2]), payload.board.rows, `${round.id}: piece key rows`);
+		assert.equal(Number(match[3]), payload.board.columns, `${round.id}: piece key columns`);
+		assert.equal(match[4], piece.slotID, `${round.id}: piece art matches its slot`);
 		scenes.add(match[1]);
 	}
 	assert.equal(scenes.size, 1, `${round.id}: one picture per jigsaw round`);
@@ -709,13 +711,41 @@ test('jigsaw level 1 is a 2x2 board with four picture pieces', () => {
 
 		const scenes = new Set();
 		for (const piece of pieces) {
-			const match = /^jigsaw\.([a-z]+)\.([01]-[01])$/.exec(piece.art?.key ?? '');
+			const match = /^jigsaw\.([a-z]+)\.2x2\.([01]-[01])$/.exec(piece.art?.key ?? '');
 			assert.ok(match, `${round.id}: piece '${piece.id}' art '${piece.art?.key}'`);
 			assert.equal(match[2], piece.slotID, `${round.id}: piece art matches its slot`);
 			scenes.add(match[1]);
 		}
 		assert.equal(scenes.size, 1, `${round.id}: one picture per round`);
 	}
+});
+
+test('jigsaw art keys are unique per scene, grid and slot (379 fragments)', () => {
+	const keysByFragment = new Map();
+	for (const locale of LOCALES) {
+		for (const game of buildLogic(locale, ['jigsaw'])) {
+			for (const level of game.levels) {
+				for (const round of level.rounds) {
+					for (const piece of round.payload.payload.pieces) {
+						const match = /^jigsaw\.([a-z]+)\.(\d+)x(\d+)\.(\d+-\d+)$/.exec(piece.art?.key ?? '');
+						assert.ok(match, `${round.id}: piece '${piece.id}' art '${piece.art?.key}'`);
+						const fragment = `${match[1]}/${match[2]}x${match[3]}/${match[4]}`;
+						const existing = keysByFragment.get(fragment);
+						assert.equal(
+							existing ?? piece.art.key,
+							piece.art.key,
+							`${fragment}: one key per fragment`
+						);
+						keysByFragment.set(fragment, piece.art.key);
+					}
+				}
+			}
+		}
+	}
+
+	const keys = new Set(keysByFragment.values());
+	assert.equal(keys.size, keysByFragment.size, 'each key names exactly one fragment');
+	assert.equal(keys.size, 379, 'the 21-game packs need 379 distinct jigsaw imagesets');
 });
 
 test('sort-color and sort-kind map every level 1 item to its bucket', () => {
