@@ -320,7 +320,7 @@ git commit -m "feat(ios): add 101-game content manifest"
 
 - [ ] **Step 1: Write the failing numbers test**
 
-For each game id, assert 10 levels, 3 rounds per level; every choice round has 2–4 unique options and a correct option id present; every sequence round's order contains every item; every round's prompt is non-empty. Add a spot check: count-fruit level 1 has counts in 1…3 and three number options.
+For each game id, assert 10 levels, 3 rounds per level; every choice round has 2–5 unique options and a correct option id present; every sequence round's order contains every item; every round's prompt is non-empty. Add a spot check: count-fruit level 1 has counts in 1…3 and three number options.
 
 - [ ] **Step 2: Run it to verify it fails**
 
