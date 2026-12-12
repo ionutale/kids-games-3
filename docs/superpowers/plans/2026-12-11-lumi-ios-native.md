@@ -595,7 +595,7 @@ git commit -m "feat(ios): export web art as vector assets"
 
 - [ ] **Step 1: Write the failing scene tests**
 
-Assert a fruit scene builds N items; a number card renders its digits; a word scene renders the word; an empty `itemRow` scene renders (sentence-order card options); an image scene resolves its asset; unknown layout fails validation (not a crash).
+Assert a fruit scene builds N items; a number card renders its digits; a word scene renders the word; an empty `itemRow` scene renders (sentence-order card options); an empty `shapeGroup` scene renders (color-shapes options); an image scene resolves its asset; unknown layout fails validation (not a crash).
 
 - [ ] **Step 2: Run them to verify they fail**
 
