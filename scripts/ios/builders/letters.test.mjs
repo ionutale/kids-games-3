@@ -14,9 +14,20 @@ import {
 	writeLettersPack
 } from '../content.mjs';
 import { getAbcLevel } from '../../../src/lib/abc-order.ts';
+import { getSpellLevel } from '../../../src/lib/spell-word.ts';
+import { getWordLengthLevel } from '../../../src/lib/word-length.ts';
+import { getRealWordLevel } from '../../../src/lib/real-word.ts';
+import { getWordOrPictureLevel } from '../../../src/lib/word-or-picture.ts';
+import { getOppLevel } from '../../../src/lib/opposites.ts';
+import { getSylLevel } from '../../../src/lib/syllable.ts';
+import { getSentenceOrderLevel } from '../../../src/lib/sentence-order.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const LOCALES = ['it', 'ro', 'en', 'de'];
+
+// `letters.mjs` registers the `.js` → `.ts` resolver hook before this dynamic
+// import, so `read-word.ts` and its runtime `./feelings.js` import can load.
+const { getReadLevel } = await import('../../../src/lib/read-word.ts');
 
 // Letters A: the first half of the 16 letter games, in registry order.
 const LETTERS_A_IDS = [
@@ -76,13 +87,83 @@ function assertChoiceRound(round) {
 			(typeof option.label === 'string' && option.label.trim().length > 0) || option.art,
 			`${round.id}: option '${option.id}' needs a label or art`
 		);
+		if (option.art) assertNonEmpty(option.art.key, `${round.id}: option '${option.id}' art key`);
 	}
 }
 
+function letterCounts(values) {
+	const counts = new Map();
+	for (const value of values) {
+		const key = value.toLowerCase();
+		counts.set(key, (counts.get(key) ?? 0) + 1);
+	}
+	return counts;
+}
+
+function assertSpellRound(round) {
+	const { payload } = round.payload;
+	assert.equal(round.payload.kind, 'spell', `${round.id}: payload kind`);
+	assertNonEmpty(payload.word, `${round.id}: spell word`);
+	assert.ok(
+		Array.isArray(payload.letters) && payload.letters.length > 0,
+		`${round.id}: spell letters`
+	);
+	assert.ok(Array.isArray(payload.tray) && payload.tray.length > 0, `${round.id}: spell tray`);
+
+	for (const letter of payload.letters) assertNonEmpty(letter, `${round.id}: spell letter`);
+	for (const letter of payload.tray) assertNonEmpty(letter, `${round.id}: spell tray letter`);
+
+	assert.equal(
+		payload.letters.join('').toLowerCase(),
+		payload.word.toLowerCase(),
+		`${round.id}: spell letters must spell '${payload.word}'`
+	);
+
+	const held = letterCounts(payload.tray);
+	for (const [letter, needed] of letterCounts(payload.letters)) {
+		assert.ok(
+			(held.get(letter) ?? 0) >= needed,
+			`${round.id}: tray is missing '${letter}' for '${payload.word}'`
+		);
+	}
+}
+
+function assertSequenceRound(round) {
+	const { payload } = round.payload;
+	assert.equal(round.payload.kind, 'sequence', `${round.id}: payload kind`);
+	assert.ok(
+		Array.isArray(payload.items) && payload.items.length > 0,
+		`${round.id}: sequence items`
+	);
+
+	const ids = payload.items.map((item) => item.id);
+	assert.equal(new Set(ids).size, ids.length, `${round.id}: sequence item ids must be unique`);
+	for (const item of payload.items) {
+		assertNonEmpty(item.id, `${round.id}: sequence item id`);
+		assert.ok(
+			item.label || item.art,
+			`${round.id}: sequence item '${item.id}' needs a label or art`
+		);
+		if (item.art) assertNonEmpty(item.art.key, `${round.id}: sequence item '${item.id}' art key`);
+	}
+
+	assert.ok(Array.isArray(payload.correctOrder), `${round.id}: correctOrder array`);
+	assert.equal(
+		new Set(payload.correctOrder).size,
+		payload.correctOrder.length,
+		`${round.id}: correctOrder must not repeat ids`
+	);
+	assert.deepEqual(
+		[...payload.correctOrder].sort(),
+		[...ids].sort(),
+		`${round.id}: correctOrder must cover every sequence item exactly once`
+	);
+}
+
 /**
- * The web level tables decide how many rounds a level plays. Every Letters A
- * game is fixed at three except `abc-order`, whose page plays 3–5 rounds as the
- * level grows. Native content must keep every round the web page would play.
+ * The web level tables decide how many rounds a level plays. `abc-order` is the
+ * only Letters game with a variable count (3–5); every Letters B game is fixed
+ * at three.
  */
 function expectedRoundCount(id, level) {
 	if (id === 'abc-order') {
@@ -137,29 +218,34 @@ function assertGameStructure(game, messages) {
 			);
 			for (const item of round.scene.items) {
 				assertNonEmpty(item.id, `${round.id}: scene item id`);
+				assert.ok(
+					(typeof item.label === 'string' && item.label.trim().length > 0) || item.art,
+					`${round.id}: scene item '${item.id}' needs a label or art`
+				);
+				if (item.art) assertNonEmpty(item.art.key, `${round.id}: scene item '${item.id}' art key`);
 			}
 
 			if (spec.sceneLayout === 'image') {
 				assertNonEmpty(round.scene.assetKey, `${round.id}: image scene assetKey`);
-				assert.ok(round.scene.items.length > 0, `${round.id}: image scene needs a labelled item`);
-				for (const item of round.scene.items) {
-					assertNonEmpty(item.label, `${round.id}: image item label`);
-				}
+				assert.ok(round.scene.items.length > 0, `${round.id}: image scene needs a picture item`);
 			}
 
-			assert.equal(game.kind, 'choice', `${game.id}: Letters A kind`);
-			assertChoiceRound(round);
+			assert.equal(round.payload.kind, game.kind, `${round.id}: payload kind matches game kind`);
+			if (game.kind === 'choice') assertChoiceRound(round);
+			else if (game.kind === 'spell') assertSpellRound(round);
+			else if (game.kind === 'sequence') assertSequenceRound(round);
+			else assert.fail(`${game.id}: unsupported Letters kind '${game.kind}'`);
 		}
 	}
 }
 
-test('the Letters registry covers Letters A and reserves Letters B', () => {
+test('the Letters registry covers all 16 games and clears the pending list', () => {
 	const manifestLetters = Object.entries(GAME_SPECS)
 		.filter(([, spec]) => spec.area === 'letters')
 		.map(([id]) => id);
 
-	assert.deepEqual(LETTER_GAME_IDS, LETTERS_A_IDS);
-	assert.deepEqual(PENDING_LETTER_GAME_IDS, LETTERS_B_IDS);
+	assert.deepEqual(LETTER_GAME_IDS, LETTERS_IDS);
+	assert.deepEqual(PENDING_LETTER_GAME_IDS, []);
 	assert.deepEqual([...LETTER_GAME_IDS, ...PENDING_LETTER_GAME_IDS], LETTERS_IDS);
 	assert.deepEqual([...LETTERS_IDS].sort(), manifestLetters.sort());
 });
@@ -182,7 +268,7 @@ test('an unsupported scene layout fails loudly', () => {
 for (const locale of LOCALES) {
 	test(`Letters A ${locale}: 8 games, 10 levels, localized choice rounds`, () => {
 		const messages = readMessages(locale);
-		const games = buildLetters(locale);
+		const games = buildLetters(locale, LETTERS_A_IDS);
 
 		assert.deepEqual(
 			games.map((game) => game.id),
@@ -197,6 +283,21 @@ for (const locale of LOCALES) {
 	});
 }
 
+for (const locale of LOCALES) {
+	test(`Letters ${locale}: 16 games, 10 levels, web round counts`, () => {
+		const messages = readMessages(locale);
+		const games = buildLetters(locale);
+
+		assert.deepEqual(
+			games.map((game) => game.id),
+			LETTERS_IDS,
+			`${locale}: all 16 game ids and order`
+		);
+
+		for (const game of games) assertGameStructure(game, messages);
+	});
+}
+
 test('Letters output is deterministic per locale', () => {
 	for (const locale of LOCALES) {
 		assert.equal(
@@ -207,10 +308,13 @@ test('Letters output is deterministic per locale', () => {
 	}
 });
 
-test('letters is the only free Letters A game', () => {
-	const games = buildLetters('en');
-	for (const game of games) {
-		assert.equal(game.isFree, game.id === 'letters', `${game.id}: free flag`);
+test('letters and opposites are the only free Letters games', () => {
+	for (const game of buildLetters('en')) {
+		assert.equal(
+			game.isFree,
+			game.id === 'letters' || game.id === 'opposites',
+			`${game.id}: free flag`
+		);
 		assert.equal(game.isFree, GAME_SPECS[game.id].isFree, `${game.id}: manifest free flag`);
 	}
 });
@@ -344,6 +448,218 @@ test('first-sound and last-sound use a non-empty image asset key', () => {
 	}
 });
 
+test('read-word shows a word and the web number of picture options', () => {
+	const [game] = buildLetters('en', ['read-word']);
+
+	for (const level of game.levels) {
+		const config = getReadLevel(level.level);
+		assert.ok(config, `read-word has a level ${level.level} config`);
+
+		for (const round of level.rounds) {
+			assert.equal(round.scene.layout, 'word', `${round.id}: word scene`);
+			assert.equal(round.scene.items.length, 1, `${round.id}: one word item`);
+			assertNonEmpty(round.scene.items[0].label, `${round.id}: shown word`);
+
+			const { payload } = round.payload;
+			assert.equal(payload.options.length, config.optionCount, `${round.id}: web option count`);
+			for (const option of payload.options) {
+				assert.equal(option.label, null, `${round.id}: pictures carry no spoiling word`);
+				assertNonEmpty(option.art?.key, `${round.id}: picture art key`);
+				assertNonEmpty(option.accessibilityLabel, `${round.id}: picture accessibility label`);
+			}
+		}
+	}
+});
+
+test('spell-word emits a spell payload with the picture and every web tray letter', () => {
+	const [game] = buildLetters('en', ['spell-word']);
+
+	for (const level of game.levels) {
+		const config = getSpellLevel(level.level);
+		assert.ok(config, `spell-word has a level ${level.level} config`);
+
+		for (const round of level.rounds) {
+			assert.equal(round.scene.layout, 'word', `${round.id}: word scene`);
+			const picture = round.scene.items.find((item) => item.id === 'picture');
+			assert.ok(picture, `${round.id}: picture item`);
+			assertNonEmpty(picture.label, `${round.id}: picture label`);
+
+			const { payload } = round.payload;
+			assert.equal(payload.letters.length, [...payload.word].length, `${round.id}: letter count`);
+			assert.ok(
+				payload.tray.length >= payload.letters.length &&
+					payload.tray.length <= payload.letters.length + config.decoys,
+				`${round.id}: tray size`
+			);
+		}
+	}
+});
+
+test('word-length renders a wordPair and the web word options', () => {
+	const [game] = buildLetters('en', ['word-length']);
+
+	for (const level of game.levels) {
+		const config = getWordLengthLevel(level.level);
+		assert.ok(config, `word-length has a level ${level.level} config`);
+
+		for (const round of level.rounds) {
+			assert.equal(round.scene.layout, 'wordPair', `${round.id}: word pair`);
+			assert.equal(round.scene.items.length, 2, `${round.id}: two shown words`);
+			for (const item of round.scene.items) assertNonEmpty(item.label, `${round.id}: word label`);
+
+			const { payload } = round.payload;
+			assert.equal(payload.options.length, 2, `${round.id}: two word options`);
+			for (const option of payload.options)
+				assertNonEmpty(option.label, `${round.id}: option word`);
+		}
+	}
+});
+
+test('real-word renders the word and two localized answer labels', () => {
+	const [game] = buildLetters('en', ['real-word']);
+	const messages = readMessages('en');
+
+	for (const level of game.levels) {
+		const config = getRealWordLevel(level.level);
+		assert.ok(config, `real-word has a level ${level.level} config`);
+
+		for (const round of level.rounds) {
+			assert.equal(round.scene.layout, 'word', `${round.id}: word scene`);
+			assertNonEmpty(round.scene.items[0].label, `${round.id}: shown word`);
+
+			const { payload } = round.payload;
+			assert.deepEqual(
+				payload.options.map((option) => option.id).sort(),
+				['nonsense', 'real'],
+				`${round.id}: real and nonsense options`
+			);
+			const labels = payload.options.map((option) => option.label).sort();
+			assert.deepEqual(
+				labels,
+				[messages.realword_nonsense, messages.realword_real].sort(),
+				`${round.id}: localized labels`
+			);
+		}
+	}
+});
+
+test('word-or-picture renders wordOrPicture and mode-specific options', () => {
+	const [game] = buildLetters('en', ['word-or-picture']);
+	const messages = readMessages('en');
+
+	for (const level of game.levels) {
+		const config = getWordOrPictureLevel(level.level);
+		assert.ok(config, `word-or-picture has a level ${level.level} config`);
+
+		for (const round of level.rounds) {
+			assert.equal(round.scene.layout, 'wordOrPicture', `${round.id}: word-or-picture scene`);
+			const { payload } = round.payload;
+			assert.equal(payload.options.length, config.optionCount, `${round.id}: web option count`);
+
+			for (const option of payload.options) {
+				assertNonEmpty(option.label, `${round.id}: option label`);
+				if (round.prompt === readMessages('en').wop_prompt_word) {
+					assertNonEmpty(option.art?.key, `${round.id}: picture option art`);
+				} else {
+					assert.equal(option.art, null, `${round.id}: word option has no art`);
+				}
+			}
+		}
+	}
+});
+
+test('opposites is free and renders a wordPair of picture cards', () => {
+	const [game] = buildLetters('en', ['opposites']);
+	assert.equal(game.isFree, true, 'opposites is free');
+
+	for (const level of game.levels) {
+		const config = getOppLevel(level.level);
+		assert.ok(config, `opposites has a level ${level.level} config`);
+
+		for (const round of level.rounds) {
+			assert.equal(round.scene.layout, 'wordPair', `${round.id}: word pair`);
+			const prompt = round.scene.items.find((item) => item.id === 'prompt');
+			assert.ok(prompt, `${round.id}: prompt card`);
+			assertNonEmpty(prompt.art?.key, `${round.id}: prompt art key`);
+			assertNonEmpty(prompt.label, `${round.id}: prompt label`);
+
+			const { payload } = round.payload;
+			assert.equal(payload.options.length, 3, `${round.id}: three picture options`);
+			for (const option of payload.options) {
+				assertNonEmpty(option.art?.key, `${round.id}: option art key`);
+				assert.equal(option.label, null, `${round.id}: picture options carry no word`);
+				assertNonEmpty(option.accessibilityLabel, `${round.id}: option accessibility label`);
+			}
+		}
+	}
+});
+
+test('syllable renders wordParts and number options', () => {
+	const [game] = buildLetters('en', ['syllable']);
+
+	for (const level of game.levels) {
+		const config = getSylLevel(level.level);
+		assert.ok(config, `syllable has a level ${level.level} config`);
+		const expectedOptions = Array.from(
+			{ length: config.maxParts - config.minParts + 1 },
+			(_, index) => `n${config.minParts + index}`
+		);
+
+		for (const round of level.rounds) {
+			assert.equal(round.scene.layout, 'wordParts', `${round.id}: word parts`);
+			const word = round.scene.items.find((item) => item.id === 'word');
+			assertNonEmpty(word?.label, `${round.id}: shown word`);
+			const chunks = round.scene.items.filter((item) => item.id.startsWith('chunk-'));
+			assert.ok(chunks.length >= 1, `${round.id}: syllable chunks`);
+			for (const chunk of chunks) assertNonEmpty(chunk.label, `${round.id}: chunk label`);
+
+			const { payload } = round.payload;
+			assert.deepEqual(
+				payload.options.map((option) => option.id),
+				expectedOptions,
+				`${round.id}: web number options`
+			);
+			assert.equal(
+				payload.correctOptionID,
+				`n${chunks.length}`,
+				`${round.id}: answer is the number of parts`
+			);
+		}
+	}
+});
+
+test('sentence-order emits an image scene and the story order', () => {
+	const [game] = buildLetters('en', ['sentence-order']);
+
+	for (const level of game.levels) {
+		const config = getSentenceOrderLevel(level.level);
+		assert.ok(config, `sentence-order has a level ${level.level} config`);
+
+		for (const round of level.rounds) {
+			assert.equal(round.scene.layout, 'image', `${round.id}: image scene`);
+			assertNonEmpty(round.scene.assetKey, `${round.id}: scene asset key`);
+			assert.equal(round.scene.items.length, 3, `${round.id}: three scene pictures`);
+			for (const item of round.scene.items) {
+				assertNonEmpty(item.art?.key, `${round.id}: scene picture art key`);
+			}
+
+			const { payload } = round.payload;
+			assert.equal(payload.mode, 'order', `${round.id}: order mode`);
+			assert.equal(payload.items.length, 3, `${round.id}: three sequence pictures`);
+			assert.deepEqual(
+				payload.correctOrder,
+				['step-0', 'step-1', 'step-2'],
+				`${round.id}: story order`
+			);
+			assert.equal(
+				new Set(payload.items.map((item) => item.id)).size,
+				3,
+				`${round.id}: every picture appears once`
+			);
+		}
+	}
+});
+
 test('the letters partial pack is separate from the numbers packs', () => {
 	assert.match(lettersContentPath('en'), /letters\.en\.json$/);
 	assert.match(contentPath('en'), /content\.en\.json$/);
@@ -355,7 +671,7 @@ test('the letters partial pack is separate from the numbers packs', () => {
 		assert.equal(pack.locale, locale);
 		assert.deepEqual(
 			pack.games.map((game) => game.id),
-			LETTERS_A_IDS
+			LETTERS_IDS
 		);
 		assert.ok(pack.ui.values.level, `${locale}: level UI string`);
 	}
@@ -364,7 +680,7 @@ test('the letters partial pack is separate from the numbers packs', () => {
 	try {
 		const file = writeLettersPack('en', path.join(dir, 'letters.en.json'));
 		const written = JSON.parse(fs.readFileSync(file, 'utf8'));
-		assert.equal(written.games.length, LETTERS_A_IDS.length);
+		assert.equal(written.games.length, LETTERS_IDS.length);
 		assert.equal(fs.existsSync(path.join(dir, 'content.en.json')), false);
 	} finally {
 		fs.rmSync(dir, { recursive: true, force: true });

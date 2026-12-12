@@ -28,7 +28,7 @@ export function contentPath(locale) {
 	return path.join(CONTENT_DIR, `content.${locale}.json`);
 }
 
-/** Letters A partial packs live beside, never on top of, the Numbers packs. */
+/** Letters packs live beside, never on top of, the Numbers packs. */
 export function lettersContentPath(locale) {
 	return path.join(CONTENT_DIR, `letters.${locale}.json`);
 }
@@ -69,7 +69,7 @@ export function writeContentPack(locale, file = contentPath(locale), gameIds = N
 	return file;
 }
 
-/** The Letters A partial pack, written to `letters.<locale>.json`. */
+/** The Letters partial pack (all 16 games), written to `letters.<locale>.json`. */
 export function buildLettersPack(locale, gameIds = LETTER_GAME_IDS) {
 	return buildPack(locale, buildLetters(locale, gameIds));
 }
