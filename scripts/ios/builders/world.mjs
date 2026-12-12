@@ -5,8 +5,9 @@
  * Swift `GameContent` JSON contract. `WORLD_GAME_IDS` is derived from the
  * registry, so the pack writer and tests pick up a new game automatically.
  *
- * This dispatch implements World A (14 games). The other 14 World games are
- * listed in `PENDING_WORLD_GAME_IDS` and land in the next dispatch.
+ * All 28 World games are implemented here, in manifest order: the 14 classify
+ * games (one picture scene, two word answers), the two mixed day/month games,
+ * the what-time clocks, the heavy/light scale and the picture-answer games.
  */
 
 import { GAME_SPECS } from '../game-specs.mjs';
@@ -50,12 +51,54 @@ import {
 	pickRounds as pickDayNightAnimalRounds
 } from '../../../src/lib/day-night-animal.ts';
 import { getPlaceLevel, pickRounds as pickPlaceRounds } from '../../../src/lib/map-places.ts';
+import {
+	getLivingNonlivingLevel,
+	pickRounds as pickLivingNonlivingRounds
+} from '../../../src/lib/living-nonliving.ts';
+import {
+	getMagnetOrNotLevel,
+	pickRounds as pickMagnetOrNotRounds
+} from '../../../src/lib/magnet-or-not.ts';
+import {
+	getSolidLiquidLevel,
+	pickRounds as pickSolidLiquidRounds
+} from '../../../src/lib/solid-liquid.ts';
+import {
+	correctSide,
+	getWeightLevel,
+	pickRounds as pickWeightRounds
+} from '../../../src/lib/heavy-light.ts';
+import {
+	getObjectSizeLevel,
+	pickRounds as pickObjectSizeRounds
+} from '../../../src/lib/object-size.ts';
+import { getHardSoftLevel, pickRounds as pickHardSoftRounds } from '../../../src/lib/hard-soft.ts';
+import {
+	getRoughSmoothLevel,
+	pickRounds as pickRoughSmoothRounds
+} from '../../../src/lib/rough-smooth.ts';
+import { getWetDryLevel, pickRounds as pickWetDryRounds } from '../../../src/lib/wet-dry.ts';
+import { getHotColdLevel, pickRounds as pickHotColdRounds } from '../../../src/lib/hot-cold.ts';
+import {
+	getFullEmptyLevel,
+	pickRounds as pickFullEmptyRounds
+} from '../../../src/lib/full-empty.ts';
+import {
+	getLoudQuietLevel,
+	pickRounds as pickLoudQuietRounds
+} from '../../../src/lib/loud-quiet.ts';
+import { getNewOldLevel, pickRounds as pickNewOldRounds } from '../../../src/lib/new-old.ts';
+import { getPushPullLevel, pickRounds as pickPushPullRounds } from '../../../src/lib/push-pull.ts';
+import {
+	getOpenClosedLevel,
+	pickRounds as pickOpenClosedRounds
+} from '../../../src/lib/open-closed.ts';
 
 /**
  * The manifest layouts the whole World area is allowed to render. Every layout
  * is read from `GAME_SPECS[id].sceneLayout`; anything else fails loudly.
  */
-const WORLD_SCENE_LAYOUTS = new Set(['clock', 'image', 'itemRow']);
+const WORLD_SCENE_LAYOUTS = new Set(['clock', 'image', 'itemRow', 'scale']);
 
 function assertWorldSceneLayout(id, spec) {
 	if (!WORLD_SCENE_LAYOUTS.has(spec.sceneLayout)) {
@@ -590,6 +633,319 @@ function buildMapPlaces(locale, id, spec) {
 }
 
 /**
+ * The 13 World B classify games share one web shape: a shuffled scene list,
+ * two answer ids and a picture per scene. Only the message keys, the scene
+ * namespace and the answer prefix differ, so one table drives all of them.
+ * The namespaces follow the web components: `BatchSceneArt` keeps its
+ * `batch.<game>.<scene>` keys, while the dedicated art components use their
+ * own namespace (`wetdry.`, `hotcold.`, `openclosed.`).
+ */
+const CLASSIFY_GAMES = {
+	'living-nonliving': {
+		sceneField: 'scene',
+		scenePrefix: 'batch.living-nonliving',
+		optionPrefix: 'living',
+		promptKey: 'living_prompt',
+		hintKey: 'living_hint',
+		optionKeys: { living: 'living_living', nonliving: 'living_nonliving' }
+	},
+	'magnet-or-not': {
+		sceneField: 'scene',
+		scenePrefix: 'batch.magnet-or-not',
+		optionPrefix: 'magnet',
+		promptKey: 'magnet_prompt',
+		hintKey: 'magnet_hint',
+		optionKeys: { magnet: 'magnet_yes', not: 'magnet_no' }
+	},
+	'solid-liquid': {
+		sceneField: 'scene',
+		scenePrefix: 'batch.solid-liquid',
+		optionPrefix: 'solid',
+		promptKey: 'solidliq_prompt',
+		hintKey: 'solidliq_hint',
+		optionKeys: { solid: 'solidliq_solid', liquid: 'solidliq_liquid' }
+	},
+	'object-size': {
+		sceneField: 'scene',
+		scenePrefix: 'batch.object-size',
+		optionPrefix: 'size',
+		promptKey: 'objsize_prompt',
+		hintKey: 'objsize_hint',
+		optionKeys: { big: 'objsize_big', small: 'objsize_small' }
+	},
+	'hard-soft': {
+		sceneField: 'scene',
+		scenePrefix: 'batch.hard-soft',
+		optionPrefix: 'hard',
+		promptKey: 'hardsoft_prompt',
+		hintKey: 'hardsoft_hint',
+		optionKeys: { hard: 'hardsoft_hard', soft: 'hardsoft_soft' }
+	},
+	'rough-smooth': {
+		sceneField: 'scene',
+		scenePrefix: 'batch.rough-smooth',
+		optionPrefix: 'rough',
+		promptKey: 'roughsmooth_prompt',
+		hintKey: 'roughsmooth_hint',
+		optionKeys: { rough: 'roughsmooth_rough', smooth: 'roughsmooth_smooth' }
+	},
+	'wet-dry': {
+		sceneField: 'scene',
+		scenePrefix: 'wetdry',
+		optionPrefix: 'wetdry',
+		promptKey: 'wetdry_prompt',
+		hintKey: 'wetdry_hint',
+		optionKeys: { wet: 'wetdry_wet', dry: 'wetdry_dry' }
+	},
+	'hot-cold': {
+		sceneField: 'scene',
+		scenePrefix: 'hotcold',
+		optionPrefix: 'hotcold',
+		promptKey: 'hotcold_prompt',
+		hintKey: 'hotcold_hint',
+		optionKeys: { hot: 'hotcold_hot', cold: 'hotcold_cold' }
+	},
+	'full-empty': {
+		sceneField: 'scene',
+		scenePrefix: 'batch.full-empty',
+		optionPrefix: 'fullempty',
+		promptKey: 'fullempty_prompt',
+		hintKey: 'fullempty_hint',
+		optionKeys: { full: 'fullempty_full', empty: 'fullempty_empty' }
+	},
+	'loud-quiet': {
+		sceneField: 'scene',
+		scenePrefix: 'batch.loud-quiet',
+		optionPrefix: 'loudquiet',
+		promptKey: 'loudquiet_prompt',
+		hintKey: 'loudquiet_hint',
+		optionKeys: { loud: 'loudquiet_loud', quiet: 'loudquiet_quiet' }
+	},
+	'new-old': {
+		sceneField: 'scene',
+		scenePrefix: 'batch.new-old',
+		optionPrefix: 'newold',
+		promptKey: 'newold_prompt',
+		hintKey: 'newold_hint',
+		optionKeys: { new: 'newold_new', old: 'newold_old' }
+	},
+	'push-pull': {
+		sceneField: 'scene',
+		scenePrefix: 'batch.push-pull',
+		optionPrefix: 'pushpull',
+		promptKey: 'pushpull_prompt',
+		hintKey: 'pushpull_hint',
+		optionKeys: { push: 'pushpull_push', pull: 'pushpull_pull' }
+	},
+	'open-closed': {
+		sceneField: 'subject',
+		scenePrefix: 'openclosed',
+		optionPrefix: 'openclosed',
+		promptKey: 'openclosed_prompt',
+		hintKey: 'openclosed_hint',
+		optionKeys: { open: 'openclosed_open', closed: 'openclosed_closed' }
+	}
+};
+
+function buildClassify(locale, id, spec, config) {
+	if (!config) throw new Error(`No classify config for '${id}'`);
+	const levels = buildLevels(id, (level, rand) => {
+		const levelConfig = config.getConfig(level);
+		if (!levelConfig) throw new Error(`${id} has no level ${level}`);
+		const rounds = config.pickRounds(levelConfig, rand);
+
+		return rounds.map((round, roundIndex) => {
+			const sceneValue = round[config.sceneField];
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt: message(locale, config.promptKey),
+				hint: message(locale, config.hintKey),
+				scene: imageScene(id, spec, `${config.scenePrefix}.${sceneValue}`),
+				payload: choicePayload(
+					round.options.map((value) =>
+						textOption(config.optionPrefix, value, message(locale, config.optionKeys[value]))
+					),
+					`${config.optionPrefix}-${round.answer}`
+				)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+function buildLivingNonliving(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['living-nonliving'],
+		getConfig: getLivingNonlivingLevel,
+		pickRounds: pickLivingNonlivingRounds
+	});
+}
+
+function buildMagnetOrNot(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['magnet-or-not'],
+		getConfig: getMagnetOrNotLevel,
+		pickRounds: pickMagnetOrNotRounds
+	});
+}
+
+function buildSolidLiquid(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['solid-liquid'],
+		getConfig: getSolidLiquidLevel,
+		pickRounds: pickSolidLiquidRounds
+	});
+}
+
+function buildObjectSize(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['object-size'],
+		getConfig: getObjectSizeLevel,
+		pickRounds: pickObjectSizeRounds
+	});
+}
+
+function buildHardSoft(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['hard-soft'],
+		getConfig: getHardSoftLevel,
+		pickRounds: pickHardSoftRounds
+	});
+}
+
+function buildRoughSmooth(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['rough-smooth'],
+		getConfig: getRoughSmoothLevel,
+		pickRounds: pickRoughSmoothRounds
+	});
+}
+
+function buildWetDry(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['wet-dry'],
+		getConfig: getWetDryLevel,
+		pickRounds: pickWetDryRounds
+	});
+}
+
+function buildHotCold(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['hot-cold'],
+		getConfig: getHotColdLevel,
+		pickRounds: pickHotColdRounds
+	});
+}
+
+function buildFullEmpty(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['full-empty'],
+		getConfig: getFullEmptyLevel,
+		pickRounds: pickFullEmptyRounds
+	});
+}
+
+function buildLoudQuiet(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['loud-quiet'],
+		getConfig: getLoudQuietLevel,
+		pickRounds: pickLoudQuietRounds
+	});
+}
+
+function buildNewOld(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['new-old'],
+		getConfig: getNewOldLevel,
+		pickRounds: pickNewOldRounds
+	});
+}
+
+function buildPushPull(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['push-pull'],
+		getConfig: getPushPullLevel,
+		pickRounds: pickPushPullRounds
+	});
+}
+
+function buildOpenClosed(locale, id, spec) {
+	return buildClassify(locale, id, spec, {
+		...CLASSIFY_GAMES['open-closed'],
+		getConfig: getOpenClosedLevel,
+		pickRounds: pickOpenClosedRounds
+	});
+}
+
+/**
+ * Heavy/light is the only scale game. The scene names both objects and the
+ * side that would tip the balance down; `ask` carries the round's
+ * heavier/lighter request. The web draws the two objects as picture piles, so
+ * the two answers are those piles, each with the object's name on it.
+ */
+function heavyLabel(locale, object) {
+	return message(locale, `heavy_${object}`);
+}
+
+function heavyPrompt(locale, ask) {
+	if (ask === 'heavy') {
+		return `${message(locale, 'heavy_prompt_lead')}${message(locale, 'heavy_prompt_word')}${message(locale, 'heavy_prompt_tail')}`;
+	}
+	return `${message(locale, 'heavy_light_prompt_lead')}${message(locale, 'heavy_light_prompt_word')}${message(locale, 'heavy_light_prompt_tail')}`;
+}
+
+function scaleScene(locale, spec, round, ask) {
+	if (spec.sceneLayout !== 'scale') {
+		throw new Error("heavy-light must use the 'scale' scene layout");
+	}
+	return worldScene(spec, [
+		{
+			id: 'left',
+			art: { key: `weight.${round.left}` },
+			label: heavyLabel(locale, round.left),
+			x: 0.28,
+			y: 0.68
+		},
+		{
+			id: 'right',
+			art: { key: `weight.${round.right}` },
+			label: heavyLabel(locale, round.right),
+			x: 0.72,
+			y: 0.68
+		},
+		{ id: 'heavier', label: correctSide(round, 'heavy') },
+		{ id: 'ask', label: ask }
+	]);
+}
+
+function buildHeavyLight(locale, id, spec) {
+	const levels = buildLevels(id, (level, rand) => {
+		const config = getWeightLevel(level);
+		if (!config) throw new Error(`heavy-light has no level ${level}`);
+		const rounds = pickWeightRounds(config, rand);
+
+		return rounds.map((round, roundIndex) => {
+			const options = ['left', 'right'].map((side) =>
+				pictureOption('side', side, `weight.${round[side]}`, heavyLabel(locale, round[side]))
+			);
+
+			return makeRound({
+				gameId: id,
+				level,
+				roundIndex,
+				prompt: heavyPrompt(locale, config.ask),
+				hint: message(locale, 'heavy_hint'),
+				scene: scaleScene(locale, spec, round, config.ask),
+				payload: choicePayload(options, `side-${correctSide(round, config.ask)}`)
+			});
+		});
+	});
+	return buildGame(locale, { id, spec, levels });
+}
+
+/**
  * Per-game registry, in manifest order. Adding a builder here automatically
  * adds the game to `WORLD_GAME_IDS`; the pack writer and the tests iterate it.
  */
@@ -607,28 +963,24 @@ const WORLD_BUILDERS = {
 	'sink-float': buildSinkFloat,
 	'five-senses': buildFiveSenses,
 	'day-night-animal': buildDayNightAnimal,
+	'living-nonliving': buildLivingNonliving,
+	'magnet-or-not': buildMagnetOrNot,
+	'solid-liquid': buildSolidLiquid,
+	'heavy-light': buildHeavyLight,
+	'object-size': buildObjectSize,
+	'hard-soft': buildHardSoft,
+	'rough-smooth': buildRoughSmooth,
+	'wet-dry': buildWetDry,
+	'hot-cold': buildHotCold,
+	'full-empty': buildFullEmpty,
+	'loud-quiet': buildLoudQuiet,
+	'new-old': buildNewOld,
+	'push-pull': buildPushPull,
+	'open-closed': buildOpenClosed,
 	'map-places': buildMapPlaces
 };
 
 export const WORLD_GAME_IDS = Object.freeze(Object.keys(WORLD_BUILDERS));
-
-/** The 14 World B games, in manifest order, for the next dispatch. */
-export const PENDING_WORLD_GAME_IDS = Object.freeze([
-	'living-nonliving',
-	'magnet-or-not',
-	'solid-liquid',
-	'heavy-light',
-	'object-size',
-	'hard-soft',
-	'rough-smooth',
-	'wet-dry',
-	'hot-cold',
-	'full-empty',
-	'loud-quiet',
-	'new-old',
-	'push-pull',
-	'open-closed'
-]);
 
 export function buildWorldGame(locale, id) {
 	const builder = WORLD_BUILDERS[id];

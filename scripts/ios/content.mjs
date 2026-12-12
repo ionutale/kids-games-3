@@ -107,7 +107,7 @@ export function writeLogicPack(locale, file = logicContentPath(locale), gameIds 
 	return file;
 }
 
-/** The World partial pack (World A: 14 games), written to `world.<locale>.json`. */
+/** The World partial pack (all 28 games), written to `world.<locale>.json`. */
 export function buildWorldPack(locale, gameIds = WORLD_GAME_IDS) {
 	return buildPack(locale, buildWorld(locale, gameIds));
 }
