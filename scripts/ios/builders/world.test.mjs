@@ -489,30 +489,27 @@ function assertClockRound(round) {
 }
 
 /**
- * The scale scene names both objects and the side that would tip the balance
- * down; `ask` carries the round's heavier/lighter request so Task 13 can
- * reveal the tip either way. The two answers are the two picture piles.
+ * The web draws an empty scale and the two objects only as the two answer
+ * buttons. The scene therefore carries just the beam cue (which side tips
+ * down); duplicating the objects in the scene would show each one twice.
  */
 function assertScaleRound(round, config) {
 	assert.ok(config, `${round.id}: heavy-light level config`);
 	assert.equal(round.scene.layout, 'scale', `${round.id}: scale scene`);
 	assert.equal(round.payload.kind, 'choice', `${round.id}: scale payload`);
 
-	const left = round.scene.items.find((item) => item.id === 'left');
-	const right = round.scene.items.find((item) => item.id === 'right');
-	const heavier = round.scene.items.find((item) => item.id === 'heavier');
-	const ask = round.scene.items.find((item) => item.id === 'ask');
-	assert.ok(left, `${round.id}: left object`);
-	assert.ok(right, `${round.id}: right object`);
-	assert.ok(heavier, `${round.id}: heavier side`);
-	assert.ok(ask, `${round.id}: ask direction`);
-
-	assert.match(left.art?.key ?? '', WEIGHT_ART_KEY, `${round.id}: left object art`);
-	assert.match(right.art?.key ?? '', WEIGHT_ART_KEY, `${round.id}: right object art`);
-	assertNonEmpty(left.label, `${round.id}: left object label`);
-	assertNonEmpty(right.label, `${round.id}: right object label`);
+	assert.deepEqual(
+		round.scene.items.map((item) => item.id),
+		['heavier'],
+		`${round.id}: the scene carries only the beam cue`
+	);
+	const heavier = round.scene.items[0];
 	assert.ok(['left', 'right'].includes(heavier.label), `${round.id}: heavier side label`);
-	assert.equal(ask.label, config.ask, `${round.id}: the ask rides in the scene`);
+	assert.equal(heavier.art, undefined, `${round.id}: the pans are empty`);
+	assert.ok(
+		!round.scene.items.some((item) => item.id === 'left' || item.id === 'right'),
+		`${round.id}: the objects do not appear in the scene`
+	);
 
 	assertChoiceRound(round);
 	const payload = round.payload.payload;
@@ -1023,16 +1020,33 @@ test('heavy-light names the heavier side and the lighter side on the scale', () 
 			assert.equal(round.prompt, prompt, `${round.id}: the web asks heavier or lighter`);
 			assert.equal(round.hint.text, messages.heavy_hint, `${round.id}: web hint`);
 
-			const left = round.scene.items.find((item) => item.id === 'left');
-			const right = round.scene.items.find((item) => item.id === 'right');
 			const heavier = round.scene.items.find((item) => item.id === 'heavier');
-			assert.equal(left.art.key, `weight.${webRound.left}`, `${round.id}: left object`);
-			assert.equal(left.label, messages[`heavy_${webRound.left}`], `${round.id}: left name`);
-			assert.equal(right.art.key, `weight.${webRound.right}`, `${round.id}: right object`);
-			assert.equal(right.label, messages[`heavy_${webRound.right}`], `${round.id}: right name`);
-
 			const heavierSide = correctSide(webRound, 'heavy');
 			assert.equal(heavier.label, heavierSide, `${round.id}: the scale tips to the heavier side`);
+
+			const options = Object.fromEntries(
+				round.payload.payload.options.map((option) => [option.id, option])
+			);
+			assert.equal(
+				options['side-left'].art.key,
+				`weight.${webRound.left}`,
+				`${round.id}: the left button object`
+			);
+			assert.equal(
+				options['side-left'].label,
+				messages[`heavy_${webRound.left}`],
+				`${round.id}: left name`
+			);
+			assert.equal(
+				options['side-right'].art.key,
+				`weight.${webRound.right}`,
+				`${round.id}: the right button object`
+			);
+			assert.equal(
+				options['side-right'].label,
+				messages[`heavy_${webRound.right}`],
+				`${round.id}: right name`
+			);
 
 			const answerSide = correctSide(webRound, config.ask);
 			const answered = round.payload.payload.options.find(

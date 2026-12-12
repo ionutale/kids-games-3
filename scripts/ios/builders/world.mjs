@@ -880,10 +880,10 @@ function buildOpenClosed(locale, id, spec) {
 }
 
 /**
- * Heavy/light is the only scale game. The scene names both objects and the
- * side that would tip the balance down; `ask` carries the round's
- * heavier/lighter request. The web draws the two objects as picture piles, so
- * the two answers are those piles, each with the object's name on it.
+ * Heavy/light is the only scale game. The web draws an empty scale and the two
+ * objects exactly once, as the two answer buttons, so the scene carries only
+ * the beam cue: which side would tip the balance down. The objects stay in the
+ * picture options; putting them in the scene too would show each one twice.
  */
 function heavyLabel(locale, object) {
 	return message(locale, `heavy_${object}`);
@@ -896,28 +896,11 @@ function heavyPrompt(locale, ask) {
 	return `${message(locale, 'heavy_light_prompt_lead')}${message(locale, 'heavy_light_prompt_word')}${message(locale, 'heavy_light_prompt_tail')}`;
 }
 
-function scaleScene(locale, spec, round, ask) {
+function scaleScene(spec, round) {
 	if (spec.sceneLayout !== 'scale') {
 		throw new Error("heavy-light must use the 'scale' scene layout");
 	}
-	return worldScene(spec, [
-		{
-			id: 'left',
-			art: { key: `weight.${round.left}` },
-			label: heavyLabel(locale, round.left),
-			x: 0.28,
-			y: 0.68
-		},
-		{
-			id: 'right',
-			art: { key: `weight.${round.right}` },
-			label: heavyLabel(locale, round.right),
-			x: 0.72,
-			y: 0.68
-		},
-		{ id: 'heavier', label: correctSide(round, 'heavy') },
-		{ id: 'ask', label: ask }
-	]);
+	return worldScene(spec, [{ id: 'heavier', label: correctSide(round, 'heavy') }]);
 }
 
 function buildHeavyLight(locale, id, spec) {
@@ -937,7 +920,7 @@ function buildHeavyLight(locale, id, spec) {
 				roundIndex,
 				prompt: heavyPrompt(locale, config.ask),
 				hint: message(locale, 'heavy_hint'),
-				scene: scaleScene(locale, spec, round, config.ask),
+				scene: scaleScene(spec, round),
 				payload: choicePayload(options, `side-${correctSide(round, config.ask)}`)
 			});
 		});
