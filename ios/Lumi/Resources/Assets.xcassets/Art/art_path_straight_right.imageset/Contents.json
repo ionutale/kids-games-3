@@ -1,0 +1,15 @@
+{
+  "images": [
+    {
+      "filename": "art_path_straight_right.pdf",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true
+  }
+}

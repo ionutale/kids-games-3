@@ -39,6 +39,9 @@ targets:
         PRODUCT_NAME: Lumi
         INFOPLIST_FILE: Lumi/Resources/Info.plist
         TARGETED_DEVICE_FAMILY: '1,2'
+        # Task 26 adds the real icon; until then an asset catalog exists for
+        # the exported art, so tell actool not to look for an AppIcon set.
+        ASSETCATALOG_COMPILER_APPICON_NAME: ''
       configs:
         Release:
           CODE_SIGNING_ALLOWED: 'YES'

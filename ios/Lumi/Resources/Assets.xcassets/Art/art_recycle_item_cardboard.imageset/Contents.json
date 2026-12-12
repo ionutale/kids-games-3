@@ -1,0 +1,15 @@
+{
+  "images": [
+    {
+      "filename": "art_recycle_item_cardboard.pdf",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "images": [
+    {
+      "filename": "art_batch_rough_smooth_marble.pdf",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true
+  }
+}

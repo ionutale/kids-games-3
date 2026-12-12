@@ -1,0 +1,15 @@
+{
+  "images": [
+    {
+      "filename": "art_batch_stop_go_hand_stop.pdf",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true
+  }
+}

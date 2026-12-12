@@ -1,0 +1,15 @@
+{
+  "images": [
+    {
+      "filename": "art_safe_hand_adult.pdf",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "images": [
+    {
+      "filename": "art_batch_hard_soft_rock.pdf",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true
+  }
+}
