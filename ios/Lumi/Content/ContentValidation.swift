@@ -212,8 +212,8 @@ enum ContentValidation {
 
     private static func validate(_ payload: ChoicePayload, context: String) throws {
         try require(
-            (2...4).contains(payload.options.count),
-            "\(context) has \(payload.options.count) options; expected 2 to 4"
+            (2...5).contains(payload.options.count),
+            "\(context) has \(payload.options.count) options; expected 2 to 5"
         )
 
         var optionIDs = Set<String>()

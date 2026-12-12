@@ -28,7 +28,7 @@ export function contentPath(locale) {
 }
 
 /**
- * A partial content pack for one locale. Task 5 ships the first Numbers half;
+ * A partial content pack for one locale. Task 5 ships all 21 Numbers games;
  * Task 10 finishes the other areas and writes the full 101-game packs. The
  * manifest is always available, so this is only for inspecting real content.
  */

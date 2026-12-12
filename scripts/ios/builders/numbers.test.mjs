@@ -55,8 +55,8 @@ function assertChoiceRound(round) {
 	assert.equal(round.payload.kind, 'choice', `${round.id}: payload kind`);
 	assert.ok(Array.isArray(payload.options), `${round.id}: options array`);
 	assert.ok(
-		payload.options.length >= 2 && payload.options.length <= 4,
-		`${round.id}: expected 2 to 4 options, got ${payload.options.length}`
+		payload.options.length >= 2 && payload.options.length <= 5,
+		`${round.id}: expected 2 to 5 options, got ${payload.options.length}`
 	);
 
 	const ids = payload.options.map((option) => option.id);
@@ -288,6 +288,38 @@ test('small-big emits order sequences from fewest to most', () => {
 					sceneItem.id.startsWith(`${item.id}-`)
 				);
 				assert.equal(pile.length, Number(item.label), `${round.id}: ${item.id} fruit count`);
+			}
+		}
+	}
+});
+
+// Mirrors the web level tables in src/lib/double-number.ts and
+// src/lib/make-ten.ts. Levels 9–10 ask for five options; the native contract
+// must carry all five, not drop a distractor.
+const EXPECTED_OPTION_COUNTS = {
+	'double-number': [2, 2, 3, 3, 3, 4, 4, 4, 5, 5],
+	'make-ten': [2, 2, 3, 3, 3, 4, 4, 4, 5, 5]
+};
+
+test('double-number and make-ten keep the web option counts, including five at levels 9-10', () => {
+	for (const locale of LOCALES) {
+		const games = new Map(
+			buildNumbers(locale, Object.keys(EXPECTED_OPTION_COUNTS)).map((game) => [game.id, game])
+		);
+
+		for (const [id, expected] of Object.entries(EXPECTED_OPTION_COUNTS)) {
+			const game = games.get(id);
+			assert.ok(game, `${locale}: ${id} exists`);
+			assert.equal(game.levels.length, expected.length, `${locale} ${id}: level count`);
+
+			for (const [index, level] of game.levels.entries()) {
+				for (const round of level.rounds) {
+					assert.equal(
+						round.payload.payload.options.length,
+						expected[index],
+						`${locale} ${round.id}: web option count`
+					);
+				}
 			}
 		}
 	}

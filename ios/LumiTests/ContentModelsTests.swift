@@ -147,6 +147,48 @@ private final class FixtureBundleToken: NSObject {}
         }
     }
 
+    @Test func validationAcceptsFiveChoiceOptions() throws {
+        let original = try fixturePack()
+        let round = try #require(original.games.first?.levels.first?.rounds.first)
+        guard case .choice(let payload) = round.payload else {
+            Issue.record("Expected a choice payload")
+            return
+        }
+        let extraOptions = [
+            ChoiceOption(id: "five", label: "5", art: nil, accessibilityLabel: nil),
+            ChoiceOption(id: "six", label: "6", art: nil, accessibilityLabel: nil)
+        ]
+        let fiveOptions = try pack(
+            original,
+            replacing: .choice(
+                ChoicePayload(
+                    options: payload.options + extraOptions,
+                    correctOptionID: payload.correctOptionID,
+                    optionLayout: payload.optionLayout
+                )
+            )
+        )
+
+        try ContentValidation.validate(fiveOptions)
+
+        let sixOptions = try pack(
+            original,
+            replacing: .choice(
+                ChoicePayload(
+                    options: payload.options + extraOptions + [
+                        ChoiceOption(id: "seven", label: "7", art: nil, accessibilityLabel: nil)
+                    ],
+                    correctOptionID: payload.correctOptionID,
+                    optionLayout: payload.optionLayout
+                )
+            )
+        )
+
+        #expect(throws: ContentError.self) {
+            try ContentValidation.validate(sixOptions)
+        }
+    }
+
     @Test func decodingRejectsMissingLocaleField() throws {
         let data = try fixtureData()
         var json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])

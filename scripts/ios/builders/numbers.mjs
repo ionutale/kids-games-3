@@ -92,20 +92,6 @@ function assertNumbersSceneLayout(id, spec) {
 	}
 }
 
-/** The choice contract caps a round at four options; keep the answer when capping. */
-const MAX_CHOICE_OPTIONS = 4;
-
-function cappedOptions(options, answer) {
-	if (options.length <= MAX_CHOICE_OPTIONS) return options;
-	const distractors = options
-		.filter((option) => option !== answer)
-		.slice(0, MAX_CHOICE_OPTIONS - 1);
-	const answerIndex = Math.min(options.indexOf(answer), MAX_CHOICE_OPTIONS - 1);
-	const capped = [...distractors];
-	capped.splice(answerIndex, 0, answer);
-	return capped;
-}
-
 /** Every Numbers scene takes its layout from the manifest, never a literal. */
 function numbersScene(spec, items) {
 	return scene(spec.sceneLayout, items);
@@ -660,10 +646,7 @@ function buildDoubleNumber(locale, id, spec) {
 					{ id: 'times', label: '× 2', x: 0.5, y: 0.5 },
 					{ id: 'answer', label: '?', x: 0.72, y: 0.5 }
 				]),
-				payload: choicePayload(
-					numberOptions(cappedOptions(round.options, round.answer)),
-					`n${round.answer}`
-				)
+				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
 			})
 		);
 	});
@@ -750,10 +733,7 @@ function buildMakeTen(locale, id, spec) {
 					{ id: 'answer', label: '?', x: 0.52, y: 0.5 },
 					{ id: 'total', label: '= 10', x: 0.74, y: 0.5 }
 				]),
-				payload: choicePayload(
-					numberOptions(cappedOptions(round.options, round.answer)),
-					`n${round.answer}`
-				)
+				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
 			})
 		);
 	});
@@ -839,8 +819,8 @@ export function buildNumberGame(locale, id) {
 }
 
 /**
- * Build the Numbers games for one locale. The second half extends the registry;
- * callers get every registered game unless they pass an explicit id list.
+ * Build the Numbers games for one locale. Callers get every registered game
+ * unless they pass an explicit id list.
  */
 export function buildNumbers(locale, gameIds = NUMBER_GAME_IDS) {
 	if (!SUPPORTED_LOCALES.includes(locale)) {
