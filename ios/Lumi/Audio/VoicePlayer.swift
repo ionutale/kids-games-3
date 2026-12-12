@@ -31,6 +31,13 @@ final class VoicePlayer {
     private let resourceRoot: URL?
     private let notificationCenter: NotificationCenter
     private let playerFactory: PlayerFactory
+    /// When set, the shared audio session owns mute, background and interruption
+    /// policy; the player still keeps its own route-change observer for tests and
+    /// for callers that use a standalone player.
+    private let audioSession: AudioSession?
+
+    /// The mute value used when no shared session is injected.
+    private var localMuted = false
 
     private var player: (any VoiceAudioPlaying)?
     /// The observer token is only touched from the main actor and in `deinit`,
@@ -46,15 +53,32 @@ final class VoicePlayer {
     }
 
     /// Muting stops the current clip and makes further `play` calls silent.
-    var isMuted: Bool = false {
-        didSet {
-            if isMuted { stop() }
+    ///
+    /// With a shared session this reads and writes the session's master mute, so
+    /// the voice, music and effects stay in sync. Without one it is a local
+    /// switch, which keeps standalone players simple.
+    var isMuted: Bool {
+        get { audioSession?.isMuted ?? localMuted }
+        set {
+            if let audioSession {
+                audioSession.setMuted(newValue)
+                if newValue { stop() }
+            } else {
+                guard localMuted != newValue else { return }
+                localMuted = newValue
+                if newValue { stop() }
+            }
         }
     }
 
-    private(set) var isPlaying = false
     private(set) var currentEntry: VoiceManifest.Entry?
     private(set) var currentFileURL: URL?
+
+    /// True while a clip is actually playing. Reading through the player means a
+    /// naturally finished clip clears this without a delegate callback.
+    var isPlaying: Bool {
+        player?.isPlaying ?? false
+    }
 
     init(
         manifest: VoiceManifest?,
@@ -64,7 +88,8 @@ final class VoicePlayer {
         notificationCenter: NotificationCenter = .default,
         playerFactory: @escaping PlayerFactory = { url in
             try AVAudioPlayer(contentsOf: url)
-        }
+        },
+        audioSession: AudioSession? = nil
     ) {
         self.manifest = manifest
         self.locale = locale
@@ -72,6 +97,7 @@ final class VoicePlayer {
         self.resourceRoot = resourceRoot
         self.notificationCenter = notificationCenter
         self.playerFactory = playerFactory
+        self.audioSession = audioSession
 
         routeChangeObserver = notificationCenter.addObserver(
             forName: AVAudioSession.routeChangeNotification,
@@ -82,14 +108,33 @@ final class VoicePlayer {
                 self?.stop()
             }
         }
+
+        // The closure captures self weakly, so the session does not keep the
+        // player alive; no token cleanup is needed in deinit.
+        audioSession?.observe { [weak self] event in
+            guard let self else { return }
+            switch event {
+            case let .muteChanged(muted):
+                if muted { self.stop() }
+            case .interruptionBegan, .enteredBackground, .routeChanged:
+                self.stop()
+            case .interruptionEnded, .enteredForeground:
+                break
+            }
+        }
     }
 
     /// Loads the bundled manifest; a missing or broken manifest leaves the
     /// player silent instead of failing app startup.
+    ///
+    /// This is the app-facing initializer, so it joins the process-wide session
+    /// by default. The manifest initializer keeps `nil` so isolated tests never
+    /// touch the real audio session.
     convenience init(
         locale: String = VoiceManifest.defaultLocale,
         bundle: Bundle = .main,
-        notificationCenter: NotificationCenter = .default
+        notificationCenter: NotificationCenter = .default,
+        audioSession: AudioSession? = .shared
     ) {
         let manifest: VoiceManifest?
         do {
@@ -102,7 +147,8 @@ final class VoicePlayer {
             manifest: manifest,
             locale: locale,
             bundle: bundle,
-            notificationCenter: notificationCenter
+            notificationCenter: notificationCenter,
+            audioSession: audioSession
         )
     }
 
@@ -134,6 +180,14 @@ final class VoicePlayer {
             return false
         }
 
+        if let audioSession {
+            guard
+                !audioSession.isInBackground,
+                !audioSession.isInterrupted,
+                audioSession.start()
+            else { return false }
+        }
+
         do {
             let next = try playerFactory(url)
             guard next.prepareToPlay(), next.play() else {
@@ -143,7 +197,6 @@ final class VoicePlayer {
             player = next
             currentEntry = entry
             currentFileURL = url
-            isPlaying = next.isPlaying
             return true
         } catch {
             Self.logger.error(
@@ -159,7 +212,6 @@ final class VoicePlayer {
         player = nil
         currentEntry = nil
         currentFileURL = nil
-        isPlaying = false
     }
 
     private func clipURL(for entry: VoiceManifest.Entry) -> URL? {
