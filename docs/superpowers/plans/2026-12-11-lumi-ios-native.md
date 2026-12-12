@@ -20,7 +20,7 @@
 - No ads, subscriptions, analytics, accounts, iCloud, sync, chat or user content.
 - No runtime-fetched art, audio, fonts or content; everything ships in the bundle.
 - No runtime speech synthesis; voice clips are bundled.
-- All 101 games, 10 levels, per-level rounds matching the web (3 by default; `abc-order` 3–5), exact web parity.
+- All 101 games, 10 levels, per-level rounds matching the web (3 by default; `abc-order` 3–5; `memory` and the three hygiene games 1), exact web parity.
 - Four locales: `it`, `ro`, `en`, `de`; English (US) is the App Store primary language.
 - Free set: 15 games listed in the spec; all ten levels of each are free.
 - Unlock: `com.aiu-media.lumi.full`, €4.99 / $4.99 non-consumable, Family Sharing, Restore.
@@ -34,7 +34,7 @@
 ## Review Focus
 
 1. **Gate/paywall boundary.** A child tapping a locked game must see a lock, then the arithmetic gate, and only after a correct answer the price/purchase UI. Wrong answers must never unlock or leak the price. Tested in Task 18.
-2. **Content pack correctness.** Every round's correct answer must exist among its options/order/slots; 101 games × 10 levels × per-game web round counts × 4 locales (3,039 rounds); missing art or voice refs fail validation. Tested in Tasks 5–10.
+2. **Content pack correctness.** Every round's correct answer must exist among its options/order/slots; 101 games × 10 levels × per-game web round counts × 4 locales (2,959 rounds); missing art or voice refs fail validation. Tested in Tasks 5–10.
 3. **Locale fallback.** Missing voice clip or content locale must fall back to text/silence, never crash or play another language. Tested in Tasks 10 and 14.
 4. **Progress edge cases.** Corrupt/missing progress loads defaults; level 1 is always open; clearing out of order never decreases progress. Tested in Task 16.
 5. **StoreKit resilience.** Cancelled, offline, restored and already-owned purchases keep the free set playable and the entitlement consistent; no purchase loop. Tested in Task 17.
@@ -236,7 +236,7 @@ Expected: FAIL because the content types do not exist.
 
 - [ ] **Step 3: Implement the Codable models and validation**
 
-Use explicit `CodingKeys` for the tagged payloads and scene layouts. `RoundPayload` encodes `kind` plus the payload object. `ContentValidation` checks: 101 games, 10 levels per game, web round counts per level (3 by default; `abc-order` 3–5; `ContentExpectations.rounds` opt-in), unique game ids, valid area/kind (mixed games may carry choice or sequence rounds; fill sequences may carry decoy tray items), answer membership, non-empty art refs, non-empty prompt/voice key, 4 locales at the catalog level.
+Use explicit `CodingKeys` for the tagged payloads and scene layouts. `RoundPayload` encodes `kind` plus the payload object. `ContentValidation` checks: 101 games, 10 levels per game, web round counts per level (3 by default; `abc-order` 3–5; `memory` and the three hygiene games 1; `ContentExpectations.rounds` opt-in), unique game ids, valid area/kind (mixed games may carry choice or sequence rounds; fill sequences may carry decoy tray items), answer membership, non-empty art refs, non-empty prompt/voice key, 4 locales at the catalog level.
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
@@ -472,7 +472,7 @@ git commit -m "feat(ios): generate world round content"
 
 - [ ] **Step 1: Write the failing daily test**
 
-Assert 10 × 3; hygiene sequences contain every step once; sort mappings cover every item; feelings rounds have a valid emotion; every answer is present; art keys are non-empty.
+Assert 10 levels with the web's per-level rounds (3; the three hygiene games 1); hygiene sequences contain every step once; sort mappings cover every item; feelings rounds have a valid emotion; every answer is present; art keys are non-empty.
 
 - [ ] **Step 2: Run it to verify it fails**
 
@@ -512,7 +512,7 @@ git commit -m "feat(ios): generate daily-life round content"
 
 - [ ] **Step 1: Write the failing catalog tests**
 
-Assert: each locale pack has 101 games; every game has 10 levels with the web's per-game round counts (3,039 total; `abc-order` 3–5); 15 free games; every round's answer is valid; every prompt/voice key is non-empty; all four packs have identical game ids and areas; the free set matches the spec list.
+Assert: each locale pack has 101 games; every game has 10 levels with the web's per-game round counts (2,959 total; `abc-order` 3–5; `memory` and the three hygiene games 1); 15 free games; every round's answer is valid; every prompt/voice key is non-empty; all four packs have identical game ids and areas; the free set matches the spec list.
 
 - [ ] **Step 2: Run them to verify they fail**
 
