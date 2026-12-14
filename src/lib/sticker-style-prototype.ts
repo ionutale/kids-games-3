@@ -14,20 +14,21 @@ export interface StickerVariant {
 export const STICKER_VARIANTS: readonly StickerVariant[] = [
 	{
 		key: 'A',
-		name: 'Glossy die-cut',
+		name: 'Realistic 3D film',
 		blurb:
-			'Thick white die-cut border, soft drop shadow, saturated candy colors and clay-like 3D gloss.'
+			'Studio 3D bunny with soft real fur, realistic materials and cinematic light; white die-cut sticker border.'
 	},
 	{
 		key: 'B',
-		name: 'Soft storybook',
+		name: 'Natural-history painted',
 		blurb:
-			'Warm gouache pastels, paper grain and brush texture, gentle shading, thin cream outline.'
+			'Realistic hand-painted nature-encyclopedia illustration: fine brush texture, natural colors, soft daylight; thin white die-cut border.'
 	},
 	{
 		key: 'C',
-		name: 'Bold comic',
-		blurb: 'Thick ink outlines, flat vibrant color, halftone dots and chunky friendly shapes.'
+		name: 'Photoreal cut-out',
+		blurb:
+			'Photo-real objects and a real-fur 3D bunny cut out as a die-cut sticker with a white border.'
 	}
 ];
 

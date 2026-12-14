@@ -84,23 +84,27 @@ def wait_for_studio() -> None:
 # ── Prompts ─────────────────────────────────────────────────────────────────
 
 STYLE_A = (
-    "Style A: glossy die-cut sticker - thick white die-cut border around the sticker, "
-    "subtle soft drop shadow, saturated candy colors, smooth 3D clay-like shading with "
-    "bright glossy highlights, clean rounded shapes, playful toy-like finish."
+    "Style A: realistic 3D animated-film still - a studio 3D-rendered cute white bunny character "
+    "with soft natural fur, detailed realistic expressive eyes, realistic materials and textures "
+    "(real apple skin, water, soap bubbles, grass), soft cinematic studio lighting, shallow depth "
+    "of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the "
+    "sticker, subtle soft drop shadow."
 )
 STYLE_B = (
-    "Style B: soft hand-painted gouache storybook sticker - warm muted pastel palette, "
-    "visible paper grain and brush texture, gentle flat shading, soft rounded shapes, "
-    "thin cream outline, subtle paper-cut shadow, cozy picture-book feel."
+    "Style B: realistic natural-history painting - anatomically realistic, fine brush texture, "
+    "natural fur and material textures, muted natural colors, soft daylight, detailed like a "
+    "children's nature encyclopedia. Thin white die-cut sticker border around the sticker, subtle "
+    "paper-cut shadow."
 )
 STYLE_C = (
-    "Style C: bold comic-book sticker - thick dark ink outlines, flat vibrant colors, "
-    "playful halftone dot shading, chunky rounded shapes, small white keyline, high "
-    "contrast, energetic but friendly."
+    "Style C: photorealistic cut-out sticker - real photography / photoreal 3D render, real-world "
+    "materials (real fruit skin, real hands with soap, real landscape, real-fur plush or 3D bunny), "
+    "crisp natural lighting, high detail. Thick white die-cut sticker border around the sticker, "
+    "subtle soft drop shadow."
 )
 BUNNY = (
-    "A cute round white bunny face sticker with pink inner ears and rosy cheeks, "
-    "just the head, kid-friendly. Expression: "
+    "A realistic cute white bunny face, just the head, soft natural white fur, pink inner ears, "
+    "rosy cheeks, realistic detailed expressive eyes and mouth, kid-friendly. Expression: "
 )
 EXPRESSIONS = {
     "happy": "happy - closed smiling eyes, big open smile",
@@ -109,23 +113,27 @@ EXPRESSIONS = {
 }
 TAIL = " Centered, flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only."
 SLICE = (
-    "Sticker sheet on a flat warm cream background (#FFF7EC), no text. Five separate cute "
-    "kid-friendly stickers with generous spacing: (1) a shiny red apple with a green leaf, "
-    "(2) two small hands washing with white soap bubbles, (3) a square jigsaw-puzzle scene "
-    "showing a smiling golden sun over a simple green hill, (4) a friendly blue star shape "
-    "icon, (5) a small round white bunny face with pink inner ears and rosy cheeks."
+    "Sticker sheet on a flat warm cream background (#FFF7EC), no text. Five separate kid-friendly "
+    "realistic subjects with generous spacing: (1) a realistic red apple with natural skin texture "
+    "and a green leaf, (2) realistic small hands washing with white soap bubbles, (3) a square "
+    "jigsaw-puzzle scene showing a realistic warm sun over rolling green hills, (4) a realistic "
+    "glossy blue star-shaped toy, (5) a realistic cute white bunny face with soft fur, pink inner "
+    "ears and rosy cheeks."
 )
-SLICE_TAIL = " No frames, no text, no logos, no watermark, evenly spaced like a sticker sheet."
+SLICE_TAIL = (
+    " No frames, no text, no logos, no watermark. Each subject is a die-cut sticker with a white "
+    "border and a subtle soft drop shadow, evenly spaced like a sticker sheet."
+)
 
 # (variant, asset, prompt, width, height, seed)
 JOBS = [
-    ("a", "slice", f"{SLICE} {STYLE_A}{SLICE_TAIL}", 1216, 832, 9101),
-    ("b", "slice", f"{SLICE} {STYLE_B}{SLICE_TAIL}", 1216, 832, 9102),
-    ("c", "slice", f"{SLICE} {STYLE_C}{SLICE_TAIL}", 1216, 832, 9103),
+    ("a", "slice", f"{SLICE} {STYLE_A}{SLICE_TAIL}", 1216, 832, 10101),
+    ("b", "slice", f"{SLICE} {STYLE_B}{SLICE_TAIL}", 1216, 832, 10102),
+    ("c", "slice", f"{SLICE} {STYLE_C}{SLICE_TAIL}", 1216, 832, 10103),
 ]
 for variant_key, style in (("a", STYLE_A), ("b", STYLE_B), ("c", STYLE_C)):
     for offset, (emotion, expression) in enumerate(EXPRESSIONS.items()):
-        seed = 9110 + {"a": 0, "b": 10, "c": 20}[variant_key] + offset
+        seed = 10110 + {"a": 0, "b": 10, "c": 20}[variant_key] + offset
         JOBS.append(
             (
                 variant_key,
@@ -218,7 +226,7 @@ def main() -> int:
                     str(ROOT),
                     "commit",
                     "-m",
-                    "prototype: generate sticker style round 1 images",
+                    "prototype: generate realistic sticker style round 2 images",
                 ],
                 check=True,
             )
