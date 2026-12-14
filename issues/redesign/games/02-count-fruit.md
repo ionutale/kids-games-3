@@ -1,9 +1,9 @@
 # Game: Count the fruit (`count-fruit`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
+**Assignee:** main agent (this session)
 **Blocked by:** None — [Game: Feelings faces (feelings)](01-feelings.md) is closed.
-**Status:** open (frontier)
+**Status:** claimed (frontier; in progress)
 **Order:** 02 of 101 — free set
 
 **Area:** Numbers · **Access:** Free
