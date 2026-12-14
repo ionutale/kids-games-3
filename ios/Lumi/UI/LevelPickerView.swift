@@ -5,8 +5,7 @@ import SwiftUI
 /// Two columns on iPhone and four on iPad. Level 1 is always open, the level
 /// after the last cleared one is the New level, cleared levels show a check and
 /// everything beyond is locked. Tapping an open tile records the game as played,
-/// saves progress and hands the level to Task 20; it deliberately does not open
-/// a placeholder game screen.
+/// saves progress and pushes `.game(gameID:level:)` onto the shared stack.
 struct LevelPickerView: View {
     let model: AppModel
     let game: GameContent

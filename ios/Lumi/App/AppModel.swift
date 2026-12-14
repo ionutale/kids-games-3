@@ -26,6 +26,8 @@ final class AppModel {
 
     private(set) var pack: ContentPack?
     private(set) var progress: Progress
+    /// The resolved content language (`it`, `ro`, `en` or `de`), set by `load`.
+    private(set) var locale: String = "en"
     /// A human-readable reason Home cannot show content. Never a crash.
     private(set) var loadError: String?
 
@@ -37,8 +39,6 @@ final class AppModel {
     /// The parental gate's session flag. It stays true while the paywall is
     /// open and is reset whenever the cover closes.
     var gatePassed = false
-    /// Set when a level tile is tapped; Task 20's shell opens it.
-    var pendingLevel: PendingLevel?
 
     /// `load()` runs exactly once. A second call is a no-op, so the shell can
     /// call it defensively without reloading or re-reading progress.
@@ -73,6 +73,7 @@ final class AppModel {
             override: progress.languageOverride,
             preferredLanguages: preferredLanguages
         )
+        self.locale = locale
 
         do {
             pack = try catalog.pack(for: locale)
@@ -168,8 +169,12 @@ final class AppModel {
     }
 
     /// Level 1 is always open; every cleared level opens exactly the next one.
+    ///
+    /// The stored count is clamped first: a corrupt `-3` reads as zero rather
+    /// than locking a child out of even the first level.
     func isLevelOpen(_ level: Int, in game: GameContent) -> Bool {
-        progress.isLevelOpen(level, gameID: game.id)
+        let cleared = clearedCount(for: game)
+        return level >= 1 && level <= cleared + 1
     }
 
     /// The free set is always playable; paid games need the verified unlock.
@@ -181,6 +186,12 @@ final class AppModel {
         store.entitlement
     }
 
+    /// The persisted mute choice. The game shell and settings read the same
+    /// value so they can never disagree.
+    var isMuted: Bool {
+        progress.muted
+    }
+
     // MARK: - Navigation
 
     /// Routes an unlocked game to its level picker, or a locked one to the
@@ -189,15 +200,18 @@ final class AppModel {
         if isUnlocked(game) {
             lockedGame = nil
             gatePassed = false
-            path.append(.levels(gameID: game.id))
+
+            let route = AppRoute.levels(gameID: game.id)
+            guard path.last != route else { return }
+            path.append(route)
         } else {
             gatePassed = false
             lockedGame = game
         }
     }
 
-    /// Records the game as played, persists progress, and hands the level to
-    /// Task 20's game shell.
+    /// Records the game as played, persists progress, and pushes the level into
+    /// the shared game shell.
     ///
     /// Only an open tile can be selected: the picker disables locked tiles, and
     /// this guard keeps a stray tap from recording unplayable progress.
@@ -205,7 +219,24 @@ final class AppModel {
         guard isLevelOpen(level, in: game) else { return }
 
         progress.recordPlayed(game.id)
-        pendingLevel = PendingLevel(gameID: game.id, level: level)
+        persist()
+
+        let route = AppRoute.game(gameID: game.id, level: level)
+        guard path.last != route else { return }
+        path.append(route)
+    }
+
+    /// Records a cleared level with the maximum/clamp rule and saves it, so the
+    /// level picker reflects the win as soon as the child goes back.
+    func completeLevel(gameID: String, level: Int) {
+        progress.markCleared(gameID: gameID, level: level)
+        persist()
+    }
+
+    /// Flips the persisted mute choice. The game shell also applies it to
+    /// `AudioEngine`; this method only owns the durable flag.
+    func toggleMuted() {
+        progress.muted.toggle()
         persist()
     }
 

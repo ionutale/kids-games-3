@@ -92,6 +92,14 @@ struct GameCard: View {
         !model.isUnlocked(game)
     }
 
+    /// The card's lock badge names its own surface: Home cards keep
+    /// `home.lock.<id>`, All games cards get `allGames.lock.<id>`. The prefix's
+    /// first component is the surface (`home.game` → `home`).
+    private var lockIdentifier: String {
+        let surface = identifierPrefix.split(separator: ".").first.map(String.init) ?? identifierPrefix
+        return "\(surface).lock.\(game.id)"
+    }
+
     var body: some View {
         ZStack(alignment: .topTrailing) {
             Button {
@@ -173,7 +181,7 @@ struct GameCard: View {
             .allowsHitTesting(false)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(strings["locked"])
-            .accessibilityIdentifier("home.lock.\(game.id)")
+            .accessibilityIdentifier(lockIdentifier)
     }
 
     /// Title, progress and the lock state in one VoiceOver sentence.

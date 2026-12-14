@@ -64,7 +64,7 @@ struct RootView: View {
 /// The production shell: one typed `NavigationStack` and the gate → paywall
 /// full-screen cover.
 ///
-/// Home is the root; `AppRoute` names the two pushed screens. Selecting a paid
+/// Home is the root; `AppRoute` names the three pushed screens. Selecting a paid
 /// game sets `lockedGame`, which presents `ParentalGateView`; a correct answer
 /// sets `gatePassed` and swaps the cover to `PaywallView`. Closing or cancelling
 /// resets both flags, and a verified unlock closes the cover and pushes that
@@ -98,6 +98,13 @@ struct AppRootView: View {
         case .levels(let gameID):
             if let game = model.game(id: gameID) {
                 LevelPickerView(model: model, game: game)
+            } else {
+                MissingGameView(model: model)
+            }
+        case .game(let gameID, let level):
+            if let game = model.game(id: gameID),
+               let content = game.levels.first(where: { $0.level == level }) {
+                GameScreen(model: model, game: game, level: content)
             } else {
                 MissingGameView(model: model)
             }

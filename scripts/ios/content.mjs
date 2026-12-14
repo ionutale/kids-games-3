@@ -55,6 +55,9 @@ export const UI_MESSAGE_KEYS = Object.freeze([
 	'areaWorld',
 	'areaDaily',
 	'contentError',
+	// Game shell (Task 20). Choice rounds ship now; the remaining payload
+	// kinds render this friendly waiting state until Tasks 21/22.
+	'gameUnavailable',
 	// Parental gate (Task 18). Grown-up copy stays in the same pack so the
 	// native shell never hardcodes UI chrome.
 	'grownUpsTitle',

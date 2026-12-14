@@ -35,6 +35,7 @@
 	"areaWorld": "World",
 	"areaDaily": "Daily life",
 	"contentError": "Content unavailable",
+	"gameUnavailable": "This game is getting ready.",
 	"prompt_apple": "How many apples?",
 	"prompt_pear": "How many pears?",
 	"prompt_orange": "How many oranges?",
