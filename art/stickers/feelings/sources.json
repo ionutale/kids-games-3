@@ -1,0 +1,184 @@
+{
+  "game": "feelings",
+  "title": "Feelings faces",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "FLUX.2 Klein 4B BF16 edit mode on art/stickers/feelings/masters/head.png",
+  "grid": {
+    "width": 519,
+    "height": 667
+  },
+  "approved": "2026-12-14 — prototype round 2 (Sticker tray) chosen by user",
+  "masters": {
+    "head": "art/stickers/feelings/masters/head.png",
+    "eyes-happy": "art/stickers/feelings/masters/edit-eyes-happy.png",
+    "mouth-happy": "art/stickers/feelings/masters/edit-mouth-happy.png",
+    "eyes-sad": "art/stickers/feelings/masters/edit-eyes-sad.png",
+    "mouth-sad": "art/stickers/feelings/masters/edit-mouth-sad.png",
+    "eyes-angry": "art/stickers/feelings/masters/edit-eyes-angry.png",
+    "mouth-angry": "art/stickers/feelings/masters/edit-mouth-angry.png",
+    "eyes-scared": "art/stickers/feelings/masters/edit-eyes-scared.png",
+    "mouth-scared": "art/stickers/feelings/masters/edit-mouth-scared.png",
+    "eyes-surprised": "art/stickers/feelings/masters/edit-eyes-surprised.png",
+    "mouth-surprised": "art/stickers/feelings/masters/edit-mouth-surprised.png",
+    "eyes-tired": "art/stickers/feelings/masters/edit-eyes-tired.png",
+    "mouth-tired": "art/stickers/feelings/masters/edit-mouth-tired.png"
+  },
+  "parts": {
+    "happy": {
+      "eyes": {
+        "artKeys": [
+          "face.eyes.happy"
+        ],
+        "overlay": "static/stickers/feelings/face-eyes-happy.webp",
+        "sticker": "static/stickers/feelings/sticker-eyes-happy.webp",
+        "stickerSize": [
+          375,
+          267
+        ],
+        "status": "approved"
+      },
+      "mouth": {
+        "artKeys": [
+          "face.mouth.happy"
+        ],
+        "overlay": "static/stickers/feelings/face-mouth-happy.webp",
+        "sticker": "static/stickers/feelings/sticker-mouth-happy.webp",
+        "stickerSize": [
+          299,
+          227
+        ],
+        "status": "approved"
+      }
+    },
+    "sad": {
+      "eyes": {
+        "artKeys": [
+          "face.eyes.sad"
+        ],
+        "overlay": "static/stickers/feelings/face-eyes-sad.webp",
+        "sticker": "static/stickers/feelings/sticker-eyes-sad.webp",
+        "stickerSize": [
+          375,
+          267
+        ],
+        "status": "approved"
+      },
+      "mouth": {
+        "artKeys": [
+          "face.mouth.sad"
+        ],
+        "overlay": "static/stickers/feelings/face-mouth-sad.webp",
+        "sticker": "static/stickers/feelings/sticker-mouth-sad.webp",
+        "stickerSize": [
+          299,
+          227
+        ],
+        "status": "approved"
+      }
+    },
+    "angry": {
+      "eyes": {
+        "artKeys": [
+          "face.eyes.angry"
+        ],
+        "overlay": "static/stickers/feelings/face-eyes-angry.webp",
+        "sticker": "static/stickers/feelings/sticker-eyes-angry.webp",
+        "stickerSize": [
+          341,
+          267
+        ],
+        "status": "approved"
+      },
+      "mouth": {
+        "artKeys": [
+          "face.mouth.angry"
+        ],
+        "overlay": "static/stickers/feelings/face-mouth-angry.webp",
+        "sticker": "static/stickers/feelings/sticker-mouth-angry.webp",
+        "stickerSize": [
+          299,
+          227
+        ],
+        "status": "approved"
+      }
+    },
+    "scared": {
+      "eyes": {
+        "artKeys": [
+          "face.eyes.scared"
+        ],
+        "overlay": "static/stickers/feelings/face-eyes-scared.webp",
+        "sticker": "static/stickers/feelings/sticker-eyes-scared.webp",
+        "stickerSize": [
+          333,
+          267
+        ],
+        "status": "approved"
+      },
+      "mouth": {
+        "artKeys": [
+          "face.mouth.scared"
+        ],
+        "overlay": "static/stickers/feelings/face-mouth-scared.webp",
+        "sticker": "static/stickers/feelings/sticker-mouth-scared.webp",
+        "stickerSize": [
+          299,
+          227
+        ],
+        "status": "approved"
+      }
+    },
+    "surprised": {
+      "eyes": {
+        "artKeys": [
+          "face.eyes.surprised"
+        ],
+        "overlay": "static/stickers/feelings/face-eyes-surprised.webp",
+        "sticker": "static/stickers/feelings/sticker-eyes-surprised.webp",
+        "stickerSize": [
+          375,
+          267
+        ],
+        "status": "approved"
+      },
+      "mouth": {
+        "artKeys": [
+          "face.mouth.surprised"
+        ],
+        "overlay": "static/stickers/feelings/face-mouth-surprised.webp",
+        "sticker": "static/stickers/feelings/sticker-mouth-surprised.webp",
+        "stickerSize": [
+          299,
+          227
+        ],
+        "status": "approved"
+      }
+    },
+    "tired": {
+      "eyes": {
+        "artKeys": [
+          "face.eyes.tired"
+        ],
+        "overlay": "static/stickers/feelings/face-eyes-tired.webp",
+        "sticker": "static/stickers/feelings/sticker-eyes-tired.webp",
+        "stickerSize": [
+          375,
+          267
+        ],
+        "status": "approved"
+      },
+      "mouth": {
+        "artKeys": [
+          "face.mouth.tired"
+        ],
+        "overlay": "static/stickers/feelings/face-mouth-tired.webp",
+        "sticker": "static/stickers/feelings/sticker-mouth-tired.webp",
+        "stickerSize": [
+          299,
+          227
+        ],
+        "status": "approved"
+      }
+    }
+  }
+}

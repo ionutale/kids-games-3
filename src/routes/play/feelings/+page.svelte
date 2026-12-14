@@ -5,7 +5,7 @@
 	import { FEELINGS_LEVELS, MAX_FEELINGS_LEVEL } from '#lib/feelings.js';
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { loadProgress } from '#lib/progress.js';
-	import BunnyFace from '#lib/components/BunnyFace.svelte';
+	import StickerFace from '#lib/components/StickerFace.svelte';
 
 	let cleared = $state(0);
 
@@ -46,7 +46,9 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<BunnyFace emotion={entry.emotions[0]} i={i} />
+						<span class="tile-face">
+							<StickerFace eyes={entry.emotions[0]} mouth={entry.emotions[0]} />
+						</span>
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}
@@ -60,3 +62,10 @@
 		<p class="finish-banner">{m.finishGame()}</p>
 	{/if}
 </div>
+
+<style>
+	.tile-face {
+		display: block;
+		width: 4.2rem;
+	}
+</style>
