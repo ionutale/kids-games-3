@@ -4,11 +4,12 @@ import SwiftUI
 ///
 /// The shell draws the chrome (back, title, level, pips, help, mute), the
 /// prompt, the round scene and the payload's engine. Task 20 ships the choice
-/// engine; a non-choice payload shows a friendly waiting state until Tasks
-/// 21/22 add sequence/sort/memory/jigsaw/spell.
+/// engine; Task 21 adds the sequence engine. The remaining engines render the
+/// friendly `game.unavailable` card until Task 22.
 ///
-/// All rules live in `GameShellModel`/`GameSession`. This view only schedules
-/// the 0.9 s feedback delay, the 20 s idle hint and the audio lifecycle.
+/// All rules live in `GameShellModel`/`GameSession`/`SequenceSession`. This view
+/// only schedules the 0.9 s feedback delay, the 20 s idle hint and the audio
+/// lifecycle.
 struct GameScreen: View {
     let model: AppModel
 
@@ -18,6 +19,9 @@ struct GameScreen: View {
     @State private var shell: GameShellModel
     @State private var voice: VoicePlayer
     @State private var isMuted: Bool
+    /// Bumps on every interaction so the 20 s idle timer restarts, not only on
+    /// a round change.
+    @State private var interactionTick = 0
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -106,7 +110,7 @@ struct GameScreen: View {
         }
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
-        .task(id: shell.roundIndex) {
+        .task(id: IdleKey(round: shell.roundIndex, tick: interactionTick)) {
             do {
                 try await Task.sleep(for: .seconds(20))
             } catch {
@@ -197,6 +201,7 @@ struct GameScreen: View {
             label: strings["help"],
             identifier: "game.help"
         ) {
+            registerInteraction()
             shell.requestHint()
         }
     }
@@ -242,15 +247,11 @@ struct GameScreen: View {
         if let round = shell.currentRound {
             promptRow(round: round)
 
-            SceneView(spec: round.scene, payload: round.payload)
-                .frame(maxWidth: .infinity)
-                .frame(height: isRegular ? 300 : 210)
-                .background {
-                    RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous)
-                        .fill(Theme.card.opacity(0.55))
-                }
-                .clipShape(RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
-                .accessibilityIdentifier("game.scene")
+            // Fill boards and small-big piles are the interactive scene; only
+            // an image scene still needs the shared static renderer.
+            if shell.sequencePayload == nil || round.scene.layout == .image {
+                sceneCard(round: round)
+            }
 
             engine
 
@@ -258,6 +259,18 @@ struct GameScreen: View {
         } else {
             unavailable
         }
+    }
+
+    private func sceneCard(round: RoundContent) -> some View {
+        SceneView(spec: round.scene, payload: round.payload)
+            .frame(maxWidth: .infinity)
+            .frame(height: isRegular ? 300 : 210)
+            .background {
+                RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous)
+                    .fill(Theme.card.opacity(0.55))
+            }
+            .clipShape(RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+            .accessibilityIdentifier("game.scene")
     }
 
     private func promptRow(round: RoundContent) -> some View {
@@ -272,6 +285,7 @@ struct GameScreen: View {
             Spacer(minLength: 8)
 
             Button {
+                registerInteraction()
                 shell.replayPrompt()
             } label: {
                 Image(systemName: "speaker.wave.2.fill")
@@ -302,12 +316,37 @@ struct GameScreen: View {
                 hintAnswer: shell.hintAnswer,
                 shakeTrigger: shell.wrongAttempts,
                 onSelect: { optionID in
+                    registerInteraction()
                     shell.select(optionID: optionID)
                 }
             )
+        } else if shell.sequencePayload != nil, let round = shell.currentRound {
+            SequenceGameView(
+                round: round,
+                phase: shell.phase,
+                hintStage: shell.hintStage,
+                shakeTrigger: shell.wrongAttempts,
+                onPlace: {
+                    registerInteraction()
+                    shell.acknowledgeSequencePlacement()
+                    AudioEngine.shared.playSfx(.place)
+                },
+                onAnswer: { isCorrect in
+                    registerInteraction()
+                    shell.answerSequence(isCorrect: isCorrect)
+                }
+            )
+            // Every round starts from an empty board, even when a content pack
+            // reuses a round id across levels.
+            .id(round.id)
         } else {
             unavailable
         }
+    }
+
+    /// Restarts the idle timer for a fresh interaction.
+    private func registerInteraction() {
+        interactionTick &+= 1
     }
 
     private var unavailable: some View {
@@ -405,7 +444,7 @@ struct GameScreen: View {
                 VStack(spacing: 10) {
                     if shell.nextLevel != nil {
                         PrimaryButton(title: strings["nextLevel"]) {
-                            _ = shell.startNextLevel()
+                            model.advanceToNextLevel(gameID: game.id, from: shell.level)
                         }
                         .accessibilityIdentifier("complete.next")
                     }
@@ -486,6 +525,7 @@ struct GameScreen: View {
     }
 
     private func toggleMute() {
+        registerInteraction()
         model.toggleMuted()
         isMuted = model.isMuted
         AudioEngine.shared.setMuted(isMuted)
@@ -507,4 +547,10 @@ struct GameScreen: View {
         ]
         return feedbackKeys.contains(key) ? "ui.\(key)" : key
     }
+}
+
+/// The idle timer restarts for a new round or any interaction in the same round.
+private struct IdleKey: Equatable {
+    let round: Int
+    let tick: Int
 }

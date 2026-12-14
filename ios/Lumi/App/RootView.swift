@@ -38,9 +38,11 @@ struct RootView: View {
     /// The `-homeFixture` seed: a throw-away store in the temporary directory,
     /// never Application Support.
     ///
-    /// `count-fruit` has three cleared levels, `memory` has one, and the three
-    /// fixture games are the most recent plays (now, −1 min, −2 min). `adding`
-    /// is paid, so it stays locked. Task 24 replaces this with a `DebugHooks`
+    /// `count-fruit` has three cleared levels, `memory` one and `days-week` five
+    /// (so its fill levels are open); the three fixture games are the most
+    /// recent plays (now, −1 min, −2 min). `adding` is paid, so it stays locked.
+    /// `small-big` and `days-week` are opened through the content override below
+    /// for the sequence UI flows. Task 24 replaces this with a `DebugHooks`
     /// fixture.
     private static func makeHomeFixtureModel() -> AppModel {
         let directory = FileManager.default.temporaryDirectory
@@ -51,12 +53,18 @@ struct RootView: View {
         var progress = Progress()
         progress.markCleared(gameID: "count-fruit", level: 3)
         progress.markCleared(gameID: "memory", level: 1)
+        progress.markCleared(gameID: "days-week", level: 5)
         progress.recordPlayed("count-fruit", at: now)
         progress.recordPlayed("memory", at: now.addingTimeInterval(-60))
         progress.recordPlayed("letters", at: now.addingTimeInterval(-120))
         try? store.save(progress)
 
-        return AppModel(progressStore: store)
+        // `small-big` and `days-week` are paid, but the sequence UI flows need
+        // their order board and fill board. The fixture opens exactly those two
+        // so `adding` stays locked, which the Home tests assert. Task 24 folds
+        // this into DebugHooks.
+        let catalog = ContentCatalog(unlockedGameIDs: ["small-big", "days-week"])
+        return AppModel(catalog: catalog, progressStore: store)
     }
     #endif
 }
@@ -104,7 +112,11 @@ struct AppRootView: View {
         case .game(let gameID, let level):
             if let game = model.game(id: gameID),
                let content = game.levels.first(where: { $0.level == level }) {
+                // The route element is replaced in place on "next level"; the
+                // explicit id gives the new level a fresh shell instead of
+                // reusing the completed level's @State.
                 GameScreen(model: model, game: game, level: content)
+                    .id("\(gameID)-\(level)")
             } else {
                 MissingGameView(model: model)
             }

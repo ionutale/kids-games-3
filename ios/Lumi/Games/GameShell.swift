@@ -60,11 +60,38 @@ final class GameShellModel {
     var nextLevel: Int? { session.nextLevel }
     var currentRound: RoundContent? { session.currentRound }
 
-    /// The current round's choice payload, or nil for the engines Tasks 21/22
-    /// still own.
+    /// The current round's choice payload, or nil for the sequence and the
+    /// remaining engines Task 22 owns.
     var choicePayload: ChoicePayload? {
         guard case .choice(let payload)? = currentRound?.payload else { return nil }
         return payload
+    }
+
+    /// The current round's sequence payload, or nil for every other engine.
+    var sequencePayload: SequencePayload? {
+        guard case .sequence(let payload)? = currentRound?.payload else { return nil }
+        return payload
+    }
+
+    /// The item the stage-two hint should highlight.
+    ///
+    /// The live progress belongs to `SequenceGameView`'s `SequenceSession`; this
+    /// shell-level value names the round's first expected item so the hint can
+    /// also be announced before the first placement.
+    var sequenceNextExpectedItemID: String? {
+        guard hintStage >= HintRules.maximumStage, let payload = sequencePayload else {
+            return nil
+        }
+        return payload.correctOrder.first
+    }
+
+    /// The fill board's first `?` slot at stage two, else nil.
+    var sequenceNextExpectedSlotID: String? {
+        guard hintStage >= HintRules.maximumStage,
+              sequencePayload?.mode == .fill,
+              let round = currentRound
+        else { return nil }
+        return round.scene.items.first { $0.label == "?" }?.id
     }
 
     /// The correct option's spoken label at hint stage two, else nil.
@@ -101,6 +128,36 @@ final class GameShellModel {
         case .playing, .levelComplete:
             break
         }
+    }
+
+    /// Answers a sequence step. `isCorrect` is the sequence engine's verdict:
+    /// a wrong step is `.wrong`, and only the step that solves the round is
+    /// correct. Feedback and voice match the choice engine.
+    func answerSequence(isCorrect: Bool) {
+        guard phase == .playing || phase == .wrong else { return }
+
+        session.answer(isCorrect: isCorrect)
+
+        switch session.phase {
+        case .correct:
+            feedback = .correct
+            onFeedback(.correct)
+            onVoice("correctTap")
+        case .wrong:
+            wrongAttempts += 1
+            feedback = .wrong
+            onFeedback(.wrong)
+            onVoice("tryAgain")
+        case .playing, .levelComplete:
+            break
+        }
+    }
+
+    /// A correct partial sequence step. It hides the previous wrong feedback
+    /// while the round continues; the step itself does not answer the round.
+    func acknowledgeSequencePlacement() {
+        guard phase == .wrong else { return }
+        feedback = nil
     }
 
     /// Moves past correct feedback. The view schedules the 0.9 s delay; the
@@ -145,26 +202,6 @@ final class GameShellModel {
     func announcePrompt() {
         guard let key = currentRound?.voiceKey, !key.isEmpty else { return }
         onVoice(key)
-    }
-
-    // MARK: - Levels
-
-    /// Starts `level + 1` with a fresh session, keeping the game and the
-    /// progress the completed session just recorded. False at level ten.
-    @discardableResult
-    func startNextLevel() -> Bool {
-        guard let next = game.levels.first(where: { $0.level == level + 1 }) else {
-            return false
-        }
-
-        let progress = session.progress
-        session = GameSession(game: game, level: next, progress: progress)
-        level = next.level
-        feedback = nil
-        wrongAttempts = 0
-        wireCompletion()
-        announcePrompt()
-        return true
     }
 
     // MARK: - Private

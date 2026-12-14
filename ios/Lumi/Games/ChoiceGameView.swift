@@ -28,7 +28,7 @@ struct ChoiceGameView: View {
 
     var body: some View {
         options
-            .modifier(ShakeEffect(animatableData: shakes))
+            .modifier(AnswerShake(animatableData: shakes))
             .onChange(of: shakeTrigger) { _, _ in
                 guard !reduceMotion else { return }
                 withAnimation(.linear(duration: 0.4)) {
@@ -97,7 +97,7 @@ struct ChoiceGameView: View {
 }
 
 /// A short horizontal shake for wrong answers. Reduce Motion never starts it.
-private struct ShakeEffect: GeometryEffect {
+struct AnswerShake: GeometryEffect {
     var travel: CGFloat = 10
     var animatableData: CGFloat
 

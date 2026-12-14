@@ -323,6 +323,61 @@ import Testing
         #expect(model.progress.lastPlayed.isEmpty)
     }
 
+    @Test func selectingTheSameLevelTwiceDoesNotStackTheGameRoute() throws {
+        let directory = try makeTemporaryDirectory()
+        defer { remove(directory) }
+
+        let model = makeModel(in: directory)
+        model.load()
+        let countFruit = try game("count-fruit", in: model)
+
+        model.selectGame(countFruit)
+        model.selectLevel(1, in: countFruit)
+        model.selectLevel(1, in: countFruit)
+
+        #expect(model.path == [.levels(gameID: "count-fruit"), .game(gameID: "count-fruit", level: 1)])
+    }
+
+    @Test func advancingToTheNextLevelReplacesTheGameRouteInsteadOfStacking() throws {
+        let directory = try makeTemporaryDirectory()
+        defer { remove(directory) }
+
+        let model = makeModel(in: directory)
+        model.load()
+        let countFruit = try game("count-fruit", in: model)
+
+        model.selectGame(countFruit)
+        model.selectLevel(1, in: countFruit)
+        #expect(model.path.last == .game(gameID: "count-fruit", level: 1))
+
+        model.advanceToNextLevel(gameID: "count-fruit", from: 1)
+
+        #expect(model.path == [.levels(gameID: "count-fruit"), .game(gameID: "count-fruit", level: 2)])
+
+        // A repeated tap replaces the same route again; it never stacks.
+        model.advanceToNextLevel(gameID: "count-fruit", from: 1)
+        #expect(model.path == [.levels(gameID: "count-fruit"), .game(gameID: "count-fruit", level: 2)])
+    }
+
+    @Test func advancingPastTheLastLevelOrForAnUnknownGameDoesNothing() throws {
+        let directory = try makeTemporaryDirectory()
+        defer { remove(directory) }
+
+        let model = makeModel(in: directory)
+        model.load()
+        let countFruit = try game("count-fruit", in: model)
+
+        model.selectGame(countFruit)
+        model.selectLevel(10, in: countFruit)
+        let before = model.path
+
+        model.advanceToNextLevel(gameID: "count-fruit", from: 10)
+        #expect(model.path == before, "level ten has no next level")
+
+        model.advanceToNextLevel(gameID: "not-a-real-game", from: 1)
+        #expect(model.path == before, "an unknown game never pushes a route")
+    }
+
     // MARK: - Game completion
 
     @Test func completingALevelKeepsTheMaximumAndPersists() throws {

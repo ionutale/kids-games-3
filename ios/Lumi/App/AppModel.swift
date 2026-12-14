@@ -233,6 +233,27 @@ final class AppModel {
         persist()
     }
 
+    /// Replaces the current `.game` route with the next level after a
+    /// completion-sheet "Next" tap.
+    ///
+    /// The typed path is the source of truth for the visible game screen; a
+    /// replacement (instead of an append) keeps the path and the level on screen
+    /// from diverging or stacking a second `.game` route.
+    func advanceToNextLevel(gameID: String, from level: Int) {
+        guard let game = game(id: gameID),
+              game.levels.contains(where: { $0.level == level + 1 })
+        else { return }
+
+        let route = AppRoute.game(gameID: gameID, level: level + 1)
+        guard path.last != route else { return }
+
+        if case .game = path.last {
+            path[path.count - 1] = route
+        } else {
+            path.append(route)
+        }
+    }
+
     /// Flips the persisted mute choice. The game shell also applies it to
     /// `AudioEngine`; this method only owns the durable flag.
     func toggleMuted() {

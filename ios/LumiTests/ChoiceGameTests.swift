@@ -261,34 +261,19 @@ import Testing
 
     // MARK: - Next level
 
-    @Test func startNextLevelOpensALevelTwoSession() throws {
-        let (shell, recorder, game, _) = try makeShell()
+    @Test func completionExposesTheNextLevelForTheAppRoute() throws {
+        let (shell, _, _, _) = try makeShell()
 
         for _ in 0..<3 {
             try answerCorrectly(shell)
             shell.advance()
         }
-        #expect(shell.nextLevel == 2)
 
-        #expect(shell.startNextLevel())
+        #expect(shell.phase == .levelComplete)
+        #expect(shell.nextLevel == 2, "the completion sheet routes to level two")
 
-        #expect(shell.level == 2)
-        #expect(shell.phase == .playing)
-        #expect(shell.roundIndex == 0)
-        #expect(shell.pips == [false, false, false])
-        #expect(shell.feedback == nil)
-        #expect(recorder.voices.last == shell.currentRound?.voiceKey)
-
-        let levelTwo = try #require(game.levels.first { $0.level == 2 })
-        #expect(shell.currentRound?.id == levelTwo.rounds.first?.id)
-    }
-
-    @Test func startNextLevelReturnsFalseAtLevelTen() throws {
-        let (shell, _, _, _) = try makeShell(level: 10)
-
-        #expect(shell.nextLevel == nil)
-        #expect(!shell.startNextLevel())
-        #expect(shell.level == 10)
+        let (lastShell, _, _, _) = try makeShell(level: 10)
+        #expect(lastShell.nextLevel == nil, "level ten has no next level")
     }
 
     // MARK: - Non-choice dispatch
