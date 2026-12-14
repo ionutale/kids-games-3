@@ -1,0 +1,21 @@
+# Game: Stop or go (`stop-go`)
+
+**Label:** wayfinder:prototype
+**Assignee:** —
+**Blocked by:** [Game: Safe or not (safe-choice)](97-safe-choice.md)
+**Status:** open (blocked)
+**Order:** 98 of 101 — remaining, area order
+
+**Area:** Daily life · **Access:** Paid
+**Current shape:** kind `choice`; image via `BatchSceneArt`; web `src/routes/play/stop-go/`; iOS builder `scripts/ios/builders/daily.mjs`.
+**Learning goal:** See a light or sign. Tap stop or go.
+
+## Question
+
+Redesign **Stop or go** (`stop-go`) with the Lumi per-game loop (see [the map](../map.md)):
+
+1. **Mechanic round:** propose 3 genuinely different redesign mechanics that teach the same learning goal; the user chooses 1.
+2. **Iteration round:** propose 3 concrete interaction + sticker/UI iterations of the chosen mechanic, using the sticker style chosen in [Sticker style pilot](../03-sticker-style-pilot.md) and generating/approving this game's stickers (shared art keys first); the user chooses 1.
+3. Ask the user whether to iterate again on the selected option; repeat if yes.
+
+Then fold the chosen design into the real SvelteKit `stop-go` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/stop-go/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.

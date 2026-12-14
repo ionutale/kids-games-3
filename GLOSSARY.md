@@ -53,3 +53,33 @@ _Avoid_: parents, adults, settings
 **Voice line**:
 A bundled audio clip in all four languages for a prompt, feedback, or game title. There is no runtime speech synthesis.
 _Avoid_: TTS, narration, audio prompt
+
+### Redesign
+
+**Learning goal**:
+The skill or knowledge a game teaches. A redesign preserves it.
+_Avoid_: objective, lesson, curriculum item
+
+**Mechanic**:
+The core action-and-feedback loop a child performs to solve a round, independent of its art or skin.
+_Avoid_: gameplay, kind, template
+
+**Redesign**:
+A user-chosen replacement of a game's mechanic, interaction and art that keeps the game's learning goal and title.
+_Avoid_: reskin, refresh, update
+
+**Iteration**:
+One of three concrete interaction-and-sticker treatments of a chosen mechanic presented to the user for selection.
+_Avoid_: draft, variant, version
+
+**Sticker art**:
+The generated illustration style that replaces the vector/PDF art source while keeping the existing art keys.
+_Avoid_: clipart, icon set, SVG
+
+**Sticker style pilot**:
+The cross-cutting prototype that shows three sticker style directions on a representative art slice and the pilot game screen before the game redesigns begin.
+_Avoid_: art test, moodboard
+
+**Pilot game**:
+The first game used to validate the per-game redesign loop; currently `feelings`.
+_Avoid_: test game, sample
