@@ -4,6 +4,7 @@
 **Assignee:** research subagent (AFK)
 **Blocked by:** None
 **Status:** open (frontier; claimed by research)
+**Research branch:** research/catalog-audit
 
 ## Question
 
