@@ -9,6 +9,7 @@
 **Area:** Daily life · **Access:** Free
 **Current shape:** kind `choice`; image via `BunnyFace`; web `src/routes/play/feelings/`; iOS builder `scripts/ios/builders/daily.mjs`.
 **Learning goal:** Look at the bunny and tap how it feels.
+**Pilot notes:** see [Catalog audit of the 101 games](../01-catalog-audit.md) — current weaknesses: prompt-only label matching with no emotional context or perspective-taking, all hints reuse the counting hint “Count slowly, one by one.”, and a flat repeated 3-face row with 6 SVG faces and no scene.
 
 ## Question
 

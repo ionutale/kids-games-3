@@ -28,7 +28,8 @@ All 101 Lumi games have a user-chosen redesigned mechanic and a generated sticke
 
 ## Decisions so far
 
-<!-- one line per closed ticket: [<closed ticket title>](link): <one-line gist> -->
+- [Catalog audit of the 101 games](01-catalog-audit.md): 101 games mapped; `feelings` is prompt-only label matching with a counting hint; next-weakest free games are `share-keep`, `body-parts`, `five-senses`; `BatchSceneArt` covers 18 placeholder-heavy games. Evidence on `research/catalog-audit` (`3339bed`).
+- [Sticker generation pipeline](02-sticker-pipeline.md): keep the 819 keys; ~406 masters (379 jigsaw crops from 5 square scenes, 21 shadow + 18 size derivations, 54 shared, 347 per-game); key→image resolver behind web components; WebP web / PNG imagesets iOS; per-game contact-sheet approval. Evidence on `research/sticker-pipeline` (`8e0cc87`).
 
 ## Not yet specified
 
