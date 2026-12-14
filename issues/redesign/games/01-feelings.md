@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** main agent (this session)
-**Blocked by:** None — the iteration round waits on the realistic sticker style rework (`prototype/sticker-style/round-2`; the earlier Glossy die-cut lock was rejected as not realistic); the sticker pipeline implementation can run in parallel.
-**Status:** claimed (frontier; in progress — mechanic chosen, iteration round pending style re-lock)
+**Blocked by:** None — sticker style is locked to A — Realistic 3D film (round-2 rework); the sticker pipeline implementation can run in parallel for the iteration round.
+**Status:** claimed (frontier; in progress — mechanic chosen, iteration round in progress)
 **Order:** 01 of 101 — pilot
 **Mechanic chosen:** **B — Face builder** (build the named feeling from eyes + mouth stickers), picked by the user from the round-1 prototype `prototype/feelings/round-1` (commit `3df8703`, pushed). Story faces (A) and Feelings pairs (C) were also prototyped and not chosen.
 
