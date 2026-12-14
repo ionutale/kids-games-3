@@ -2,9 +2,10 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** main agent (this session)
-**Blocked by:** None — sticker style is locked to A — Glossy die-cut; the sticker pipeline implementation can run in parallel for the iteration round.
-**Status:** claimed (frontier; in progress)
+**Blocked by:** None — the iteration round waits on the realistic sticker style rework (`prototype/sticker-style/round-2`; the earlier Glossy die-cut lock was rejected as not realistic); the sticker pipeline implementation can run in parallel.
+**Status:** claimed (frontier; in progress — mechanic chosen, iteration round pending style re-lock)
 **Order:** 01 of 101 — pilot
+**Mechanic chosen:** **B — Face builder** (build the named feeling from eyes + mouth stickers), picked by the user from the round-1 prototype `prototype/feelings/round-1` (commit `3df8703`, pushed). Story faces (A) and Feelings pairs (C) were also prototyped and not chosen.
 
 **Area:** Daily life · **Access:** Free
 **Current shape:** kind `choice`; image via `BunnyFace`; web `src/routes/play/feelings/`; iOS builder `scripts/ios/builders/daily.mjs`.
