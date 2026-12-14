@@ -1,7 +1,9 @@
 <script lang="ts">
 	/**
 	 * THROWAWAY PROTOTYPE: sticker face board — the realistic bunny head
-	 * sticker with optional realistic eye / mouth stickers placed on it.
+	 * sticker with pixel-aligned eye / mouth overlays (all cut from edits of
+	 * the same head and stored on the same 519x667 grid) plus white-bordered
+	 * sticker thumbnails for the tray.
 	 */
 	import type { BuilderPart, BuilderSlot } from '#lib/feelings-prototype.js';
 
@@ -23,19 +25,19 @@
 		onpick?: (slot: BuilderSlot) => void;
 	} = $props();
 
-	/** Feathered fur patch overlaid on the face (no white sticker ring). */
+	/** Full-grid overlay (pixel-aligned to base-head.png). */
 	function overlaySrc(slot: BuilderSlot, value: BuilderPart | null): string {
 		if (!value) return '';
-		return `/prototype/feelings/round-2/${slot}-${value}.png`;
+		return `/prototype/feelings/round-2/face-${slot}-${value}.png`;
 	}
 
-	/** Die-cut sticker thumbnail with white border for the tray. */
+	/** Trimmed white-bordered sticker thumbnail for the tray. */
 	function stickerSrc(slot: BuilderSlot, value: BuilderPart | null): string {
 		if (!value) return '';
-		return `/prototype/feelings/round-2/part-${slot}-${value}.png`;
+		return `/prototype/feelings/round-2/sticker-${slot}-${value}.png`;
 	}
 
-	const headSrc = '/prototype/feelings/round-2/head-blank.png';
+	const headSrc = '/prototype/feelings/round-2/base-head.png';
 	const shownEyes = $derived(mode === 'eyes' ? part : eyes);
 	const shownMouth = $derived(mode === 'mouth' ? part : mouth);
 </script>
@@ -45,7 +47,7 @@
 		<img class="face-head" src={headSrc} alt="" aria-hidden="true" draggable="false" />
 		{#if shownEyes}
 			<img
-				class="face-part face-eyes eyes-{shownEyes}"
+				class="face-part"
 				src={overlaySrc('eyes', shownEyes)}
 				alt=""
 				aria-hidden="true"
@@ -56,7 +58,7 @@
 		{/if}
 		{#if shownMouth}
 			<img
-				class="face-part face-mouth"
+				class="face-part"
 				src={overlaySrc('mouth', shownMouth)}
 				alt=""
 				aria-hidden="true"
@@ -103,35 +105,18 @@
 		inset: 0;
 		width: 100%;
 		height: 100%;
-		object-fit: contain;
+		object-fit: fill;
 		pointer-events: none;
 		user-select: none;
 	}
 	.face-part {
 		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: fill;
 		pointer-events: none;
 		user-select: none;
-	}
-	.face-eyes {
-		width: 72%;
-	}
-	.eyes-happy {
-		left: 14.3%;
-		top: 33.6%;
-	}
-	.eyes-sad {
-		left: 14.8%;
-		top: 28.2%;
-	}
-	.eyes-angry {
-		left: 12.3%;
-		top: 28.5%;
-	}
-	.face-mouth {
-		left: 50%;
-		top: 60.5%;
-		width: 44%;
-		transform: translateX(-50%);
 	}
 	.face-slot {
 		position: absolute;
@@ -149,16 +134,16 @@
 	}
 	.face-slot-eyes {
 		left: 50%;
-		top: 50%;
-		width: 46%;
+		top: 52%;
+		width: 52%;
 		height: 15%;
 		transform: translate(-50%, -50%);
 	}
 	.face-slot-mouth {
 		left: 50%;
-		top: 79%;
+		top: 80%;
 		width: 30%;
-		height: 11%;
+		height: 10.5%;
 		transform: translate(-50%, -50%);
 	}
 	.face-hot {
@@ -177,16 +162,16 @@
 	}
 	.face-hot-eyes {
 		left: 50%;
-		top: 50%;
-		width: 72%;
-		height: 24%;
+		top: 52%;
+		width: 66%;
+		height: 29%;
 		transform: translate(-50%, -50%);
 	}
 	.face-hot-mouth {
 		left: 50%;
-		top: 79%;
-		width: 36%;
-		height: 16%;
+		top: 83%;
+		width: 54%;
+		height: 26%;
 		transform: translate(-50%, -50%);
 	}
 	.part-single {
