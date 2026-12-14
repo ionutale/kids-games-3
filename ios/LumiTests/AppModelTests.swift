@@ -363,12 +363,15 @@ import Testing
         let directory = try makeTemporaryDirectory()
         defer { remove(directory) }
 
+        // Nine clears open level ten.
+        try seed(Lumi.Progress(cleared: ["count-fruit": 9]), in: directory)
         let model = makeModel(in: directory)
         model.load()
         let countFruit = try game("count-fruit", in: model)
 
         model.selectGame(countFruit)
         model.selectLevel(10, in: countFruit)
+        #expect(model.path.last == .game(gameID: "count-fruit", level: 10))
         let before = model.path
 
         model.advanceToNextLevel(gameID: "count-fruit", from: 10)

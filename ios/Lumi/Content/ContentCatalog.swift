@@ -8,6 +8,7 @@ import Foundation
 struct ContentCatalog {
     private let bundle: Bundle
     private let subdirectory: String
+    #if DEBUG
     /// DEBUG fixture seam: paid games a UI test may open without StoreKit.
     private let unlockedGameIDs: Set<String>
 
@@ -20,6 +21,12 @@ struct ContentCatalog {
         self.subdirectory = subdirectory
         self.unlockedGameIDs = unlockedGameIDs
     }
+    #else
+    init(bundle: Bundle = .main, subdirectory: String = "Content") {
+        self.bundle = bundle
+        self.subdirectory = subdirectory
+    }
+    #endif
 
     /// Loads and structurally validates one locale's pack.
     ///
@@ -67,8 +74,12 @@ struct ContentCatalog {
             throw ContentError.invalidPack(file: url.lastPathComponent, reason: error.localizedDescription)
         }
 
+        #if DEBUG
         guard !unlockedGameIDs.isEmpty else { return pack }
         return pack.unlockingGames(unlockedGameIDs)
+        #else
+        return pack
+        #endif
     }
 
     /// Looks up one game by id inside a locale's pack.

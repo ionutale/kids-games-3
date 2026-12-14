@@ -22,6 +22,7 @@ struct SequenceGameView: View {
     let phase: GameSession.Phase
     let hintStage: Int
     let shakeTrigger: Int
+    let onInteraction: () -> Void
     let onPlace: () -> Void
     let onAnswer: (Bool) -> Void
 
@@ -41,6 +42,7 @@ struct SequenceGameView: View {
         phase: GameSession.Phase,
         hintStage: Int,
         shakeTrigger: Int,
+        onInteraction: @escaping () -> Void,
         onPlace: @escaping () -> Void,
         onAnswer: @escaping (Bool) -> Void
     ) {
@@ -48,6 +50,7 @@ struct SequenceGameView: View {
         self.phase = phase
         self.hintStage = hintStage
         self.shakeTrigger = shakeTrigger
+        self.onInteraction = onInteraction
         self.onPlace = onPlace
         self.onAnswer = onAnswer
         _session = State(initialValue: SequenceSession(round: round))
@@ -132,6 +135,7 @@ struct SequenceGameView: View {
         return ZStack(alignment: .topTrailing) {
             Button {
                 guard isAnswerable else { return }
+                onInteraction()
                 handle(session.tapItem(id: pile.id))
             } label: {
                 PileArtView(items: pile.items)
@@ -181,6 +185,7 @@ struct SequenceGameView: View {
                 orderItemButton(item)
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("sequence.tray")
     }
 
@@ -193,6 +198,7 @@ struct SequenceGameView: View {
         return ZStack(alignment: .topTrailing) {
             Button {
                 guard isAnswerable else { return }
+                onInteraction()
                 handle(session.tapItem(id: item.id))
             } label: {
                 OptionArtView(option: item.choiceOption)
@@ -269,6 +275,7 @@ struct SequenceGameView: View {
 
         return Button {
             guard isAnswerable else { return }
+            onInteraction()
             handle(session.tapSlot(slotID: item.id))
         } label: {
             Text(label ?? "?")
@@ -325,6 +332,7 @@ struct SequenceGameView: View {
                 fillItemButton(item)
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("sequence.tray")
     }
 
@@ -337,6 +345,7 @@ struct SequenceGameView: View {
 
         return Button {
             guard isAnswerable else { return }
+            onInteraction()
             session.selectItem(id: item.id)
         } label: {
             OptionArtView(option: item.choiceOption)
@@ -403,6 +412,7 @@ struct SequenceGameView: View {
                     dropTargetSlotID = nil
                 }
                 guard isAnswerable else { return }
+                onInteraction()
                 guard let slotID = slotID(at: value.location) else { return }
                 handle(session.drop(itemID: itemID, onSlot: slotID))
             }

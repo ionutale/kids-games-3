@@ -21,8 +21,8 @@ enum GameFeedback: Equatable {
 @Observable
 final class GameShellModel {
     let game: GameContent
-    private(set) var level: Int
-    private(set) var session: GameSession
+    let level: Int
+    let session: GameSession
     private(set) var feedback: GameFeedback?
     /// Increments for every wrong answer; the choice view uses it to replay the
     /// shake even when two wrong taps leave the phase at `.wrong`.
@@ -71,27 +71,6 @@ final class GameShellModel {
     var sequencePayload: SequencePayload? {
         guard case .sequence(let payload)? = currentRound?.payload else { return nil }
         return payload
-    }
-
-    /// The item the stage-two hint should highlight.
-    ///
-    /// The live progress belongs to `SequenceGameView`'s `SequenceSession`; this
-    /// shell-level value names the round's first expected item so the hint can
-    /// also be announced before the first placement.
-    var sequenceNextExpectedItemID: String? {
-        guard hintStage >= HintRules.maximumStage, let payload = sequencePayload else {
-            return nil
-        }
-        return payload.correctOrder.first
-    }
-
-    /// The fill board's first `?` slot at stage two, else nil.
-    var sequenceNextExpectedSlotID: String? {
-        guard hintStage >= HintRules.maximumStage,
-              sequencePayload?.mode == .fill,
-              let round = currentRound
-        else { return nil }
-        return round.scene.items.first { $0.label == "?" }?.id
     }
 
     /// The correct option's spoken label at hint stage two, else nil.

@@ -36,8 +36,6 @@ final class SequenceSession {
         let expectedID: String
         /// The scene item's own label, normally `?`.
         let sceneLabel: String?
-
-        var isQuestion: Bool { sceneLabel == "?" }
     }
 
     let round: RoundContent

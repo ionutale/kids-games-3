@@ -44,6 +44,7 @@ struct ContentPack: Codable, Equatable {
     /// Marks the named paid games free. Only the DEBUG `-homeFixture` uses this
     /// so a UI test can open a paid game's engine without a StoreKit purchase;
     /// the shipped app always reads the pack's own `isFree` values.
+    #if DEBUG
     func unlockingGames(_ ids: Set<String>) -> ContentPack {
         guard games.contains(where: { ids.contains($0.id) }) else { return self }
 
@@ -64,4 +65,5 @@ struct ContentPack: Codable, Equatable {
             ui: ui
         )
     }
+    #endif
 }

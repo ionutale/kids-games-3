@@ -46,6 +46,51 @@ import Testing
         case notSequence
     }
 
+    /// Builds a one-round pack from a real fill round with a mutated scene.
+    private func malformedFillPack(
+        gameID: String = "days-week",
+        level levelNumber: Int = 6,
+        mutateScene: (inout [SceneItem]) -> Void
+    ) throws -> ContentPack {
+        let pack = try GeneratedPack.pack("en")
+        let game = try game(gameID, in: pack)
+        let level = try level(levelNumber, of: gameID, in: pack)
+        let round = try #require(level.rounds.first)
+
+        var items = round.scene.items
+        mutateScene(&items)
+
+        let scene = SceneSpec(
+            layout: round.scene.layout,
+            assetKey: round.scene.assetKey,
+            items: items,
+            background: round.scene.background
+        )
+        let brokenRound = RoundContent(
+            id: round.id,
+            prompt: round.prompt,
+            voiceKey: round.voiceKey,
+            hint: round.hint,
+            scene: scene,
+            payload: round.payload
+        )
+        let brokenLevel = LevelContent(level: level.level, rounds: [brokenRound])
+        let brokenGame = GameContent(
+            id: game.id,
+            area: game.area,
+            isFree: game.isFree,
+            title: game.title,
+            kind: game.kind,
+            levels: [brokenLevel]
+        )
+        return ContentPack(
+            schemaVersion: pack.schemaVersion,
+            locale: pack.locale,
+            games: [brokenGame],
+            ui: pack.ui
+        )
+    }
+
     private final class Recorder {
         var feedback: [GameFeedback] = []
         var voices: [String] = []
@@ -257,22 +302,24 @@ import Testing
     }
 
     @Test func everyOrderRoundSolvesInCorrectOrder() throws {
-        let pack = try GeneratedPack.pack("en")
-        let rounds = sequenceEntries(in: pack)
-            .filter { $0.round.payload.sequenceMode == .order }
+        for locale in GeneratedPack.locales {
+            let pack = try GeneratedPack.pack(locale)
+            let rounds = sequenceEntries(in: pack)
+                .filter { $0.round.payload.sequenceMode == .order }
 
-        #expect(rounds.count == 60)
+            #expect(rounds.count == 60, "\(locale) order round count")
 
-        for entry in rounds {
-            let session = SequenceSession(round: entry.round)
-            for (index, id) in session.correctOrder.enumerated() {
-                let outcome = session.tapItem(id: id)
-                #expect(
-                    outcome == (index == session.correctOrder.count - 1 ? .solved : .placed),
-                    "\(entry.round.id) step \(index)"
-                )
+            for entry in rounds {
+                let session = SequenceSession(round: entry.round)
+                for (index, id) in session.correctOrder.enumerated() {
+                    let outcome = session.tapItem(id: id)
+                    #expect(
+                        outcome == (index == session.correctOrder.count - 1 ? .solved : .placed),
+                        "\(locale) \(entry.round.id) step \(index)"
+                    )
+                }
+                #expect(session.isSolved, "\(locale) \(entry.round.id) solved")
             }
-            #expect(session.isSolved, "\(entry.round.id) solved")
         }
     }
 
@@ -329,6 +376,58 @@ import Testing
         #expect(session.isSolved)
     }
 
+    @Test func validationRejectsAFillBoardWhoseQuestionCountDoesNotMatchCorrectOrder() throws {
+        let broken = try malformedFillPack { items in
+            guard let index = items.firstIndex(where: { $0.label == "?" }) else { return }
+            let item = items[index]
+            items[index] = SceneItem(
+                id: item.id,
+                art: item.art,
+                label: "Monday",
+                x: item.x,
+                y: item.y,
+                scale: item.scale
+            )
+        }
+
+        do {
+            try ContentValidation.validate(broken)
+            Issue.record("validation must reject a fill board with one fewer '?' item")
+        } catch let error as ContentError {
+            let message = error.localizedDescription
+            #expect(message.contains("'?'"))
+            #expect(message.contains("expected fill items"))
+        } catch {
+            Issue.record("unexpected error \(error)")
+        }
+    }
+
+    @Test func validationRejectsAFillQuestionSlotThatDoesNotMatchItsExpectedItem() throws {
+        let broken = try malformedFillPack { items in
+            guard let index = items.firstIndex(where: { $0.label == "?" }) else { return }
+            let item = items[index]
+            items[index] = SceneItem(
+                id: "board-day-monx",
+                art: item.art,
+                label: "?",
+                x: item.x,
+                y: item.y,
+                scale: item.scale
+            )
+        }
+
+        do {
+            try ContentValidation.validate(broken)
+            Issue.record("validation must reject a '?' slot that is not the expected item's slot")
+        } catch let error as ContentError {
+            let message = error.localizedDescription
+            #expect(message.contains("board-day-monx"))
+            #expect(message.contains("must be"))
+        } catch {
+            Issue.record("unexpected error \(error)")
+        }
+    }
+
     @Test func theDaysWeekDecoyCannotBePlaced() throws {
         let pack = try GeneratedPack.pack("en")
         let round = try #require(try level(8, of: "days-week", in: pack).rounds.first)
@@ -352,38 +451,40 @@ import Testing
     }
 
     @Test func everyFillRoundSolvesWhenEachExpectedItemIsPlacedInItsSlot() throws {
-        let pack = try GeneratedPack.pack("en")
-        let entries = sequenceEntries(in: pack)
-            .filter { $0.round.payload.sequenceMode == .fill }
+        for locale in GeneratedPack.locales {
+            let pack = try GeneratedPack.pack(locale)
+            let entries = sequenceEntries(in: pack)
+                .filter { $0.round.payload.sequenceMode == .fill }
 
-        #expect(entries.count == 30)
+            #expect(entries.count == 30, "\(locale) fill round count")
 
-        for entry in entries {
-            let payload = try sequencePayload(entry.round)
-            let session = SequenceSession(round: entry.round)
+            for entry in entries {
+                let payload = try sequencePayload(entry.round)
+                let session = SequenceSession(round: entry.round)
 
-            #expect(
-                session.slots.count == payload.correctOrder.count,
-                "\(entry.round.id) '?' count equals correctOrder"
-            )
-            #expect(
-                session.slots.map(\.expectedID) == payload.correctOrder,
-                "\(entry.round.id) expectations follow correctOrder"
-            )
-
-            for (index, slot) in session.slots.enumerated() {
-                let outcome = session.drop(itemID: slot.expectedID, onSlot: slot.id)
                 #expect(
-                    outcome == (index == session.slots.count - 1 ? .solved : .placed),
-                    "\(entry.round.id) slot \(slot.id)"
+                    session.slots.count == payload.correctOrder.count,
+                    "\(locale) \(entry.round.id) '?' count equals correctOrder"
                 )
-                #expect(session.isSlotFilled(slot.id))
-                #expect(session.isItemUsed(slot.expectedID))
-            }
+                #expect(
+                    session.slots.map(\.expectedID) == payload.correctOrder,
+                    "\(locale) \(entry.round.id) expectations follow correctOrder"
+                )
 
-            #expect(session.isSolved, "\(entry.round.id) solved")
-            #expect(session.nextExpectedItemID == nil)
-            #expect(session.nextExpectedSlotID == nil)
+                for (index, slot) in session.slots.enumerated() {
+                    let outcome = session.drop(itemID: slot.expectedID, onSlot: slot.id)
+                    #expect(
+                        outcome == (index == session.slots.count - 1 ? .solved : .placed),
+                        "\(locale) \(entry.round.id) slot \(slot.id)"
+                    )
+                    #expect(session.isSlotFilled(slot.id))
+                    #expect(session.isItemUsed(slot.expectedID))
+                }
+
+                #expect(session.isSolved, "\(locale) \(entry.round.id) solved")
+                #expect(session.nextExpectedItemID == nil)
+                #expect(session.nextExpectedSlotID == nil)
+            }
         }
     }
 
@@ -497,31 +598,6 @@ import Testing
 
         shell.answerSequence(isCorrect: true)
         #expect(shell.phase == .correct)
-    }
-
-    @Test func stageTwoExposesTheNextExpectedSequenceItemAndSlot() throws {
-        let (orderShell, _, _, _) = try makeShell(gameID: "wash-hands")
-
-        orderShell.requestHint()
-        #expect(orderShell.hintStage == 1)
-        #expect(orderShell.sequenceNextExpectedItemID == nil, "stage one never reveals it")
-
-        orderShell.requestHint()
-        #expect(orderShell.hintStage == 2)
-        #expect(orderShell.sequenceNextExpectedItemID == "wet")
-        #expect(orderShell.sequenceNextExpectedSlotID == nil)
-        #expect(orderShell.hintAnswerLabel == nil, "the answer is highlighted, not printed")
-
-        let round = try #require(orderShell.currentRound)
-        let engine = SequenceSession(round: round)
-        #expect(engine.nextExpectedItemID == "wet")
-
-        let (fillShell, _, _, _) = try makeShell(gameID: "days-week", level: 6)
-        fillShell.requestHint()
-        fillShell.requestHint()
-        #expect(fillShell.hintStage == 2)
-        #expect(fillShell.sequenceNextExpectedItemID == "mon")
-        #expect(fillShell.sequenceNextExpectedSlotID == "board-day-mon")
     }
 }
 

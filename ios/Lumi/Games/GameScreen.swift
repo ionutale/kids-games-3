@@ -22,6 +22,9 @@ struct GameScreen: View {
     /// Bumps on every interaction so the 20 s idle timer restarts, not only on
     /// a round change.
     @State private var interactionTick = 0
+    /// Bumps on Replay so a one-round sequence level gets a fresh board even
+    /// though the round id does not change.
+    @State private var replayGeneration = 0
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -326,19 +329,18 @@ struct GameScreen: View {
                 phase: shell.phase,
                 hintStage: shell.hintStage,
                 shakeTrigger: shell.wrongAttempts,
+                onInteraction: registerInteraction,
                 onPlace: {
-                    registerInteraction()
                     shell.acknowledgeSequencePlacement()
                     AudioEngine.shared.playSfx(.place)
                 },
                 onAnswer: { isCorrect in
-                    registerInteraction()
                     shell.answerSequence(isCorrect: isCorrect)
                 }
             )
-            // Every round starts from an empty board, even when a content pack
-            // reuses a round id across levels.
-            .id(round.id)
+            // Every round starts from an empty board. The replay generation
+            // covers one-round levels, where the round id stays the same.
+            .id("\(round.id)-\(replayGeneration)")
         } else {
             unavailable
         }
@@ -453,6 +455,8 @@ struct GameScreen: View {
                         title: strings["replay"],
                         identifier: "complete.replay"
                     ) {
+                        registerInteraction()
+                        replayGeneration &+= 1
                         shell.replay()
                     }
 

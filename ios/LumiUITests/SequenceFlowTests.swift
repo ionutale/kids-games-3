@@ -1,12 +1,15 @@
 import XCTest
 
-/// The sequence engine from the child's point of view.
+/// The sequence engine from the child's point of view: hygiene order, small-big
+/// piles, the days-week fill board (tap and drag) and replay of a one-round
+/// level.
 ///
-/// Both flows launch through the existing DEBUG `-homeFixture` branch and browse
-/// the real All games catalogue. `wash-hands` is free; the fixture opens
-/// `small-big` (normally paid) so its pile board is reachable without a StoreKit
-/// purchase. The tests use identifiers and accessibility values only, so the
-/// content locale does not matter.
+/// Every flow launches through the existing DEBUG `-homeFixture` branch and
+/// browses the real All games catalogue. `wash-hands` is free; the fixture opens
+/// the normally paid `small-big` and seeds `days-week` five cleared levels (with
+/// the same fixture-only content unlock) so their boards are reachable without a
+/// StoreKit purchase. The tests use identifiers and accessibility values only,
+/// so the content locale does not matter.
 @MainActor
 final class SequenceFlowTests: XCTestCase {
     private func launchFixture() -> XCUIApplication {
@@ -180,6 +183,20 @@ final class SequenceFlowTests: XCTestCase {
             line: line
         )
         return itemID
+    }
+
+    /// Solves the current wash-hands round by following the stage-two hint.
+    private func solveRoundByHint(_ app: XCUIApplication, steps: Int = 3) {
+        tapHelpTwice(app)
+
+        for _ in 0..<steps {
+            guard let hint = hintItem(app) else {
+                XCTFail("the hint marks the next step")
+                return
+            }
+            makeHittable(hint, in: app)
+            hint.tap()
+        }
     }
 
     // MARK: - wash-hands
@@ -389,6 +406,55 @@ final class SequenceFlowTests: XCTestCase {
         XCTAssertTrue(
             element(app, "complete.title").waitForExistence(timeout: 10),
             "all three fill rounds complete"
+        )
+        XCTAssertEqual(app.state, .runningForeground, "the flow did not crash the app")
+    }
+
+    // MARK: - replay
+
+    /// A one-round level keeps `roundIndex == 0` after replay, so the engine
+    /// must reset its own board rather than rely on a round-id change.
+    func test4_washHandsReplayClearsTheSolvedBoardAndPlaysAgain() {
+        let app = launchFixture()
+        openAllGames(app)
+        openLevel(app, gameID: "wash-hands", filter: "daily")
+
+        let pips = element(app, "game.pips")
+        XCTAssertTrue(waitForValue(pips, "0"), "the first round is current")
+
+        solveRoundByHint(app)
+        XCTAssertTrue(
+            element(app, "complete.title").waitForExistence(timeout: 10),
+            "the one-round level completes"
+        )
+
+        let replay = element(app, "complete.replay")
+        XCTAssertTrue(replay.waitForExistence(timeout: 5), "play again is offered")
+        replay.tap()
+
+        XCTAssertTrue(
+            element(app, "complete.title").waitForNonExistence(timeout: 5),
+            "replay dismisses the completion overlay"
+        )
+        XCTAssertTrue(waitForValue(pips, "0"), "replay resets the pips")
+
+        // The solved board must be gone: no ranks, no highlighted step.
+        for itemID in ["wet", "soap", "dry"] {
+            XCTAssertFalse(
+                element(app, "sequence.rank.\(itemID)").exists,
+                "\(itemID) rank is cleared by replay"
+            )
+        }
+        XCTAssertTrue(
+            element(app, "hint.banner").waitForNonExistence(timeout: 2),
+            "replay clears the written hint"
+        )
+
+        // The controls work again: solve the level a second time.
+        solveRoundByHint(app)
+        XCTAssertTrue(
+            element(app, "complete.title").waitForExistence(timeout: 10),
+            "the replayed level can complete again"
         )
         XCTAssertEqual(app.state, .runningForeground, "the flow did not crash the app")
     }

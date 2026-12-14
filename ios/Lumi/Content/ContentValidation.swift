@@ -175,7 +175,7 @@ enum ContentValidation {
         case .choice(let payload):
             try validate(payload, context: context)
         case .sequence(let payload):
-            try validate(payload, context: context)
+            try validate(payload, scene: round.scene, context: context)
         case .sort(let payload):
             try validate(payload, context: context)
         case .memory(let payload):
@@ -254,7 +254,7 @@ enum ContentValidation {
         )
     }
 
-    private static func validate(_ payload: SequencePayload, context: String) throws {
+    private static func validate(_ payload: SequencePayload, scene: SceneSpec, context: String) throws {
         try require(!payload.items.isEmpty, "\(context) has no sequence items")
 
         var itemIDs = Set<String>()
@@ -325,6 +325,30 @@ enum ContentValidation {
             }
             for id in payload.correctOrder {
                 try require(slotIDs.contains(id), "\(context) blank '\(id)' is not on the board")
+            }
+
+            // The native fill engine pairs the scene's `?` items with
+            // `correctOrder` in board order. Catch a mismatched generated board
+            // at load time with a readable error instead of a session crash.
+            let questionItems = scene.items.filter { $0.label == "?" }
+            try require(
+                questionItems.count == payload.correctOrder.count,
+                """
+                \(context) has \(questionItems.count) '?' scene items but \
+                \(payload.correctOrder.count) expected fill items
+                """
+            )
+
+            for (item, expected) in zip(questionItems, payload.correctOrder) {
+                let prefix = item.id.split(separator: "-").dropLast().joined(separator: "-")
+                let expectedSlotID = prefix.isEmpty ? expected : "\(prefix)-\(expected)"
+                try require(
+                    item.id == expectedSlotID,
+                    """
+                    \(context) '?' scene item '\(item.id)' must be \
+                    '\(expectedSlotID)' for expected item '\(expected)'
+                    """
+                )
             }
         }
     }

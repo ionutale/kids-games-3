@@ -22,7 +22,8 @@ private final class FixtureBundleToken: NSObject {}
     private func pack(
         _ pack: ContentPack,
         replacing payload: RoundPayload,
-        gameKind: GameKind? = nil
+        gameKind: GameKind? = nil,
+        scene: SceneSpec? = nil
     ) throws -> ContentPack {
         let game = try #require(pack.games.first)
         let level = try #require(game.levels.first)
@@ -32,7 +33,7 @@ private final class FixtureBundleToken: NSObject {}
             prompt: round.prompt,
             voiceKey: round.voiceKey,
             hint: round.hint,
-            scene: round.scene,
+            scene: scene ?? round.scene,
             payload: payload
         )
         let rebuiltLevel = LevelContent(level: level.level, rounds: [replacement])
@@ -277,7 +278,21 @@ private final class FixtureBundleToken: NSObject {}
             mode: .fill,
             slots: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
         )
-        let mixed = try pack(original, replacing: .sequence(payload), gameKind: .mixed)
+        let mixed = try pack(
+            original,
+            replacing: .sequence(payload),
+            gameKind: .mixed,
+            scene: SceneSpec(
+                layout: .itemRow,
+                assetKey: nil,
+                items: [
+                    SceneItem(id: "board-day-mon", art: nil, label: "?", x: nil, y: nil, scale: nil),
+                    SceneItem(id: "board-day-tue", art: nil, label: "Tuesday", x: nil, y: nil, scale: nil),
+                    SceneItem(id: "board-day-wed", art: nil, label: "?", x: nil, y: nil, scale: nil)
+                ],
+                background: nil
+            )
+        )
 
         try ContentValidation.validate(mixed)
         #expect(mixed.games.first?.kind == .mixed)
@@ -301,7 +316,20 @@ private final class FixtureBundleToken: NSObject {}
             mode: .fill,
             slots: ["first", "second", "third"]
         )
-        let built = try pack(original, replacing: .sequence(payload), gameKind: .sequence)
+        let built = try pack(
+            original,
+            replacing: .sequence(payload),
+            gameKind: .sequence,
+            scene: SceneSpec(
+                layout: .itemRow,
+                assetKey: nil,
+                items: [
+                    SceneItem(id: "blank-first", art: nil, label: "?", x: nil, y: nil, scale: nil),
+                    SceneItem(id: "blank-second", art: nil, label: "Second", x: nil, y: nil, scale: nil)
+                ],
+                background: nil
+            )
+        )
 
         try ContentValidation.validate(built)
     }
