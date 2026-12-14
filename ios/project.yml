@@ -74,7 +74,12 @@ targets:
   LumiUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [LumiUITests]
+    sources:
+      - LumiUITests
+      # The UI-test process creates a real SKTestSession from the same file so
+      # the launched app can see the configured product under the Test action.
+      - path: Lumi/Resources/Lumi.storekit
+        buildPhase: resources
     dependencies:
       - target: Lumi
     settings:

@@ -43,7 +43,30 @@ export const UI_MESSAGE_KEYS = Object.freeze([
 	'newLevel',
 	'chooseLevel',
 	'finishGame',
-	'lockedDetail'
+	'lockedDetail',
+	// Parental gate (Task 18). Grown-up copy stays in the same pack so the
+	// native shell never hardcodes UI chrome.
+	'grownUpsTitle',
+	'grownUpsPrompt',
+	'cancel',
+	// Direct paywall (Task 18).
+	'paywallTitle',
+	'paywallSubtitle',
+	'paywallFeature1',
+	'paywallFeature2',
+	'paywallFeature3',
+	'paywallBuy',
+	'paywallRestore',
+	'paywallRestoring',
+	'paywallRestoreSuccess',
+	'paywallRestoreEmpty',
+	'paywallPurchaseFailed',
+	'paywallFamily',
+	'paywallPrivacy',
+	'paywallSupport',
+	'paywallClose',
+	'paywallLoading',
+	'paywallStoreUnavailable'
 ]);
 
 /** Feedback phrases the voice generator speaks after an answer or a level. */
