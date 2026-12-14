@@ -804,5 +804,11 @@
 	"paywallSupport": "Asistență",
 	"paywallClose": "Închide",
 	"paywallLoading": "Se încarcă prețul…",
-	"paywallStoreUnavailable": "Magazin indisponibil"
+	"paywallStoreUnavailable": "Magazin indisponibil",
+	"sound": "Sunet",
+	"systemLanguage": "Sistem",
+	"resetProgress": "Resetează progresul",
+	"resetProgressMessage": "Aceasta șterge toate nivelurile și jocurile recente de pe acest dispozitiv.",
+	"reset": "Resetează",
+	"version": "Versiune"
 }

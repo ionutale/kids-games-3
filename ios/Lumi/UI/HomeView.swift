@@ -74,6 +74,25 @@ struct HomeView: View {
                 .foregroundStyle(Theme.ink)
 
             Spacer(minLength: 0)
+
+            Button {
+                model.requestSettings()
+            } label: {
+                Image(systemName: "gearshape.fill")
+                    .font(.system(size: isRegular ? 28 : 24, weight: .bold))
+                    .foregroundStyle(Theme.inkSoft)
+                    .frame(width: Metrics.tapTarget, height: Metrics.tapTarget)
+                    .background {
+                        Circle().fill(Theme.card)
+                    }
+                    .overlay {
+                        Circle().stroke(Theme.line, lineWidth: 2)
+                    }
+                    .contentShape(Circle())
+            }
+            .buttonStyle(CardPressStyle())
+            .accessibilityIdentifier("home.grownUps")
+            .accessibilityLabel(strings["grownUpsTitle"])
         }
         .padding(.bottom, isRegular ? 4 : 8)
     }

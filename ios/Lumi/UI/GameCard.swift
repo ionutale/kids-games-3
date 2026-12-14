@@ -95,9 +95,23 @@ struct GameCard: View {
     /// The card's lock badge names its own surface: Home cards keep
     /// `home.lock.<id>`, All games cards get `allGames.lock.<id>`. The prefix's
     /// first component is the surface (`home.game` → `home`).
+    private var surfacePrefix: String {
+        identifierPrefix.split(separator: ".").first.map(String.init) ?? identifierPrefix
+    }
+
     private var lockIdentifier: String {
-        let surface = identifierPrefix.split(separator: ".").first.map(String.init) ?? identifierPrefix
-        return "\(surface).lock.\(game.id)"
+        "\(surfacePrefix).lock.\(game.id)"
+    }
+
+    /// The `cleared/10` readout as its own accessibility element, so the reset
+    /// UI test can read `home.progress.<id>` without depending on localized
+    /// card copy. It is invisible and never intercepts a tap.
+    private var progressIdentifier: String {
+        "\(surfacePrefix).progress.\(game.id)"
+    }
+
+    private var progressLabel: String {
+        "\(cleared)/\(Progress.maximumLevel)"
     }
 
     var body: some View {
@@ -114,6 +128,17 @@ struct GameCard: View {
             if isLocked {
                 lockBadge
             }
+        }
+        .overlay(alignment: .bottomLeading) {
+            Text(progressLabel)
+                .font(Theme.font(15, weight: .bold))
+                .monospacedDigit()
+                .foregroundStyle(.clear)
+                .padding(.leading, 12)
+                .padding(.bottom, 12)
+                .allowsHitTesting(false)
+                .accessibilityIdentifier(progressIdentifier)
+                .accessibilityLabel(progressLabel)
         }
     }
 

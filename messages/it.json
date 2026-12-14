@@ -804,5 +804,11 @@
 	"paywallSupport": "Assistenza",
 	"paywallClose": "Chiudi",
 	"paywallLoading": "Caricamento del prezzo…",
-	"paywallStoreUnavailable": "Store non disponibile"
+	"paywallStoreUnavailable": "Store non disponibile",
+	"sound": "Suono",
+	"systemLanguage": "Sistema",
+	"resetProgress": "Azzera progressi",
+	"resetProgressMessage": "Questo cancella tutti i livelli e i giochi recenti su questo dispositivo.",
+	"reset": "Azzera",
+	"version": "Versione"
 }

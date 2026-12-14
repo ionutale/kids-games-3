@@ -804,5 +804,11 @@
 	"paywallSupport": "Support",
 	"paywallClose": "Schließen",
 	"paywallLoading": "Preis wird geladen…",
-	"paywallStoreUnavailable": "Store nicht verfügbar"
+	"paywallStoreUnavailable": "Store nicht verfügbar",
+	"sound": "Ton",
+	"systemLanguage": "System",
+	"resetProgress": "Fortschritt zurücksetzen",
+	"resetProgressMessage": "Dies löscht alle Level und zuletzt gespielten Spiele auf diesem Gerät.",
+	"reset": "Zurücksetzen",
+	"version": "Version"
 }

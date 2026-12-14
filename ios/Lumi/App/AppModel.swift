@@ -40,6 +40,13 @@ final class AppModel {
     /// open and is reset whenever the cover closes.
     var gatePassed = false
 
+    /// Whether the grown-ups settings screen is presented. Opening it always
+    /// starts at the gate: `settingsPassed` is false until a correct answer.
+    var settingsPresented = false
+    /// The settings gate's session flag. It is true only after the correct
+    /// arithmetic answer and is reset whenever settings close.
+    var settingsPassed = false
+
     /// `load()` runs exactly once. A second call is a no-op, so the shell can
     /// call it defensively without reloading or re-reading progress.
     @ObservationIgnored private var didLoad = false
@@ -257,7 +264,61 @@ final class AppModel {
     /// Flips the persisted mute choice. The game shell also applies it to
     /// `AudioEngine`; this method only owns the durable flag.
     func toggleMuted() {
-        progress.muted.toggle()
+        setMuted(!progress.muted)
+    }
+
+    /// Persists one mute choice. The settings toggle and the game shell both
+    /// apply it to `AudioEngine`; this method only owns the durable flag.
+    func setMuted(_ muted: Bool) {
+        progress.muted = muted
+        persist()
+    }
+
+    // MARK: - Grown-ups settings
+
+    /// Opens the grown-ups settings flow at its gate.
+    ///
+    /// Nothing priced, external or destructive renders until
+    /// `passSettingsGate()`: the cover shows `ParentalGateView` while
+    /// `settingsPassed` is false.
+    func requestSettings() {
+        settingsPassed = false
+        settingsPresented = true
+    }
+
+    /// A correct answer on the settings gate swaps the cover to the settings.
+    func passSettingsGate() {
+        settingsPassed = true
+    }
+
+    /// Closing or cancelling settings resets both flags and dismisses the cover.
+    func closeSettings() {
+        settingsPassed = false
+        settingsPresented = false
+    }
+
+    // MARK: - Language
+
+    /// Stores the child's explicit language override (`nil` means system) and
+    /// reloads the pack, locale and strings so Home and settings update at once.
+    ///
+    /// The idempotent guard is reset first: this is the one deliberate reload.
+    /// A normal `load()` after it is a no-op again.
+    func setLanguageOverride(_ code: String?) {
+        progress.languageOverride = code
+        persist()
+
+        didLoad = false
+        load()
+    }
+
+    // MARK: - Progress reset
+
+    /// Clears every level and recent game on this device, keeping the child's
+    /// language and mute choices. The view confirms before calling this.
+    func resetProgress() {
+        progress.cleared = [:]
+        progress.lastPlayed = [:]
         persist()
     }
 

@@ -98,6 +98,9 @@ struct AppRootView: View {
         .fullScreenCover(item: $model.lockedGame) { game in
             LockedGameFlow(model: model, game: game)
         }
+        .fullScreenCover(isPresented: $model.settingsPresented) {
+            SettingsGateFlow(model: model)
+        }
         .task {
             await model.start()
         }
@@ -160,6 +163,40 @@ private struct LockedGameFlow: View {
                 },
                 onCancel: {
                     model.closePaywall()
+                }
+            )
+        }
+    }
+}
+
+/// The gate and settings for the grown-ups button, presented full screen.
+///
+/// The cover always starts on `ParentalGateView`: a correct answer flips
+/// `settingsPassed` and swaps in `SettingsView`; closing either screen resets
+/// both flags through `closeSettings()`.
+private struct SettingsGateFlow: View {
+    let model: AppModel
+
+    private var strings: UIStrings {
+        model.strings ?? UIStrings(values: [:])
+    }
+
+    var body: some View {
+        if model.settingsPassed {
+            SettingsView(
+                app: model,
+                onClose: {
+                    model.closeSettings()
+                }
+            )
+        } else {
+            ParentalGateView(
+                strings: strings,
+                onPass: {
+                    model.passSettingsGate()
+                },
+                onCancel: {
+                    model.closeSettings()
                 }
             )
         }

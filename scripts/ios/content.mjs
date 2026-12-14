@@ -80,7 +80,16 @@ export const UI_MESSAGE_KEYS = Object.freeze([
 	'paywallSupport',
 	'paywallClose',
 	'paywallLoading',
-	'paywallStoreUnavailable'
+	'paywallStoreUnavailable',
+	// Grown-ups settings (Task 23). Reuses `grownUpsTitle`, `language`,
+	// `paywallRestore*`, `paywallPrivacy`, `paywallSupport`, `paywallClose`,
+	// `cancel` and `mute`/`unmute` from the gate/paywall above.
+	'sound',
+	'systemLanguage',
+	'resetProgress',
+	'resetProgressMessage',
+	'reset',
+	'version'
 ]);
 
 /** Feedback phrases the voice generator speaks after an answer or a level. */
