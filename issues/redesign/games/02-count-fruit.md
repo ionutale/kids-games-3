@@ -19,3 +19,7 @@ Redesign **Count the fruit** (`count-fruit`) with the Lumi per-game loop (see [t
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `count-fruit` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/count-fruit/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanic (in progress):** prototyped A Tap & pack (tap each fruit to pack the basket with numbered 1:1 badges, then tap the number), B Number path hop (count fruit, then hop Bunny along a 1–10 number path to the answer), C Mixed fruit picnic (count only the named fruit among other fruits scattered in a picnic scene) on `prototype/count-fruit/round-1` (`324e117`, pushed). User choice pending.
