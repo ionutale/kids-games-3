@@ -1,0 +1,24 @@
+# Sticker pipeline implementation
+
+**Label:** wayfinder:task
+**Assignee:** —
+**Blocked by:** None — style is locked in [Sticker style pilot](03-sticker-style-pilot.md); approach is in [Sticker generation pipeline](02-sticker-pipeline.md)
+**Status:** open (frontier)
+
+## Question / work
+
+Implement the sticker pipeline from the pipeline research resolution and the locked Glossy die-cut style, so the first game iteration round has a real path for generating and rendering stickers. This ticket can run in parallel with [Game: Feelings faces](games/01-feelings.md); the game's iteration round needs the shared/pilot sticker path.
+
+Work:
+
+- Add a tracked `art/stickers/` source tree: `style/` (the locked Glossy die-cut style guide and prompt templates from the style pilot ticket), `sources.json`, `masters/`, `review/`.
+- Extend the art exporter (`scripts/ios/art-export.mjs` and the registry) to read sticker/derived masters into PNG imagesets + a v2 manifest while keeping the SVG→PDF legacy fallback per key. Keep the 819 key strings, `assetNameForKey`, `ArtCatalog.assetName(for:)` and `ArtCatalog.image(for:)` stable.
+- Add one key→image web resolver (`StickerImage.svelte`) behind the existing art components, with a parity test against `src/lib/ios-art/registry.js`, so pages do not need rewriting.
+- Define and generate the **shared** masters first: the ~54 shared leaf/scene keys, the 5 square jigsaw scene masters (→ 379 jigsaw crops), the 21 `shadow.*` silhouettes and 18 `opposite.size.*` derivations. Per-game keys stay in their game tickets. Use the local FLUX.2-klein studio (queued behind other jobs; wait for the studio to be free) and the locked style; review via contact sheets (checkerboard alpha, key labels) and record approvals in `sources.json`.
+- Produce web derivatives (hashed WebP with alpha in `static/stickers/` + generated map) and iOS derivatives (one universal PNG per imageset at the agreed sizes); add the automated geometry/alpha/palette/distinctness/coverage checks and size budgets; update tests that assert PDF format/hash PDFs (`ArtCatalogTests.swift`, `art-registry.test.mjs`).
+- Prove the pipeline end-to-end on the pilot `feelings` faces (the `face.*` keys) so `Game: Feelings faces` can generate/approve its own stickers in its iteration round.
+- Do not generate the 347 single-game per-game keys here; do not merge the throwaway prototype branch.
+
+## Resolution
+
+<!-- fill when the pipeline lands: branch/commit, shared keys generated, review evidence, test results -->
