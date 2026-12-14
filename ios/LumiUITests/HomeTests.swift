@@ -29,6 +29,16 @@ final class HomeTests: XCTestCase {
         return area
     }
 
+    /// A partially clipped element can still report `isHittable` on iOS 18.5,
+    /// but a tap lands at its centre; require the centre to be on screen.
+    private func isCenterOnScreen(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard element.exists else { return false }
+        let frame = element.frame
+        let bounds = app.frame
+        return frame.midX >= bounds.minX && frame.midX <= bounds.maxX
+            && frame.midY >= bounds.minY && frame.midY <= bounds.maxY
+    }
+
     /// Scroll the vertical Home page until the element is on screen.
     @discardableResult
     private func scrollTo(
@@ -40,7 +50,7 @@ final class HomeTests: XCTestCase {
     ) -> XCUIElement {
         let target = element(app, identifier)
         for _ in 0..<maxSwipes {
-            if target.exists && target.isHittable { return target }
+            if isCenterOnScreen(target, in: app) { return target }
             app.swipeUp()
         }
         XCTAssertTrue(target.exists, "\(identifier) exists after scrolling", file: file, line: line)

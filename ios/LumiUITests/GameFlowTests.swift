@@ -67,6 +67,14 @@ final class GameFlowTests: XCTestCase {
         return nil
     }
 
+    private func isCenterOnScreen(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard element.exists else { return false }
+        let frame = element.frame
+        let bounds = app.frame
+        return frame.midX >= bounds.minX && frame.midX <= bounds.maxX
+            && frame.midY >= bounds.minY && frame.midY <= bounds.maxY
+    }
+
     private func openLettersLevelOne(
         _ app: XCUIApplication,
         file: StaticString = #filePath,
@@ -79,12 +87,14 @@ final class GameFlowTests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 10), "letters in Continue", file: file, line: line)
 
         // Compact Home scrolls Continue horizontally; letters is the third card.
+        // iOS 18.5 reports a clipped card as hittable but taps its off-screen
+        // centre, so require the centre to be visible before tapping.
         let continueRow = element(app, "home.continueRow")
         for _ in 0..<3 {
-            if card.isHittable { break }
+            if isCenterOnScreen(card, in: app) { break }
             if continueRow.exists { continueRow.swipeLeft() } else { app.swipeUp() }
         }
-        XCTAssertTrue(card.isHittable, "the letters card is reachable", file: file, line: line)
+        XCTAssertTrue(isCenterOnScreen(card, in: app), "the letters card is reachable", file: file, line: line)
         card.tap()
 
         let levelOne = element(app, "level.1")

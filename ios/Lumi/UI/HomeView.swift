@@ -32,7 +32,12 @@ struct HomeView: View {
             CreamBackground()
 
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: isRegular ? 30 : 24) {
+                // A plain VStack, not LazyVStack: on iOS 18.5 the lazy stack
+                // underestimates its height when its rows contain horizontal
+                // scroll views, capping the page scroll after the first rows
+                // and hiding All games. Home has only five rows, so laying it
+                // out eagerly costs nothing.
+                VStack(alignment: .leading, spacing: isRegular ? 30 : 24) {
                     header
 
                     if model.pack != nil {

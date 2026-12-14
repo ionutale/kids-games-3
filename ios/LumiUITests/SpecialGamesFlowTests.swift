@@ -2,16 +2,17 @@ import XCTest
 
 /// The sort, memory, jigsaw and spell engines from the child's point of view.
 ///
-/// Every flow launches through the DEBUG `-homeFixture` branch. `sort-color` and
-/// `spell-word` are paid, so the fixture opens exactly those two in the content
-/// override; `memory` and `jigsaw` are free and use the real free path. The
-/// tests use identifiers and accessibility values only, so the content locale
-/// does not matter.
+/// Every flow launches through the DEBUG `-homeFixture` seed with `-unlockAll`.
+/// The fixture seeds progress only; `-unlockAll` grants the paid catalogue in
+/// memory so `small-big`, `sort-color` and `spell-word` are reachable without a
+/// StoreKit purchase, while `memory` and `jigsaw` stay free. The tests use
+/// identifiers and accessibility values only, so the content locale does not
+/// matter.
 @MainActor
 final class SpecialGamesFlowTests: XCTestCase {
     private func launchFixture() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-homeFixture"]
+        app.launchArguments = ["-homeFixture", "-unlockAll"]
         app.launch()
         return app
     }
@@ -103,6 +104,16 @@ final class SpecialGamesFlowTests: XCTestCase {
 
     // MARK: - Navigation
 
+    /// A partially clipped element can still report `isHittable` on iOS 18.5,
+    /// but a tap lands at its centre; require the centre to be on screen.
+    private func isCenterOnScreen(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard element.exists else { return false }
+        let frame = element.frame
+        let bounds = app.frame
+        return frame.midX >= bounds.minX && frame.midX <= bounds.maxX
+            && frame.midY >= bounds.minY && frame.midY <= bounds.maxY
+    }
+
     private func openAllGames(_ app: XCUIApplication) {
         XCTAssertTrue(
             element(app, "home.area.numbers").waitForExistence(timeout: 20),
@@ -111,10 +122,10 @@ final class SpecialGamesFlowTests: XCTestCase {
 
         let entry = element(app, "home.allGames")
         for _ in 0..<14 {
-            if entry.exists && entry.isHittable { break }
+            if isCenterOnScreen(entry, in: app) { break }
             app.swipeUp()
         }
-        XCTAssertTrue(entry.isHittable, "the All games entry is reachable")
+        XCTAssertTrue(isCenterOnScreen(entry, in: app), "the All games entry is reachable")
         entry.tap()
 
         XCTAssertTrue(
@@ -130,16 +141,21 @@ final class SpecialGamesFlowTests: XCTestCase {
         level: Int = 1
     ) {
         let chip = element(app, "allGames.filter.\(filter)")
+        let filterRow = element(app, "allGames.filters")
         XCTAssertTrue(chip.waitForExistence(timeout: 5), "the \(filter) filter chip")
+        for _ in 0..<4 where !isCenterOnScreen(chip, in: app) {
+            filterRow.swipeLeft()
+        }
+        XCTAssertTrue(isCenterOnScreen(chip, in: app), "the \(filter) filter chip is reachable")
         chip.tap()
 
         let card = element(app, "allGames.game.\(gameID)")
         XCTAssertTrue(card.waitForExistence(timeout: 10), "\(gameID) is in the grid")
         for _ in 0..<14 {
-            if card.isHittable { break }
+            if isCenterOnScreen(card, in: app) { break }
             app.swipeUp()
         }
-        XCTAssertTrue(card.isHittable, "\(gameID) is reachable")
+        XCTAssertTrue(isCenterOnScreen(card, in: app), "\(gameID) is reachable")
         card.tap()
 
         let tile = element(app, "level.\(level)")

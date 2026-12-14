@@ -381,6 +381,82 @@ import Testing
         #expect(model.path == before, "an unknown game never pushes a route")
     }
 
+    // MARK: - Task 24 debug hooks
+
+    @Test func openGameReplacesThePathWithTheRequestedGameAndLevel() throws {
+        let directory = try makeTemporaryDirectory()
+        defer { remove(directory) }
+
+        let model = makeModel(in: directory)
+        model.load()
+
+        model.openGame(id: "count-fruit", level: 2)
+
+        #expect(model.path == [.game(gameID: "count-fruit", level: 2)])
+    }
+
+    @Test func openGameIgnoresAnUnknownGameOrLevel() throws {
+        let directory = try makeTemporaryDirectory()
+        defer { remove(directory) }
+
+        let model = makeModel(in: directory)
+        model.load()
+
+        model.openGame(id: "not-a-real-game", level: 1)
+        #expect(model.path.isEmpty, "an unknown game never pushes a route")
+
+        model.openGame(id: "count-fruit", level: 11)
+        #expect(model.path.isEmpty, "a level the pack does not ship never opens")
+    }
+
+    #if DEBUG
+    @Test func debugUnlockAllMakesPaidGamesPlayableInMemoryOnly() throws {
+        let directory = try makeTemporaryDirectory()
+        defer { remove(directory) }
+
+        let model = makeModel(in: directory)
+        model.load()
+        let adding = try game("adding", in: model)
+        #expect(!model.isUnlocked(adding), "the real store tier is free")
+
+        model.debugUnlockAll = true
+
+        #expect(model.entitlement == .full)
+        #expect(model.isUnlocked(adding))
+        #expect(model.store.entitlement == .free, "no StoreKit write")
+
+        model.selectGame(adding)
+        #expect(model.path == [.levels(gameID: "adding")])
+        #expect(model.lockedGame == nil, "the paid game skips the gate")
+    }
+
+    @Test func applyDebugOpenGameOpensTheConfiguredGameAfterLoad() throws {
+        let directory = try makeTemporaryDirectory()
+        defer { remove(directory) }
+
+        let model = makeModel(in: directory)
+        model.debugOpenGameID = "letters"
+        model.debugOpenLevel = 1
+        model.load()
+
+        model.applyDebugOpenGame()
+
+        #expect(model.path == [.game(gameID: "letters", level: 1)])
+    }
+
+    @Test func applyDebugOpenGameDoesNothingWithoutAHook() throws {
+        let directory = try makeTemporaryDirectory()
+        defer { remove(directory) }
+
+        let model = makeModel(in: directory)
+        model.load()
+
+        model.applyDebugOpenGame()
+
+        #expect(model.path.isEmpty, "the normal launch path is unchanged")
+    }
+    #endif
+
     // MARK: - Game completion
 
     @Test func completingALevelKeepsTheMaximumAndPersists() throws {

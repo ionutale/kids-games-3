@@ -1,77 +1,25 @@
 import SwiftUI
 
-/// The app's root: Home inside the typed navigation stack, plus the DEBUG
-/// launch hooks.
+/// The app's root: Home inside the typed navigation stack.
 ///
-/// The `-paywallHarness` and `-homeFixture` branches are temporary. Task 24
-/// folds every debug launch flag into `DebugHooks`; until then they stay here,
-/// compiled only under `#if DEBUG`, and Release ignores both.
+/// Debug launches go through `DebugHooks` (Task 24), which is compiled only
+/// under `#if DEBUG` and parses `-openGame`, `-openLevel`, `-unlockAll`,
+/// `-freshProgress`, `-lang` and `-homeFixture`. Release always constructs a
+/// plain `AppModel` and cannot see a flag.
 struct RootView: View {
     @State private var model: AppModel
 
     init() {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-homeFixture") {
-            _model = State(initialValue: Self.makeHomeFixtureModel())
-        } else {
-            _model = State(initialValue: AppModel())
-        }
+        _model = State(initialValue: DebugHooks.makeModel())
         #else
         _model = State(initialValue: AppModel())
         #endif
     }
 
     var body: some View {
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-paywallHarness") {
-            // Task 18's temporary hook, kept for `GatePaywallTests`.
-            PaywallHarness()
-        } else {
-            AppRootView(model: model)
-        }
-        #else
         AppRootView(model: model)
-        #endif
     }
-
-    #if DEBUG
-    /// The `-homeFixture` seed: a throw-away store in the temporary directory,
-    /// never Application Support.
-    ///
-    /// `count-fruit` has three cleared levels, `memory` one, `days-week` five
-    /// (so its fill levels are open) and `jigsaw` seven (so the compact
-    /// six-column level eight board is reachable); the three fixture games are
-    /// the most recent plays (now, −1 min, −2 min). `adding` is paid, so it stays
-    /// locked. `small-big`, `days-week`, `sort-color` and `spell-word` are opened
-    /// through the content override below for the sequence/special UI flows.
-    /// Task 24 replaces this with a `DebugHooks` fixture.
-    private static func makeHomeFixtureModel() -> AppModel {
-        let directory = FileManager.default.temporaryDirectory
-            .appending(path: "LumiHomeFixture-\(UUID().uuidString)", directoryHint: .isDirectory)
-        let store = ProgressStore(directory: directory)
-
-        let now = Date()
-        var progress = Progress()
-        progress.markCleared(gameID: "count-fruit", level: 3)
-        progress.markCleared(gameID: "memory", level: 1)
-        progress.markCleared(gameID: "days-week", level: 5)
-        progress.markCleared(gameID: "jigsaw", level: 7)
-        progress.recordPlayed("count-fruit", at: now)
-        progress.recordPlayed("memory", at: now.addingTimeInterval(-60))
-        progress.recordPlayed("letters", at: now.addingTimeInterval(-120))
-        try? store.save(progress)
-
-        // `small-big`, `days-week`, `sort-color` and `spell-word` are paid, but
-        // the sequence/special UI flows need their boards. The fixture opens
-        // exactly those four so `adding` stays locked, which the Home tests
-        // assert. `memory` and `jigsaw` are already free and use the real free
-        // path. Task 24 folds this into DebugHooks.
-        let catalog = ContentCatalog(
-            unlockedGameIDs: ["small-big", "days-week", "sort-color", "spell-word"]
-        )
-        return AppModel(catalog: catalog, progressStore: store)
-    }
-    #endif
 }
 
 /// The production shell: one typed `NavigationStack` and the gate → paywall

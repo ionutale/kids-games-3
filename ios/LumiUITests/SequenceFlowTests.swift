@@ -4,17 +4,17 @@ import XCTest
 /// piles, the days-week fill board (tap and drag) and replay of a one-round
 /// level.
 ///
-/// Every flow launches through the existing DEBUG `-homeFixture` branch and
-/// browses the real All games catalogue. `wash-hands` is free; the fixture opens
-/// the normally paid `small-big` and seeds `days-week` five cleared levels (with
-/// the same fixture-only content unlock) so their boards are reachable without a
-/// StoreKit purchase. The tests use identifiers and accessibility values only,
-/// so the content locale does not matter.
+/// Every flow launches through the DEBUG `-homeFixture` seed with `-unlockAll`.
+/// `wash-hands` is free; the in-memory full entitlement opens the normally paid
+/// `small-big` and `days-week` without a StoreKit purchase, and the fixture seeds
+/// `days-week` five cleared levels so its fill board is reachable. The tests use
+/// identifiers and accessibility values only, so the content locale does not
+/// matter.
 @MainActor
 final class SequenceFlowTests: XCTestCase {
     private func launchFixture() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-homeFixture"]
+        app.launchArguments = ["-homeFixture", "-unlockAll"]
         app.launch()
         return app
     }
@@ -51,12 +51,39 @@ final class SequenceFlowTests: XCTestCase {
     }
 
     private func makeHittable(_ element: XCUIElement, in app: XCUIApplication, maxSwipes: Int = 10) {
-        for _ in 0..<maxSwipes where !element.isHittable {
+        let board = self.element(app, "sequence.board")
+        for _ in 0..<maxSwipes {
+            if isCenterOnScreen(element, in: app) { break }
+
+            if element.exists {
+                let frame = element.frame
+                let bounds = app.frame
+                if frame.midX > bounds.maxX, board.exists {
+                    // The fill board scrolls horizontally; bring a later-day
+                    // slot on screen with a board swipe, not a page swipe.
+                    board.swipeLeft()
+                    continue
+                }
+                if frame.midX < bounds.minX, board.exists {
+                    board.swipeRight()
+                    continue
+                }
+            }
             app.swipeUp()
         }
     }
 
     // MARK: - Navigation
+
+    /// A partially clipped element can still report `isHittable` on iOS 18.5,
+    /// but a tap lands at its centre; require the centre to be on screen.
+    private func isCenterOnScreen(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard element.exists else { return false }
+        let frame = element.frame
+        let bounds = app.frame
+        return frame.midX >= bounds.minX && frame.midX <= bounds.maxX
+            && frame.midY >= bounds.minY && frame.midY <= bounds.maxY
+    }
 
     private func openAllGames(_ app: XCUIApplication) {
         XCTAssertTrue(
@@ -66,10 +93,10 @@ final class SequenceFlowTests: XCTestCase {
 
         let entry = element(app, "home.allGames")
         for _ in 0..<14 {
-            if entry.exists && entry.isHittable { break }
+            if isCenterOnScreen(entry, in: app) { break }
             app.swipeUp()
         }
-        XCTAssertTrue(entry.isHittable, "the All games entry is reachable")
+        XCTAssertTrue(isCenterOnScreen(entry, in: app), "the All games entry is reachable")
         entry.tap()
 
         XCTAssertTrue(
@@ -85,16 +112,21 @@ final class SequenceFlowTests: XCTestCase {
         level: Int = 1
     ) {
         let chip = element(app, "allGames.filter.\(filter)")
+        let filterRow = element(app, "allGames.filters")
         XCTAssertTrue(chip.waitForExistence(timeout: 5), "the \(filter) filter chip")
+        for _ in 0..<4 where !isCenterOnScreen(chip, in: app) {
+            filterRow.swipeLeft()
+        }
+        XCTAssertTrue(isCenterOnScreen(chip, in: app), "the \(filter) filter chip is reachable")
         chip.tap()
 
         let card = element(app, "allGames.game.\(gameID)")
         XCTAssertTrue(card.waitForExistence(timeout: 10), "\(gameID) is in the grid")
         for _ in 0..<14 {
-            if card.isHittable { break }
+            if isCenterOnScreen(card, in: app) { break }
             app.swipeUp()
         }
-        XCTAssertTrue(card.isHittable, "\(gameID) is reachable")
+        XCTAssertTrue(isCenterOnScreen(card, in: app), "\(gameID) is reachable")
         card.tap()
 
         let tile = element(app, "level.\(level)")

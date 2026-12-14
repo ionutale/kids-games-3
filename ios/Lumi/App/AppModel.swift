@@ -51,6 +51,15 @@ final class AppModel {
     /// call it defensively without reloading or re-reading progress.
     @ObservationIgnored private var didLoad = false
 
+    #if DEBUG
+    /// Task 24's launch hooks, set only by `DebugHooks`. They live in memory:
+    /// `debugUnlockAll` never writes StoreKit or progress, and `start()` opens
+    /// `debugOpenGameID` after content loads. Release compiles none of this.
+    var debugUnlockAll = false
+    var debugOpenGameID: String?
+    var debugOpenLevel = 1
+    #endif
+
     init(
         catalog: ContentCatalog = ContentCatalog(),
         progressStore: ProgressStore = ProgressStore(),
@@ -95,11 +104,27 @@ final class AppModel {
     ///
     /// StoreKit load failures are contained by `StoreKitManager`; the free set
     /// stays playable, which is exactly the tier Home renders until the verified
-    /// entitlement arrives.
+    /// entitlement arrives. A DEBUG `-openGame` opens the game as soon as its
+    /// content is loaded, before the StoreKit round-trip, so the smoke does not
+    /// wait on the store.
     func start() async {
         load()
+        #if DEBUG
+        applyDebugOpenGame()
+        #endif
         await store.load()
     }
+
+    #if DEBUG
+    /// Opens the debug game/level once, after `load()` resolved the pack.
+    ///
+    /// The guard is the same game/level existence rule as `openGame(id:level:)`;
+    /// with no hook this does nothing, so the normal launch path is unchanged.
+    func applyDebugOpenGame() {
+        guard let id = debugOpenGameID else { return }
+        openGame(id: id, level: debugOpenLevel)
+    }
+    #endif
 
     /// The locale rule: the child's explicit override, then the first preferred
     /// language the app ships, then English.
@@ -185,12 +210,18 @@ final class AppModel {
     }
 
     /// The free set is always playable; paid games need the verified unlock.
+    ///
+    /// Task 24's DEBUG `-unlockAll` short-circuits the StoreKit entitlement in
+    /// memory only; Release has no such field and always reads the store.
     func isUnlocked(_ game: GameContent) -> Bool {
-        store.entitlement.canPlay(game)
+        entitlement.canPlay(game)
     }
 
     var entitlement: Entitlement {
-        store.entitlement
+        #if DEBUG
+        if debugUnlockAll { return .full }
+        #endif
+        return store.entitlement
     }
 
     /// The persisted mute choice. The game shell and settings read the same
@@ -215,6 +246,19 @@ final class AppModel {
             gatePassed = false
             lockedGame = game
         }
+    }
+
+    /// Opens a game at a level directly, replacing the whole navigation path.
+    ///
+    /// This is the DEBUG `-openGame`/`-openLevel` entry (Task 24) and a plain
+    /// route helper: it guards that the game and that level exist, but does not
+    /// invent progress or bypass the level picker for a child's tap.
+    func openGame(id: String, level: Int) {
+        guard let game = game(id: id),
+              game.levels.contains(where: { $0.level == level })
+        else { return }
+
+        path = [.game(gameID: id, level: level)]
     }
 
     /// Records the game as played, persists progress, and pushes the level into

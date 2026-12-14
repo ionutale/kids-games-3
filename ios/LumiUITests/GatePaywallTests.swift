@@ -1,10 +1,14 @@
 import StoreKitTest
 import XCTest
 
-/// The direct purchase flow behind the arithmetic parental gate.
+/// The direct purchase flow behind the arithmetic parental gate, on the real
+/// DEBUG `-homeFixture` Home.
 ///
-/// The app is launched through the DEBUG-only `-paywallHarness` branch until
-/// Task 19 wires the real Home. The gate and paywall are the production views.
+/// Home is the production screen and `adding` is a real paid card, so the flow
+/// is exactly a child's: Home → locked `adding` → parental gate → paywall. The
+/// fixture seeds progress only; it never changes a game's free/paid flag. A
+/// verified purchase closes the cover and routes to `adding`'s level picker,
+/// which replaces Task 18's temporary `-paywallHarness` surface.
 @MainActor
 final class GatePaywallTests: XCTestCase {
     private static let fullProductID = "com.aiu-media.lumi.full"
@@ -28,13 +32,31 @@ final class GatePaywallTests: XCTestCase {
         #endif
     }
 
-    // MARK: - Harness
+    // MARK: - Launch and navigation
 
-    private func launchHarness() -> XCUIApplication {
+    private func launchFixture() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-paywallHarness"]
+        app.launchArguments = ["-homeFixture"]
         app.launch()
         return app
+    }
+
+    /// Identifiers may sit on a button, a static text or a container; ask any
+    /// element type so the tests do not depend on SwiftUI's accessibility
+    /// collapsing.
+    private func element(_ app: XCUIApplication, _ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
+    @discardableResult
+    private func waitForHome(
+        _ app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) -> XCUIElement {
+        let area = element(app, "home.area.numbers")
+        XCTAssertTrue(area.waitForExistence(timeout: 20), "Home loads", file: file, line: line)
+        return area
     }
 
     /// A real StoreKit test session for the app under test. UI tests configure
@@ -51,13 +73,20 @@ final class GatePaywallTests: XCTestCase {
         return session
     }
 
-    private func openGate(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
-        let card = app.buttons["harness.lockedGame"]
-        XCTAssertTrue(card.waitForExistence(timeout: 20), "locked game card", file: file, line: line)
+    private func openGate(
+        _ app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        waitForHome(app, file: file, line: line)
+
+        let card = element(app, "home.game.adding")
+        XCTAssertTrue(card.waitForExistence(timeout: 10), "the locked adding card", file: file, line: line)
+        XCTAssertTrue(element(app, "home.lock.adding").exists, "adding shows its lock", file: file, line: line)
         card.tap()
 
         XCTAssertTrue(
-            app.staticTexts["gate.title"].waitForExistence(timeout: 5),
+            app.staticTexts["gate.title"].waitForExistence(timeout: 10),
             "the gate title", file: file, line: line
         )
         XCTAssertTrue(app.staticTexts["gate.expression"].exists, "the sum", file: file, line: line)
@@ -144,26 +173,26 @@ final class GatePaywallTests: XCTestCase {
         return "paywallLoading"
     }
 
-    /// The DEBUG harness counts `onUnlocked` calls. A second callback would
-    /// make this label "2", which the review flagged for in-app purchase and
-    /// restore.
-    private func assertUnlockNotifiedExactlyOnce(
+    /// The production unlock signal: `AppModel.handleUnlocked` closes the cover
+    /// and routes to that game's level picker. A second callback cannot stack a
+    /// duplicate route (the model and `PaywallView`'s one-shot flag both guard
+    /// it), so the visible proof is the picker appearing once and staying put.
+    private func assertUnlockOpensTheAddingLevelPicker(
         _ app: XCUIApplication,
         file: StaticString = #filePath,
         line: UInt = #line
     ) async {
-        let count = app.staticTexts["harness.unlockCount"]
-        XCTAssertTrue(count.waitForExistence(timeout: 10), "unlock counter", file: file, line: line)
-        XCTAssertEqual(count.label, "1", "the unlock callback fired exactly once", file: file, line: line)
+        let title = app.staticTexts["levels.title"]
+        XCTAssertTrue(
+            title.waitForExistence(timeout: 30),
+            "the verified unlock opens adding's level picker", file: file, line: line
+        )
+        XCTAssertTrue(app.buttons["level.1"].waitForExistence(timeout: 5), "level one opens", file: file, line: line)
+        XCTAssertFalse(app.staticTexts["paywall.title"].exists, "the paywall is dismissed", file: file, line: line)
 
         try? await Task.sleep(for: .seconds(2))
-        XCTAssertEqual(
-            count.label,
-            "1",
-            "a late second unlock callback would change the counter",
-            file: file,
-            line: line
-        )
+        XCTAssertTrue(title.exists, "the picker stays; a duplicate callback cannot stack it", file: file, line: line)
+        XCTAssertEqual(app.state, .runningForeground, "the unlock did not crash the app", file: file, line: line)
     }
 
     private func waitUntil(
@@ -203,10 +232,12 @@ final class GatePaywallTests: XCTestCase {
     // MARK: - Gate
 
     func test1_lockedCardOpensTheGateWithNoPurchaseControlsOrLinks() {
-        let app = launchHarness()
+        let app = launchFixture()
+        waitForHome(app)
 
-        let card = app.buttons["harness.lockedGame"]
-        XCTAssertTrue(card.waitForExistence(timeout: 20), "the locked game card")
+        let card = element(app, "home.game.adding")
+        XCTAssertTrue(card.waitForExistence(timeout: 10), "the locked game card")
+        XCTAssertTrue(element(app, "home.lock.adding").exists, "the card shows its lock badge")
 
         // Nothing purchasable or external exists before the gate.
         XCTAssertFalse(app.staticTexts["paywall.price"].exists)
@@ -226,7 +257,7 @@ final class GatePaywallTests: XCTestCase {
     }
 
     func test2_wrongAnswerKeepsTheGateLocked() {
-        let app = launchHarness()
+        let app = launchFixture()
         openGate(app)
 
         let operands = gateOperands(app)
@@ -246,7 +277,7 @@ final class GatePaywallTests: XCTestCase {
     }
 
     func test3_correctAnswerShowsThePaywall() {
-        let app = launchHarness()
+        let app = launchFixture()
         openPaywall(app)
 
         XCTAssertTrue(app.staticTexts["paywall.title"].exists)
@@ -259,7 +290,7 @@ final class GatePaywallTests: XCTestCase {
         let session = makeSession()
         defer { session?.clearTransactions() }
 
-        let app = launchHarness()
+        let app = launchFixture()
         openPaywall(app)
 
         let buy = app.buttons["paywall.buy"]
@@ -293,7 +324,7 @@ final class GatePaywallTests: XCTestCase {
         let session = makeSession()
         defer { session?.clearTransactions() }
 
-        let app = launchHarness()
+        let app = launchFixture()
         openPaywall(app)
 
         let restore = app.buttons["paywall.restore"]
@@ -312,9 +343,10 @@ final class GatePaywallTests: XCTestCase {
     }
 
     func test6_privacyAndSupportAreOnlyBehindTheGate() {
-        let app = launchHarness()
+        let app = launchFixture()
+        waitForHome(app)
 
-        XCTAssertTrue(app.buttons["harness.lockedGame"].waitForExistence(timeout: 20))
+        XCTAssertTrue(element(app, "home.game.adding").waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["paywall.privacy"].exists)
         XCTAssertFalse(app.buttons["paywall.support"].exists)
 
@@ -328,8 +360,8 @@ final class GatePaywallTests: XCTestCase {
 
     /// The deferred Task 17 StoreKit UI flow: buy through the real
     /// `SKTestSession` while the paywall is open and prove the app's verified
-    /// transaction listener unlocks it.
-    func test7_externalStoreKitPurchaseUnlocksTheOpenPaywall() async throws {
+    /// transaction listener unlocks it and opens `adding`.
+    func test7_externalStoreKitPurchaseUnlocksAndOpensTheLevelPicker() async throws {
         try XCTSkipIf(
             Self.hasKnownConfigurationBug,
             "iOS 26.4/26.5 cannot load a StoreKit test configuration under xcodebuild (FB22237318)"
@@ -340,7 +372,7 @@ final class GatePaywallTests: XCTestCase {
         }
         defer { session.clearTransactions() }
 
-        let app = launchHarness()
+        let app = launchFixture()
         openPaywall(app)
 
         let buy = app.buttons["paywall.buy"]
@@ -352,18 +384,13 @@ final class GatePaywallTests: XCTestCase {
         XCTAssertEqual(transaction.productID, Self.fullProductID)
         XCTAssertNil(transaction.revocationDate)
 
-        let unlocked = app.staticTexts["harness.unlocked"]
-        XCTAssertTrue(
-            unlocked.waitForExistence(timeout: 30),
-            "the app received the verified transaction and unlocked"
-        )
-        await assertUnlockNotifiedExactlyOnce(app)
+        await assertUnlockOpensTheAddingLevelPicker(app)
     }
 
     /// The in-app Buy path uses `manager.purchase()`; `onChange` and the direct
-    /// post-await check both observe the full entitlement, so the one-shot guard
-    /// must keep the owner callback at exactly one.
-    func test8_inAppPurchaseNotifiesUnlockExactlyOnce() async throws {
+    /// post-await check both observe the full entitlement, and the one-shot guard
+    /// delivers the owner callback once, which routes to `adding`.
+    func test8_inAppPurchaseUnlocksAndOpensTheLevelPicker() async throws {
         try XCTSkipIf(
             Self.hasKnownConfigurationBug,
             "iOS 26.4/26.5 cannot load a StoreKit test configuration under xcodebuild (FB22237318)"
@@ -374,7 +401,7 @@ final class GatePaywallTests: XCTestCase {
         }
         defer { session.clearTransactions() }
 
-        let app = launchHarness()
+        let app = launchFixture()
         openPaywall(app)
 
         let buy = app.buttons["paywall.buy"]
@@ -385,15 +412,15 @@ final class GatePaywallTests: XCTestCase {
         makeHittable(buy, in: app)
         buy.tap()
 
-        let unlocked = app.staticTexts["harness.unlocked"]
-        XCTAssertTrue(unlocked.waitForExistence(timeout: 30), "the in-app purchase unlocked")
-        await assertUnlockNotifiedExactlyOnce(app)
+        await assertUnlockOpensTheAddingLevelPicker(app)
     }
 
-    /// A successful restore also notifies the owner. The transaction exists
-    /// before the app launches, so the restore path (not the transaction
-    /// listener) is the one that delivers the unlock while the paywall is open.
-    func test9_restoreNotifiesUnlockExactlyOnce() async throws {
+    /// A transaction that exists before launch is read from
+    /// `Transaction.currentEntitlements`, so Home already knows the app is
+    /// unlocked: `adding` has no lock and opens its level picker without the
+    /// gate. This is the launch-restore half of the StoreKit proof; the Restore
+    /// button's outcome is covered by test 5.
+    func test9_existingPurchaseUnlocksOnLaunchAndSkipsTheGate() async throws {
         try XCTSkipIf(
             Self.hasKnownConfigurationBug,
             "iOS 26.4/26.5 cannot load a StoreKit test configuration under xcodebuild (FB22237318)"
@@ -404,21 +431,28 @@ final class GatePaywallTests: XCTestCase {
         }
         defer { session.clearTransactions() }
 
-        _ = try await session.buyProduct(identifier: Self.fullProductID)
+        let transaction = try await session.buyProduct(identifier: Self.fullProductID)
+        XCTAssertEqual(transaction.productID, Self.fullProductID)
 
-        let app = launchHarness()
-        openPaywall(app)
+        let app = launchFixture()
+        waitForHome(app)
 
-        let restore = app.buttons["paywall.restore"]
-        XCTAssertTrue(restore.waitForExistence(timeout: 10))
-        makeHittable(restore, in: app)
-        restore.tap()
+        let card = element(app, "home.game.adding")
+        XCTAssertTrue(card.waitForExistence(timeout: 20), "the adding card")
 
-        let unlocked = app.staticTexts["harness.unlocked"]
-        XCTAssertTrue(unlocked.waitForExistence(timeout: 30), "restore unlocked the paywall")
+        let unlocked = await waitUntil(timeout: 30) {
+            !self.element(app, "home.lock.adding").exists
+        }
+        XCTAssertTrue(unlocked, "the launch entitlement removed the lock")
 
-        let message = app.staticTexts["paywall.restoreMessage"]
-        XCTAssertTrue(message.waitForExistence(timeout: 10), "restore reports its outcome")
-        await assertUnlockNotifiedExactlyOnce(app)
+        card.tap()
+
+        XCTAssertTrue(
+            app.staticTexts["levels.title"].waitForExistence(timeout: 10),
+            "adding opens its level picker"
+        )
+        XCTAssertTrue(app.buttons["level.1"].exists, "level one is playable")
+        XCTAssertFalse(app.staticTexts["gate.title"].exists, "no gate for an unlocked game")
+        XCTAssertEqual(app.state, .runningForeground, "the launch restore did not crash the app")
     }
 }
