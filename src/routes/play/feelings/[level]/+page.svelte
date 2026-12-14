@@ -14,6 +14,10 @@
 	import { hintStage, isLevelOpen } from '#lib/count-fruit.js';
 	import { clearLevel, loadProgress, saveProgress } from '#lib/progress.js';
 	import BunnyFace from '#lib/components/BunnyFace.svelte';
+	import StickerBunnyFace from '#lib/components/StickerBunnyFace.svelte';
+	import StickerSlice from '#lib/components/StickerSlice.svelte';
+	import StickerPrototypeSwitcher from '#lib/components/StickerPrototypeSwitcher.svelte';
+	import { stickerVariantFromUrl } from '#lib/sticker-style-prototype.js';
 	import Confetti from '#lib/components/Confetti.svelte';
 	import { playSfx } from '#lib/sound.js';
 
@@ -39,6 +43,8 @@
 	let pauseTimer: ReturnType<typeof setTimeout> | null = null;
 
 	const levelNumber = $derived(Number.parseInt(page.params.level ?? '', 10));
+	// THROWAWAY PROTOTYPE: ?variant=A|B|C swaps the bunny art to a sticker style.
+	const stickerVariant = $derived(stickerVariantFromUrl(page.url));
 	const config = $derived(getFeelingsLevel(levelNumber));
 	const current = $derived(feelings !== null ? (feelings[roundIndex] ?? null) : null);
 	const stage = $derived(hintStage(misses, manualHints, idleHint));
@@ -190,6 +196,10 @@
 {:else}
 	<a class="btn back-link" href={pathHref}>← {m.allLevels()}</a>
 
+	{#if stickerVariant}
+		<StickerSlice variant={stickerVariant} />
+	{/if}
+
 	<div class="card">
 		{#if !won}
 			<div class="game-top">
@@ -216,7 +226,11 @@
 							onclick={() => answer(option)}
 							aria-label={words(`emotion_${option}`)}
 						>
-							<BunnyFace emotion={option} i={i} />
+							{#if stickerVariant}
+								<StickerBunnyFace variant={stickerVariant} emotion={option} />
+							{:else}
+								<BunnyFace emotion={option} i={i} />
+							{/if}
 						</button>
 					{/each}
 				</div>
@@ -239,7 +253,16 @@
 			<Confetti />
 			<div class="win">
 				<div class="win-art">
-					<BunnyFace emotion="happy" />
+					{#if stickerVariant}
+						<StickerBunnyFace
+							variant={stickerVariant}
+							emotion="happy"
+							label={words('emotion_happy')}
+							size="9rem"
+						/>
+					{:else}
+						<BunnyFace emotion="happy" />
+					{/if}
 				</div>
 				<h2>{m.levelComplete()}</h2>
 				<p class="cheer">{m.cheer()}</p>
@@ -256,4 +279,8 @@
 			</div>
 		{/if}
 	</div>
+{/if}
+
+{#if stickerVariant}
+	<StickerPrototypeSwitcher current={stickerVariant} />
 {/if}
