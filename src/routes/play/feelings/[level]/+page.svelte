@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onDestroy } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { getLocale, localizeHref, locales } from '#lib/paraglide/runtime.js';
 	import { m } from '#lib/paraglide/messages.js';
@@ -17,7 +17,11 @@
 	import StickerBunnyFace from '#lib/components/StickerBunnyFace.svelte';
 	import StickerSlice from '#lib/components/StickerSlice.svelte';
 	import StickerPrototypeSwitcher from '#lib/components/StickerPrototypeSwitcher.svelte';
-	import { stickerVariantFromUrl } from '#lib/sticker-style-prototype.js';
+	import {
+		isStickerVariantKey,
+		stickerVariantFromUrl,
+		type StickerVariantKey
+	} from '#lib/sticker-style-prototype.js';
 	import Confetti from '#lib/components/Confetti.svelte';
 	import { playSfx } from '#lib/sound.js';
 
@@ -44,7 +48,15 @@
 
 	const levelNumber = $derived(Number.parseInt(page.params.level ?? '', 10));
 	// THROWAWAY PROTOTYPE: ?variant=A|B|C swaps the bunny art to a sticker style.
-	const stickerVariant = $derived(stickerVariantFromUrl(page.url));
+	let stickerVariant = $state<StickerVariantKey | null>(stickerVariantFromUrl(page.url));
+	onMount(() => {
+		function onVariantChange(event: Event): void {
+			const detail = (event as CustomEvent<StickerVariantKey>).detail;
+			if (isStickerVariantKey(detail)) stickerVariant = detail;
+		}
+		window.addEventListener('sticker-variant', onVariantChange);
+		return () => window.removeEventListener('sticker-variant', onVariantChange);
+	});
 	const config = $derived(getFeelingsLevel(levelNumber));
 	const current = $derived(feelings !== null ? (feelings[roundIndex] ?? null) : null);
 	const stage = $derived(hintStage(misses, manualHints, idleHint));

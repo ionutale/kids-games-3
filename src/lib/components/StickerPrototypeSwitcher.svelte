@@ -1,8 +1,6 @@
 <script lang="ts">
 	/** THROWAWAY PROTOTYPE switcher (round 1). Hidden in production builds. */
-	import { dev } from '$app/environment';
-	import { page } from '$app/state';
-	import { replaceState } from '$app/navigation';
+	import { dev } from '$app/env';
 	import { onMount } from 'svelte';
 	import {
 		STICKER_VARIANTS,
@@ -17,9 +15,10 @@
 	);
 
 	function go(key: StickerVariantKey): void {
-		const url = new URL(page.url);
+		const url = new URL(window.location.href);
 		url.searchParams.set('variant', key);
-		void replaceState(url, {});
+		window.history.replaceState(null, '', url);
+		window.dispatchEvent(new CustomEvent('sticker-variant', { detail: key }));
 	}
 
 	function step(delta: number): void {
