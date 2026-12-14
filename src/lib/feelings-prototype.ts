@@ -1,174 +1,117 @@
 /**
- * THROWAWAY PROTOTYPE logic for the Feelings faces redesign round 1.
+ * THROWAWAY PROTOTYPE logic for the Feelings faces redesign round 2.
  *
- * Three candidate mechanics, all pure state/reducers so the page is only a
- * shell and the chosen mechanic's rules can be lifted into the real game:
- *   A. Story faces  — read a tiny scenario, choose how Bunny feels.
- *   B. Face builder — build the named feeling from eyes + mouth parts.
- *   C. Feelings pairs — find two face-up bunnies with the same feeling.
+ * Chosen mechanic: B — Face builder (build the named feeling from eyes +
+ * mouth stickers). Three interaction + sticker/UI iterations share these
+ * pure rules and only differ in how the child picks the parts:
+ *   A. Sticker tray — tap an eye sticker and a mouth sticker on a tray.
+ *   B. Tap the face — tap the eyes / mouth on the face to cycle parts.
+ *   C. Feelings album — build for a tiny reason, then snap a polaroid into
+ *      the album.
  */
 import type { EmotionId } from '#lib/feelings.js';
 
-// ── A. Story faces ──────────────────────────────────────────────────────────
-
-export interface StoryRound {
-	id: string;
-	scenario: string;
-	answer: EmotionId;
-	options: EmotionId[];
-	why: string;
-}
-
-export const STORY_ROUNDS: readonly StoryRound[] = [
-	{
-		id: 'share',
-		scenario: "Bunny's friend shared a toy with Bunny.",
-		answer: 'happy',
-		options: ['happy', 'sad', 'angry'],
-		why: 'Bunny feels happy — sharing is kind.'
-	},
-	{
-		id: 'ice-cream',
-		scenario: "Bunny's ice cream fell on the floor.",
-		answer: 'sad',
-		options: ['sad', 'happy', 'angry'],
-		why: 'Bunny feels sad — the ice cream is gone.'
-	},
-	{
-		id: 'tower',
-		scenario: "Bunny's block tower got knocked down.",
-		answer: 'angry',
-		options: ['angry', 'sad', 'scared'],
-		why: 'Bunny feels angry — the tower fell.'
-	},
-	{
-		id: 'thunder',
-		scenario: 'A loud thunder clap woke Bunny up in the dark.',
-		answer: 'scared',
-		options: ['scared', 'happy', 'surprised'],
-		why: 'Bunny feels scared — the thunder was loud.'
-	}
-];
-
-export interface StoryState {
-	roundIndex: number;
-	solved: boolean;
-	lastAnswer: EmotionId | null;
-	lastCorrect: boolean | null;
-	score: number;
-	finished: boolean;
-}
-
-export function storyInitial(): StoryState {
-	return {
-		roundIndex: 0,
-		solved: false,
-		lastAnswer: null,
-		lastCorrect: null,
-		score: 0,
-		finished: false
-	};
-}
-
-export function storyAnswer(state: StoryState, emotion: EmotionId): StoryState {
-	if (state.solved || state.finished) return state;
-	const round = STORY_ROUNDS[state.roundIndex];
-	if (!round) return state;
-	const correct = emotion === round.answer;
-	return {
-		...state,
-		lastAnswer: emotion,
-		lastCorrect: correct,
-		solved: correct,
-		score: correct ? state.score + 1 : state.score
-	};
-}
-
-export function storyNext(state: StoryState): StoryState {
-	if (!state.solved || state.finished) return state;
-	if (state.roundIndex + 1 >= STORY_ROUNDS.length) return { ...state, finished: true };
-	return {
-		...state,
-		roundIndex: state.roundIndex + 1,
-		solved: false,
-		lastAnswer: null,
-		lastCorrect: null
-	};
-}
-
-export function storyReset(): StoryState {
-	return storyInitial();
-}
-
-// ── B. Face builder ─────────────────────────────────────────────────────────
-
 export type BuilderPart = 'happy' | 'sad' | 'angry';
+export type BuilderSlot = 'eyes' | 'mouth';
+
 export const BUILDER_PARTS: readonly BuilderPart[] = ['happy', 'sad', 'angry'];
-export const BUILDER_ROUNDS: readonly EmotionId[] = ['happy', 'sad', 'angry'];
+
+export interface BuilderRound {
+	target: BuilderPart;
+	/** Tiny reason used by the Feelings album iteration. */
+	scenario: string;
+}
+
+export const BUILDER_ROUNDS: readonly BuilderRound[] = [
+	{ target: 'happy', scenario: "Bunny's friend shared a toy with Bunny." },
+	{ target: 'sad', scenario: "Bunny's ice cream fell on the floor." },
+	{ target: 'angry', scenario: "Bunny's block tower got knocked down." }
+];
 
 export type BuilderAttempt = 'none' | 'incomplete' | 'wrong' | 'correct';
 
-export interface FaceBuilderState {
+export interface BuilderState {
 	roundIndex: number;
-	target: EmotionId;
+	target: BuilderPart;
 	eyes: BuilderPart | null;
 	mouth: BuilderPart | null;
 	solved: boolean;
 	lastAttempt: BuilderAttempt;
-	score: number;
+	/** Feelings completed so far, in play order (drives the album/progress). */
+	collected: BuilderPart[];
 	finished: boolean;
 }
 
-export function faceBuilderInitial(): FaceBuilderState {
+export function builderInitial(): BuilderState {
 	return {
 		roundIndex: 0,
-		target: BUILDER_ROUNDS[0],
+		target: BUILDER_ROUNDS[0].target,
 		eyes: null,
 		mouth: null,
 		solved: false,
 		lastAttempt: 'none',
-		score: 0,
+		collected: [],
 		finished: false
 	};
 }
 
-function evaluateBuilder(
-	state: FaceBuilderState,
+function evaluate(
+	state: BuilderState,
 	eyes: BuilderPart | null,
 	mouth: BuilderPart | null
-): FaceBuilderState {
+): BuilderState {
 	if (eyes === null || mouth === null) {
 		return { ...state, eyes, mouth, solved: false, lastAttempt: 'incomplete' };
 	}
 	const correct = eyes === state.target && mouth === state.target;
+	if (!correct) {
+		return { ...state, eyes, mouth, solved: false, lastAttempt: 'wrong' };
+	}
 	return {
 		...state,
 		eyes,
 		mouth,
-		solved: correct,
-		lastAttempt: correct ? 'correct' : 'wrong',
-		score: correct ? state.score + 1 : state.score
+		solved: true,
+		lastAttempt: 'correct',
+		collected: state.collected.includes(state.target)
+			? state.collected
+			: [...state.collected, state.target]
 	};
 }
 
-export function selectBuilderEyes(state: FaceBuilderState, part: BuilderPart): FaceBuilderState {
+/** Place a part in one slot (Sticker tray). Locks once the face is solved. */
+export function builderSelect(
+	state: BuilderState,
+	slot: BuilderSlot,
+	part: BuilderPart
+): BuilderState {
 	if (state.solved || state.finished) return state;
-	return evaluateBuilder(state, part, state.mouth);
+	return evaluate(
+		state,
+		slot === 'eyes' ? part : state.eyes,
+		slot === 'mouth' ? part : state.mouth
+	);
 }
 
-export function selectBuilderMouth(state: FaceBuilderState, part: BuilderPart): FaceBuilderState {
+/** Cycle the part in one slot: null → happy → sad → angry → happy (Tap the face). */
+export function builderCycle(state: BuilderState, slot: BuilderSlot): BuilderState {
 	if (state.solved || state.finished) return state;
-	return evaluateBuilder(state, state.eyes, part);
+	const current = slot === 'eyes' ? state.eyes : state.mouth;
+	const next: BuilderPart =
+		current === null
+			? BUILDER_PARTS[0]
+			: BUILDER_PARTS[(BUILDER_PARTS.indexOf(current) + 1) % BUILDER_PARTS.length];
+	return builderSelect(state, slot, next);
 }
 
-export function faceBuilderNext(state: FaceBuilderState): FaceBuilderState {
+export function builderNext(state: BuilderState): BuilderState {
 	if (!state.solved || state.finished) return state;
 	const next = state.roundIndex + 1;
 	if (next >= BUILDER_ROUNDS.length) return { ...state, finished: true };
 	return {
 		...state,
 		roundIndex: next,
-		target: BUILDER_ROUNDS[next],
+		target: BUILDER_ROUNDS[next].target,
 		eyes: null,
 		mouth: null,
 		solved: false,
@@ -176,97 +119,41 @@ export function faceBuilderNext(state: FaceBuilderState): FaceBuilderState {
 	};
 }
 
-export function faceBuilderReset(): FaceBuilderState {
-	return faceBuilderInitial();
+export function builderReset(): BuilderState {
+	return builderInitial();
 }
 
-// ── C. Feelings pairs ───────────────────────────────────────────────────────
-
-export interface PairCard {
-	id: string;
-	emotion: EmotionId;
+/** The emotion word to show for a slot, if filled. */
+export function slotWord(value: BuilderPart | null): EmotionId | null {
+	return value;
 }
 
-export const PAIRS_ROUNDS: readonly (readonly EmotionId[])[] = [
-	['happy', 'sad', 'happy', 'sad'],
-	['happy', 'angry', 'sad', 'happy', 'sad', 'angry']
-];
-
-export interface PairsState {
-	roundIndex: number;
-	cards: PairCard[];
-	matched: string[];
-	selected: string[];
-	wrong: string[];
-	score: number;
-	solved: boolean;
-	finished: boolean;
-}
-
-function pairCardsFor(roundIndex: number): PairCard[] {
-	return (PAIRS_ROUNDS[roundIndex] ?? []).map((emotion, index) => ({
-		id: `pairs-${roundIndex}-${index}`,
-		emotion
-	}));
-}
-
-export function pairsInitial(): PairsState {
-	return {
-		roundIndex: 0,
-		cards: pairCardsFor(0),
-		matched: [],
-		selected: [],
-		wrong: [],
-		score: 0,
-		solved: false,
-		finished: false
-	};
-}
-
-export function pairsTap(state: PairsState, cardId: string): PairsState {
-	if (state.solved || state.finished) return state;
-	const card = state.cards.find((entry) => entry.id === cardId);
-	if (!card) return state;
-	if (state.matched.includes(cardId) || state.selected.includes(cardId)) return state;
-
-	const cleared: PairsState = state.wrong.length ? { ...state, wrong: [] } : state;
-	if (cleared.selected.length === 0) return { ...cleared, selected: [cardId] };
-
-	const firstId = cleared.selected[0];
-	const first = cleared.cards.find((entry) => entry.id === firstId);
-	if (!first) return { ...cleared, selected: [cardId] };
-
-	if (first.emotion === card.emotion) {
-		const matched = [...cleared.matched, firstId, cardId];
-		const solved = matched.length === cleared.cards.length;
-		return {
-			...cleared,
-			matched,
-			selected: [],
-			wrong: [],
-			solved,
-			score: solved ? cleared.score + 1 : cleared.score
-		};
+export const PROTOTYPE_ITERATIONS = [
+	{
+		key: 'A',
+		label: 'Sticker tray',
+		tagline: 'Pick an eye sticker and a mouth sticker from a peel-off tray.',
+		tryThis:
+			'Tap a wrong mouth first to see the gentle “try again” cue, then fix it. Ask: is the tray easy to read at a glance, and do the realistic stickers look like a real sticker craft?'
+	},
+	{
+		key: 'B',
+		label: 'Tap the face',
+		tagline: 'No tray — tap the eyes or the mouth on Bunny to cycle the parts.',
+		tryThis:
+			'Tap the eye area on the big face a few times, then the mouth area. Ask: is direct tapping discoverable for a 5-year-old without labels, or does it need a hint?'
+	},
+	{
+		key: 'C',
+		label: 'Feelings album',
+		tagline: 'Build a face for a tiny reason, then snap it into the album.',
+		tryThis:
+			'Read the little reason, build the feeling, and press “Snap photo”. Ask: does the story + polaroid album make the feeling easier to talk about, and is it too much on top of building?'
 	}
+] as const;
 
-	return { ...cleared, selected: [], wrong: [firstId, cardId] };
-}
+export type PrototypeIterationKey = (typeof PROTOTYPE_ITERATIONS)[number]['key'];
 
-export function pairsNext(state: PairsState): PairsState {
-	if (!state.solved || state.finished) return state;
-	const next = state.roundIndex + 1;
-	if (next >= PAIRS_ROUNDS.length) return { ...state, finished: true };
-	return {
-		...state,
-		roundIndex: next,
-		cards: pairCardsFor(next),
-		matched: [],
-		selected: [],
-		wrong: [],
-		solved: false
-	};
-}
-
-export function pairsReset(): PairsState {
-	return pairsInitial();
+export function isPrototypeIterationKey(value: string | null): value is PrototypeIterationKey {
+	return value === 'A' || value === 'B' || value === 'C';
 }
