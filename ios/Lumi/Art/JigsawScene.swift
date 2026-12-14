@@ -75,12 +75,21 @@ struct JigsawBoardGeometry: Equatable {
     /// The board's top-left corner in the scene canvas.
     let origin: CGPoint
 
-    init?(columns: Int, rows: Int, in size: CGSize) {
+    /// - Parameters:
+    ///   - columns: The board's column count.
+    ///   - rows: The board's row count.
+    ///   - size: The canvas the board is centred in.
+    ///   - minimumCell: The smallest allowed cell side. The static scene passes
+    ///     zero; the engine passes the 64 pt tap target so dense boards keep
+    ///     tappable cells instead of shrinking the hit frames.
+    init?(columns: Int, rows: Int, in size: CGSize, minimumCell: CGFloat = 0) {
         guard columns > 0, rows > 0, size.width > 0, size.height > 0 else {
             return nil
         }
 
-        boardSide = min(size.width, size.height) * 0.94
+        let fittedSide = min(size.width, size.height) * 0.94
+        let tappableSide = max(minimumCell, 0) * CGFloat(max(columns, rows))
+        boardSide = max(fittedSide, tappableSide)
         cellWidth = boardSide / CGFloat(columns)
         cellHeight = boardSide / CGFloat(rows)
         origin = CGPoint(

@@ -164,7 +164,7 @@ struct SpellGameView: View {
         let isUsed = session.isTileUsed(tile.id)
         let isHint = hintTileIDs.contains(tile.id)
         let value = isHint ? "hint" : (isUsed ? "used" : "")
-        let side: CGFloat = isRegular ? 76 : 60
+        let side: CGFloat = isRegular ? 76 : Metrics.tapTarget
 
         return Button {
             guard isAnswerable else { return }

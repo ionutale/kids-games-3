@@ -511,6 +511,62 @@ import Testing
 
     // MARK: - Spell
 
+    @Test func compactJigsawBoardsKeepEverySlotAtLeastTheTapTarget() throws {
+        let pack = try GeneratedPack.pack("en")
+        let jigsaws = entries(of: .jigsaw, in: pack)
+        let compactWidths: [CGFloat] = [320, 360, 393, 402, 440]
+
+        for entry in jigsaws {
+            let payload = try jigsawPayload(entry.round)
+            let model = JigsawSceneModel(payload: payload)
+
+            for width in compactWidths {
+                let available = width - 40
+                let layout = try #require(
+                    JigsawBoardLayout(
+                        columns: payload.board.columns,
+                        rows: payload.board.rows,
+                        availableWidth: available,
+                        maximumWidth: 480,
+                        minimumCell: Metrics.tapTarget
+                    ),
+                    "\(entry.round.id) at \(width)"
+                )
+
+                #expect(
+                    layout.geometry.cellWidth >= Metrics.tapTarget - 0.001,
+                    "\(entry.round.id) at \(width) cell width \(layout.geometry.cellWidth)"
+                )
+                #expect(
+                    layout.geometry.cellHeight >= Metrics.tapTarget - 0.001,
+                    "\(entry.round.id) at \(width) cell height \(layout.geometry.cellHeight)"
+                )
+                #expect(layout.canvasSide >= available - 0.001)
+                #expect(layout.canvasSide >= layout.geometry.boardSide - 0.001)
+
+                if payload.board.columns == 6, available < 384 {
+                    #expect(layout.isScrollable(in: available), "a 6-column board scrolls")
+                    #expect(layout.geometry.cellWidth >= Metrics.tapTarget - 0.001)
+                }
+
+                for (index, slotID) in payload.board.slotIDs.enumerated() {
+                    let position = model.coordinate(forSlot: slotID, at: index)
+                    let frame = layout.geometry.frame(
+                        row: position.row,
+                        column: position.column
+                    )
+
+                    #expect(frame.width >= Metrics.tapTarget - 0.001, "\(slotID) width")
+                    #expect(frame.height >= Metrics.tapTarget - 0.001, "\(slotID) height")
+                    #expect(frame.minX >= -0.001, "\(slotID) inside the canvas")
+                    #expect(frame.minY >= -0.001, "\(slotID) inside the canvas")
+                    #expect(frame.maxX <= layout.canvasSide + 0.001, "\(slotID) inside the canvas")
+                    #expect(frame.maxY <= layout.canvasSide + 0.001, "\(slotID) inside the canvas")
+                }
+            }
+        }
+    }
+
     @Test func everySpellRoundSolvesWhenTheWordLettersAreTappedInOrder() throws {
         for locale in GeneratedPack.locales {
             let pack = try GeneratedPack.pack(locale)

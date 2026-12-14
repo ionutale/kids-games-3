@@ -295,6 +295,37 @@ final class SpecialGamesFlowTests: XCTestCase {
         XCTAssertTrue(waitForValue(pips, "0"), "the only round is current")
         XCTAssertTrue(element(app, "memory.board").exists, "the card board")
 
+        // Two mismatches prove the 900 ms look resets and that misses still reach
+        // the hint ladder: level one's card-1/card-2 are different pairs in every
+        // shipped locale. At stage zero both cards must return to `hidden`.
+        let firstCard = element(app, "memory.card.card-1")
+        let secondCard = element(app, "memory.card.card-2")
+
+        for attempt in 1...2 {
+            XCTAssertTrue(waitForValue(firstCard, "hidden"), "attempt \(attempt) starts face down")
+            XCTAssertTrue(waitForValue(secondCard, "hidden"), "attempt \(attempt) starts face down")
+
+            makeHittable(firstCard, in: app)
+            firstCard.tap()
+            makeHittable(secondCard, in: app)
+            secondCard.tap()
+
+            XCTAssertTrue(
+                waitForValue(firstCard, "hidden", timeout: 3),
+                "attempt \(attempt) flips card-1 back after the mismatch"
+            )
+            XCTAssertTrue(
+                waitForValue(secondCard, "hidden", timeout: 3),
+                "attempt \(attempt) flips card-2 back after the mismatch"
+            )
+        }
+
+        // The two misses are durable: stage one appears without a help tap.
+        XCTAssertTrue(
+            element(app, "hint.banner").waitForExistence(timeout: 5),
+            "two mismatches raise the written hint"
+        )
+
         tapHelpTwice(app)
         XCTAssertEqual(
             hintElements(app, prefix: "memory.card.").count,
@@ -401,6 +432,87 @@ final class SpecialGamesFlowTests: XCTestCase {
             "level one shows its cleared check"
         )
         XCTAssertEqual(app.state, .runningForeground, "the flow did not crash the app")
+    }
+
+    // MARK: - dense jigsaw board
+
+    /// Level 8 is a six-column board. Its 64 pt cells make the board slightly
+    /// wider than a compact viewport, so this flow proves the slot frames still
+    /// map for both the drag and tap paths, including after scrolling the board.
+    func test5_jigsawDenseBoardKeepsTapAndDragOnTheRightSlot() {
+        let app = launchFixture()
+        openAllGames(app)
+        openLevel(app, gameID: "jigsaw", filter: "logic", level: 8)
+
+        let pips = element(app, "game.pips")
+        XCTAssertTrue(pips.exists, "the round pips are in the top bar")
+        XCTAssertTrue(waitForValue(pips, "0"), "the dense board's first round is current")
+        XCTAssertTrue(element(app, "jigsaw.board").exists, "the dense puzzle board")
+
+        tapHelpTwice(app)
+
+        // Drag the first hinted fragment onto its hinted slot.
+        guard let piece = firstHint(app, prefix: "jigsaw.piece."),
+              let slot = firstHint(app, prefix: "jigsaw.slot.")
+        else {
+            XCTFail("the dense board highlights a piece and slot")
+            return
+        }
+        let draggedSlotID = slot.identifier.replacingOccurrences(of: "jigsaw.slot.", with: "")
+
+        makeHittable(piece, in: app)
+        makeHittable(slot, in: app)
+        XCTAssertTrue(piece.isHittable, "the first tray piece is reachable")
+        XCTAssertTrue(slot.isHittable, "the hinted dense slot is reachable")
+        piece.press(forDuration: 0.2, thenDragTo: slot)
+
+        XCTAssertTrue(
+            waitForValue(element(app, "jigsaw.slot.\(draggedSlotID)"), "filled", timeout: 5),
+            "the drag fills \(draggedSlotID), not a neighbouring cell"
+        )
+
+        // Scroll the board to its right edge, then drag the next fragment into a
+        // slot whose centre moved left. A stale canvas frame would miss the target;
+        // the named-space frame includes the horizontal scroll offset.
+        element(app, "jigsaw.board").swipeLeft()
+
+        guard let nextPiece = firstHint(app, prefix: "jigsaw.piece."),
+              let nextSlot = firstHint(app, prefix: "jigsaw.slot.")
+        else {
+            XCTFail("the dense board highlights the next piece and slot")
+            return
+        }
+        let scrolledSlotID = nextSlot.identifier.replacingOccurrences(of: "jigsaw.slot.", with: "")
+
+        makeHittable(nextPiece, in: app)
+        makeHittable(nextSlot, in: app)
+        nextPiece.press(forDuration: 0.2, thenDragTo: nextSlot)
+
+        XCTAssertTrue(
+            waitForValue(element(app, "jigsaw.slot.\(scrolledSlotID)"), "filled", timeout: 5),
+            "the drag after scrolling fills \(scrolledSlotID)"
+        )
+
+        // The tap path still lands on the next hinted slot.
+        guard let tapPiece = firstHint(app, prefix: "jigsaw.piece."),
+              let tapSlot = firstHint(app, prefix: "jigsaw.slot.")
+        else {
+            XCTFail("the dense board highlights the next piece and slot")
+            return
+        }
+        let tappedSlotID = tapSlot.identifier.replacingOccurrences(of: "jigsaw.slot.", with: "")
+
+        makeHittable(tapPiece, in: app)
+        tapPiece.tap()
+        XCTAssertTrue(waitForValue(tapPiece, "selected"), "the next piece is selected")
+        makeHittable(tapSlot, in: app)
+        tapSlot.tap()
+
+        XCTAssertTrue(
+            waitForValue(element(app, "jigsaw.slot.\(tappedSlotID)"), "filled", timeout: 5),
+            "the tap fills \(tappedSlotID), not a neighbouring cell"
+        )
+        XCTAssertEqual(app.state, .runningForeground, "the dense flow did not crash the app")
     }
 
     // MARK: - spell-word

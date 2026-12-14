@@ -25,9 +25,15 @@ struct JigsawGameView: View {
 
     @State private var session: JigsawSession
     @State private var shakes: CGFloat = 0
-    @State private var slotFrames: [String: CGRect] = [:]
+    /// The board canvas's global frame. One preference, not one per slot: the
+    /// pure geometry derives every slot frame from it, so scrolling cannot leave
+    /// a stale per-cell preference behind.
+    @State private var canvasFrame: CGRect = .zero
     @State private var draggingPieceID: String?
     @State private var dropTargetSlotID: String?
+    /// The width the board may use. Measured once by the background reader so a
+    /// dense board can grow taller than the viewport and scroll horizontally.
+    @State private var boardViewportWidth: CGFloat = 0
 
     private let model: JigsawSceneModel
     private static let coordinateSpace = "jigsaw.board"
@@ -93,55 +99,85 @@ struct JigsawGameView: View {
                 shakes += 1
             }
         }
-        .onPreferenceChange(JigsawSlotFramesKey.self) { frames in
-            slotFrames = frames
+        .onPreferenceChange(JigsawBoardFrameKey.self) { frame in
+            canvasFrame = frame
         }
     }
 
     // MARK: - Board
 
+    private var boardLayout: JigsawBoardLayout? {
+        JigsawBoardLayout(
+            columns: session.board.columns,
+            rows: session.board.rows,
+            availableWidth: boardViewportWidth,
+            maximumWidth: isRegular ? 480 : boardViewportWidth,
+            minimumCell: Metrics.tapTarget
+        )
+    }
+
     private var board: some View {
-        Color.clear
-            .aspectRatio(1, contentMode: .fit)
-            .frame(maxWidth: isRegular ? 480 : .infinity)
-            .frame(maxWidth: .infinity)
-            .overlay {
-                GeometryReader { proxy in
-                    let geometry = JigsawBoardGeometry(
-                        columns: session.board.columns,
-                        rows: session.board.rows,
-                        in: proxy.size
-                    )
-
-                    ZStack {
-                        if let geometry {
-                            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                .fill(Theme.card.opacity(0.55))
-                                .frame(width: geometry.boardSide, height: geometry.boardSide)
-                                .position(
-                                    x: proxy.size.width / 2,
-                                    y: proxy.size.height / 2
+        Group {
+            if let layout = boardLayout {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    boardCanvas(layout)
+                        .frame(width: layout.canvasSide, height: layout.canvasSide)
+                        .background {
+                            GeometryReader { proxy in
+                                Color.clear.preference(
+                                    key: JigsawBoardFrameKey.self,
+                                    value: proxy.frame(in: .named(Self.coordinateSpace))
                                 )
-
-                            ForEach(
-                                Array(session.board.slotIDs.enumerated()),
-                                id: \.element
-                            ) { index, slotID in
-                                let position = model.coordinate(forSlot: slotID, at: index)
-                                let frame = geometry.frame(
-                                    row: position.row,
-                                    column: position.column
-                                )
-
-                                slotButton(slotID, frame: frame)
-                                    .position(x: frame.midX, y: frame.midY)
                             }
                         }
-                    }
+                        .frame(minWidth: boardViewportWidth)
                 }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(height: layout.canvasSide)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("jigsaw.board")
+            } else {
+                Color.clear.frame(height: 1)
             }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("jigsaw.board")
+        }
+        .frame(maxWidth: .infinity)
+        .background {
+            GeometryReader { proxy in
+                Color.clear
+                    .onAppear {
+                        boardViewportWidth = proxy.size.width
+                    }
+                    .onChange(of: proxy.size.width) { _, width in
+                        boardViewportWidth = width
+                    }
+            }
+        }
+    }
+
+    private func boardCanvas(_ layout: JigsawBoardLayout) -> some View {
+        let geometry = layout.geometry
+        let boardFrame = geometry.boardFrame
+
+        return ZStack {
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Theme.card.opacity(0.55))
+                .frame(width: geometry.boardSide, height: geometry.boardSide)
+                .position(x: boardFrame.midX, y: boardFrame.midY)
+
+            ForEach(
+                Array(session.board.slotIDs.enumerated()),
+                id: \.element
+            ) { index, slotID in
+                let position = model.coordinate(forSlot: slotID, at: index)
+                let frame = geometry.frame(
+                    row: position.row,
+                    column: position.column
+                )
+
+                slotButton(slotID, frame: frame)
+                    .position(x: frame.midX, y: frame.midY)
+            }
+        }
     }
 
     private func slotButton(_ slotID: String, frame: CGRect) -> some View {
@@ -184,14 +220,6 @@ struct JigsawGameView: View {
         .accessibilityLabel(isFilled ? "Placed piece" : "Empty spot")
         .accessibilityValue(isHint ? "hint" : (isFilled ? "filled" : ""))
         .accessibilityAddTraits(.isButton)
-        .background {
-            GeometryReader { proxy in
-                Color.clear.preference(
-                    key: JigsawSlotFramesKey.self,
-                    value: [slotID: proxy.frame(in: .named(Self.coordinateSpace))]
-                )
-            }
-        }
     }
 
     // MARK: - Tray
@@ -311,17 +339,74 @@ struct JigsawGameView: View {
     }
 
     private func slotID(at point: CGPoint) -> String? {
-        slotFrames
-            .filter { session.placedPieceID(forSlot: $0.key) == nil }
-            .first { $0.value.contains(point) }?
-            .key
+        guard let layout = boardLayout,
+              canvasFrame != .zero
+        else { return nil }
+
+        for (index, slotID) in session.board.slotIDs.enumerated()
+        where session.placedPieceID(forSlot: slotID) == nil {
+            let position = model.coordinate(forSlot: slotID, at: index)
+            let local = layout.geometry.frame(row: position.row, column: position.column)
+            let global = local.offsetBy(dx: canvasFrame.minX, dy: canvasFrame.minY)
+            if global.contains(point) {
+                return slotID
+            }
+        }
+        return nil
     }
 }
 
-private struct JigsawSlotFramesKey: PreferenceKey {
-    nonisolated(unsafe) static var defaultValue: [String: CGRect] = [:]
+private struct JigsawBoardFrameKey: PreferenceKey {
+    nonisolated(unsafe) static var defaultValue: CGRect = .zero
 
-    static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
-        value.merge(nextValue()) { _, new in new }
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+        let next = nextValue()
+        if next != .zero {
+            value = next
+        }
+    }
+}
+
+/// The square canvas the jigsaw engine draws its board in.
+///
+/// The canvas follows the available width, capped at 480 pt on regular-width
+/// layouts. When the fitted board would shrink a cell below `minimumCell`, the
+/// canvas grows to `minimumCell * max(columns, rows)` so every slot hit frame
+/// keeps the full tap target; the view then scrolls horizontally. The board is
+/// centred inside the canvas, so a board that still fits has the same 3% margin
+/// as the static scene.
+struct JigsawBoardLayout: Equatable {
+    let canvasSide: CGFloat
+    let geometry: JigsawBoardGeometry
+
+    init?(
+        columns: Int,
+        rows: Int,
+        availableWidth: CGFloat,
+        maximumWidth: CGFloat,
+        minimumCell: CGFloat
+    ) {
+        guard columns > 0, rows > 0, availableWidth > 0, maximumWidth > 0 else {
+            return nil
+        }
+
+        let fittedWidth = min(availableWidth, maximumWidth)
+        let tappableSide = max(minimumCell, 0) * CGFloat(max(columns, rows))
+        let canvas = max(fittedWidth, tappableSide)
+
+        guard let geometry = JigsawBoardGeometry(
+            columns: columns,
+            rows: rows,
+            in: CGSize(width: canvas, height: canvas),
+            minimumCell: minimumCell
+        ) else { return nil }
+
+        canvasSide = canvas
+        self.geometry = geometry
+    }
+
+    /// True when the canvas is wider than the viewport and the board scrolls.
+    func isScrollable(in viewportWidth: CGFloat) -> Bool {
+        canvasSide > viewportWidth + 0.5
     }
 }

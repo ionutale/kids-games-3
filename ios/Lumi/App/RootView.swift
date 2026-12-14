@@ -38,12 +38,13 @@ struct RootView: View {
     /// The `-homeFixture` seed: a throw-away store in the temporary directory,
     /// never Application Support.
     ///
-    /// `count-fruit` has three cleared levels, `memory` one and `days-week` five
-    /// (so its fill levels are open); the three fixture games are the most
-    /// recent plays (now, −1 min, −2 min). `adding` is paid, so it stays locked.
-    /// `small-big`, `days-week`, `sort-color` and `spell-word` are opened through
-    /// the content override below for the sequence/special UI flows. Task 24
-    /// replaces this with a `DebugHooks` fixture.
+    /// `count-fruit` has three cleared levels, `memory` one, `days-week` five
+    /// (so its fill levels are open) and `jigsaw` seven (so the compact
+    /// six-column level eight board is reachable); the three fixture games are
+    /// the most recent plays (now, −1 min, −2 min). `adding` is paid, so it stays
+    /// locked. `small-big`, `days-week`, `sort-color` and `spell-word` are opened
+    /// through the content override below for the sequence/special UI flows.
+    /// Task 24 replaces this with a `DebugHooks` fixture.
     private static func makeHomeFixtureModel() -> AppModel {
         let directory = FileManager.default.temporaryDirectory
             .appending(path: "LumiHomeFixture-\(UUID().uuidString)", directoryHint: .isDirectory)
@@ -54,6 +55,7 @@ struct RootView: View {
         progress.markCleared(gameID: "count-fruit", level: 3)
         progress.markCleared(gameID: "memory", level: 1)
         progress.markCleared(gameID: "days-week", level: 5)
+        progress.markCleared(gameID: "jigsaw", level: 7)
         progress.recordPlayed("count-fruit", at: now)
         progress.recordPlayed("memory", at: now.addingTimeInterval(-60))
         progress.recordPlayed("letters", at: now.addingTimeInterval(-120))
