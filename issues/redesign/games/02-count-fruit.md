@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: Feelings faces (feelings)](01-feelings.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: Feelings faces (feelings)](01-feelings.md) is closed.
+**Status:** open (frontier)
 **Order:** 02 of 101 — free set
 
 **Area:** Numbers · **Access:** Free

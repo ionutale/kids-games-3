@@ -19,6 +19,10 @@ Work:
 - Prove the pipeline end-to-end on the pilot `feelings` faces (the `face.*` keys) so `Game: Feelings faces` can generate/approve its own stickers in its iteration round.
 - Do not generate the 347 single-game per-game keys here; do not merge the throwaway prototype branch.
 
+## Pilot note (from Game: Feelings faces)
+
+The pilot game landed its per-game stickers ahead of this pipeline, so the implementation can generalize a working pattern: 13 masters in `art/stickers/feelings/masters/` (one blank bunny head + FLUX edit-mode eye/mouth faces), `art/stickers/feelings/sources.json` manifest, `art/stickers/feelings/review/contact-sheet.png` approval sheet, generator scripts in `scripts/stickers/feelings/`, and 25 WebP assets in `static/stickers/feelings/` (`base-head.webp`, full-grid `face-<slot>-<emotion>.webp` overlays, `sticker-<slot>-<emotion>.webp` tray thumbs; 519×667 shared grid, precached by the service worker). New art keys `face.eyes.<emotion>` / `face.mouth.<emotion>` were added while keeping the existing `face.<emotion>` keys. Fold these into `art/stickers/` style/, the key→image resolver, the exporter and the review checks.
+
 ## Resolution
 
 <!-- fill when the pipeline lands: branch/commit, shared keys generated, review evidence, test results -->
