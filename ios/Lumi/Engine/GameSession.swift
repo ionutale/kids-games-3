@@ -136,6 +136,17 @@ final class GameSession {
         manualHints += 1
     }
 
+    /// Counts one recoverable miss without changing the phase.
+    ///
+    /// The memory engine uses this for a mismatch: the board must stay playable
+    /// while the two cards are visible, and the hint ladder should still react
+    /// to repeated misses. Every other engine reports a wrong answer through
+    /// `answer(isCorrect:)`, which also enters `.wrong`.
+    func recordMiss() {
+        guard canAnswer else { return }
+        misses += 1
+    }
+
     /// Marks the child as idle; the UI's timer calls this after the web's
     /// 20-second delay.
     func markIdle() {

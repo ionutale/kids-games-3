@@ -41,9 +41,9 @@ struct RootView: View {
     /// `count-fruit` has three cleared levels, `memory` one and `days-week` five
     /// (so its fill levels are open); the three fixture games are the most
     /// recent plays (now, −1 min, −2 min). `adding` is paid, so it stays locked.
-    /// `small-big` and `days-week` are opened through the content override below
-    /// for the sequence UI flows. Task 24 replaces this with a `DebugHooks`
-    /// fixture.
+    /// `small-big`, `days-week`, `sort-color` and `spell-word` are opened through
+    /// the content override below for the sequence/special UI flows. Task 24
+    /// replaces this with a `DebugHooks` fixture.
     private static func makeHomeFixtureModel() -> AppModel {
         let directory = FileManager.default.temporaryDirectory
             .appending(path: "LumiHomeFixture-\(UUID().uuidString)", directoryHint: .isDirectory)
@@ -59,11 +59,14 @@ struct RootView: View {
         progress.recordPlayed("letters", at: now.addingTimeInterval(-120))
         try? store.save(progress)
 
-        // `small-big` and `days-week` are paid, but the sequence UI flows need
-        // their order board and fill board. The fixture opens exactly those two
-        // so `adding` stays locked, which the Home tests assert. Task 24 folds
-        // this into DebugHooks.
-        let catalog = ContentCatalog(unlockedGameIDs: ["small-big", "days-week"])
+        // `small-big`, `days-week`, `sort-color` and `spell-word` are paid, but
+        // the sequence/special UI flows need their boards. The fixture opens
+        // exactly those four so `adding` stays locked, which the Home tests
+        // assert. `memory` and `jigsaw` are already free and use the real free
+        // path. Task 24 folds this into DebugHooks.
+        let catalog = ContentCatalog(
+            unlockedGameIDs: ["small-big", "days-week", "sort-color", "spell-word"]
+        )
         return AppModel(catalog: catalog, progressStore: store)
     }
     #endif

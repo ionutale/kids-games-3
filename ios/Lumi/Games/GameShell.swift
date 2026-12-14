@@ -73,6 +73,30 @@ final class GameShellModel {
         return payload
     }
 
+    /// The current round's sort payload, or nil for every other engine.
+    var sortPayload: SortPayload? {
+        guard case .sort(let payload)? = currentRound?.payload else { return nil }
+        return payload
+    }
+
+    /// The current round's memory payload, or nil for every other engine.
+    var memoryPayload: MemoryPayload? {
+        guard case .memory(let payload)? = currentRound?.payload else { return nil }
+        return payload
+    }
+
+    /// The current round's jigsaw payload, or nil for every other engine.
+    var jigsawPayload: JigsawPayload? {
+        guard case .jigsaw(let payload)? = currentRound?.payload else { return nil }
+        return payload
+    }
+
+    /// The current round's spell payload, or nil for every other engine.
+    var spellPayload: SpellPayload? {
+        guard case .spell(let payload)? = currentRound?.payload else { return nil }
+        return payload
+    }
+
     /// The correct option's spoken label at hint stage two, else nil.
     ///
     /// This is presentation only: the session already gates `hintAnswer` to
@@ -113,29 +137,47 @@ final class GameShellModel {
     /// a wrong step is `.wrong`, and only the step that solves the round is
     /// correct. Feedback and voice match the choice engine.
     func answerSequence(isCorrect: Bool) {
-        guard phase == .playing || phase == .wrong else { return }
-
-        session.answer(isCorrect: isCorrect)
-
-        switch session.phase {
-        case .correct:
-            feedback = .correct
-            onFeedback(.correct)
-            onVoice("correctTap")
-        case .wrong:
-            wrongAttempts += 1
-            feedback = .wrong
-            onFeedback(.wrong)
-            onVoice("tryAgain")
-        case .playing, .levelComplete:
-            break
-        }
+        applyAnswer(isCorrect: isCorrect)
     }
 
-    /// A correct partial sequence step. It hides the previous wrong feedback
-    /// while the round continues; the step itself does not answer the round.
-    func acknowledgeSequencePlacement() {
+    /// Answers the sort, memory, jigsaw or spell engine. The engines decide
+    /// correctness themselves, exactly like the sequence engine.
+    func answerSpecial(isCorrect: Bool) {
+        applyAnswer(isCorrect: isCorrect)
+    }
+
+    /// A correct partial placement in a multi-step round. It hides the previous
+    /// wrong feedback while the round continues; the placement itself does not
+    /// answer the round.
+    func acknowledgePlacement() {
         guard phase == .wrong else { return }
+        feedback = nil
+    }
+
+    /// A correct partial sequence step.
+    func acknowledgeSequencePlacement() {
+        acknowledgePlacement()
+    }
+
+    /// Records one memory mismatch: it raises the hint ladder and shows the
+    /// wrong feedback without leaving `.playing`, so the two cards can stay
+    /// visible for their 900 ms look.
+    func recordMismatch() {
+        guard phase == .playing || phase == .wrong else { return }
+
+        session.recordMiss()
+        feedback = .wrong
+        onFeedback(.wrong)
+        onVoice("tryAgain")
+    }
+
+    /// Hides transient wrong feedback while the round is still being played.
+    ///
+    /// The memory view calls this after a mismatch's look delay. A correct or
+    /// completed round keeps its feedback; a wrong phase keeps its overlay until
+    /// the child recovers with a correct placement.
+    func clearTransientFeedback() {
+        guard phase == .playing else { return }
         feedback = nil
     }
 
@@ -184,6 +226,28 @@ final class GameShellModel {
     }
 
     // MARK: - Private
+
+    /// The shared correct/wrong path for every engine. Only the choice engine
+    /// answers with a token; every other engine reports its own verdict.
+    private func applyAnswer(isCorrect: Bool) {
+        guard phase == .playing || phase == .wrong else { return }
+
+        session.answer(isCorrect: isCorrect)
+
+        switch session.phase {
+        case .correct:
+            feedback = .correct
+            onFeedback(.correct)
+            onVoice("correctTap")
+        case .wrong:
+            wrongAttempts += 1
+            feedback = .wrong
+            onFeedback(.wrong)
+            onVoice("tryAgain")
+        case .playing, .levelComplete:
+            break
+        }
+    }
 
     private func wireCompletion() {
         session.onLevelComplete = { [weak self] completedLevel in

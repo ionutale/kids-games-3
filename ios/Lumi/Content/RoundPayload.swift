@@ -41,6 +41,21 @@ struct SortItem: Codable, Identifiable, Equatable {
     let id: String
     let label: String?
     let art: ArtRef?
+    /// The spoken name of a picture-only sort item (`blue`, `Apple`, ...). It is
+    /// never printed; `label` is the visible text when the content intends one.
+    let accessibilityLabel: String?
+
+    init(
+        id: String,
+        label: String?,
+        art: ArtRef?,
+        accessibilityLabel: String? = nil
+    ) {
+        self.id = id
+        self.label = label
+        self.art = art
+        self.accessibilityLabel = accessibilityLabel
+    }
 }
 
 struct SortBucket: Codable, Identifiable, Equatable {

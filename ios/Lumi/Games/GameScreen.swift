@@ -3,13 +3,13 @@ import SwiftUI
 /// The shared game shell for one level of one game.
 ///
 /// The shell draws the chrome (back, title, level, pips, help, mute), the
-/// prompt, the round scene and the payload's engine. Task 20 ships the choice
-/// engine; Task 21 adds the sequence engine. The remaining engines render the
-/// friendly `game.unavailable` card until Task 22.
+/// prompt, the round scene and the payload's engine. It dispatches all six
+/// shipped payload kinds; a genuinely unknown payload renders the friendly
+/// `game.unavailable` card.
 ///
-/// All rules live in `GameShellModel`/`GameSession`/`SequenceSession`. This view
-/// only schedules the 0.9 s feedback delay, the 20 s idle hint and the audio
-/// lifecycle.
+/// All rules live in `GameShellModel`/`GameSession` and the per-engine session
+/// models. This view only schedules the 0.9 s feedback delay, the 20 s idle hint
+/// and the audio lifecycle.
 struct GameScreen: View {
     let model: AppModel
 
@@ -251,8 +251,11 @@ struct GameScreen: View {
             promptRow(round: round)
 
             // Fill boards and small-big piles are the interactive scene; only
-            // an image scene still needs the shared static renderer.
-            if shell.sequencePayload == nil || round.scene.layout == .image {
+            // a choice round or an image-backed sequence round still needs the
+            // shared static renderer. The special engines draw their own board
+            // from the payload.
+            if shell.choicePayload != nil
+                || (shell.sequencePayload != nil && round.scene.layout == .image) {
                 sceneCard(round: round)
             }
 
@@ -311,7 +314,7 @@ struct GameScreen: View {
 
     @ViewBuilder
     private var engine: some View {
-        if let payload = shell.choicePayload {
+        if let payload = shell.choicePayload, let round = shell.currentRound {
             ChoiceGameView(
                 payload: payload,
                 phase: shell.phase,
@@ -323,7 +326,8 @@ struct GameScreen: View {
                     shell.select(optionID: optionID)
                 }
             )
-        } else if shell.sequencePayload != nil, let round = shell.currentRound {
+            .id("\(round.id)-\(replayGeneration)")
+        } else if let round = shell.currentRound, shell.sequencePayload != nil {
             SequenceGameView(
                 round: round,
                 phase: shell.phase,
@@ -341,9 +345,79 @@ struct GameScreen: View {
             // Every round starts from an empty board. The replay generation
             // covers one-round levels, where the round id stays the same.
             .id("\(round.id)-\(replayGeneration)")
+        } else if let round = shell.currentRound, shell.sortPayload != nil {
+            SortGameView(
+                round: round,
+                phase: shell.phase,
+                hintStage: shell.hintStage,
+                shakeTrigger: shell.wrongAttempts,
+                feedback: shell.feedback,
+                onInteraction: registerInteraction,
+                onPlace: placeFeedback,
+                onAnswer: { isCorrect in
+                    shell.answerSpecial(isCorrect: isCorrect)
+                }
+            )
+            .id("\(round.id)-\(replayGeneration)")
+        } else if let round = shell.currentRound, shell.memoryPayload != nil {
+            MemoryGameView(
+                round: round,
+                phase: shell.phase,
+                hintStage: shell.hintStage,
+                shakeTrigger: shell.wrongAttempts,
+                feedback: shell.feedback,
+                onInteraction: registerInteraction,
+                onPlace: placeFeedback,
+                onAnswer: { isCorrect in
+                    shell.answerSpecial(isCorrect: isCorrect)
+                },
+                onMismatch: {
+                    registerInteraction()
+                    shell.recordMismatch()
+                },
+                onTransientClear: {
+                    shell.clearTransientFeedback()
+                }
+            )
+            .id("\(round.id)-\(replayGeneration)")
+        } else if let round = shell.currentRound, shell.jigsawPayload != nil {
+            JigsawGameView(
+                round: round,
+                phase: shell.phase,
+                hintStage: shell.hintStage,
+                shakeTrigger: shell.wrongAttempts,
+                feedback: shell.feedback,
+                onInteraction: registerInteraction,
+                onPlace: placeFeedback,
+                onAnswer: { isCorrect in
+                    shell.answerSpecial(isCorrect: isCorrect)
+                }
+            )
+            .id("\(round.id)-\(replayGeneration)")
+        } else if let round = shell.currentRound, shell.spellPayload != nil {
+            SpellGameView(
+                round: round,
+                phase: shell.phase,
+                hintStage: shell.hintStage,
+                shakeTrigger: shell.wrongAttempts,
+                feedback: shell.feedback,
+                onInteraction: registerInteraction,
+                onPlace: placeFeedback,
+                onAnswer: { isCorrect in
+                    shell.answerSpecial(isCorrect: isCorrect)
+                }
+            )
+            .id("\(round.id)-\(replayGeneration)")
         } else {
             unavailable
         }
+    }
+
+    /// A correct partial placement hides the previous "try again" overlay and
+    /// plays the soft placement sound. The round only answers on `.solved`.
+    private func placeFeedback() {
+        shell.acknowledgePlacement()
+        AudioEngine.shared.playSfx(.place)
     }
 
     /// Restarts the idle timer for a fresh interaction.

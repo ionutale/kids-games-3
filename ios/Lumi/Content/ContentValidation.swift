@@ -368,6 +368,15 @@ enum ContentValidation {
                 item.label != nil || item.art != nil,
                 "\(context) sort item '\(item.id)' needs a label or art"
             )
+            if let label = item.label {
+                try nonEmpty(label, "\(context) sort item '\(item.id)' label")
+            }
+            if let accessibilityLabel = item.accessibilityLabel {
+                try nonEmpty(
+                    accessibilityLabel,
+                    "\(context) sort item '\(item.id)' accessibilityLabel"
+                )
+            }
             if let art = item.art {
                 try nonEmpty(art.key, "\(context) sort item '\(item.id)' art key")
             }
