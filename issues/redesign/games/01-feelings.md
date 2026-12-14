@@ -21,3 +21,8 @@ Redesign **Feelings faces** (`feelings`) with the Lumi per-game loop (see [the m
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `feelings` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/feelings/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanic (done):** prototyped A Story faces, B Face builder, C Feelings pairs on `prototype/feelings/round-1` (`3df8703`, pushed). User chose **B — Face builder**.
+- **Round 2 — iteration (in progress):** 3 interaction + sticker/UI iterations of Face builder in the locked Realistic 3D film style, on `prototype/feelings/round-2` (`3b19894`, pushed): **A Sticker tray**, **B Tap the face**, **C Feelings album**. Realistic sticker parts generated locally (blank bunny head + 3 eye patches + 3 mouth patches, feathered overlay versions + white-bordered tray sticker versions). User choice pending.
