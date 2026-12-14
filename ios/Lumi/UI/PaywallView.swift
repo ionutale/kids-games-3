@@ -21,6 +21,7 @@ struct PaywallView: View {
     @State private var isRestoring = false
     @State private var purchaseFailed = false
     @State private var restoreMessage: String?
+    @State private var didNotifyUnlock = false
 
     private static let privacyURL = URL(string: "https://lumi.aiu-media.com/privacy")!
     private static let supportURL = URL(string: "https://lumi.aiu-media.com/support")!
@@ -58,9 +59,13 @@ struct PaywallView: View {
         .onChange(of: manager.entitlement) { _, entitlement in
             // A verified transaction can arrive from the listener (for example
             // a Family Sharing purchase or a StoreKit test purchase) while the
-            // paywall is open.
+            // paywall is open. This is the only path that catches those, and it
+            // also observes in-app purchases and restores; the one-shot guard
+            // keeps the owner's unlock callback at exactly one call.
             if entitlement.isFullUnlocked {
-                onUnlocked()
+                notifyUnlocked()
+            } else {
+                didNotifyUnlock = false
             }
         }
     }
@@ -307,6 +312,19 @@ struct PaywallView: View {
 
     // MARK: - Store actions
 
+    /// Delivers the owner's unlock signal exactly once per unlocked session.
+    ///
+    /// `onChange` observes external/Family Sharing purchases; `buy()` and
+    /// `restore()` can also observe the same full entitlement immediately after
+    /// their await. The one-shot guard makes the callback cardinality stable no
+    /// matter which path sees the entitlement first (or whether the owner
+    /// dismisses the paywall synchronously).
+    private func notifyUnlocked() {
+        guard manager.entitlement.isFullUnlocked, !didNotifyUnlock else { return }
+        didNotifyUnlock = true
+        onUnlocked()
+    }
+
     private func buy() async {
         guard canBuy else { return }
 
@@ -316,7 +334,7 @@ struct PaywallView: View {
         isPurchasing = false
 
         if manager.entitlement.isFullUnlocked {
-            onUnlocked()
+            notifyUnlocked()
         } else if manager.state == .failed {
             purchaseFailed = true
         }
@@ -332,7 +350,7 @@ struct PaywallView: View {
 
         if manager.entitlement.isFullUnlocked {
             restoreMessage = strings["paywallRestoreSuccess"]
-            onUnlocked()
+            notifyUnlocked()
         } else {
             restoreMessage = strings["paywallRestoreEmpty"]
         }

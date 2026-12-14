@@ -9,6 +9,14 @@ import XCTest
 final class GatePaywallTests: XCTestCase {
     private static let fullProductID = "com.aiu-media.lumi.full"
 
+    private struct LocalizedPack: Decodable {
+        struct UI: Decodable {
+            let values: [String: String]
+        }
+
+        let ui: UI
+    }
+
     /// StoreKit test configurations do not load on the iOS 26.4/26.5 simulator
     /// (SKInternalErrorDomain Code=3, FB22237318 — the same guard Task 17 uses).
     private static var hasKnownConfigurationBug: Bool {
@@ -103,6 +111,59 @@ final class GatePaywallTests: XCTestCase {
         for _ in 0..<5 where !element.isHittable {
             app.swipeUp()
         }
+    }
+
+    /// The generated `paywallLoading` copy for the locale this run uses, read
+    /// from the same source pack the app bundle ships. Falls back to the key,
+    /// which is what `UIStrings` shows for a missing value.
+    private func paywallLoadingCopy() -> String {
+        let testFile = URL(fileURLWithPath: #filePath)
+        let iosRoot = testFile.deletingLastPathComponent().deletingLastPathComponent()
+        let contentDirectory = iosRoot.appendingPathComponent("Generated/Content")
+
+        let preferred = Locale.preferredLanguages.first?
+            .split(separator: "-")
+            .first
+            .map { String($0).lowercased() }
+
+        var locales = ["en"]
+        if let preferred, !locales.contains(preferred) {
+            locales.insert(preferred, at: 0)
+        }
+
+        for locale in locales {
+            let url = contentDirectory.appendingPathComponent("content.\(locale).json")
+            guard
+                let data = try? Data(contentsOf: url),
+                let pack = try? JSONDecoder().decode(LocalizedPack.self, from: data),
+                let loading = pack.ui.values["paywallLoading"]
+            else { continue }
+            return loading
+        }
+
+        return "paywallLoading"
+    }
+
+    /// The DEBUG harness counts `onUnlocked` calls. A second callback would
+    /// make this label "2", which the review flagged for in-app purchase and
+    /// restore.
+    private func assertUnlockNotifiedExactlyOnce(
+        _ app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) async {
+        let count = app.staticTexts["harness.unlockCount"]
+        XCTAssertTrue(count.waitForExistence(timeout: 10), "unlock counter", file: file, line: line)
+        XCTAssertEqual(count.label, "1", "the unlock callback fired exactly once", file: file, line: line)
+
+        try? await Task.sleep(for: .seconds(2))
+        XCTAssertEqual(
+            count.label,
+            "1",
+            "a late second unlock callback would change the counter",
+            file: file,
+            line: line
+        )
     }
 
     private func waitUntil(
@@ -219,7 +280,11 @@ final class GatePaywallTests: XCTestCase {
             let enabled = await waitUntil(timeout: 30) { buy.isEnabled }
             XCTAssertTrue(enabled, "Buy enables once the product and price load")
             XCTAssertFalse(price.label.isEmpty)
-            XCTAssertNotEqual(price.label, "Loading price…", "the real displayPrice replaced the placeholder")
+            XCTAssertNotEqual(
+                price.label,
+                paywallLoadingCopy(),
+                "the real displayPrice replaced the localized loading placeholder"
+            )
             XCTAssertFalse(app.staticTexts["paywall.storeUnavailable"].exists)
         }
     }
@@ -292,5 +357,68 @@ final class GatePaywallTests: XCTestCase {
             unlocked.waitForExistence(timeout: 30),
             "the app received the verified transaction and unlocked"
         )
+        await assertUnlockNotifiedExactlyOnce(app)
+    }
+
+    /// The in-app Buy path uses `manager.purchase()`; `onChange` and the direct
+    /// post-await check both observe the full entitlement, so the one-shot guard
+    /// must keep the owner callback at exactly one.
+    func test8_inAppPurchaseNotifiesUnlockExactlyOnce() async throws {
+        try XCTSkipIf(
+            Self.hasKnownConfigurationBug,
+            "iOS 26.4/26.5 cannot load a StoreKit test configuration under xcodebuild (FB22237318)"
+        )
+
+        guard let session = makeSession() else {
+            throw XCTSkip("SKTestSession could not load Lumi.storekit on this runtime")
+        }
+        defer { session.clearTransactions() }
+
+        let app = launchHarness()
+        openPaywall(app)
+
+        let buy = app.buttons["paywall.buy"]
+        XCTAssertTrue(buy.waitForExistence(timeout: 10))
+        let loaded = await waitUntil(timeout: 30) { buy.isEnabled }
+        XCTAssertTrue(loaded, "the product loaded before the in-app purchase")
+
+        makeHittable(buy, in: app)
+        buy.tap()
+
+        let unlocked = app.staticTexts["harness.unlocked"]
+        XCTAssertTrue(unlocked.waitForExistence(timeout: 30), "the in-app purchase unlocked")
+        await assertUnlockNotifiedExactlyOnce(app)
+    }
+
+    /// A successful restore also notifies the owner. The transaction exists
+    /// before the app launches, so the restore path (not the transaction
+    /// listener) is the one that delivers the unlock while the paywall is open.
+    func test9_restoreNotifiesUnlockExactlyOnce() async throws {
+        try XCTSkipIf(
+            Self.hasKnownConfigurationBug,
+            "iOS 26.4/26.5 cannot load a StoreKit test configuration under xcodebuild (FB22237318)"
+        )
+
+        guard let session = makeSession() else {
+            throw XCTSkip("SKTestSession could not load Lumi.storekit on this runtime")
+        }
+        defer { session.clearTransactions() }
+
+        _ = try await session.buyProduct(identifier: Self.fullProductID)
+
+        let app = launchHarness()
+        openPaywall(app)
+
+        let restore = app.buttons["paywall.restore"]
+        XCTAssertTrue(restore.waitForExistence(timeout: 10))
+        makeHittable(restore, in: app)
+        restore.tap()
+
+        let unlocked = app.staticTexts["harness.unlocked"]
+        XCTAssertTrue(unlocked.waitForExistence(timeout: 30), "restore unlocked the paywall")
+
+        let message = app.staticTexts["paywall.restoreMessage"]
+        XCTAssertTrue(message.waitForExistence(timeout: 10), "restore reports its outcome")
+        await assertUnlockNotifiedExactlyOnce(app)
     }
 }

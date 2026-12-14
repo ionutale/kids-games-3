@@ -66,9 +66,22 @@ final class GateModel {
         let right = Int.random(in: 5...9)
         let answer = left + right
 
-        // Two decoys from the adjacent sums. Both stay positive and distinct
-        // from the answer because the answer is at least 10.
-        let decoys = [-2, -1, 1, 2].shuffled().prefix(2).map { answer + $0 }
+        // Decoys are sampled asymmetrically and over a wider band than the
+        // answer. The placement is evenly split between below/below,
+        // above/above and one on each side, so the correct answer is equally
+        // often the smallest, median or largest value. No value-picking
+        // strategy (including "tap the middle") is better than a one-in-three
+        // guess. Offsets are distinct, so all three choices stay unique.
+        let offsets: [Int]
+        switch Int.random(in: 0..<3) {
+        case 0:
+            offsets = Array(-8...(-1)).shuffled().prefix(2).map { $0 }
+        case 1:
+            offsets = Array(1...8).shuffled().prefix(2).map { $0 }
+        default:
+            offsets = [Int.random(in: -8...(-1)), Int.random(in: 1...8)]
+        }
+        let decoys = offsets.map { answer + $0 }
         let choices = ([answer] + decoys).shuffled()
 
         return Problem(id: id, left: left, right: right, choices: choices)

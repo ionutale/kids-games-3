@@ -41,6 +41,45 @@ import Testing
         }
     }
 
+    @Test func decoyPlacementDefeatsValuePickingStrategies() {
+        let model = GateModel()
+        let trials = 1_000
+        var answerWasSmallest = 0
+        var answerWasMedian = 0
+        var answerWasLargest = 0
+        var sawNonAdjacentDecoys = false
+
+        for _ in 0..<trials {
+            let problem = model.problem
+            let sorted = problem.choices.sorted()
+
+            switch sorted.firstIndex(of: problem.answer) {
+            case 0: answerWasSmallest += 1
+            case 1: answerWasMedian += 1
+            case 2: answerWasLargest += 1
+            default: Issue.record("answer is missing from the choices")
+            }
+
+            let distances = problem.choices
+                .filter { $0 != problem.answer }
+                .map { abs($0 - problem.answer) }
+            if distances.allSatisfy({ $0 > 1 }) {
+                sawNonAdjacentDecoys = true
+            }
+
+            model.reset()
+        }
+
+        let share: (Int) -> Double = { Double($0) / Double(trials) }
+        // The placement is balanced across min / median / max. A strategy that
+        // always taps the middle (or smallest, or largest) value is no better
+        // than the one-in-three guess a shuffled choice list already gives.
+        #expect(share(answerWasSmallest) > 0.20 && share(answerWasSmallest) < 0.45)
+        #expect(share(answerWasMedian) > 0.20 && share(answerWasMedian) < 0.45)
+        #expect(share(answerWasLargest) > 0.20 && share(answerWasLargest) < 0.45)
+        #expect(sawNonAdjacentDecoys, "decoys must not always sit next to the answer")
+    }
+
     @Test func wrongAnswerStaysLockedAndGeneratesANewProblem() {
         let model = GateModel()
 

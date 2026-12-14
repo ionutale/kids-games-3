@@ -18,6 +18,7 @@ struct PaywallHarness: View {
     @State private var pack = PaywallHarness.loadPack()
     @State private var gatePassed = false
     @State private var unlocked = false
+    @State private var unlockNotifications = 0
 
     private var strings: UIStrings {
         pack?.ui ?? UIStrings(values: [:])
@@ -56,25 +57,31 @@ struct PaywallHarness: View {
                     gatePassed: gatePassed,
                     artKeys: artKeys,
                     onUnlocked: {
+                        unlockNotifications += 1
                         unlocked = true
                     },
                     onClose: {
                         gatePassed = false
                         unlocked = false
+                        unlockNotifications = 0
                         stage = .locked
                     }
                 )
             }
 
             if unlocked {
-                Text("Unlocked")
-                    .font(Theme.font(18, weight: .heavy))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 18)
-                    .frame(height: 44)
-                    .background(Capsule().fill(Theme.leaf))
-                    .padding(.top, 8)
-                    .accessibilityIdentifier("harness.unlocked")
+                HStack(spacing: 8) {
+                    Text("Unlocked")
+                        .accessibilityIdentifier("harness.unlocked")
+                    Text("\(unlockNotifications)")
+                        .accessibilityIdentifier("harness.unlockCount")
+                }
+                .font(Theme.font(18, weight: .heavy))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 18)
+                .frame(height: 44)
+                .background(Capsule().fill(Theme.leaf))
+                .padding(.top, 8)
             }
         }
         .task {
