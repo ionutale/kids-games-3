@@ -1,9 +1,9 @@
 # Sticker style pilot
 
 **Label:** wayfinder:prototype
-**Assignee:** —
+**Assignee:** main agent (this session)
 **Blocked by:** None — can run in parallel with [Game: Feelings faces](games/01-feelings.md)
-**Status:** open (frontier)
+**Status:** claimed (frontier; in progress)
 
 ## Question
 
