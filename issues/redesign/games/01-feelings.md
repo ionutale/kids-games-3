@@ -1,9 +1,9 @@
 # Game: Feelings faces (`feelings`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** None — can start in parallel with [Sticker style pilot](../03-sticker-style-pilot.md); round 2 uses the style chosen there.
-**Status:** open (frontier)
+**Assignee:** main agent (this session)
+**Blocked by:** None — sticker style is locked to A — Glossy die-cut; the sticker pipeline implementation can run in parallel for the iteration round.
+**Status:** claimed (frontier; in progress)
 **Order:** 01 of 101 — pilot
 
 **Area:** Daily life · **Access:** Free
