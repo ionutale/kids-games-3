@@ -1,0 +1,249 @@
+import Foundation
+import Observation
+
+/// The Home screen's state and the app's one navigation model.
+///
+/// The model owns the loaded content pack, the child's local progress, the
+/// StoreKit entitlement and the typed navigation path. Views never load content
+/// or touch the store file themselves: they read the model and call its methods,
+/// which keeps the free/paid rule, the open-level rule and the gate → paywall
+/// hand-off in one place.
+///
+/// `load()` is synchronous and idempotent so unit tests can exercise every rule
+/// without StoreKit. `start()` is the app's launch entry point; it loads the
+/// pack and then asks StoreKit for the product and entitlement.
+@MainActor
+@Observable
+final class AppModel {
+    // MARK: - Injected collaborators
+
+    let catalog: ContentCatalog
+    let progressStore: ProgressStore
+    let store: StoreKitManager
+    let preferredLanguages: [String]
+
+    // MARK: - Loaded state
+
+    private(set) var pack: ContentPack?
+    private(set) var progress: Progress
+    /// A human-readable reason Home cannot show content. Never a crash.
+    private(set) var loadError: String?
+
+    // MARK: - Navigation and gate state
+
+    var path: [AppRoute] = []
+    /// The paid game behind the gate/paywall cover, if any.
+    var lockedGame: GameContent?
+    /// The parental gate's session flag. It stays true while the paywall is
+    /// open and is reset whenever the cover closes.
+    var gatePassed = false
+    /// Set when a level tile is tapped; Task 20's shell opens it.
+    var pendingLevel: PendingLevel?
+
+    /// `load()` runs exactly once. A second call is a no-op, so the shell can
+    /// call it defensively without reloading or re-reading progress.
+    @ObservationIgnored private var didLoad = false
+
+    init(
+        catalog: ContentCatalog = ContentCatalog(),
+        progressStore: ProgressStore = ProgressStore(),
+        store: StoreKitManager = StoreKitManager(),
+        preferredLanguages: [String] = Locale.preferredLanguages
+    ) {
+        self.catalog = catalog
+        self.progressStore = progressStore
+        self.store = store
+        self.preferredLanguages = preferredLanguages
+        self.progress = Progress()
+    }
+
+    // MARK: - Loading
+
+    /// Reads progress, resolves the locale and loads/validates that pack.
+    ///
+    /// A missing or invalid pack is a state, not a crash: `loadError` explains
+    /// what failed and Home shows the localized content-unavailable message.
+    func load() {
+        guard !didLoad else { return }
+        didLoad = true
+
+        progress = progressStore.load()
+
+        let locale = Self.resolveLocale(
+            override: progress.languageOverride,
+            preferredLanguages: preferredLanguages
+        )
+
+        do {
+            pack = try catalog.pack(for: locale)
+            loadError = nil
+        } catch {
+            pack = nil
+            loadError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+        }
+    }
+
+    /// The app's launch entry point: content first, then StoreKit.
+    ///
+    /// StoreKit load failures are contained by `StoreKitManager`; the free set
+    /// stays playable, which is exactly the tier Home renders until the verified
+    /// entitlement arrives.
+    func start() async {
+        load()
+        await store.load()
+    }
+
+    /// The locale rule: the child's explicit override, then the first preferred
+    /// language the app ships, then English.
+    static func resolveLocale(override: String?, preferredLanguages: [String]) -> String {
+        let supported = Set(ContentValidation.supportedLocales)
+
+        if let override, let language = baseLanguage(override), supported.contains(language) {
+            return language
+        }
+
+        for preferred in preferredLanguages {
+            if let language = baseLanguage(preferred), supported.contains(language) {
+                return language
+            }
+        }
+
+        return "en"
+    }
+
+    /// Turns `it-IT`, `it_IT` or `it` into `it`; blank values become `nil`.
+    private static func baseLanguage(_ value: String) -> String? {
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !trimmed.isEmpty else { return nil }
+        return trimmed
+            .split(whereSeparator: { $0 == "-" || $0 == "_" })
+            .first
+            .map(String.init)
+    }
+
+    // MARK: - Content
+
+    var strings: UIStrings? {
+        pack?.ui
+    }
+
+    var allGames: [GameContent] {
+        pack?.games ?? []
+    }
+
+    func game(id: String) -> GameContent? {
+        allGames.first { $0.id == id }
+    }
+
+    func games(in area: Area) -> [GameContent] {
+        allGames.filter { $0.area == area }
+    }
+
+    /// Up to three recently played games, newest first.
+    ///
+    /// Progress may name a game that a newer content pack dropped; those ids are
+    /// skipped rather than shown as a broken card.
+    var continueGames: [GameContent] {
+        guard let pack else { return [] }
+        let byID = Dictionary(uniqueKeysWithValues: pack.games.map { ($0.id, $0) })
+
+        let recent = progress.lastPlayed.sorted { lhs, rhs in
+            if lhs.value == rhs.value {
+                return lhs.key < rhs.key
+            }
+            return lhs.value > rhs.value
+        }
+
+        return Array(recent.compactMap { byID[$0.key] }.prefix(Progress.recentGameLimit))
+    }
+
+    // MARK: - Progress and access rules
+
+    /// Cleared levels for one game, clamped to the ten shipped levels.
+    func clearedCount(for game: GameContent) -> Int {
+        min(
+            Progress.maximumLevel,
+            max(0, progress.clearedLevels(for: game.id))
+        )
+    }
+
+    /// Level 1 is always open; every cleared level opens exactly the next one.
+    func isLevelOpen(_ level: Int, in game: GameContent) -> Bool {
+        progress.isLevelOpen(level, gameID: game.id)
+    }
+
+    /// The free set is always playable; paid games need the verified unlock.
+    func isUnlocked(_ game: GameContent) -> Bool {
+        store.entitlement.canPlay(game)
+    }
+
+    var entitlement: Entitlement {
+        store.entitlement
+    }
+
+    // MARK: - Navigation
+
+    /// Routes an unlocked game to its level picker, or a locked one to the
+    /// parental gate.
+    func selectGame(_ game: GameContent) {
+        if isUnlocked(game) {
+            lockedGame = nil
+            gatePassed = false
+            path.append(.levels(gameID: game.id))
+        } else {
+            gatePassed = false
+            lockedGame = game
+        }
+    }
+
+    /// Records the game as played, persists progress, and hands the level to
+    /// Task 20's game shell.
+    ///
+    /// Only an open tile can be selected: the picker disables locked tiles, and
+    /// this guard keeps a stray tap from recording unplayable progress.
+    func selectLevel(_ level: Int, in game: GameContent) {
+        guard isLevelOpen(level, in: game) else { return }
+
+        progress.recordPlayed(game.id)
+        pendingLevel = PendingLevel(gameID: game.id, level: level)
+        persist()
+    }
+
+    /// A correct answer on the parental gate opens the paywall.
+    func passGate() {
+        gatePassed = true
+    }
+
+    /// Closing or cancelling the gate/paywall resets both flags and dismisses
+    /// the cover.
+    func closePaywall() {
+        gatePassed = false
+        lockedGame = nil
+    }
+
+    /// A verified purchase (or restore) closes the cover and opens the level
+    /// picker for the game that started the flow.
+    ///
+    /// `PaywallView` already delivers `onUnlocked` once per acquisition; the
+    /// route check keeps a defensive duplicate from pushing twice.
+    func handleUnlocked(_ game: GameContent) {
+        gatePassed = false
+        lockedGame = nil
+
+        let route = AppRoute.levels(gameID: game.id)
+        guard path.last != route else { return }
+        path.append(route)
+    }
+
+    // MARK: - Persistence
+
+    /// Saves progress. A read-only or full disk never crashes the app or loses
+    /// the in-memory session; the next successful write persists it.
+    private func persist() {
+        do {
+            try progressStore.save(progress)
+        } catch {
+            // Deliberately contained: a child can keep playing.
+        }
+    }
+}

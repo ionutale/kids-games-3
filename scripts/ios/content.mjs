@@ -44,6 +44,17 @@ export const UI_MESSAGE_KEYS = Object.freeze([
 	'chooseLevel',
 	'finishGame',
 	'lockedDetail',
+	// Home, areas and browsing (Task 19). Every title on Home comes from
+	// here so the native shell never hardcodes chrome.
+	'continuePlaying',
+	'allGames',
+	'allAreas',
+	'areaNumbers',
+	'areaLetters',
+	'areaLogic',
+	'areaWorld',
+	'areaDaily',
+	'contentError',
 	// Parental gate (Task 18). Grown-up copy stays in the same pack so the
 	// native shell never hardcodes UI chrome.
 	'grownUpsTitle',

@@ -11,6 +11,26 @@ struct UIStrings: Codable, Equatable {
     subscript(key: String) -> String {
         values[key] ?? key
     }
+
+    /// Fills the pack's `{n}` placeholder in one template.
+    ///
+    /// The generated packs keep `level` and `lockedDetail` as templates
+    /// (`"Level {n}"`); the shell formats the number instead of hardcoding it.
+    /// A missing key falls back to the key, exactly like the subscript.
+    func formatted(_ key: String, n: Int) -> String {
+        self[key].replacingOccurrences(of: "{n}", with: String(n))
+    }
+
+    /// The localized level title, for example `Level 4`.
+    func level(_ number: Int) -> String {
+        formatted("level", n: number)
+    }
+
+    /// The localized reason the next level is locked, for example
+    /// `Finish level 4 first.`
+    func lockedDetail(level number: Int) -> String {
+        formatted("lockedDetail", n: number)
+    }
 }
 
 /// One locale's complete, self-contained content: schema version, locale, every
