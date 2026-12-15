@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: Count the fruit (count-fruit)](02-count-fruit.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: Count the fruit (count-fruit)](02-count-fruit.md) is closed.
+**Status:** open (frontier)
 **Order:** 03 of 101 — free set
 
 **Area:** Numbers · **Access:** Free
