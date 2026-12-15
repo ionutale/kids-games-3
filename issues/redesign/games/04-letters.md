@@ -19,3 +19,7 @@ Redesign **First letters** (`letters`) with the Lumi per-game loop (see [the map
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `letters` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/letters/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanic (in progress):** prototyped A Letter baskets (tap a fruit, then tap the basket labelled with its first letter; sort three fruits per round), B Missing-letter stamps (the fruit word shows a blanked first letter; tap the letter stamp that completes the word), C Letter hunt (find the fruit's first letter sticker among seven scattered letter stickers in a picnic scene) on `prototype/letters/round-1` (pushed), using the realistic shared `fruit.*` stickers and all four locale word/initial data. User choice pending.
