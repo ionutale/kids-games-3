@@ -1,7 +1,14 @@
 /**
- * Pure rules for "First letters". A fruit picture is shown and the child
- * taps its first letter. Early levels use capitals, later ones lowercase,
- * then mixed, with look-alike distractors at the end.
+ * Pure rules for "First letters".
+ *
+ * The redesigned web game (Letter baskets / Classroom baskets) sorts each
+ * crate of three fruits into wicker baskets labelled with their first letter,
+ * by tapping or dragging; a chalkboard shows the prompt, hints and a word
+ * recap. Early levels use capitals, later ones lowercase, then mixed, with
+ * look-alike baskets at the end.
+ *
+ * The original 3-choice helpers (`pickLetterTargets`, `makeLetterOptions`,
+ * `LETTER_ROUNDS_PER_LEVEL`) are kept for the iOS builder contract.
  */
 
 import type { FruitId } from './count-fruit.js';
@@ -205,7 +212,12 @@ export function pickLetterTargets(
 	return shuffled(config.fruits, rand).slice(0, LETTER_ROUNDS_PER_LEVEL);
 }
 
-function applyCase(letter: string, casing: Casing, rand: () => number): string {
+/** Print a capital letter in the level casing (upper, lower or mixed). */
+export function letterCase(
+	letter: string,
+	casing: Casing,
+	rand: () => number = Math.random
+): string {
 	if (casing === 'lower') return letter.toLowerCase();
 	if (casing === 'mixed') return rand() < 0.5 ? letter : letter.toLowerCase();
 	return letter;
@@ -238,7 +250,152 @@ export function makeLetterOptions(
 		distractors = fill(shuffled(pool, rand));
 	}
 	return shuffled(
-		[correct, ...distractors].map((key) => ({ key, show: applyCase(key, config.casing, rand) })),
+		[correct, ...distractors].map((key) => ({ key, show: letterCase(key, config.casing, rand) })),
 		rand
 	);
+}
+
+// ── Letter baskets / Classroom baskets (the redesigned game) ───────────────
+
+/** Fruits sorted into one crate; one crate is one round. */
+export const LETTER_CRATE_SIZE = 3;
+
+export interface LetterBasket {
+	/** Capital letter used for comparisons. */
+	key: string;
+	/** Display form printed on the basket tag, in the level casing. */
+	show: string;
+	/** True for the extra look-alike basket in tight levels that holds no fruit. */
+	distractor: boolean;
+}
+
+export interface CrateSortState {
+	selected: FruitId | null;
+	placed: FruitId[];
+	/** `${basketKey}:${fruit}` for the last wrong drop, or null. */
+	wrongKey: string | null;
+}
+
+function sameFruitSet(a: readonly FruitId[], b: readonly FruitId[]): boolean {
+	return a.length === b.length && a.every((fruit) => b.includes(fruit));
+}
+
+/** Three crates of distinct fruits for one level, one crate per round. */
+export function pickCrates(
+	config: LetterLevelConfig,
+	rand: () => number = Math.random
+): FruitId[][] {
+	const crates: FruitId[][] = [];
+	for (let round = 0; round < LETTER_ROUNDS_PER_LEVEL; round++) {
+		let fruits = shuffled(config.fruits, rand).slice(0, LETTER_CRATE_SIZE);
+		if (config.fruits.length > LETTER_CRATE_SIZE && crates.length > 0) {
+			const previous = crates[crates.length - 1];
+			for (let attempt = 0; attempt < 8 && sameFruitSet(fruits, previous); attempt++) {
+				fruits = shuffled(config.fruits, rand).slice(0, LETTER_CRATE_SIZE);
+			}
+		}
+		crates.push(fruits);
+	}
+	return crates;
+}
+
+/**
+ * Letter baskets for one crate: the distinct initials of its fruits, in the
+ * level casing. Tight levels add one look-alike distractor basket that stays
+ * empty, keeping the look-alike challenge of the original tight option sets.
+ */
+export function crateBaskets(
+	locale: WordLocale,
+	config: LetterLevelConfig,
+	fruits: readonly FruitId[],
+	rand: () => number = Math.random
+): LetterBasket[] {
+	const present: string[] = [];
+	for (const fruit of fruits) {
+		const key = INITIALS[locale][fruit];
+		if (!present.includes(key)) present.push(key);
+	}
+	const keys = [...present];
+	if (config.tight) {
+		const candidates: string[] = [];
+		for (const key of present) {
+			for (const close of SIMILAR_LETTERS[key] ?? []) {
+				if (!keys.includes(close) && !candidates.includes(close)) candidates.push(close);
+			}
+		}
+		if (candidates.length > 0) {
+			const extra = shuffled(candidates, rand)[0];
+			const position = Math.min(keys.length, Math.floor(rand() * (keys.length + 1)));
+			keys.splice(position, 0, extra);
+		}
+	}
+	return keys.map((key) => ({
+		key,
+		show: letterCase(key, config.casing, rand),
+		distractor: !present.includes(key)
+	}));
+}
+
+export function crateSortInitial(): CrateSortState {
+	return { selected: null, placed: [], wrongKey: null };
+}
+
+/** Tap a fruit in the crate to pick it up, or tap it again to put it back. */
+export function crateSelectFruit(
+	state: CrateSortState,
+	fruits: readonly FruitId[],
+	fruit: FruitId
+): CrateSortState {
+	if (!fruits.includes(fruit) || state.placed.includes(fruit)) return state;
+	return {
+		selected: state.selected === fruit ? null : fruit,
+		placed: state.placed,
+		wrongKey: null
+	};
+}
+
+/** Drop a fruit into a letter basket (tap-tap or drag-and-drop). */
+export function crateDropFruit(
+	state: CrateSortState,
+	locale: WordLocale,
+	fruits: readonly FruitId[],
+	fruit: FruitId,
+	basketKey: string
+): CrateSortState {
+	if (!fruits.includes(fruit) || state.placed.includes(fruit)) return state;
+	if (INITIALS[locale][fruit] === basketKey) {
+		return { selected: null, placed: [...state.placed, fruit], wrongKey: null };
+	}
+	return { selected: fruit, placed: state.placed, wrongKey: `${basketKey}:${fruit}` };
+}
+
+/** Sorted fruits of one crate that belong in the given basket. */
+export function basketFruits(
+	locale: WordLocale,
+	fruits: readonly FruitId[],
+	placed: readonly FruitId[],
+	basketKey: string
+): FruitId[] {
+	return fruits.filter(
+		(fruit) => placed.includes(fruit) && INITIALS[locale][fruit] === basketKey
+	);
+}
+
+export function isCrateComplete(state: CrateSortState, fruits: readonly FruitId[]): boolean {
+	return fruits.length > 0 && fruits.every((fruit) => state.placed.includes(fruit));
+}
+
+/** Placed fruits in crate order with their capital initial and printed word. */
+export function sortedPairs(
+	locale: WordLocale,
+	fruits: readonly FruitId[],
+	placed: readonly FruitId[]
+): { fruit: FruitId; letter: string; word: string }[] {
+	return fruits
+		.filter((fruit) => placed.includes(fruit))
+		.map((fruit) => ({
+			fruit,
+			letter: INITIALS[locale][fruit],
+			word: WORDS[locale][fruit]
+		}));
 }
