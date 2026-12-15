@@ -1,9 +1,9 @@
 # Game: More or less (`more-less`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
+**Assignee:** main agent (this session)
 **Blocked by:** None — [Game: Count the fruit (count-fruit)](02-count-fruit.md) is closed.
-**Status:** open (frontier)
+**Status:** claimed (frontier; in progress)
 **Order:** 03 of 101 — free set
 
 **Area:** Numbers · **Access:** Free
