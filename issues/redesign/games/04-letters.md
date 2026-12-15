@@ -1,9 +1,9 @@
 # Game: First letters (`letters`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
+**Assignee:** main agent (this session)
 **Blocked by:** None — [Game: More or less (more-less)](03-more-less.md) is closed.
-**Status:** open (frontier)
+**Status:** claimed (frontier; in progress)
 **Order:** 04 of 101 — free set
 
 **Area:** Letters · **Access:** Free
