@@ -1,12 +1,15 @@
 /**
- * THROWAWAY PROTOTYPE logic for the First letters redesign round 2.
+ * THROWAWAY PROTOTYPE logic for the First letters redesign round 3.
  *
- * Chosen mechanic: A — Letter baskets. Three interaction + sticker/UI
- * iterations share these pure rules and differ in how the fruit reaches its
- * first-letter basket:
- *   A. Classroom baskets — tap a fruit in the crate, then tap its basket.
- *   B. Spotlight baskets — one big fruit at a time; just tap its basket.
- *   C. Drag & drop market — drag each fruit sticker onto its basket.
+ * Chosen mechanic: A — Letter baskets (iteration A Classroom baskets).
+ * Three interaction + sticker/UI iterations build on the same tap-tap
+ * sorting rules and differ in teaching, motion/art and container:
+ *   A. Chalkboard helper — classroom crate + wicker baskets + chalkboard
+ *      prompt/word recap and a hint chip that lights the right basket.
+ *   B. Lidded wicker baskets — woven baskets with hinged lids, a hopping
+ *      fruit, ✓ seals and a completion sparkle burst.
+ *   C. Cubby shelf — wooden classroom cubbies whose trays slide out and
+ *      hold the sorted fruit.
  */
 import type { FruitId } from '#lib/count-fruit.js';
 import { INITIALS, WORDS, type WordLocale } from '#lib/letters.js';
@@ -139,29 +142,56 @@ export function sortReset(): SortState {
 	return sortInitial();
 }
 
+/** Placed fruits with their letter + printable word, for the chalkboard recap. */
+export function sortedPairs(
+	locale: WordLocale,
+	fruits: readonly FruitId[],
+	placed: readonly FruitId[]
+): { fruit: FruitId; letter: string; word: string }[] {
+	return fruits
+		.filter((fruit) => placed.includes(fruit))
+		.map((fruit) => ({
+			fruit,
+			letter: initialOf(locale, fruit),
+			word: wordOf(locale, fruit)
+		}));
+}
+
+/** Hint letter revealed after a wrong basket or a hint tap (null if none yet). */
+export function hintLetterFor(
+	locale: WordLocale,
+	fruit: FruitId | null,
+	hints: number
+): string | null {
+	return fruit !== null && hints > 0 ? initialOf(locale, fruit) : null;
+}
+
 // ── Prototype metadata ──────────────────────────────────────────────────────
 
 export const PROTOTYPE_ITERATIONS = [
 	{
 		key: 'A',
-		label: 'Classroom baskets',
-		tagline: 'Tap a fruit in the crate, then tap its wicker letter basket — the fruit hops in.',
+		label: 'Chalkboard helper',
+		tagline:
+			'Classroom crate + wicker baskets with a chalkboard prompt, word recap and a “? Hint” chip that lights the right basket.',
 		tryThis:
-			'Tap a fruit, try a wrong basket first, then the right one and watch the fruit hop into its basket. Sort all three, then Next. Ask: is crate → wicker baskets immediately clear and satisfying?'
+			'Tap a fruit, tap a wrong basket to see the chalkboard reveal the first letter and the right basket glow, then sort it; try the “? Hint” chip and watch the word recap build. Ask: does the chalkboard prompt + recap make the first-letter lesson clearer without giving the answer away too early?'
 	},
 	{
 		key: 'B',
-		label: 'Spotlight baskets',
-		tagline: 'One big fruit card at a time — just tap the letter basket it belongs in.',
+		label: 'Lidded wicker baskets',
+		tagline:
+			'Woven baskets with a hinged lid: tap the basket, the lid lifts, the fruit hops in and a ✓ seal pops on.',
 		tryThis:
-			'Tap the basket for the big fruit on stage; baskets fill as you go and the next fruit steps up. Ask: does removing the fruit-selection tap make sorting faster and clearer for a 5-year-old?'
+			'Tap a fruit, tap its basket and watch the lid flip open as the fruit hops in and a ✓ seal pops on; sort all three for the sparkle burst. Ask: does the lidded-basket motion make sorting feel more physical and rewarding than plain open baskets?'
 	},
 	{
 		key: 'C',
-		label: 'Drag & drop market',
-		tagline: 'Drag each fruit sticker from the market board straight onto its letter crate.',
+		label: 'Cubby shelf',
+		tagline:
+			'A wooden classroom shelf: tap a fruit, then tap a letter cubby — its tray slides out and the fruit drops in.',
 		tryThis:
-			'Drag a fruit onto a wrong crate first (it wiggles back), then onto the right one. Ask: does dragging feel more direct and playful than tap-tap, or is it fiddly for small fingers?'
+			'Tap a fruit, then tap its letter cubby and watch the tray slide out as the fruit drops in; try a wrong cubby first. Ask: does the wooden cubby shelf feel tidy and clear for a 5-year-old, or are wicker baskets friendlier?'
 	}
 ] as const;
 
