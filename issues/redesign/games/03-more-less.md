@@ -19,3 +19,7 @@ Redesign **More or less** (`more-less`) with the Lumi per-game loop (see [the ma
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `more-less` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/more-less/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanic (in progress):** prototyped A Pair up (tap one fruit from each group to pair them 1:1; leftover fruit shows the bigger group, then tap that group), B Balance scale (two pans on a seesaw; predict which side has more/fewer and the beam tips toward the heavier side), C Three plates (compare three plates at once and tap the most/fewest) on `prototype/more-less/round-1` (pushed). User choice pending.
