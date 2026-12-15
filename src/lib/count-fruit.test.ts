@@ -1,15 +1,20 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import {
 	MAX_LEVEL,
 	OPTIONS_PER_ROUND,
 	ROUNDS_PER_LEVEL,
+	TEN_FRAME_SIZE,
+	evaluateTenFrame,
 	getLevel,
 	hintStage,
 	isLevelOpen,
 	makeOptions,
 	pickCounts,
-	scatterPositions
+	scatterPositions,
+	tenFrameSlots
 } from './count-fruit';
+import { fruitStickerSrc } from './fruit-stickers';
 
 describe('levels', () => {
 	test('ten levels exist with growing ranges', () => {
@@ -109,5 +114,65 @@ describe('scatterPositions', () => {
 			expect(spot.y).toBeLessThanOrEqual(100);
 		}
 		expect(scatterPositions(7, 43, false)).not.toEqual(first);
+	});
+});
+
+describe('tenFrameSlots', () => {
+	test('ten numbered slots fill from 1 upward and mark the next landing slot', () => {
+		const slots = tenFrameSlots(0, 3, false);
+		expect(slots).toHaveLength(TEN_FRAME_SIZE);
+		expect(slots.map((slot) => slot.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+		expect(slots.filter((slot) => slot.filled)).toHaveLength(0);
+		expect(slots.find((slot) => slot.next)?.n).toBe(1);
+
+		const mid = tenFrameSlots(2, 3, false);
+		expect(mid.filter((slot) => slot.filled).map((slot) => slot.n)).toEqual([1, 2]);
+		expect(mid.find((slot) => slot.next)?.n).toBe(3);
+
+		const full = tenFrameSlots(3, 3, false);
+		expect(full.filter((slot) => slot.filled)).toHaveLength(3);
+		expect(full.some((slot) => slot.next)).toBe(false);
+	});
+
+	test('no next slot once solved, and packed is clamped to the count', () => {
+		expect(tenFrameSlots(3, 3, true).some((slot) => slot.next)).toBe(false);
+		expect(tenFrameSlots(3, 3, true).filter((slot) => slot.filled)).toHaveLength(3);
+		expect(tenFrameSlots(99, 4, false).filter((slot) => slot.filled)).toHaveLength(4);
+		expect(tenFrameSlots(-2, 4, false).filter((slot) => slot.filled)).toHaveLength(0);
+	});
+});
+
+describe('evaluateTenFrame', () => {
+	test('incomplete until every fruit is packed', () => {
+		expect(evaluateTenFrame(4, 0, 4)).toBe('incomplete');
+		expect(evaluateTenFrame(4, 3, 4)).toBe('incomplete');
+	});
+
+	test('correct only when the packed tray matches the chosen number', () => {
+		expect(evaluateTenFrame(4, 4, 4)).toBe('correct');
+		expect(evaluateTenFrame(4, 4, 3)).toBe('wrong');
+		expect(evaluateTenFrame(4, 4, 5)).toBe('wrong');
+	});
+});
+
+describe('fruit sticker assets', () => {
+	test('all ten fruit.* art keys have a realistic fruit sticker', () => {
+		const root = process.cwd();
+		const fruits = [
+			'apple',
+			'pear',
+			'orange',
+			'banana',
+			'grapes',
+			'strawberry',
+			'lemon',
+			'cherry',
+			'peach',
+			'watermelon'
+		] as const;
+		for (const fruit of fruits) {
+			const src = fruitStickerSrc(fruit);
+			expect(existsSync(`${root}/static${src}`), src).toBe(true);
+		}
 	});
 });

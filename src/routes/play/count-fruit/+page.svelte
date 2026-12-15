@@ -4,7 +4,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { LEVELS, MAX_LEVEL, isLevelOpen } from '#lib/count-fruit.js';
 	import { loadProgress } from '#lib/progress.js';
-	import FruitArt from '#lib/components/FruitArt.svelte';
+	import { fruitStickerSrc } from '#lib/fruit-stickers.js';
 
 	let cleared = $state(0);
 
@@ -30,7 +30,7 @@
 	<p style="margin: 0.25rem 0 0; color: var(--ink-soft);">{m.chooseLevel()}</p>
 
 	<ol class="level-path">
-		{#each LEVELS as entry, i (entry.level)}
+		{#each LEVELS as entry (entry.level)}
 			{@const open = isLevelOpen(cleared, entry.level)}
 			<li>
 				<a
@@ -45,7 +45,13 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<FruitArt fruit={entry.fruit} happy={entry.level <= cleared} i={i} />
+						<img
+							class="tile-fruit"
+							src={fruitStickerSrc(entry.fruit)}
+							alt=""
+							aria-hidden="true"
+							draggable="false"
+						/>
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}
@@ -59,3 +65,12 @@
 		<p class="finish-banner">{m.finishGame()}</p>
 	{/if}
 </div>
+
+<style>
+	.tile-fruit {
+		display: block;
+		width: 3.9rem;
+		height: 3.9rem;
+		object-fit: contain;
+	}
+</style>

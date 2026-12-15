@@ -197,6 +197,42 @@ export function hintStage(misses: number, manualHints: number, idleHint: boolean
 	return 0;
 }
 
+// ── Tap & pack / Ten-frame tray (the redesigned game) ──────────────────────
+
+export const TEN_FRAME_SIZE = 10;
+
+export interface FrameSlot {
+	/** Slot number 1..10 printed in the ten-frame. */
+	n: number;
+	filled: boolean;
+	/** The next slot a tapped fruit drops into. */
+	next: boolean;
+}
+
+export type TenFrameResult = 'incomplete' | 'wrong' | 'correct';
+
+/**
+ * The ten-frame slots for one round: slots fill from 1 upward as fruit are
+ * packed; `next` marks where the next fruit will land (never after solving).
+ */
+export function tenFrameSlots(packed: number, count: number, solved: boolean): FrameSlot[] {
+	const safePacked = Math.max(0, Math.min(packed, count));
+	return Array.from({ length: TEN_FRAME_SIZE }, (_, index) => {
+		const n = index + 1;
+		return {
+			n,
+			filled: n <= safePacked,
+			next: !solved && safePacked < count && n === safePacked + 1
+		};
+	});
+}
+
+/** The number cards count only once every fruit has been packed in order. */
+export function evaluateTenFrame(correct: number, packed: number, answer: number): TenFrameResult {
+	if (packed < correct) return 'incomplete';
+	return answer === correct ? 'correct' : 'wrong';
+}
+
 /**
  * Deterministic scatter positions for one fruit, so the prerendered page
  * and the hydrated page agree. Seed comes from level and round.

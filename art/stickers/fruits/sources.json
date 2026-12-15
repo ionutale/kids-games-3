@@ -1,0 +1,118 @@
+{
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "scope": "shared fruit.* art keys (used by Count the fruit; reusable by other fruit games)",
+  "generator": "FLUX.2 Klein 4B BF16 txt2img, 768x768, 4 steps, guidance 1.0",
+  "approved": "2026-12-15 — Count the fruit round 2 (Ten-frame tray) chosen by user",
+  "fruits": {
+    "apple": {
+      "artKey": "fruit.apple",
+      "master": "art/stickers/fruits/masters/apple.png",
+      "web": "static/stickers/fruits/apple.webp",
+      "seed": 13101,
+      "size": [
+        436,
+        509
+      ],
+      "status": "approved"
+    },
+    "pear": {
+      "artKey": "fruit.pear",
+      "master": "art/stickers/fruits/masters/pear.png",
+      "web": "static/stickers/fruits/pear.webp",
+      "seed": 13102,
+      "size": [
+        383,
+        520
+      ],
+      "status": "approved"
+    },
+    "orange": {
+      "artKey": "fruit.orange",
+      "master": "art/stickers/fruits/masters/orange.png",
+      "web": "static/stickers/fruits/orange.webp",
+      "seed": 13103,
+      "size": [
+        525,
+        531
+      ],
+      "status": "approved"
+    },
+    "banana": {
+      "artKey": "fruit.banana",
+      "master": "art/stickers/fruits/masters/banana.png",
+      "web": "static/stickers/fruits/banana.webp",
+      "seed": 13104,
+      "size": [
+        476,
+        489
+      ],
+      "status": "approved"
+    },
+    "grapes": {
+      "artKey": "fruit.grapes",
+      "master": "art/stickers/fruits/masters/grapes.png",
+      "web": "static/stickers/fruits/grapes.webp",
+      "seed": 13105,
+      "size": [
+        400,
+        493
+      ],
+      "status": "approved"
+    },
+    "strawberry": {
+      "artKey": "fruit.strawberry",
+      "master": "art/stickers/fruits/masters/strawberry.png",
+      "web": "static/stickers/fruits/strawberry.webp",
+      "seed": 13106,
+      "size": [
+        363,
+        542
+      ],
+      "status": "approved"
+    },
+    "lemon": {
+      "artKey": "fruit.lemon",
+      "master": "art/stickers/fruits/masters/lemon.png",
+      "web": "static/stickers/fruits/lemon.webp",
+      "seed": 13107,
+      "size": [
+        484,
+        520
+      ],
+      "status": "approved"
+    },
+    "cherry": {
+      "artKey": "fruit.cherry",
+      "master": "art/stickers/fruits/masters/cherry.png",
+      "web": "static/stickers/fruits/cherry.webp",
+      "seed": 13108,
+      "size": [
+        466,
+        466
+      ],
+      "status": "approved"
+    },
+    "peach": {
+      "artKey": "fruit.peach",
+      "master": "art/stickers/fruits/masters/peach.png",
+      "web": "static/stickers/fruits/peach.webp",
+      "seed": 13109,
+      "size": [
+        491,
+        477
+      ],
+      "status": "approved"
+    },
+    "watermelon": {
+      "artKey": "fruit.watermelon",
+      "master": "art/stickers/fruits/masters/watermelon.png",
+      "web": "static/stickers/fruits/watermelon.webp",
+      "seed": 13110,
+      "size": [
+        479,
+        490
+      ],
+      "status": "approved"
+    }
+  }
+}
