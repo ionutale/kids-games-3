@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: First letters (letters)](04-letters.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: First letters (letters)](04-letters.md) is closed.
+**Status:** open (frontier)
 **Order:** 05 of 101 — free set
 
 **Area:** Letters · **Access:** Free
