@@ -1,5 +1,14 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { MORE_ROUNDS, correctSide, getMoreLevel, pickPairs } from './more-less';
+import {
+	MORE_LEVELS,
+	MORE_ROUNDS,
+	correctSide,
+	getMoreLevel,
+	heavierSide,
+	pickPairs
+} from './more-less';
+import { fruitStickerSrc } from './fruit-stickers';
 
 describe('more or less levels', () => {
 	test('ten levels, and the question flips to fewer', () => {
@@ -30,6 +39,35 @@ describe('pickPairs', () => {
 				if (config.ask === 'more') expect(chosen).toBeGreaterThan(other);
 				else expect(chosen).toBeLessThan(other);
 			}
+		}
+	});
+});
+
+describe('heavierSide', () => {
+	test('always points to the group with more fruit', () => {
+		expect(heavierSide({ left: 5, right: 4 })).toBe('left');
+		expect(heavierSide({ left: 3, right: 5 })).toBe('right');
+		for (let level = 1; level <= 10; level++) {
+			const config = getMoreLevel(level)!;
+			for (const pair of pickPairs(config, () => 0.3)) {
+				const heavier = heavierSide(pair);
+				const chosen = heavier === 'left' ? pair.left : pair.right;
+				const other = heavier === 'left' ? pair.right : pair.left;
+				expect(chosen).toBeGreaterThan(other);
+				expect(heavierSide({ left: pair.right, right: pair.left })).toBe(
+					heavier === 'left' ? 'right' : 'left'
+				);
+			}
+		}
+	});
+});
+
+describe('more-less sticker assets', () => {
+	test('every level fruit has a realistic fruit sticker', () => {
+		const root = process.cwd();
+		for (const entry of MORE_LEVELS) {
+			const src = fruitStickerSrc(entry.fruit);
+			expect(existsSync(`${root}/static${src}`), src).toBe(true);
 		}
 	});
 });

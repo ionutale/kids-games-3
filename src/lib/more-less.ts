@@ -48,6 +48,14 @@ export function correctSide(pair: Compare, ask: Ask): Side {
 	return leftWins ? 'left' : 'right';
 }
 
+/**
+ * The side with more fruit — the balance beam tips toward this side when a
+ * round is solved, even when the question asked for the group with fewer.
+ */
+export function heavierSide(pair: Compare): Side {
+	return pair.left > pair.right ? 'left' : 'right';
+}
+
 function shuffled<T>(items: T[], rand: () => number): T[] {
 	const copy = [...items];
 	for (let i = copy.length - 1; i > 0; i--) {
