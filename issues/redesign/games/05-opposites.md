@@ -19,3 +19,7 @@ Redesign **Opposites** (`opposites`) with the Lumi per-game loop (see [the map](
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `opposites` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/opposites/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanic (in progress):** prototyped A Magic mirror (drag or tap a sticker into a magic mirror; the opposite snaps in with a sparkle and links the pair), B Sticker hunt (find the opposite sticker hidden among seven stickers in a busy classroom scene; it flies onto the prompt card), C Opposite dial (drag the honey pointer ring around the prompt hub — or tap a sticker — to aim at the opposite and lock the dial) on `prototype/opposites/round-1` (pushed), reusing the realistic bunny-face and shared fruit stickers for feelings/size with placeholder SVG icons for sky/way until the iteration round; 4 demo pairs (one per kind) verified in English with wrong/correct interactions, reset/replay, plus it/ro/de labels and mobile overflow checks, no console errors or broken images. User choice pending.
