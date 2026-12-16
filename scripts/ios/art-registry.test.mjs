@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { assetNameForKey, describeArtKey } from '../../src/lib/ios-art/registry.js';
+import { artKeyForComponent, stickerForKey } from '../../src/lib/art/stickers.js';
+import { loadStickerIndex, planArtExport } from './sticker-art.mjs';
 import {
 	buildArtRegistry,
 	collectArtKeys,
@@ -63,7 +65,70 @@ test('every descriptor names an existing component or native art', () => {
 			assert.ok(descriptor.props);
 		}
 	}
-	assert.equal(repoRoot().endsWith('kids-games-3'), true);
+	assert.equal(fs.existsSync(path.join(repoRoot(), 'package.json')), true);
+});
+
+test('the web sticker resolver recognizes all 819 art keys and files exist', () => {
+	const registry = buildArtRegistry();
+	let withSticker = 0;
+	for (const key of registry.keys()) {
+		const sticker = stickerForKey(key);
+		if (!sticker) continue;
+		withSticker += 1;
+		assert.match(sticker.src, /^\/stickers\//, key);
+		assert.ok(
+			fs.existsSync(path.join(repoRoot(), 'static', sticker.src)),
+			`missing web sticker for ${key}: ${sticker.src}`
+		);
+		assert.ok(sticker.width > 0 && sticker.height > 0, key);
+	}
+	assert.ok(withSticker > 0, 'expected generated stickers to resolve');
+	assert.throws(() => stickerForKey('mystery.thing'), /Unknown art key namespace/);
+	assert.throws(() => stickerForKey(''), /non-empty string/);
+});
+
+test('the exporter routes generated stickers to PNG and keeps legacy keys on PDF', () => {
+	const registry = buildArtRegistry();
+	const index = loadStickerIndex(repoRoot());
+	const plan = planArtExport(registry, index);
+	let png = 0;
+	let legacy = 0;
+	for (const item of plan.values()) {
+		if (item.source === 'legacy') legacy += 1;
+		else png += 1;
+	}
+	assert.equal(plan.size, 819);
+	assert.equal(png, Object.keys(index.stickers).length);
+	assert.equal(png + legacy, 819);
+	assert.equal(plan.get('shape.red.circle').source, 'sticker');
+	assert.equal(plan.get('shadow.shape.red.heart').source, 'derived');
+	assert.equal(plan.get('opposite.size.apple.mid').source, 'derived');
+	assert.equal(plan.get('jigsaw.sun.2x2.0-0').source, 'legacy');
+});
+
+test('wrapped component prop mapping matches registry descriptors', () => {
+	const registry = buildArtRegistry();
+	const wrapped = new Set([
+		'FruitArt',
+		'ShapeArt',
+		'KindArt',
+		'WeatherArt',
+		'BunnyFace',
+		'OppositeArt'
+	]);
+	let checked = 0;
+	for (const descriptor of registry.values()) {
+		if (descriptor.kind !== 'component' || descriptor.silhouette || descriptor.scale) continue;
+		if (!wrapped.has(descriptor.component)) continue;
+		const key = artKeyForComponent(descriptor.component, descriptor.props);
+		assert.equal(
+			key,
+			descriptor.key,
+			`${descriptor.component} ${JSON.stringify(descriptor.props)}`
+		);
+		checked += 1;
+	}
+	assert.ok(checked > 0);
 });
 
 test('the four opposite.way variants export distinct images', () => {

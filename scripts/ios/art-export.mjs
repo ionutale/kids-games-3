@@ -16,6 +16,7 @@
  */
 
 import { execFileSync, spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
@@ -32,6 +33,12 @@ import {
 	registryCounts,
 	repoRoot
 } from './art-registry.mjs';
+import {
+	buildArtManifest,
+	loadStickerIndex,
+	planArtExport,
+	writeStickerImageset
+} from './sticker-art.mjs';
 
 const ASSET_CATALOG = 'ios/Lumi/Resources/Assets.xcassets';
 const ART_GROUP = 'Art';
@@ -227,12 +234,30 @@ const DISTINCT_RENDERED_FAMILIES = [
 function assertDistinctRenderedFamilies(rendered) {
 	const byKey = new Map(rendered.map((item) => [item.key, item.svg]));
 	for (const family of DISTINCT_RENDERED_FAMILIES) {
-		const svgs = family.keys.map((key) => byKey.get(key));
-		if (svgs.some((svg) => !svg)) {
+		const present = family.keys.filter((key) => byKey.has(key));
+		if (present.length === 0) continue; // family is now handled by the sticker path
+		if (present.length !== family.keys.length) {
 			fail(`Distinct-family check could not find every ${family.name} key`);
 		}
+		const svgs = family.keys.map((key) => byKey.get(key));
 		if (new Set(svgs).size !== svgs.length) {
 			fail(`Distinct-family check failed: ${family.name} variants rendered identical SVG`);
+		}
+	}
+}
+
+/** Guards the exported catalog files (PNG or PDF) against identical variants. */
+function assertDistinctExportedFamilies(assets, artRoot) {
+	for (const family of DISTINCT_RENDERED_FAMILIES) {
+		const hashes = family.keys.map((key) => {
+			const asset = assets[key];
+			if (!asset) fail(`Distinct-family check could not find exported asset for ${key}`);
+			const relative = asset.file.replace(/^Art\//, '');
+			const file = path.join(artRoot, relative);
+			return createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+		});
+		if (new Set(hashes).size !== hashes.length) {
+			fail(`Distinct-family check failed: ${family.name} variants exported identical files`);
 		}
 	}
 }
@@ -260,10 +285,22 @@ export async function exportArt({ root = repoRoot(), log = console.log } = {}) {
 	const counts = registryCounts(registry);
 	log(describeRegistryReport(registry));
 
-	try {
-		execFileSync('rsvg-convert', ['--version'], { stdio: 'ignore' });
-	} catch {
-		fail('rsvg-convert is required. Install librsvg (e.g. `brew install librsvg`).');
+	const stickerIndex = loadStickerIndex(root);
+	const plan = planArtExport(registry, stickerIndex);
+	const stickerItems = [...plan.values()].filter((item) => item.source !== 'legacy');
+	const legacyItems = [...plan.values()].filter((item) => item.source === 'legacy');
+	log(
+		`Art sources: ${stickerItems.length} sticker/derived PNG imagesets, ${legacyItems.length} legacy SVG/PDF imagesets`
+	);
+
+	if (legacyItems.length > 0) {
+		try {
+			execFileSync('rsvg-convert', ['--version'], { stdio: 'ignore' });
+		} catch {
+			fail(
+				'rsvg-convert is required for legacy keys. Install librsvg (e.g. `brew install librsvg`).'
+			);
+		}
 	}
 
 	const catalogRoot = path.join(root, ASSET_CATALOG);
@@ -274,52 +311,75 @@ export async function exportArt({ root = repoRoot(), log = console.log } = {}) {
 	});
 
 	// Render into a sibling staging directory on the same volume. The committed
-	// Art group is only replaced after every render/PDF succeeded, so a failed
-	// export leaves the previous catalog intact.
+	// Art group is only replaced after every render/PDF/PNG succeeded, so a
+	// failed export leaves the previous catalog intact.
 	let stagingRoot = fs.mkdtempSync(path.join(catalogRoot, '.Art-staging-'));
 	writeIfChanged(
 		path.join(stagingRoot, 'Contents.json'),
 		`${JSON.stringify({ info: { author: 'xcode', version: 1 } }, null, 2)}\n`
 	);
 
-	const server = await startDevServer(root);
+	let server = null;
 	const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'lumi-art-export-'));
 	let browser;
 
 	try {
-		browser = await launchChromium();
-		const context = await browser.newContext({ viewport: { width: 1000, height: 1000 } });
-		const page = await context.newPage();
-		const pageErrors = [];
-		page.on('pageerror', (error) => pageErrors.push(error.message));
+		const legacyRendered = [];
+		if (legacyItems.length > 0) {
+			server = await startDevServer(root);
+			browser = await launchChromium();
+			const context = await browser.newContext({ viewport: { width: 1000, height: 1000 } });
+			const page = await context.newPage();
+			const pageErrors = [];
+			page.on('pageerror', (error) => pageErrors.push(error.message));
 
-		await page.goto(server.url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-		await page.waitForFunction(() => window.__artHarnessReady === true, undefined, {
-			timeout: 60_000
-		});
+			// `?legacy=1` makes the wrapped art components render their legacy SVG
+			// bodies so rsvg-convert still receives real vector art for PDF keys.
+			await page.goto(`${server.url}?legacy=1`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+			await page.waitForFunction(() => window.__artHarnessReady === true, undefined, {
+				timeout: 60_000
+			});
 
-		const rendered = [];
-		let index = 0;
-		for (const [key, descriptor] of registry) {
-			index += 1;
-			const svg = await extractSvg(page, descriptor);
-			rendered.push({ key, descriptor, svg });
-			if (index % 100 === 0) log(`  rendered ${index}/${counts.total}`);
+			let legacyIndex = 0;
+			for (const item of legacyItems) {
+				const svg = await extractSvg(page, item.descriptor);
+				legacyRendered.push({ key: item.key, descriptor: item.descriptor, svg });
+				legacyIndex += 1;
+				if (legacyIndex % 100 === 0)
+					log(`  rendered ${legacyIndex}/${legacyItems.length} legacy SVGs`);
+			}
+
+			if (pageErrors.length > 0) fail(`Page errors while rendering:\n${pageErrors.join('\n')}`);
+			assertDistinctRenderedFamilies(legacyRendered);
+
+			for (const item of legacyRendered) {
+				const slug = assetNameForKey(item.key);
+				const file = path.join(tempRoot, `${slug}.svg`);
+				fs.writeFileSync(file, item.svg);
+				item.svgFile = file;
+			}
 		}
 
-		if (pageErrors.length > 0) fail(`Page errors while rendering:\n${pageErrors.join('\n')}`);
-		assertDistinctRenderedFamilies(rendered);
-
-		const tempFiles = new Map();
-		for (const item of rendered) {
-			const slug = assetNameForKey(item.key);
-			const file = path.join(tempRoot, `${slug}.svg`);
-			fs.writeFileSync(file, item.svg);
-			tempFiles.set(item.key, file);
-		}
-
+		const assets = {};
 		let written = 0;
-		await mapLimit(rendered, CONCURRENCY, async (item) => {
+
+		// Sticker/derived keys: PNG imagesets straight from the shared masters.
+		const stickerCache = new Map();
+		for (const item of stickerItems) {
+			const result = writeStickerImageset({
+				root,
+				key: item.key,
+				index: stickerIndex,
+				artRoot: stagingRoot,
+				cache: stickerCache
+			});
+			assets[item.key] = result.asset;
+			written += 1;
+			if (written % 50 === 0) log(`  wrote ${written}/${counts.total} imagesets`);
+		}
+
+		// Legacy keys: unchanged SVG -> PDF path.
+		await mapLimit(legacyRendered, CONCURRENCY, async (item) => {
 			const assetName = assetNameForKey(item.key);
 			const directory = path.join(stagingRoot, `${assetName}.imageset`);
 			fs.mkdirSync(directory, { recursive: true });
@@ -329,37 +389,32 @@ export async function exportArt({ root = repoRoot(), log = console.log } = {}) {
 				'pdf',
 				'-o',
 				path.join(directory, pdfName),
-				tempFiles.get(item.key)
+				item.svgFile
 			]);
 			writeIfChanged(
 				path.join(directory, 'Contents.json'),
 				`${JSON.stringify(imagesetContents(pdfName), null, 2)}\n`
 			);
+			assets[item.key] = {
+				assetName,
+				file: `${ART_GROUP}/${assetName}.imageset/${pdfName}`,
+				format: 'pdf',
+				source: 'legacy'
+			};
 			written += 1;
 			if (written % 100 === 0) log(`  wrote ${written}/${counts.total} imagesets`);
 		});
 
-		const assets = {};
-		for (const item of rendered) {
-			const assetName = assetNameForKey(item.key);
-			assets[item.key] = {
-				assetName,
-				file: `${ART_GROUP}/${assetName}.imageset/${assetName}.pdf`
-			};
-		}
+		const manifest = buildArtManifest({
+			counts,
+			assets,
+			stickerCount: stickerItems.length,
+			legacyCount: legacyItems.length
+		});
+		assertDistinctExportedFamilies(manifest.assets, stagingRoot);
 
 		const manifestPath = path.join(root, MANIFEST);
-		const manifestContents = `${JSON.stringify(
-			{
-				schemaVersion: 1,
-				assetType: 'pdf',
-				generatedBy: 'scripts/ios/art-export.mjs',
-				counts,
-				assets
-			},
-			null,
-			2
-		)}\n`;
+		const manifestContents = `${JSON.stringify(manifest, null, 2)}\n`;
 		fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
 		const manifestTemp = `${manifestPath}.tmp-${process.pid}`;
 		fs.writeFileSync(manifestTemp, manifestContents);
@@ -373,12 +428,20 @@ export async function exportArt({ root = repoRoot(), log = console.log } = {}) {
 			throw error;
 		}
 
-		log(`Exported ${written} imagesets to ${ASSET_CATALOG}/${ART_GROUP}`);
+		log(
+			`Exported ${written} imagesets (${stickerItems.length} PNG, ${legacyItems.length} PDF) to ${ASSET_CATALOG}/${ART_GROUP}`
+		);
 		log(`Wrote ${MANIFEST}`);
-		return { registry, counts, written };
+		return {
+			registry,
+			counts,
+			written,
+			stickers: stickerItems.length,
+			legacy: legacyItems.length
+		};
 	} finally {
 		if (browser) await browser.close();
-		server.child.kill('SIGTERM');
+		if (server) server.child.kill('SIGTERM');
 		fs.rmSync(tempRoot, { recursive: true, force: true });
 		if (stagingRoot && fs.existsSync(stagingRoot)) {
 			fs.rmSync(stagingRoot, { recursive: true, force: true });
