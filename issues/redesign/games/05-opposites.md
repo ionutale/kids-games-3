@@ -1,9 +1,9 @@
 # Game: Opposites (`opposites`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
+**Assignee:** main agent (this session)
 **Blocked by:** None — [Game: First letters (letters)](04-letters.md) is closed.
-**Status:** open (frontier)
+**Status:** claimed (frontier; in progress)
 **Order:** 05 of 101 — free set
 
 **Area:** Letters · **Access:** Free
