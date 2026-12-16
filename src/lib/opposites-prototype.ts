@@ -1,20 +1,17 @@
 /**
- * THROWAWAY PROTOTYPE logic for the Opposites redesign round 1.
+ * THROWAWAY PROTOTYPE logic for the Opposites redesign round 2.
  *
- * Three candidate mechanics, all sharing the real OppRound / OppCard data:
- *   A. Magic mirror — drag or tap a sticker into the magic mirror; the
- *      opposite snaps in and the pair is linked with a little transformation.
- *   B. Sticker hunt — find and tap the opposite sticker hidden among seven
- *      stickers in a busy classroom scene; it flies onto the prompt card.
- *   C. Opposite dial — drag the honey pointer ring (or tap a sticker) around
- *      the prompt hub to aim at the opposite sticker; the dial locks on it.
+ * Chosen mechanic: C — Opposite dial. Three interaction + sticker/UI
+ * iterations, all using the new realistic sky/way stickers plus existing
+ * bunny-face and fruit stickers:
+ *   A. Turntable carousel — the outer wheel spins under a fixed arrow;
+ *      drag the dial around the rim or tap a sticker to spin it into the notch.
+ *   B. Compass dial — cards stay fixed on a compass face; drag the honey
+ *      pointer or tap a sticker; the aimed sticker lifts with its word chip.
+ *   C. Flip-reveal dial — bare die-cut stickers on a soft pastel dial; aim
+ *      the pointer ring and, on success, the hub and card swap with a flip.
  */
-import {
-	makeRounds,
-	type OppCard,
-	type OppLevelConfig,
-	type OppRound
-} from '#lib/opposites.js';
+import { makeRounds, type OppCard, type OppLevelConfig, type OppRound } from '#lib/opposites.js';
 
 export const DEMO_CONFIG: OppLevelConfig = {
 	level: 0,
@@ -37,6 +34,13 @@ function seeded(seed: number): () => number {
 /** Four demo rounds (one per opposite kind), deterministic for reviews. */
 export const DEMO_ROUNDS: OppRound[] = makeRounds(DEMO_CONFIG, seeded(11));
 
+/** Web sticker asset for the new `opposite.sky.*` and `opposite.way.*` keys. */
+export function oppositeStickerSrc(card: OppCard): string | null {
+	if (card.kind === 'sky') return `/stickers/opposites/sky-${card.sky}.webp`;
+	if (card.kind === 'way') return `/stickers/opposites/way-${card.way}.webp`;
+	return null;
+}
+
 export function cardKey(card: OppCard): string {
 	if (card.kind === 'feeling') return `feeling:${card.emotion}`;
 	if (card.kind === 'size') return `size:${card.fruit}:${card.scale}`;
@@ -52,132 +56,11 @@ export function cardLabelKey(card: OppCard): string {
 	return `opp_${card.way}`;
 }
 
-export function kindLabel(card: OppCard): string {
-	if (card.kind === 'feeling') return 'feeling';
-	if (card.kind === 'size') return 'size';
-	if (card.kind === 'sky') return 'sky';
-	return 'way';
-}
-
 export function answerCard(round: OppRound): OppCard | null {
 	return round.options.find((card) => card.id === round.answerId) ?? null;
 }
 
-/** True when two cards form an opposite pair. */
-export function areOpposites(a: OppCard, b: OppCard): boolean {
-	if (a.kind === 'feeling' && b.kind === 'feeling') {
-		return (
-			(a.emotion === 'happy' && b.emotion === 'sad') ||
-			(a.emotion === 'sad' && b.emotion === 'happy')
-		);
-	}
-	if (a.kind === 'size' && b.kind === 'size') {
-		return (
-			a.fruit === b.fruit &&
-			((a.scale === 'big' && b.scale === 'small') ||
-				(a.scale === 'small' && b.scale === 'big'))
-		);
-	}
-	if (a.kind === 'sky' && b.kind === 'sky') {
-		return (
-			(a.sky === 'sun' && b.sky === 'moon') || (a.sky === 'moon' && b.sky === 'sun')
-		);
-	}
-	if (a.kind === 'way' && b.kind === 'way') {
-		return (
-			(a.way === 'up' && b.way === 'down') || (a.way === 'down' && b.way === 'up')
-		);
-	}
-	return false;
-}
-
-// ── B. Sticker hunt scene ────────────────────────────────────────────────────
-
-const EXTRA_POOL: OppCard[] = [
-	{ id: 'extra-happy', kind: 'feeling', emotion: 'happy' },
-	{ id: 'extra-sad', kind: 'feeling', emotion: 'sad' },
-	{ id: 'extra-angry', kind: 'feeling', emotion: 'angry' },
-	{ id: 'extra-scared', kind: 'feeling', emotion: 'scared' },
-	{ id: 'extra-surprised', kind: 'feeling', emotion: 'surprised' },
-	{ id: 'extra-tired', kind: 'feeling', emotion: 'tired' },
-	{ id: 'extra-big-pear', kind: 'size', fruit: 'pear', scale: 'big' },
-	{ id: 'extra-small-pear', kind: 'size', fruit: 'pear', scale: 'small' },
-	{ id: 'extra-big-banana', kind: 'size', fruit: 'banana', scale: 'big' },
-	{ id: 'extra-small-banana', kind: 'size', fruit: 'banana', scale: 'small' },
-	{ id: 'extra-big-orange', kind: 'size', fruit: 'orange', scale: 'big' },
-	{ id: 'extra-small-orange', kind: 'size', fruit: 'orange', scale: 'small' },
-	{ id: 'extra-sun', kind: 'sky', sky: 'sun' },
-	{ id: 'extra-moon', kind: 'sky', sky: 'moon' },
-	{ id: 'extra-cloud', kind: 'sky', sky: 'cloud' },
-	{ id: 'extra-star', kind: 'sky', sky: 'star' },
-	{ id: 'extra-rainbow', kind: 'sky', sky: 'rainbow' },
-	{ id: 'extra-up', kind: 'way', way: 'up' },
-	{ id: 'extra-down', kind: 'way', way: 'down' },
-	{ id: 'extra-side', kind: 'way', way: 'side' },
-	{ id: 'extra-left', kind: 'way', way: 'left' }
-];
-
-const HUNT_SPOTS = [
-	{ x: 14, y: 28, tilt: -8 },
-	{ x: 37, y: 62, tilt: 6 },
-	{ x: 55, y: 25, tilt: 9 },
-	{ x: 76, y: 60, tilt: -7 },
-	{ x: 88, y: 30, tilt: 5 },
-	{ x: 25, y: 84, tilt: -4 },
-	{ x: 64, y: 84, tilt: 3 }
-] as const;
-
-export interface HuntCell {
-	card: OppCard;
-	x: number;
-	y: number;
-	tilt: number;
-	answer: boolean;
-}
-
-export interface HuntScene {
-	prompt: OppCard;
-	cells: HuntCell[];
-}
-
-/** Seven stickers for the hunt: the answer, the round's other options, and 4 extras. */
-export function huntScene(roundIndex: number, round: OppRound): HuntScene | null {
-	const answer = answerCard(round);
-	if (!answer) return null;
-	const usedKeys = new Set<string>([cardKey(round.prompt), ...round.options.map(cardKey)]);
-	const extras = EXTRA_POOL.filter(
-		(card) => !usedKeys.has(cardKey(card)) && !areOpposites(round.prompt, card)
-	);
-	const picked: OppCard[] = [];
-	const usedExtraKeys = new Set<string>();
-	for (const card of extras) {
-		const key = cardKey(card);
-		if (usedExtraKeys.has(key)) continue;
-		usedExtraKeys.add(key);
-		picked.push(card);
-	}
-	const shuffledExtras: OppCard[] = [];
-	const order = seeded(roundIndex * 13 + 7);
-	const pool = [...picked];
-	while (shuffledExtras.length < 4 && pool.length > 0) {
-		const index = Math.floor(order() * pool.length);
-		shuffledExtras.push(pool.splice(index, 1)[0]);
-	}
-	const others = round.options.filter((card) => card.id !== round.answerId);
-	const rest = [...others, ...shuffledExtras];
-	const answerIndex = (roundIndex * 2 + 1) % HUNT_SPOTS.length;
-	const cells: HuntCell[] = [];
-	let restIndex = 0;
-	for (let spotIndex = 0; spotIndex < HUNT_SPOTS.length; spotIndex++) {
-		const spot = HUNT_SPOTS[spotIndex];
-		const isAnswer = spotIndex === answerIndex;
-		const card = isAnswer ? answer : (rest[restIndex++] ?? answer);
-		cells.push({ card, x: spot.x, y: spot.y, tilt: spot.tilt, answer: isAnswer });
-	}
-	return { prompt: round.prompt, cells };
-}
-
-// ── Shared round state for all three mechanics ──────────────────────────────
+// ── Shared round state for all three dial iterations ────────────────────────
 
 export interface PickState {
 	roundIndex: number;
@@ -214,35 +97,35 @@ export function pickReset(): PickState {
 
 // ── Prototype metadata ──────────────────────────────────────────────────────
 
-export const PROTOTYPE_MECHANICS = [
+export const PROTOTYPE_ITERATIONS = [
 	{
 		key: 'A',
-		label: 'Magic mirror',
+		label: 'Turntable carousel',
 		tagline:
-			'Drag or tap the opposite sticker into the magic mirror; it snaps in with a sparkle and links the pair.',
+			'Spin the wooden wheel under a fixed arrow — drag around the dial or tap a sticker to spin it into the top notch.',
 		tryThis:
-			'Drag a sticker into the mirror (or just tap one). Try a wrong sticker first, then the opposite — watch the pair link and sparkle; sort through all 4 demo rounds. Ask: does dragging into the mirror + the transformation make “opposite” feel concrete, and is the target obvious to a 5-year-old?'
+			'Drag the wheel around the rim (or tap a sticker) to spin it under the fixed arrow; land on a wrong sticker first, then spin the opposite into the notch. Sort through all 4 demo pairs (feelings, size, sky, way). Ask: is spinning the carousel under a fixed arrow more playful and clearer than moving a pointer, and do the round coaster plates feel like real stickers?'
 	},
 	{
 		key: 'B',
-		label: 'Sticker hunt',
+		label: 'Compass dial',
 		tagline:
-			'Find the opposite sticker hiding among seven stickers in a busy classroom scene and tap it.',
+			'Cards stay put on a compass face; drag the honey pointer or tap a sticker — the aimed sticker lifts with its word chip.',
 		tryThis:
-			'Scan the classroom scene and tap the sticker that is the opposite of the big card (7 stickers; try a wrong one first). Ask: does hunting for the opposite sticker make recognition more playful, or is 7 scattered stickers too busy?'
+			'Aim the pointer at a sticker (drag the honey handle or tap a sticker); watch the aimed sticker lift and show its word chip, release on a wrong one first, then aim at the opposite. Ask: does the lift + word chip help a 5-year-old check their answer, or is it extra noise?'
 	},
 	{
 		key: 'C',
-		label: 'Opposite dial',
+		label: 'Flip-reveal dial',
 		tagline:
-			'Drag the honey pointer ring around the prompt hub — or tap a sticker — to aim at the opposite and lock the dial.',
+			'Bare die-cut stickers on a soft pastel dial; aim the pointer ring and, on success, the hub flips into the opposite sticker.',
 		tryThis:
-			'Drag the honey ring around the hub to aim the pointer at a sticker; release on a wrong one first, then aim at the opposite and lock it. Tap stickers directly works too. Ask: does aiming the pointer feel more active and clearer than a static row of cards?'
+			'Drag the pointer ring (or tap a sticker) around the hub; try a wrong sticker first, then the opposite and watch the hub flip to reveal the pair. Ask: does the sticker-first look and the flip reward feel more magical and richer than the card-framed dial?'
 	}
 ] as const;
 
-export type PrototypeMechanicKey = (typeof PROTOTYPE_MECHANICS)[number]['key'];
+export type PrototypeIterationKey = (typeof PROTOTYPE_ITERATIONS)[number]['key'];
 
-export function isPrototypeMechanicKey(value: string | null): value is PrototypeMechanicKey {
+export function isPrototypeIterationKey(value: string | null): value is PrototypeIterationKey {
 	return value === 'A' || value === 'B' || value === 'C';
 }
