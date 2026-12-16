@@ -1,9 +1,9 @@
 # Game: Colors and shapes (`color-shapes`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
+**Assignee:** main agent (this session)
 **Blocked by:** None — [Game: Opposites (opposites)](05-opposites.md) is closed.
-**Status:** open (frontier)
+**Status:** claimed (frontier; in progress)
 **Order:** 06 of 101 — free set
 
 **Area:** Logic · **Access:** Free
