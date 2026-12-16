@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: Opposites (opposites)](05-opposites.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: Opposites (opposites)](05-opposites.md) is closed.
+**Status:** open (frontier)
 **Order:** 06 of 101 — free set
 
 **Area:** Logic · **Access:** Free
