@@ -1,0 +1,23 @@
+{
+  "image_id": "a31a0e9f09598546",
+  "image_url": "http://192.168.1.10:4173/api/library/a31a0e9f09598546/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a single glossy true red (#e4574f) five-pointed star with softly rounded edges, a clean solid 3D geometric toy shape, smooth glossy surface with soft highlights and subtle shading, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 15104,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-16T22:27:42.450Z",
+  "name": "red-star",
+  "requested_seed": 15104,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "shape.red.star",
+  "color": "red",
+  "shape": "star"
+}

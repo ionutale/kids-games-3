@@ -1,0 +1,118 @@
+{
+  "batch": "feelings-faces",
+  "title": "Full face.* composites from the approved Feelings pilot parts",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "Deterministic PIL composite of approved Feelings pilot assets (no image model call)",
+  "note": "Derived from the 13 approved masters in art/stickers/feelings/masters/; existing sources.json and builder-part assets are unchanged.",
+  "approved": "Derived from the 2026-12-14 approved Feelings pilot assets",
+  "stickers": {
+    "face-happy": {
+      "artKey": "face.happy",
+      "master": "art/stickers/feelings/composites/face-happy.png",
+      "web": "static/stickers/feelings/face-happy.webp",
+      "derivedFrom": [
+        "static/stickers/feelings/base-head.webp",
+        "static/stickers/feelings/face-eyes-happy.webp",
+        "static/stickers/feelings/face-mouth-happy.webp"
+      ],
+      "derived": "composite of approved base-head + eyes + mouth overlays",
+      "transparent": true,
+      "size": [
+        519,
+        667
+      ],
+      "bytes": 25742,
+      "status": "approved"
+    },
+    "face-sad": {
+      "artKey": "face.sad",
+      "master": "art/stickers/feelings/composites/face-sad.png",
+      "web": "static/stickers/feelings/face-sad.webp",
+      "derivedFrom": [
+        "static/stickers/feelings/base-head.webp",
+        "static/stickers/feelings/face-eyes-sad.webp",
+        "static/stickers/feelings/face-mouth-sad.webp"
+      ],
+      "derived": "composite of approved base-head + eyes + mouth overlays",
+      "transparent": true,
+      "size": [
+        519,
+        667
+      ],
+      "bytes": 26984,
+      "status": "approved"
+    },
+    "face-angry": {
+      "artKey": "face.angry",
+      "master": "art/stickers/feelings/composites/face-angry.png",
+      "web": "static/stickers/feelings/face-angry.webp",
+      "derivedFrom": [
+        "static/stickers/feelings/base-head.webp",
+        "static/stickers/feelings/face-eyes-angry.webp",
+        "static/stickers/feelings/face-mouth-angry.webp"
+      ],
+      "derived": "composite of approved base-head + eyes + mouth overlays",
+      "transparent": true,
+      "size": [
+        519,
+        667
+      ],
+      "bytes": 27746,
+      "status": "approved"
+    },
+    "face-scared": {
+      "artKey": "face.scared",
+      "master": "art/stickers/feelings/composites/face-scared.png",
+      "web": "static/stickers/feelings/face-scared.webp",
+      "derivedFrom": [
+        "static/stickers/feelings/base-head.webp",
+        "static/stickers/feelings/face-eyes-scared.webp",
+        "static/stickers/feelings/face-mouth-scared.webp"
+      ],
+      "derived": "composite of approved base-head + eyes + mouth overlays",
+      "transparent": true,
+      "size": [
+        519,
+        667
+      ],
+      "bytes": 28226,
+      "status": "approved"
+    },
+    "face-surprised": {
+      "artKey": "face.surprised",
+      "master": "art/stickers/feelings/composites/face-surprised.png",
+      "web": "static/stickers/feelings/face-surprised.webp",
+      "derivedFrom": [
+        "static/stickers/feelings/base-head.webp",
+        "static/stickers/feelings/face-eyes-surprised.webp",
+        "static/stickers/feelings/face-mouth-surprised.webp"
+      ],
+      "derived": "composite of approved base-head + eyes + mouth overlays",
+      "transparent": true,
+      "size": [
+        519,
+        667
+      ],
+      "bytes": 29492,
+      "status": "approved"
+    },
+    "face-tired": {
+      "artKey": "face.tired",
+      "master": "art/stickers/feelings/composites/face-tired.png",
+      "web": "static/stickers/feelings/face-tired.webp",
+      "derivedFrom": [
+        "static/stickers/feelings/base-head.webp",
+        "static/stickers/feelings/face-eyes-tired.webp",
+        "static/stickers/feelings/face-mouth-tired.webp"
+      ],
+      "derived": "composite of approved base-head + eyes + mouth overlays",
+      "transparent": true,
+      "size": [
+        519,
+        667
+      ],
+      "bytes": 24196,
+      "status": "approved"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "image_id": "17c3dd38be7ae52d",
+  "image_url": "http://192.168.1.10:4173/api/library/17c3dd38be7ae52d/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a glossy red rubber play ball with a curved white stripe, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 15202,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-16T22:42:25.863Z",
+  "name": "ball",
+  "requested_seed": 15202,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "kind.ball",
+  "subject": "a glossy red rubber play ball with a curved white stripe"
+}

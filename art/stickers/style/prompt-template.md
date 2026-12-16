@@ -44,21 +44,22 @@ character.
 ## Shape template (`shape.<color>.<shape>`)
 
 ```text
-Sticker of a single glossy <color description> <shape description>, a clean solid 3D
-geometric toy shape, smooth glossy surface with soft highlights and subtle shading,
+Sticker of a single glossy <color description> <shape description>, a clean plain
+solid-color 3D geometric toy shape, smooth uniform glossy plastic surface with soft
+highlights and subtle shading, no leaves, no veins, no pattern, no decoration, no face,
 kid-friendly, centered. <base style block>
 ```
 
 Color descriptions (match `ShapeArt.svelte` FILL):
 
-| id | hex | prompt phrase |
-|---|---|---|
-| red | `#e4574f` | true red (#e4574f) |
-| blue | `#5aa9e6` | sky blue (#5aa9e6) |
-| yellow | `#f2c230` | warm golden yellow (#f2c230) |
-| green | `#5da85f` | fresh leaf green (#5da85f) |
-| orange | `#ef8c3b` | warm orange (#ef8c3b) |
-| purple | `#9b7ed9` | soft purple (#9b7ed9) |
+| id     | hex       | prompt phrase                 |
+| ------ | --------- | ----------------------------- |
+| red    | `#e4574f` | true red (#e4574f)            |
+| blue   | `#5aa9e6` | sky blue (#5aa9e6)            |
+| yellow | `#f2c230` | bright warm yellow (#f2c230)  |
+| green  | `#5da85f` | fresh green (#5da85f)         |
+| orange | `#ef8c3b` | warm orange (#ef8c3b)         |
+| purple | `#9b7ed9` | soft purple (#9b7ed9)         |
 
 Shape descriptions: `circle`; `square with softly rounded corners`; `triangle
 with softly rounded corners`; `five-pointed star with softly rounded edges`;

@@ -49,14 +49,67 @@ SHADOW_SHAPES = [
 
 
 def silhouette(src: Path, dst: Path) -> Image.Image:
+    from collections import deque
+
     im = Image.open(src).convert("RGBA")
     arr = np.asarray(im)
     alpha = arr[..., 3].copy()
-    fill = float((alpha > 16).mean())
+    h, w = alpha.shape
+    opaque = alpha > 16
+    # Keep only substantial connected components (drops detached shadow slivers).
+    labels = np.zeros((h, w), dtype=np.int32)
+    components: list[tuple[int, int]] = []
+    next_label = 0
+    for y in range(h):
+        for x in range(w):
+            if not opaque[y, x] or labels[y, x]:
+                continue
+            next_label += 1
+            count = 0
+            q = deque([(y, x)])
+            labels[y, x] = next_label
+            while q:
+                cy, cx = q.popleft()
+                count += 1
+                for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+                    if 0 <= ny < h and 0 <= nx < w and opaque[ny, nx] and not labels[ny, nx]:
+                        labels[ny, nx] = next_label
+                        q.append((ny, nx))
+            components.append((next_label, count))
+    if not components:
+        raise ValueError(f"{src}: empty silhouette")
+    largest = max(count for _, count in components)
+    keep = {label for label, count in components if count >= largest * 0.1}
+    mask = np.isin(labels, list(keep))
+
+    # Fill transparent holes enclosed by the silhouette.
+    outside = np.zeros((h, w), dtype=bool)
+    q: deque[tuple[int, int]] = deque()
+    for x in range(w):
+        for y in (0, h - 1):
+            if not mask[y, x] and not outside[y, x]:
+                outside[y, x] = True
+                q.append((y, x))
+    for y in range(h):
+        for x in (0, w - 1):
+            if not mask[y, x] and not outside[y, x]:
+                outside[y, x] = True
+                q.append((y, x))
+    while q:
+        cy, cx = q.popleft()
+        for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+            if 0 <= ny < h and 0 <= nx < w and not mask[ny, nx] and not outside[ny, nx]:
+                outside[ny, nx] = True
+                q.append((ny, nx))
+    filled = mask | ~outside
+
+    out_alpha = np.where(filled & ~mask, 255, alpha).astype(np.uint8)
+    out_alpha[~filled] = 0
+    fill = float((out_alpha > 16).mean())
     if fill < 0.05:
         raise ValueError(f"{src}: silhouette alpha fill too low ({fill:.3f})")
-    out = np.zeros((*alpha.shape, 4), dtype=np.uint8)
-    out[..., 3] = alpha
+    out = np.zeros((h, w, 4), dtype=np.uint8)
+    out[..., 3] = out_alpha
     img = Image.fromarray(out, "RGBA")
     dst.parent.mkdir(parents=True, exist_ok=True)
     img.save(dst, format="WEBP", quality=85, method=6)

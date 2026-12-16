@@ -1,0 +1,91 @@
+{
+  "batch": "kind",
+  "title": "Kind subjects (shared kind.* art keys)",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 768x768, 4 steps, seeds 15201-15205",
+  "note": "Shared kind.apple|ball|cat|dog|fish keys used by sort-kind, word-or-picture and sound games. Pending shared-batch approval; single-game kind.* keys stay legacy until their game tickets.",
+  "approved": null,
+  "status": "pending",
+  "stickers": {
+    "apple": {
+      "artKey": "kind.apple",
+      "master": "art/stickers/kind/masters/apple.png",
+      "metadata": "art/stickers/kind/masters/apple.json",
+      "web": "static/stickers/kind/apple.webp",
+      "seed": 15201,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "efd8fb664a89a526",
+      "derived": null,
+      "size": [
+        493,
+        512
+      ],
+      "bytes": 30590,
+      "status": "pending"
+    },
+    "ball": {
+      "artKey": "kind.ball",
+      "master": "art/stickers/kind/masters/ball.png",
+      "metadata": "art/stickers/kind/masters/ball.json",
+      "web": "static/stickers/kind/ball.webp",
+      "seed": 15202,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "17c3dd38be7ae52d",
+      "derived": null,
+      "size": [
+        488,
+        512
+      ],
+      "bytes": 28546,
+      "status": "pending"
+    },
+    "cat": {
+      "artKey": "kind.cat",
+      "master": "art/stickers/kind/masters/cat.png",
+      "metadata": "art/stickers/kind/masters/cat.json",
+      "web": "static/stickers/kind/cat.webp",
+      "seed": 15203,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "84e15777a88cb702",
+      "derived": null,
+      "size": [
+        444,
+        512
+      ],
+      "bytes": 38470,
+      "status": "pending"
+    },
+    "dog": {
+      "artKey": "kind.dog",
+      "master": "art/stickers/kind/masters/dog.png",
+      "metadata": "art/stickers/kind/masters/dog.json",
+      "web": "static/stickers/kind/dog.webp",
+      "seed": 15204,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "5372434626a336eb",
+      "derived": null,
+      "size": [
+        501,
+        512
+      ],
+      "bytes": 38922,
+      "status": "pending"
+    },
+    "fish": {
+      "artKey": "kind.fish",
+      "master": "art/stickers/kind/masters/fish.png",
+      "metadata": "art/stickers/kind/masters/fish.json",
+      "web": "static/stickers/kind/fish.webp",
+      "seed": 15205,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "4598f5311154fc68",
+      "derived": null,
+      "size": [
+        512,
+        365
+      ],
+      "bytes": 34634,
+      "status": "pending"
+    }
+  }
+}

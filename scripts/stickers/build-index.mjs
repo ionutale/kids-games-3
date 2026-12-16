@@ -27,7 +27,8 @@ const BATCHES = [
 ];
 
 function urlForWeb(web) {
-	if (!web.startsWith('static/')) throw new Error(`Sticker web path must start with static/: ${web}`);
+	if (!web.startsWith('static/'))
+		throw new Error(`Sticker web path must start with static/: ${web}`);
 	return `/${web.slice('static/'.length)}`;
 }
 
@@ -118,8 +119,7 @@ export function buildStickerIndex({ root = ROOT } = {}) {
 		styleGuide: 'art/stickers/style/guide.md',
 		promptTemplate: 'art/stickers/style/prompt-template.md',
 		generatedBy: 'scripts/stickers/build-index.mjs',
-		note:
-			'Top-level shared sticker index (art key -> master/web asset). Per-batch sources.json files stay authoritative for generation metadata and approval notes. Keys without an entry stay on the legacy SVG/PDF path.',
+		note: 'Top-level shared sticker index (art key -> master/web asset). Per-batch sources.json files stay authoritative for generation metadata and approval notes. Keys without an entry stay on the legacy SVG/PDF path.',
 		batches,
 		stickers: sorted
 	};

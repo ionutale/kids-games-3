@@ -1,0 +1,23 @@
+{
+  "image_id": "96b3c676fc9cecd7",
+  "image_url": "http://192.168.1.10:4173/api/library/96b3c676fc9cecd7/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a single glossy fresh green (#5da85f) square with softly rounded corners, a clean plain solid-color 3D geometric toy shape, smooth uniform glossy plastic surface with soft highlights and subtle shading, no leaves, no veins, no pattern, no decoration, no face, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 15117,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-16T22:47:58.740Z",
+  "name": "green-square",
+  "requested_seed": 15117,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "shape.green.square",
+  "color": "green",
+  "shape": "square"
+}

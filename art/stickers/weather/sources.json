@@ -1,0 +1,79 @@
+{
+  "batch": "weather",
+  "title": "Weather scenes (shared weather.* art keys)",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 768x768, 4 steps, seeds 15301-15304",
+  "note": "Whole-scene square tiles (opaque, rounded corners, no die-cut border) for weather and dress-weather. Pending shared-batch approval.",
+  "approved": null,
+  "status": "pending",
+  "stickers": {
+    "sunny": {
+      "artKey": "weather.sunny",
+      "master": "art/stickers/weather/masters/sunny.png",
+      "metadata": "art/stickers/weather/masters/sunny.json",
+      "web": "static/stickers/weather/sunny.webp",
+      "seed": 15301,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "dcce6f65a912e7ae",
+      "derived": null,
+      "kind": "scene",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 47844,
+      "status": "pending"
+    },
+    "cloudy": {
+      "artKey": "weather.cloudy",
+      "master": "art/stickers/weather/masters/cloudy.png",
+      "metadata": "art/stickers/weather/masters/cloudy.json",
+      "web": "static/stickers/weather/cloudy.webp",
+      "seed": 15302,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "317757307e0c2ad9",
+      "derived": null,
+      "kind": "scene",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 48476,
+      "status": "pending"
+    },
+    "rainy": {
+      "artKey": "weather.rainy",
+      "master": "art/stickers/weather/masters/rainy.png",
+      "metadata": "art/stickers/weather/masters/rainy.json",
+      "web": "static/stickers/weather/rainy.webp",
+      "seed": 15303,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "5bfc8d5ccbffc930",
+      "derived": null,
+      "kind": "scene",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 59278,
+      "status": "pending"
+    },
+    "snowy": {
+      "artKey": "weather.snowy",
+      "master": "art/stickers/weather/masters/snowy.png",
+      "metadata": "art/stickers/weather/masters/snowy.json",
+      "web": "static/stickers/weather/snowy.webp",
+      "seed": 15304,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "008b5b92f435783e",
+      "derived": null,
+      "kind": "scene",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 32694,
+      "status": "pending"
+    }
+  }
+}

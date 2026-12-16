@@ -1,0 +1,22 @@
+{
+  "image_id": "5372434626a336eb",
+  "image_url": "http://192.168.1.10:4173/api/library/5372434626a336eb/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a cute realistic golden retriever puppy face, front view, soft natural fur, big friendly eyes, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 15204,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-16T22:43:28.989Z",
+  "name": "dog",
+  "requested_seed": 15204,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "kind.dog",
+  "subject": "a cute realistic golden retriever puppy face, front view, soft natural fur, big friendly eyes"
+}
