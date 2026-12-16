@@ -1,0 +1,127 @@
+{
+  "game": "opposites",
+  "title": "Opposites",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 768x768, 4 steps, seeds 14101-14106",
+  "note": "way-down/side/left are rotations derived from the single way-up arrow master; opposite.size.* reuse the shared fruit stickers scaled in CSS; face.* use the existing bunny-face parts.",
+  "approved": "2026-12-16 — Opposites round 2 (Turntable carousel) chosen by user",
+  "stickers": {
+    "sky-sun": {
+      "artKey": "opposite.sky.sun",
+      "master": "art/stickers/opposites/masters/sun.png",
+      "web": "static/stickers/opposites/sky-sun.webp",
+      "seed": 14101,
+      "model": "flux2-klein-4b-bf16",
+      "derived": null,
+      "size": [
+        581,
+        589
+      ],
+      "status": "approved"
+    },
+    "sky-moon": {
+      "artKey": "opposite.sky.moon",
+      "master": "art/stickers/opposites/masters/moon.png",
+      "web": "static/stickers/opposites/sky-moon.webp",
+      "seed": 14102,
+      "model": "flux2-klein-4b-bf16",
+      "derived": null,
+      "size": [
+        495,
+        547
+      ],
+      "status": "approved"
+    },
+    "sky-cloud": {
+      "artKey": "opposite.sky.cloud",
+      "master": "art/stickers/opposites/masters/cloud.png",
+      "web": "static/stickers/opposites/sky-cloud.webp",
+      "seed": 14103,
+      "model": "flux2-klein-4b-bf16",
+      "derived": null,
+      "size": [
+        655,
+        576
+      ],
+      "status": "approved"
+    },
+    "sky-star": {
+      "artKey": "opposite.sky.star",
+      "master": "art/stickers/opposites/masters/star.png",
+      "web": "static/stickers/opposites/sky-star.webp",
+      "seed": 14104,
+      "model": "flux2-klein-4b-bf16",
+      "derived": null,
+      "size": [
+        533,
+        542
+      ],
+      "status": "approved"
+    },
+    "sky-rainbow": {
+      "artKey": "opposite.sky.rainbow",
+      "master": "art/stickers/opposites/masters/rainbow.png",
+      "web": "static/stickers/opposites/sky-rainbow.webp",
+      "seed": 14105,
+      "model": "flux2-klein-4b-bf16",
+      "derived": null,
+      "size": [
+        402,
+        300
+      ],
+      "status": "approved"
+    },
+    "way-up": {
+      "artKey": "opposite.way.up",
+      "master": "art/stickers/opposites/masters/arrow.png",
+      "web": "static/stickers/opposites/way-up.webp",
+      "seed": 14106,
+      "model": "flux2-klein-4b-bf16",
+      "derived": null,
+      "size": [
+        396,
+        578
+      ],
+      "status": "approved"
+    },
+    "way-down": {
+      "artKey": "opposite.way.down",
+      "master": "art/stickers/opposites/masters/arrow.png",
+      "web": "static/stickers/opposites/way-down.webp",
+      "seed": 14106,
+      "model": "flux2-klein-4b-bf16",
+      "derived": "rotate 180° of way-up",
+      "size": [
+        392,
+        574
+      ],
+      "status": "approved"
+    },
+    "way-side": {
+      "artKey": "opposite.way.side",
+      "master": "art/stickers/opposites/masters/arrow.png",
+      "web": "static/stickers/opposites/way-side.webp",
+      "seed": 14106,
+      "model": "flux2-klein-4b-bf16",
+      "derived": "rotate -90° (points right) of way-up",
+      "size": [
+        574,
+        392
+      ],
+      "status": "approved"
+    },
+    "way-left": {
+      "artKey": "opposite.way.left",
+      "master": "art/stickers/opposites/masters/arrow.png",
+      "web": "static/stickers/opposites/way-left.webp",
+      "seed": 14106,
+      "model": "flux2-klein-4b-bf16",
+      "derived": "rotate 90° (points left) of way-up",
+      "size": [
+        574,
+        392
+      ],
+      "status": "approved"
+    }
+  }
+}

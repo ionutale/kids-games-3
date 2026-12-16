@@ -1,0 +1,20 @@
+{
+  "image_id": "e05c0f6197505282",
+  "image_url": "http://192.168.1.10:4173/api/library/e05c0f6197505282/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a gleaming golden five-pointed star with smooth rounded edges and a warm shine, kid-friendly, centered on the sticker. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 14104,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-16T21:25:56.074Z",
+  "name": "star",
+  "subject": "a gleaming golden five-pointed star with smooth rounded edges and a warm shine",
+  "service": "http://192.168.1.10:4173/mcp"
+}

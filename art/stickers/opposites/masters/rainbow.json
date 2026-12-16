@@ -1,0 +1,20 @@
+{
+  "image_id": "1d4dba8b3fa21aef",
+  "image_url": "http://192.168.1.10:4173/api/library/1d4dba8b3fa21aef/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a small soft colorful rainbow arch with red, orange, yellow, green, blue and purple bands, kid-friendly, centered on the sticker. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 14105,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-16T21:26:27.599Z",
+  "name": "rainbow",
+  "subject": "a small soft colorful rainbow arch with red, orange, yellow, green, blue and purple bands",
+  "service": "http://192.168.1.10:4173/mcp"
+}
