@@ -10,6 +10,7 @@
 		"ios:content": "node scripts/ios/content.mjs",
 		"ios:art": "node scripts/ios/art-export.mjs",
 		"ios:art:check": "node scripts/ios/art-registry.mjs",
+		"stickers:build": "node scripts/stickers/build-index.mjs && node scripts/stickers/build-map.mjs",
 		"ios:voice:manifest": "node scripts/ios/voice-manifest.mjs",
 		"ios:voice:check": "node scripts/ios/voice-manifest.mjs --check --require-audio",
 		"ios:voice": "node scripts/ios/voice.mjs",
