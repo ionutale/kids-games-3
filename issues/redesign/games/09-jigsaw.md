@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: What comes next? (pattern)](08-pattern.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: What comes next? (pattern)](08-pattern.md) is closed.
+**Status:** open (frontier)
 **Order:** 09 of 101 — free set
 
 **Area:** Logic · **Access:** Free
