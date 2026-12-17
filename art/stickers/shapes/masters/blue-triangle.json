@@ -1,0 +1,23 @@
+{
+  "image_id": "9194a868b4ef82e7",
+  "image_url": "http://192.168.1.10:4173/api/library/9194a868b4ef82e7/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a single glossy sky blue (#5aa9e6) triangle with softly rounded corners, a clean solid 3D geometric toy shape, smooth glossy surface with soft highlights and subtle shading, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 15108,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-16T22:29:48.813Z",
+  "name": "blue-triangle",
+  "requested_seed": 15108,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "shape.blue.triangle",
+  "color": "blue",
+  "shape": "triangle"
+}

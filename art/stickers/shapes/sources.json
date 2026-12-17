@@ -1,0 +1,491 @@
+{
+  "batch": "shapes",
+  "title": "Shapes (shared shape.* art keys)",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 768x768, 4 steps, seeds 15101-15130",
+  "note": "6 colors x 5 shapes; glossy 3D geometric toy look matching the style-pilot slice star. Pending per-game contact-sheet approval (colors-and-shapes iteration round).",
+  "approved": null,
+  "status": "pending",
+  "stickers": {
+    "red-circle": {
+      "artKey": "shape.red.circle",
+      "master": "art/stickers/shapes/masters/red-circle.png",
+      "metadata": "art/stickers/shapes/masters/red-circle.json",
+      "web": "static/stickers/shapes/red-circle.webp",
+      "seed": 15101,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "5f57abbdfc29dc1e",
+      "derived": null,
+      "size": [
+        478,
+        477
+      ],
+      "bytes": 10512,
+      "status": "pending"
+    },
+    "red-square": {
+      "artKey": "shape.red.square",
+      "master": "art/stickers/shapes/masters/red-square.png",
+      "metadata": "art/stickers/shapes/masters/red-square.json",
+      "web": "static/stickers/shapes/red-square.webp",
+      "seed": 15102,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "e4635aa31ad900a5",
+      "derived": null,
+      "size": [
+        493,
+        496
+      ],
+      "bytes": 6472,
+      "status": "pending"
+    },
+    "red-triangle": {
+      "artKey": "shape.red.triangle",
+      "master": "art/stickers/shapes/masters/red-triangle.png",
+      "metadata": "art/stickers/shapes/masters/red-triangle.json",
+      "web": "static/stickers/shapes/red-triangle.webp",
+      "seed": 15103,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "3e6f81e9df821d6e",
+      "derived": null,
+      "size": [
+        512,
+        472
+      ],
+      "bytes": 12946,
+      "status": "pending"
+    },
+    "red-star": {
+      "artKey": "shape.red.star",
+      "master": "art/stickers/shapes/masters/red-star.png",
+      "metadata": "art/stickers/shapes/masters/red-star.json",
+      "web": "static/stickers/shapes/red-star.webp",
+      "seed": 15104,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "a31a0e9f09598546",
+      "derived": null,
+      "size": [
+        512,
+        500
+      ],
+      "bytes": 24308,
+      "status": "pending"
+    },
+    "red-heart": {
+      "artKey": "shape.red.heart",
+      "master": "art/stickers/shapes/masters/red-heart.png",
+      "metadata": "art/stickers/shapes/masters/red-heart.json",
+      "web": "static/stickers/shapes/red-heart.webp",
+      "seed": 15105,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "fef98e4d8b1233d4",
+      "derived": null,
+      "size": [
+        510,
+        490
+      ],
+      "bytes": 11670,
+      "status": "pending"
+    },
+    "blue-circle": {
+      "artKey": "shape.blue.circle",
+      "master": "art/stickers/shapes/masters/blue-circle.png",
+      "metadata": "art/stickers/shapes/masters/blue-circle.json",
+      "web": "static/stickers/shapes/blue-circle.webp",
+      "seed": 15106,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "916b3fc054604f71",
+      "derived": null,
+      "size": [
+        504,
+        496
+      ],
+      "bytes": 10256,
+      "status": "pending"
+    },
+    "blue-square": {
+      "artKey": "shape.blue.square",
+      "master": "art/stickers/shapes/masters/blue-square.png",
+      "metadata": "art/stickers/shapes/masters/blue-square.json",
+      "web": "static/stickers/shapes/blue-square.webp",
+      "seed": 15107,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "7600ae9adb61f81c",
+      "derived": null,
+      "size": [
+        488,
+        493
+      ],
+      "bytes": 5452,
+      "status": "pending"
+    },
+    "blue-triangle": {
+      "artKey": "shape.blue.triangle",
+      "master": "art/stickers/shapes/masters/blue-triangle.png",
+      "metadata": "art/stickers/shapes/masters/blue-triangle.json",
+      "web": "static/stickers/shapes/blue-triangle.webp",
+      "seed": 15108,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "9194a868b4ef82e7",
+      "derived": null,
+      "size": [
+        512,
+        467
+      ],
+      "bytes": 11918,
+      "status": "pending"
+    },
+    "blue-star": {
+      "artKey": "shape.blue.star",
+      "master": "art/stickers/shapes/masters/blue-star.png",
+      "metadata": "art/stickers/shapes/masters/blue-star.json",
+      "web": "static/stickers/shapes/blue-star.webp",
+      "seed": 15109,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "0a0f2d30102a0dd9",
+      "derived": null,
+      "size": [
+        500,
+        512
+      ],
+      "bytes": 31608,
+      "status": "pending"
+    },
+    "blue-heart": {
+      "artKey": "shape.blue.heart",
+      "master": "art/stickers/shapes/masters/blue-heart.png",
+      "metadata": "art/stickers/shapes/masters/blue-heart.json",
+      "web": "static/stickers/shapes/blue-heart.webp",
+      "seed": 15110,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "0b2a6dddcd287335",
+      "derived": null,
+      "size": [
+        512,
+        490
+      ],
+      "bytes": 24818,
+      "status": "pending"
+    },
+    "yellow-circle": {
+      "artKey": "shape.yellow.circle",
+      "master": "art/stickers/shapes/masters/yellow-circle.png",
+      "metadata": "art/stickers/shapes/masters/yellow-circle.json",
+      "web": "static/stickers/shapes/yellow-circle.webp",
+      "seed": 15111,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "2ed8a203650eb77f",
+      "derived": null,
+      "size": [
+        499,
+        512
+      ],
+      "bytes": 30116,
+      "status": "pending"
+    },
+    "yellow-square": {
+      "artKey": "shape.yellow.square",
+      "master": "art/stickers/shapes/masters/yellow-square.png",
+      "metadata": "art/stickers/shapes/masters/yellow-square.json",
+      "web": "static/stickers/shapes/yellow-square.webp",
+      "seed": 15112,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "451f0ac2b338afb7",
+      "derived": null,
+      "size": [
+        512,
+        492
+      ],
+      "bytes": 16332,
+      "status": "pending"
+    },
+    "yellow-triangle": {
+      "artKey": "shape.yellow.triangle",
+      "master": "art/stickers/shapes/masters/yellow-triangle.png",
+      "metadata": "art/stickers/shapes/masters/yellow-triangle.json",
+      "web": "static/stickers/shapes/yellow-triangle.webp",
+      "seed": 15113,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "c05068be147a5ca8",
+      "derived": null,
+      "size": [
+        512,
+        495
+      ],
+      "bytes": 29320,
+      "status": "pending"
+    },
+    "yellow-star": {
+      "artKey": "shape.yellow.star",
+      "master": "art/stickers/shapes/masters/yellow-star.png",
+      "metadata": "art/stickers/shapes/masters/yellow-star.json",
+      "web": "static/stickers/shapes/yellow-star.webp",
+      "seed": 15114,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "4c21f9502f97d5d5",
+      "derived": null,
+      "size": [
+        512,
+        511
+      ],
+      "bytes": 32856,
+      "status": "pending"
+    },
+    "yellow-heart": {
+      "artKey": "shape.yellow.heart",
+      "master": "art/stickers/shapes/masters/yellow-heart.png",
+      "metadata": "art/stickers/shapes/masters/yellow-heart.json",
+      "web": "static/stickers/shapes/yellow-heart.webp",
+      "seed": 15115,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "c278fc2e459638cd",
+      "derived": null,
+      "size": [
+        501,
+        500
+      ],
+      "bytes": 11338,
+      "status": "pending"
+    },
+    "green-circle": {
+      "artKey": "shape.green.circle",
+      "master": "art/stickers/shapes/masters/green-circle.png",
+      "metadata": "art/stickers/shapes/masters/green-circle.json",
+      "web": "static/stickers/shapes/green-circle.webp",
+      "seed": 15116,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "9e588a6133bb9f45",
+      "derived": null,
+      "size": [
+        512,
+        506
+      ],
+      "bytes": 17682,
+      "status": "pending"
+    },
+    "green-square": {
+      "artKey": "shape.green.square",
+      "master": "art/stickers/shapes/masters/green-square.png",
+      "metadata": "art/stickers/shapes/masters/green-square.json",
+      "web": "static/stickers/shapes/green-square.webp",
+      "seed": 15117,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "96b3c676fc9cecd7",
+      "derived": null,
+      "size": [
+        502,
+        512
+      ],
+      "bytes": 12476,
+      "status": "pending"
+    },
+    "green-triangle": {
+      "artKey": "shape.green.triangle",
+      "master": "art/stickers/shapes/masters/green-triangle.png",
+      "metadata": "art/stickers/shapes/masters/green-triangle.json",
+      "web": "static/stickers/shapes/green-triangle.webp",
+      "seed": 15118,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "27d8699c2c84ce83",
+      "derived": null,
+      "size": [
+        512,
+        492
+      ],
+      "bytes": 15868,
+      "status": "pending"
+    },
+    "green-star": {
+      "artKey": "shape.green.star",
+      "master": "art/stickers/shapes/masters/green-star.png",
+      "metadata": "art/stickers/shapes/masters/green-star.json",
+      "web": "static/stickers/shapes/green-star.webp",
+      "seed": 15119,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "6bf17ffef5c8b7c8",
+      "derived": null,
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 19556,
+      "status": "pending"
+    },
+    "green-heart": {
+      "artKey": "shape.green.heart",
+      "master": "art/stickers/shapes/masters/green-heart.png",
+      "metadata": "art/stickers/shapes/masters/green-heart.json",
+      "web": "static/stickers/shapes/green-heart.webp",
+      "seed": 15120,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "65235fc5e2cbd052",
+      "derived": null,
+      "size": [
+        512,
+        507
+      ],
+      "bytes": 9886,
+      "status": "pending"
+    },
+    "orange-circle": {
+      "artKey": "shape.orange.circle",
+      "master": "art/stickers/shapes/masters/orange-circle.png",
+      "metadata": "art/stickers/shapes/masters/orange-circle.json",
+      "web": "static/stickers/shapes/orange-circle.webp",
+      "seed": 15121,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "e3ff9e7aeb3b9e47",
+      "derived": null,
+      "size": [
+        509,
+        512
+      ],
+      "bytes": 19422,
+      "status": "pending"
+    },
+    "orange-square": {
+      "artKey": "shape.orange.square",
+      "master": "art/stickers/shapes/masters/orange-square.png",
+      "metadata": "art/stickers/shapes/masters/orange-square.json",
+      "web": "static/stickers/shapes/orange-square.webp",
+      "seed": 15122,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "561da13b109cc3f0",
+      "derived": null,
+      "size": [
+        482,
+        499
+      ],
+      "bytes": 5536,
+      "status": "pending"
+    },
+    "orange-triangle": {
+      "artKey": "shape.orange.triangle",
+      "master": "art/stickers/shapes/masters/orange-triangle.png",
+      "metadata": "art/stickers/shapes/masters/orange-triangle.json",
+      "web": "static/stickers/shapes/orange-triangle.webp",
+      "seed": 15123,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "75de4d54b7f70efe",
+      "derived": null,
+      "size": [
+        512,
+        485
+      ],
+      "bytes": 15554,
+      "status": "pending"
+    },
+    "orange-star": {
+      "artKey": "shape.orange.star",
+      "master": "art/stickers/shapes/masters/orange-star.png",
+      "metadata": "art/stickers/shapes/masters/orange-star.json",
+      "web": "static/stickers/shapes/orange-star.webp",
+      "seed": 15124,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "bb2772918a621499",
+      "derived": null,
+      "size": [
+        512,
+        507
+      ],
+      "bytes": 36682,
+      "status": "pending"
+    },
+    "orange-heart": {
+      "artKey": "shape.orange.heart",
+      "master": "art/stickers/shapes/masters/orange-heart.png",
+      "metadata": "art/stickers/shapes/masters/orange-heart.json",
+      "web": "static/stickers/shapes/orange-heart.webp",
+      "seed": 15125,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "db97a72c5782cebb",
+      "derived": null,
+      "size": [
+        512,
+        506
+      ],
+      "bytes": 18124,
+      "status": "pending"
+    },
+    "purple-circle": {
+      "artKey": "shape.purple.circle",
+      "master": "art/stickers/shapes/masters/purple-circle.png",
+      "metadata": "art/stickers/shapes/masters/purple-circle.json",
+      "web": "static/stickers/shapes/purple-circle.webp",
+      "seed": 15126,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "959d718f0ef528cd",
+      "derived": null,
+      "size": [
+        491,
+        504
+      ],
+      "bytes": 9046,
+      "status": "pending"
+    },
+    "purple-square": {
+      "artKey": "shape.purple.square",
+      "master": "art/stickers/shapes/masters/purple-square.png",
+      "metadata": "art/stickers/shapes/masters/purple-square.json",
+      "web": "static/stickers/shapes/purple-square.webp",
+      "seed": 15127,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "2926b68c1c7f26bf",
+      "derived": null,
+      "size": [
+        460,
+        477
+      ],
+      "bytes": 4374,
+      "status": "pending"
+    },
+    "purple-triangle": {
+      "artKey": "shape.purple.triangle",
+      "master": "art/stickers/shapes/masters/purple-triangle.png",
+      "metadata": "art/stickers/shapes/masters/purple-triangle.json",
+      "web": "static/stickers/shapes/purple-triangle.webp",
+      "seed": 15128,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "697d402c63dd7ad7",
+      "derived": null,
+      "size": [
+        512,
+        484
+      ],
+      "bytes": 25634,
+      "status": "pending"
+    },
+    "purple-star": {
+      "artKey": "shape.purple.star",
+      "master": "art/stickers/shapes/masters/purple-star.png",
+      "metadata": "art/stickers/shapes/masters/purple-star.json",
+      "web": "static/stickers/shapes/purple-star.webp",
+      "seed": 15129,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "9c5e906da35ece86",
+      "derived": null,
+      "size": [
+        505,
+        512
+      ],
+      "bytes": 31318,
+      "status": "pending"
+    },
+    "purple-heart": {
+      "artKey": "shape.purple.heart",
+      "master": "art/stickers/shapes/masters/purple-heart.png",
+      "metadata": "art/stickers/shapes/masters/purple-heart.json",
+      "web": "static/stickers/shapes/purple-heart.webp",
+      "seed": 15130,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "81dd8df809aecbe3",
+      "derived": null,
+      "size": [
+        512,
+        486
+      ],
+      "bytes": 19428,
+      "status": "pending"
+    }
+  }
+}

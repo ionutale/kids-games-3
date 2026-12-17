@@ -1,0 +1,23 @@
+{
+  "image_id": "9e588a6133bb9f45",
+  "image_url": "http://192.168.1.10:4173/api/library/9e588a6133bb9f45/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a single glossy fresh green (#5da85f) circle, a clean plain solid-color 3D geometric toy shape, smooth uniform glossy plastic surface with soft highlights and subtle shading, no leaves, no veins, no pattern, no decoration, no face, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 15116,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-16T22:47:27.159Z",
+  "name": "green-circle",
+  "requested_seed": 15116,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "shape.green.circle",
+  "color": "green",
+  "shape": "circle"
+}

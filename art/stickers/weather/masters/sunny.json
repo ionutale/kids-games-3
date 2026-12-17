@@ -1,0 +1,22 @@
+{
+  "image_id": "dcce6f65a912e7ae",
+  "image_url": "http://192.168.1.10:4173/api/library/dcce6f65a912e7ae/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "A square children's picture tile of a bright sunny day in a green meadow: warm golden sun shining in a clear blue sky, soft white clouds, lush grass and a leafy tree, kid-friendly, centered composition, no people, no text. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Square full-bleed scene tile with softly rounded corners, opaque background, no sticker border, no text, no logos, no watermark.",
+  "width": 768,
+  "height": 768,
+  "seed": 15301,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-16T22:44:33.589Z",
+  "name": "sunny",
+  "requested_seed": 15301,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "weather.sunny",
+  "scene": "a bright sunny day in a green meadow: warm golden sun shining in a clear blue sky, soft white clouds, lush grass and a leafy tree"
+}

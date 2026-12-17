@@ -1,0 +1,536 @@
+{
+  "batch": "derived",
+  "title": "Derived stickers (opposite.size.* and shadow.*)",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "Deterministic PIL derivations from prepared sticker WebPs; no image model calls",
+  "note": "opposite.size.* scale fruit stickers in the same canvas; shadow.* are alpha silhouettes including the white die-cut border. shadow.* pending review.",
+  "approved": null,
+  "status": "pending",
+  "stickers": {
+    "apple-big": {
+      "artKey": "opposite.size.apple.big",
+      "master": "art/stickers/fruits/masters/apple.png",
+      "web": "static/stickers/derived/opposite.size.apple.big.webp",
+      "derivedFrom": "fruit.apple",
+      "derivation": "scale 1 in fixed canvas",
+      "derived": "scale 1 of fruit.apple in the same canvas",
+      "size": [
+        436,
+        509
+      ],
+      "bytes": 18726,
+      "status": "approved"
+    },
+    "apple-mid": {
+      "artKey": "opposite.size.apple.mid",
+      "master": "art/stickers/fruits/masters/apple.png",
+      "web": "static/stickers/derived/opposite.size.apple.mid.webp",
+      "derivedFrom": "fruit.apple",
+      "derivation": "scale 0.78 in fixed canvas",
+      "derived": "scale 0.78 of fruit.apple in the same canvas",
+      "size": [
+        436,
+        509
+      ],
+      "bytes": 20036,
+      "status": "approved"
+    },
+    "apple-small": {
+      "artKey": "opposite.size.apple.small",
+      "master": "art/stickers/fruits/masters/apple.png",
+      "web": "static/stickers/derived/opposite.size.apple.small.webp",
+      "derivedFrom": "fruit.apple",
+      "derivation": "scale 0.52 in fixed canvas",
+      "derived": "scale 0.52 of fruit.apple in the same canvas",
+      "size": [
+        436,
+        509
+      ],
+      "bytes": 12458,
+      "status": "approved"
+    },
+    "banana-big": {
+      "artKey": "opposite.size.banana.big",
+      "master": "art/stickers/fruits/masters/banana.png",
+      "web": "static/stickers/derived/opposite.size.banana.big.webp",
+      "derivedFrom": "fruit.banana",
+      "derivation": "scale 1 in fixed canvas",
+      "derived": "scale 1 of fruit.banana in the same canvas",
+      "size": [
+        476,
+        489
+      ],
+      "bytes": 9118,
+      "status": "approved"
+    },
+    "banana-mid": {
+      "artKey": "opposite.size.banana.mid",
+      "master": "art/stickers/fruits/masters/banana.png",
+      "web": "static/stickers/derived/opposite.size.banana.mid.webp",
+      "derivedFrom": "fruit.banana",
+      "derivation": "scale 0.78 in fixed canvas",
+      "derived": "scale 0.78 of fruit.banana in the same canvas",
+      "size": [
+        476,
+        489
+      ],
+      "bytes": 11876,
+      "status": "approved"
+    },
+    "banana-small": {
+      "artKey": "opposite.size.banana.small",
+      "master": "art/stickers/fruits/masters/banana.png",
+      "web": "static/stickers/derived/opposite.size.banana.small.webp",
+      "derivedFrom": "fruit.banana",
+      "derivation": "scale 0.52 in fixed canvas",
+      "derived": "scale 0.52 of fruit.banana in the same canvas",
+      "size": [
+        476,
+        489
+      ],
+      "bytes": 8124,
+      "status": "approved"
+    },
+    "grapes-big": {
+      "artKey": "opposite.size.grapes.big",
+      "master": "art/stickers/fruits/masters/grapes.png",
+      "web": "static/stickers/derived/opposite.size.grapes.big.webp",
+      "derivedFrom": "fruit.grapes",
+      "derivation": "scale 1 in fixed canvas",
+      "derived": "scale 1 of fruit.grapes in the same canvas",
+      "size": [
+        400,
+        493
+      ],
+      "bytes": 19136,
+      "status": "approved"
+    },
+    "grapes-mid": {
+      "artKey": "opposite.size.grapes.mid",
+      "master": "art/stickers/fruits/masters/grapes.png",
+      "web": "static/stickers/derived/opposite.size.grapes.mid.webp",
+      "derivedFrom": "fruit.grapes",
+      "derivation": "scale 0.78 in fixed canvas",
+      "derived": "scale 0.78 of fruit.grapes in the same canvas",
+      "size": [
+        400,
+        493
+      ],
+      "bytes": 19918,
+      "status": "approved"
+    },
+    "grapes-small": {
+      "artKey": "opposite.size.grapes.small",
+      "master": "art/stickers/fruits/masters/grapes.png",
+      "web": "static/stickers/derived/opposite.size.grapes.small.webp",
+      "derivedFrom": "fruit.grapes",
+      "derivation": "scale 0.52 in fixed canvas",
+      "derived": "scale 0.52 of fruit.grapes in the same canvas",
+      "size": [
+        400,
+        493
+      ],
+      "bytes": 12002,
+      "status": "approved"
+    },
+    "orange-big": {
+      "artKey": "opposite.size.orange.big",
+      "master": "art/stickers/fruits/masters/orange.png",
+      "web": "static/stickers/derived/opposite.size.orange.big.webp",
+      "derivedFrom": "fruit.orange",
+      "derivation": "scale 1 in fixed canvas",
+      "derived": "scale 1 of fruit.orange in the same canvas",
+      "size": [
+        525,
+        531
+      ],
+      "bytes": 24174,
+      "status": "approved"
+    },
+    "orange-mid": {
+      "artKey": "opposite.size.orange.mid",
+      "master": "art/stickers/fruits/masters/orange.png",
+      "web": "static/stickers/derived/opposite.size.orange.mid.webp",
+      "derivedFrom": "fruit.orange",
+      "derivation": "scale 0.78 in fixed canvas",
+      "derived": "scale 0.78 of fruit.orange in the same canvas",
+      "size": [
+        525,
+        531
+      ],
+      "bytes": 25464,
+      "status": "approved"
+    },
+    "orange-small": {
+      "artKey": "opposite.size.orange.small",
+      "master": "art/stickers/fruits/masters/orange.png",
+      "web": "static/stickers/derived/opposite.size.orange.small.webp",
+      "derivedFrom": "fruit.orange",
+      "derivation": "scale 0.52 in fixed canvas",
+      "derived": "scale 0.52 of fruit.orange in the same canvas",
+      "size": [
+        525,
+        531
+      ],
+      "bytes": 15378,
+      "status": "approved"
+    },
+    "pear-big": {
+      "artKey": "opposite.size.pear.big",
+      "master": "art/stickers/fruits/masters/pear.png",
+      "web": "static/stickers/derived/opposite.size.pear.big.webp",
+      "derivedFrom": "fruit.pear",
+      "derivation": "scale 1 in fixed canvas",
+      "derived": "scale 1 of fruit.pear in the same canvas",
+      "size": [
+        383,
+        520
+      ],
+      "bytes": 16056,
+      "status": "approved"
+    },
+    "pear-mid": {
+      "artKey": "opposite.size.pear.mid",
+      "master": "art/stickers/fruits/masters/pear.png",
+      "web": "static/stickers/derived/opposite.size.pear.mid.webp",
+      "derivedFrom": "fruit.pear",
+      "derivation": "scale 0.78 in fixed canvas",
+      "derived": "scale 0.78 of fruit.pear in the same canvas",
+      "size": [
+        383,
+        520
+      ],
+      "bytes": 16232,
+      "status": "approved"
+    },
+    "pear-small": {
+      "artKey": "opposite.size.pear.small",
+      "master": "art/stickers/fruits/masters/pear.png",
+      "web": "static/stickers/derived/opposite.size.pear.small.webp",
+      "derivedFrom": "fruit.pear",
+      "derivation": "scale 0.52 in fixed canvas",
+      "derived": "scale 0.52 of fruit.pear in the same canvas",
+      "size": [
+        383,
+        520
+      ],
+      "bytes": 10066,
+      "status": "approved"
+    },
+    "strawberry-big": {
+      "artKey": "opposite.size.strawberry.big",
+      "master": "art/stickers/fruits/masters/strawberry.png",
+      "web": "static/stickers/derived/opposite.size.strawberry.big.webp",
+      "derivedFrom": "fruit.strawberry",
+      "derivation": "scale 1 in fixed canvas",
+      "derived": "scale 1 of fruit.strawberry in the same canvas",
+      "size": [
+        363,
+        542
+      ],
+      "bytes": 21292,
+      "status": "approved"
+    },
+    "strawberry-mid": {
+      "artKey": "opposite.size.strawberry.mid",
+      "master": "art/stickers/fruits/masters/strawberry.png",
+      "web": "static/stickers/derived/opposite.size.strawberry.mid.webp",
+      "derivedFrom": "fruit.strawberry",
+      "derivation": "scale 0.78 in fixed canvas",
+      "derived": "scale 0.78 of fruit.strawberry in the same canvas",
+      "size": [
+        363,
+        542
+      ],
+      "bytes": 22332,
+      "status": "approved"
+    },
+    "strawberry-small": {
+      "artKey": "opposite.size.strawberry.small",
+      "master": "art/stickers/fruits/masters/strawberry.png",
+      "web": "static/stickers/derived/opposite.size.strawberry.small.webp",
+      "derivedFrom": "fruit.strawberry",
+      "derivation": "scale 0.52 in fixed canvas",
+      "derived": "scale 0.52 of fruit.strawberry in the same canvas",
+      "size": [
+        363,
+        542
+      ],
+      "bytes": 14582,
+      "status": "approved"
+    },
+    "shadow-face-angry": {
+      "artKey": "shadow.face.angry",
+      "web": "static/stickers/derived/shadow.face.angry.webp",
+      "derivedFrom": "face.angry",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of face.angry",
+      "size": [
+        519,
+        667
+      ],
+      "bytes": 3508,
+      "status": "pending"
+    },
+    "shadow-face-sad": {
+      "artKey": "shadow.face.sad",
+      "web": "static/stickers/derived/shadow.face.sad.webp",
+      "derivedFrom": "face.sad",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of face.sad",
+      "size": [
+        519,
+        667
+      ],
+      "bytes": 2706,
+      "status": "pending"
+    },
+    "shadow-face-surprised": {
+      "artKey": "shadow.face.surprised",
+      "web": "static/stickers/derived/shadow.face.surprised.webp",
+      "derivedFrom": "face.surprised",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of face.surprised",
+      "size": [
+        519,
+        667
+      ],
+      "bytes": 3832,
+      "status": "pending"
+    },
+    "shadow-face-tired": {
+      "artKey": "shadow.face.tired",
+      "web": "static/stickers/derived/shadow.face.tired.webp",
+      "derivedFrom": "face.tired",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of face.tired",
+      "size": [
+        519,
+        667
+      ],
+      "bytes": 2826,
+      "status": "pending"
+    },
+    "shadow-fruit-banana": {
+      "artKey": "shadow.fruit.banana",
+      "web": "static/stickers/derived/shadow.fruit.banana.webp",
+      "derivedFrom": "fruit.banana",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of fruit.banana",
+      "size": [
+        476,
+        489
+      ],
+      "bytes": 1316,
+      "status": "pending"
+    },
+    "shadow-fruit-grapes": {
+      "artKey": "shadow.fruit.grapes",
+      "web": "static/stickers/derived/shadow.fruit.grapes.webp",
+      "derivedFrom": "fruit.grapes",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of fruit.grapes",
+      "size": [
+        400,
+        493
+      ],
+      "bytes": 1344,
+      "status": "pending"
+    },
+    "shadow-fruit-lemon": {
+      "artKey": "shadow.fruit.lemon",
+      "web": "static/stickers/derived/shadow.fruit.lemon.webp",
+      "derivedFrom": "fruit.lemon",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of fruit.lemon",
+      "size": [
+        484,
+        520
+      ],
+      "bytes": 1560,
+      "status": "pending"
+    },
+    "shadow-fruit-orange": {
+      "artKey": "shadow.fruit.orange",
+      "web": "static/stickers/derived/shadow.fruit.orange.webp",
+      "derivedFrom": "fruit.orange",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of fruit.orange",
+      "size": [
+        525,
+        531
+      ],
+      "bytes": 1678,
+      "status": "pending"
+    },
+    "shadow-fruit-peach": {
+      "artKey": "shadow.fruit.peach",
+      "web": "static/stickers/derived/shadow.fruit.peach.webp",
+      "derivedFrom": "fruit.peach",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of fruit.peach",
+      "size": [
+        491,
+        477
+      ],
+      "bytes": 1632,
+      "status": "pending"
+    },
+    "shadow-fruit-pear": {
+      "artKey": "shadow.fruit.pear",
+      "web": "static/stickers/derived/shadow.fruit.pear.webp",
+      "derivedFrom": "fruit.pear",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of fruit.pear",
+      "size": [
+        383,
+        520
+      ],
+      "bytes": 1426,
+      "status": "pending"
+    },
+    "shadow-fruit-watermelon": {
+      "artKey": "shadow.fruit.watermelon",
+      "web": "static/stickers/derived/shadow.fruit.watermelon.webp",
+      "derivedFrom": "fruit.watermelon",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of fruit.watermelon",
+      "size": [
+        479,
+        490
+      ],
+      "bytes": 1370,
+      "status": "pending"
+    },
+    "shadow-shape-blue-circle": {
+      "artKey": "shadow.shape.blue.circle",
+      "web": "static/stickers/derived/shadow.shape.blue.circle.webp",
+      "derivedFrom": "shape.blue.circle",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of shape.blue.circle",
+      "size": [
+        504,
+        496
+      ],
+      "bytes": 1638,
+      "status": "pending"
+    },
+    "shadow-shape-blue-star": {
+      "artKey": "shadow.shape.blue.star",
+      "web": "static/stickers/derived/shadow.shape.blue.star.webp",
+      "derivedFrom": "shape.blue.star",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of shape.blue.star",
+      "size": [
+        500,
+        512
+      ],
+      "bytes": 7978,
+      "status": "pending"
+    },
+    "shadow-shape-green-circle": {
+      "artKey": "shadow.shape.green.circle",
+      "web": "static/stickers/derived/shadow.shape.green.circle.webp",
+      "derivedFrom": "shape.green.circle",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of shape.green.circle",
+      "size": [
+        512,
+        506
+      ],
+      "bytes": 4960,
+      "status": "pending"
+    },
+    "shadow-shape-green-square": {
+      "artKey": "shadow.shape.green.square",
+      "web": "static/stickers/derived/shadow.shape.green.square.webp",
+      "derivedFrom": "shape.green.square",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of shape.green.square",
+      "size": [
+        502,
+        512
+      ],
+      "bytes": 2888,
+      "status": "pending"
+    },
+    "shadow-shape-green-triangle": {
+      "artKey": "shadow.shape.green.triangle",
+      "web": "static/stickers/derived/shadow.shape.green.triangle.webp",
+      "derivedFrom": "shape.green.triangle",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of shape.green.triangle",
+      "size": [
+        512,
+        492
+      ],
+      "bytes": 4666,
+      "status": "pending"
+    },
+    "shadow-shape-orange-circle": {
+      "artKey": "shadow.shape.orange.circle",
+      "web": "static/stickers/derived/shadow.shape.orange.circle.webp",
+      "derivedFrom": "shape.orange.circle",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of shape.orange.circle",
+      "size": [
+        509,
+        512
+      ],
+      "bytes": 5028,
+      "status": "pending"
+    },
+    "shadow-shape-orange-square": {
+      "artKey": "shadow.shape.orange.square",
+      "web": "static/stickers/derived/shadow.shape.orange.square.webp",
+      "derivedFrom": "shape.orange.square",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of shape.orange.square",
+      "size": [
+        482,
+        499
+      ],
+      "bytes": 938,
+      "status": "pending"
+    },
+    "shadow-shape-orange-triangle": {
+      "artKey": "shadow.shape.orange.triangle",
+      "web": "static/stickers/derived/shadow.shape.orange.triangle.webp",
+      "derivedFrom": "shape.orange.triangle",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of shape.orange.triangle",
+      "size": [
+        512,
+        485
+      ],
+      "bytes": 3912,
+      "status": "pending"
+    },
+    "shadow-shape-purple-star": {
+      "artKey": "shadow.shape.purple.star",
+      "web": "static/stickers/derived/shadow.shape.purple.star.webp",
+      "derivedFrom": "shape.purple.star",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of shape.purple.star",
+      "size": [
+        505,
+        512
+      ],
+      "bytes": 8010,
+      "status": "pending"
+    },
+    "shadow-shape-red-heart": {
+      "artKey": "shadow.shape.red.heart",
+      "web": "static/stickers/derived/shadow.shape.red.heart.webp",
+      "derivedFrom": "shape.red.heart",
+      "derivation": "alpha silhouette",
+      "derived": "alpha silhouette of shape.red.heart",
+      "size": [
+        510,
+        490
+      ],
+      "bytes": 1530,
+      "status": "pending"
+    }
+  }
+}

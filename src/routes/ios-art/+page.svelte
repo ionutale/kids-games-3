@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { describeArtKey } from '#lib/ios-art/registry.js';
+	import { setLegacyStickerRendering } from '#lib/art/stickers.js';
 	import FruitArt from '#lib/components/FruitArt.svelte';
 	import ShapeArt from '#lib/components/ShapeArt.svelte';
 	import SidesArt from '#lib/components/SidesArt.svelte';
@@ -105,9 +106,13 @@
 	}
 
 	onMount(() => {
+		// The exporter renders legacy PDF keys with `?legacy=1` so components
+		// wrapped with sticker images fall back to their SVG bodies.
+		const params = new URL(window.location.href).searchParams;
+		setLegacyStickerRendering(params.has('legacy'));
 		(window as unknown as { __renderArtKey: (next: string) => void }).__renderArtKey = renderKey;
 		(window as unknown as { __artHarnessReady: boolean }).__artHarnessReady = true;
-		const requested = new URL(window.location.href).searchParams.get('key');
+		const requested = params.get('key');
 		if (requested) renderKey(requested);
 		return () => {
 			delete (window as unknown as { __renderArtKey?: unknown }).__renderArtKey;
