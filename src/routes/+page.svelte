@@ -5,6 +5,7 @@
 	import { loadProgress } from '#lib/progress.js';
 	import FruitArt from '#lib/components/FruitArt.svelte';
 	import ShapeArt from '#lib/components/ShapeArt.svelte';
+	import JigsawSceneArt from '#lib/components/JigsawSceneArt.svelte';
 	import SidesArt from '#lib/components/SidesArt.svelte';
 	import BunnyFace from '#lib/components/BunnyFace.svelte';
 	import StepArt from '#lib/components/StepArt.svelte';
@@ -872,8 +873,7 @@
 <section class="card game-card" aria-label={m.jigsaw_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
 		<span class="jigsaw-thumb" aria-hidden="true">
-			<span class="jigsaw-thumb-piece"></span>
-			<span class="jigsaw-thumb-piece mid"></span>
+			<JigsawSceneArt scene="sun" width={120} height={120} />
 		</span>
 	</div>
 	<div>

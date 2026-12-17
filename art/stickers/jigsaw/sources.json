@@ -3,9 +3,9 @@
   "title": "Jigsaw scenes and crops (shared jigsaw.* art keys)",
   "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
   "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 1024x1024, 4 steps, seeds 16101-16105; crops derived deterministically with PIL",
-  "note": "5 square 1024x1024 scene masters -> 512px scene previews + 379 crop WebPs keyed by art key. Cell bounds use integer floor edges; crops keep grid cell aspect and are capped at 256px long edge for web. Pending jigsaw game approval.",
-  "approved": null,
-  "status": "pending",
+  "note": "5 square 1024x1024 scene masters -> 512px scene previews + 379 crop WebPs keyed by art key. Cell bounds use integer floor edges; crops keep grid cell aspect and are capped at 256px long edge for web. Approved for the jigsaw game fold (2026-12-17).",
+  "approved": "2026-12-17 — Jigsaw puzzle round 2 (Golden afternoon, with drag-and-drop) chosen by user; scenes reviewed throughout round 1–2 prototypes and folded into the web game",
+  "status": "approved",
   "scenes": {
     "boat": {
       "scene": "boat",
@@ -24,7 +24,7 @@
       "model": "flux2-klein-4b-bf16",
       "imageId": "fd7df1bb7d12220a",
       "bytes": 21762,
-      "status": "pending"
+      "status": "approved"
     },
     "flower": {
       "scene": "flower",
@@ -43,7 +43,7 @@
       "model": "flux2-klein-4b-bf16",
       "imageId": "f621e40333420fc9",
       "bytes": 32744,
-      "status": "pending"
+      "status": "approved"
     },
     "house": {
       "scene": "house",
@@ -62,7 +62,7 @@
       "model": "flux2-klein-4b-bf16",
       "imageId": "f5b3c03b00b495bf",
       "bytes": 52624,
-      "status": "pending"
+      "status": "approved"
     },
     "sun": {
       "scene": "sun",
@@ -81,7 +81,7 @@
       "model": "flux2-klein-4b-bf16",
       "imageId": "4de769aa802c6f44",
       "bytes": 56516,
-      "status": "pending"
+      "status": "approved"
     },
     "tree": {
       "scene": "tree",
@@ -100,7 +100,7 @@
       "model": "flux2-klein-4b-bf16",
       "imageId": "b7cad4eeb68014da",
       "bytes": 60208,
-      "status": "pending"
+      "status": "approved"
     }
   },
   "stickers": {

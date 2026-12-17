@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { JIGSAW_ROUNDS, buildEdges, getJigsawLevel, pickRounds, piecePath } from './jigsaw';
 
@@ -60,6 +61,28 @@ describe('pickRounds', () => {
 					expect(round.pieces.some((piece) => piece.id === id)).toBe(true);
 				}
 			}
+		}
+	});
+});
+
+describe('jigsaw sticker assets', () => {
+	test('all five realistic scenes and the 379 piece crops exist', () => {
+		const root = process.cwd();
+		for (const scene of ['sun', 'tree', 'house', 'boat', 'flower']) {
+			expect(existsSync(`${root}/static/stickers/jigsaw/scenes/${scene}.webp`), scene).toBe(true);
+		}
+		const crops = readdirSync(`${root}/static/stickers/jigsaw/crops`).filter(
+			(file) => file.startsWith('jigsaw.') && file.endsWith('.webp')
+		);
+		expect(crops).toHaveLength(379);
+		for (const file of [
+			'jigsaw.sun.2x2.0-0.webp',
+			'jigsaw.boat.5x6.4-5.webp',
+			'jigsaw.house.5x5.2-2.webp',
+			'jigsaw.tree.4x6.3-5.webp',
+			'jigsaw.flower.5x6.4-5.webp'
+		]) {
+			expect(existsSync(`${root}/static/stickers/jigsaw/crops/${file}`), file).toBe(true);
 		}
 	});
 });

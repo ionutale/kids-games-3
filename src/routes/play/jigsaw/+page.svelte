@@ -5,6 +5,7 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { JIGSAW_LEVELS, MAX_JIGSAW_LEVEL } from '#lib/jigsaw.js';
 	import { loadProgress } from '#lib/progress.js';
+	import JigsawSceneArt from '#lib/components/JigsawSceneArt.svelte';
 
 	let cleared = $state(0);
 
@@ -44,8 +45,7 @@
 					{/if}
 					{#if open}
 						<span class="jigsaw-thumb" aria-hidden="true">
-							<span class="jigsaw-thumb-piece"></span>
-							<span class="jigsaw-thumb-piece mid"></span>
+							<JigsawSceneArt scene={entry.scenes[0]} width={120} height={120} />
 						</span>
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
