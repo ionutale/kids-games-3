@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: Jigsaw puzzle (jigsaw)](09-jigsaw.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: Jigsaw puzzle (jigsaw)](09-jigsaw.md) is closed.
+**Status:** open (frontier)
 **Order:** 10 of 101 — free set
 
 **Area:** World · **Access:** Free
