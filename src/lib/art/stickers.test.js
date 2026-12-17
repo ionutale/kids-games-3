@@ -3,11 +3,14 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 
 import { describeArtKey } from '../ios-art/registry.js';
-import { STICKER_MAP, STICKER_STYLE_VERSION } from './stickers.generated.js';
+import { JIGSAW_SCENES, STICKER_MAP, STICKER_STYLE_VERSION } from './stickers.generated.js';
 import {
 	artKeyForComponent,
 	hasSticker,
 	isLegacyStickerRendering,
+	jigsawCropKey,
+	jigsawSceneSrc,
+	jigsawSceneSticker,
 	requireSticker,
 	setLegacyStickerRendering,
 	stickerForKey,
@@ -46,7 +49,62 @@ describe('web sticker resolver', () => {
 			const budget = manifestEntry.kind === 'scene' ? 250 * 1024 : 200 * 1024;
 			expect(statSync(file).size, `${key} size budget`).toBeLessThanOrEqual(budget);
 		}
-		expect(Object.keys(STICKER_MAP).length).toBeGreaterThanOrEqual(100);
+		expect(Object.keys(STICKER_MAP).length).toBe(482);
+	});
+
+	test('all 379 jigsaw crop keys resolve to sized WebPs', () => {
+		const keys = Object.keys(STICKER_MAP).filter((key) => key.startsWith('jigsaw.'));
+		expect(keys.length).toBe(379);
+		const scenes = new Set(keys.map((key) => manifest.stickers[key].crop.scene));
+		expect([...scenes].sort()).toEqual(['boat', 'flower', 'house', 'sun', 'tree']);
+		const combos = new Set();
+		for (const key of keys) {
+			const entry = STICKER_MAP[key];
+			const meta = manifest.stickers[key];
+			expect(meta.kind).toBe('jigsaw');
+			expect(entry.src).toBe(`/stickers/jigsaw/crops/${key}.webp`);
+			expect(meta.derived).toMatch(/^jigsaw crop/);
+			const { scene, rows, cols, row, col, masterWidth, masterHeight } = meta.crop;
+			expect(jigsawCropKey(scene, rows, cols, row, col)).toBe(key);
+			combos.add(`${scene}:${rows}x${cols}`);
+			const x0 = Math.floor((col * masterWidth) / cols);
+			const x1 = Math.floor(((col + 1) * masterWidth) / cols);
+			const y0 = Math.floor((row * masterHeight) / rows);
+			const y1 = Math.floor(((row + 1) * masterHeight) / rows);
+			const cellW = x1 - x0;
+			const cellH = y1 - y0;
+			const scale = Math.min(1, 256 / Math.max(cellW, cellH));
+			expect([entry.width, entry.height]).toEqual([
+				Math.max(1, Math.round(cellW * scale)),
+				Math.max(1, Math.round(cellH * scale))
+			]);
+			expect(statSync(`${root}/static${entry.src}`).size).toBeLessThanOrEqual(60 * 1024);
+		}
+		expect(combos.size).toBe(23);
+	});
+
+	test('jigsaw whole-scene previews resolve for all five scenes', () => {
+		for (const scene of ['sun', 'tree', 'house', 'boat', 'flower']) {
+			const sticker = jigsawSceneSticker(scene);
+			expect(sticker).not.toBeNull();
+			if (!sticker) throw new Error(`expected jigsaw scene sticker ${scene}`);
+			expect(sticker.src).toBe(`/stickers/jigsaw/scenes/${scene}.webp`);
+			expect(JIGSAW_SCENES[scene].src).toBe(sticker.src);
+			expect(sticker.width).toBe(512);
+			expect(sticker.height).toBe(512);
+			expect(jigsawSceneSrc(scene)).toBe(sticker.src);
+			expect(existsSync(`${root}/static${sticker.src}`)).toBe(true);
+			expect(manifest.scenes[scene].web).toBe(`static${sticker.src}`);
+		}
+		expect(jigsawSceneSticker('unknown')).toBeNull();
+		expect(jigsawSceneSrc('')).toBeNull();
+		try {
+			setLegacyStickerRendering(true);
+			expect(jigsawSceneSticker('sun')).toBeNull();
+		} finally {
+			setLegacyStickerRendering(false);
+		}
+		expect(jigsawSceneSticker('sun')).not.toBeNull();
 	});
 
 	test('unknown keys fail clearly and generated keys resolve through the helper API', () => {
@@ -94,7 +152,9 @@ describe('web sticker resolver', () => {
 				(a.derivedFrom &&
 					b.derivedFrom &&
 					a.derivedFrom === b.derivedFrom &&
-					a.derivation === b.derivation);
+					a.derivation === b.derivation) ||
+				// Two flat-colour crops of the same scene can legitimately encode identically.
+				(a.kind === 'jigsaw' && b.kind === 'jigsaw' && a.crop.scene === b.crop.scene);
 			expect(related, `${key} duplicates ${other}`).toBe(true);
 		}
 		expect(seen.size).toBeGreaterThanOrEqual(100);

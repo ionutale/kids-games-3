@@ -9,6 +9,7 @@ import path from 'node:path';
 
 import { assetNameForKey } from '../../src/lib/ios-art/registry.js';
 import {
+	cropPng,
 	cutoutWarm,
 	decodePng,
 	encodePng,
@@ -88,7 +89,30 @@ export function renderStickerRgba({ root, key, index, cache = new Map() }) {
 	if (cache.has(`raw:${key}`)) return { image: cache.get(`raw:${key}`), entry };
 
 	let image;
-	if (entry.derivedFrom) {
+	if (entry.kind === 'jigsaw' || entry.crop) {
+		if (!entry.master) throw new Error(`Jigsaw sticker '${key}' has no scene master PNG`);
+		const masterKey = `master:${entry.master}`;
+		let master = cache.get(masterKey);
+		if (!master) {
+			const file = path.join(root, entry.master);
+			if (!fs.existsSync(file)) throw new Error(`Missing jigsaw scene master ${entry.master}`);
+			master = decodePng(fs.readFileSync(file));
+			cache.set(masterKey, master);
+		}
+		const crop = entry.crop ?? {};
+		const rows = Number(crop.rows);
+		const cols = Number(crop.cols);
+		const row = Number(crop.row);
+		const col = Number(crop.col);
+		if (![rows, cols, row, col].every(Number.isInteger) || rows < 1 || cols < 1) {
+			throw new Error(`Malformed jigsaw crop metadata for '${key}'`);
+		}
+		const x0 = Math.floor((col * master.width) / cols);
+		const x1 = Math.floor(((col + 1) * master.width) / cols);
+		const y0 = Math.floor((row * master.height) / rows);
+		const y1 = Math.floor(((row + 1) * master.height) / rows);
+		image = cropPng(master, x0, y0, x1 - x0, y1 - y0);
+	} else if (entry.derivedFrom) {
 		const base = renderStickerRgba({ root, key: entry.derivedFrom, index, cache });
 		const derivation = String(entry.derivation ?? entry.derived ?? '');
 		if (/silhouette/i.test(derivation)) {

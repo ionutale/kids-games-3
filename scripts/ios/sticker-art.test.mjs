@@ -173,6 +173,17 @@ test('real shared index renders sticker, derived, scaled and rotated keys', () =
 		(way) => renderStickerPng({ root, key: `opposite.way.${way}`, index }).png
 	);
 	assert.equal(new Set(arrows.map((png) => png.toString('base64'))).size, 4);
+
+	const jig22 = renderStickerPng({ root, key: 'jigsaw.sun.2x2.0-0', index });
+	assert.equal(jig22.source, 'derived');
+	const jig22Png = decodePng(jig22.png);
+	assert.equal(jig22Png.width, 512);
+	assert.equal(jig22Png.height, 512);
+	assert.equal(jig22Png.data[3], 255);
+	const jig56 = renderStickerPng({ root, key: 'jigsaw.sun.5x6.4-5', index });
+	const jig56Png = decodePng(jig56.png);
+	assert.equal(jig56Png.width, 171);
+	assert.equal(jig56Png.height, 205);
 });
 
 test('buildArtManifest keeps keys/asset shape and marks mixed PNG+PDF v2 manifests', () => {

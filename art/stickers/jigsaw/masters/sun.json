@@ -1,0 +1,22 @@
+{
+  "image_id": "4de769aa802c6f44",
+  "image_url": "http://192.168.1.10:4173/api/library/4de769aa802c6f44/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "A bright sunny day in a lush green meadow with rolling hills in the distance: a warm golden sun glowing in the upper right of a clear blue sky with soft white clouds, lush grass and small wildflowers across the foreground, a leafy green tree on the left hill, rich detail across the whole square frame, kid-friendly, no people, no text. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Square full-bleed scene, edge-to-edge composition with rich detail across the whole frame, opaque background, no border, no text, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seed": 16101,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-17T06:26:53.603Z",
+  "name": "sun",
+  "requested_seed": 16101,
+  "service": "http://192.168.1.10:4173/mcp",
+  "jigsawScene": "sun",
+  "subject": "A bright sunny day in a lush green meadow with rolling hills in the distance: a warm golden sun glowing in the upper right of a clear blue sky with soft white clouds, lush grass and small wildflowers across the foreground, a leafy green tree on the left hill, rich detail across the whole square frame, kid-friendly, no people, no text."
+}

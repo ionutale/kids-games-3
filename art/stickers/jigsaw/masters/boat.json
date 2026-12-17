@@ -1,0 +1,22 @@
+{
+  "image_id": "fd7df1bb7d12220a",
+  "image_url": "http://192.168.1.10:4173/api/library/fd7df1bb7d12220a/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "A small wooden sailboat with a warm orange-brown hull and a white cream sail floating on clear blue water, gentle ripples around the boat, soft blue sky with white clouds above the horizon, distant green hills on the horizon, rich detail across the whole square frame, kid-friendly, no people, no text. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Square full-bleed scene, edge-to-edge composition with rich detail across the whole frame, opaque background, no border, no text, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seed": 16104,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-17T06:29:32.752Z",
+  "name": "boat",
+  "requested_seed": 16104,
+  "service": "http://192.168.1.10:4173/mcp",
+  "jigsawScene": "boat",
+  "subject": "A small wooden sailboat with a warm orange-brown hull and a white cream sail floating on clear blue water, gentle ripples around the boat, soft blue sky with white clouds above the horizon, distant green hills on the horizon, rich detail across the whole square frame, kid-friendly, no people, no text."
+}
