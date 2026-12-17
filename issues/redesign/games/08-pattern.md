@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: Memory (memory)](07-memory.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: Memory (memory)](07-memory.md) is closed.
+**Status:** open (frontier)
 **Order:** 08 of 101 — free set
 
 **Area:** Logic · **Access:** Free
