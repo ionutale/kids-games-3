@@ -1,9 +1,9 @@
 # Game: Jigsaw puzzle (`jigsaw`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
+**Assignee:** main agent (this session)
 **Blocked by:** None — [Game: What comes next? (pattern)](08-pattern.md) is closed.
-**Status:** open (frontier)
+**Status:** claimed (frontier; in progress)
 **Order:** 09 of 101 — free set
 
 **Area:** Logic · **Access:** Free
