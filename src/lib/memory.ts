@@ -117,3 +117,17 @@ export function pairCounts(faces: MemoryFace[]): Map<string, number> {
 	}
 	return counts;
 }
+
+/** Door columns for a board: 2 for 4 cards, 3 for 6 cards, 4 otherwise (4×4 max). */
+export function memoryColumns(cardCount: number): number {
+	return cardCount <= 4 ? 2 : cardCount <= 6 ? 3 : 4;
+}
+
+/**
+ * Garden-shelf columns: one row up to five pairs, then two balanced rows so a
+ * 6- or 8-pair level still fits a phone screen.
+ */
+export function memoryShelfColumns(pairs: number): number {
+	const safe = Math.max(1, pairs);
+	return safe > 5 ? Math.ceil(safe / 2) : safe;
+}

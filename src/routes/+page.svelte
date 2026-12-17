@@ -42,7 +42,6 @@
 	import OpenClosedArt from '#lib/components/OpenClosedArt.svelte';
 	import UpDownArt from '#lib/components/UpDownArt.svelte';
 	import SentenceOrderArt from '#lib/components/SentenceOrderArt.svelte';
-	import favicon from '#lib/assets/favicon.svg';
 	import LumiSun from '#lib/components/LumiSun.svelte';
 
 	let cleared = $state(0);
@@ -494,7 +493,7 @@
 
 <section class="card game-card" aria-label={m.memory_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<img src={favicon} alt="" />
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.memory_name()}</h2>
