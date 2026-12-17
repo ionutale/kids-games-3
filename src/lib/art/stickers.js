@@ -9,7 +9,7 @@
  * and existing components keep rendering their legacy SVG.
  */
 import { describeArtKey } from '../ios-art/registry.js';
-import { STICKER_MAP, STICKER_STYLE_VERSION } from './stickers.generated.js';
+import { JIGSAW_SCENES, STICKER_MAP, STICKER_STYLE_VERSION } from './stickers.generated.js';
 
 export { STICKER_STYLE_VERSION };
 
@@ -83,6 +83,40 @@ export function requireSticker(key) {
 		throw new Error(`No sticker image generated for art key '${key}'`);
 	}
 	return sticker;
+}
+
+/**
+ * Whole-scene preview sticker for one jigsaw scene (`sun`, `tree`, `house`,
+ * `boat`, `flower`), or `null` when the scene has no sticker (legacy SVG
+ * fallback) or legacy rendering is active.
+ * @param {string} scene
+ * @returns {{ src: string, width: number, height: number, status: string } | null}
+ */
+export function jigsawSceneSticker(scene) {
+	if (typeof scene !== 'string' || scene.length === 0) return null;
+	if (legacyRendering) return null;
+	return JIGSAW_SCENES[scene] ?? null;
+}
+
+/**
+ * @param {string} scene
+ * @returns {string | null}
+ */
+export function jigsawSceneSrc(scene) {
+	return jigsawSceneSticker(scene)?.src ?? null;
+}
+
+/**
+ * Builds the registry art key for one jigsaw piece crop.
+ * @param {string} scene
+ * @param {number} rows
+ * @param {number} cols
+ * @param {number} row
+ * @param {number} col
+ * @returns {string}
+ */
+export function jigsawCropKey(scene, rows, cols, row, col) {
+	return `jigsaw.${scene}.${rows}x${cols}.${row}-${col}`;
 }
 
 /**

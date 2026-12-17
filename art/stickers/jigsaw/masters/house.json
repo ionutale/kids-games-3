@@ -1,0 +1,22 @@
+{
+  "image_id": "f5b3c03b00b495bf",
+  "image_url": "http://192.168.1.10:4173/api/library/f5b3c03b00b495bf/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "A cozy storybook house with warm cream walls, a red-orange pitched roof, a brown wooden front door and blue windows, standing in the center of a green garden yard with a leafy tree at the side, clear blue sky with soft white clouds, flowers in the foreground, rich detail across the whole square frame, kid-friendly, no people, no text. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Square full-bleed scene, edge-to-edge composition with rich detail across the whole frame, opaque background, no border, no text, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seed": 16103,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-17T06:28:39.781Z",
+  "name": "house",
+  "requested_seed": 16103,
+  "service": "http://192.168.1.10:4173/mcp",
+  "jigsawScene": "house",
+  "subject": "A cozy storybook house with warm cream walls, a red-orange pitched roof, a brown wooden front door and blue windows, standing in the center of a green garden yard with a leafy tree at the side, clear blue sky with soft white clouds, flowers in the foreground, rich detail across the whole square frame, kid-friendly, no people, no text."
+}

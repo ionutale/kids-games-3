@@ -71,9 +71,13 @@ test('every descriptor names an existing component or native art', () => {
 test('the web sticker resolver recognizes all 819 art keys and files exist', () => {
 	const registry = buildArtRegistry();
 	let withSticker = 0;
+	const missing = [];
 	for (const key of registry.keys()) {
 		const sticker = stickerForKey(key);
-		if (!sticker) continue;
+		if (!sticker) {
+			missing.push(key);
+			continue;
+		}
 		withSticker += 1;
 		assert.match(sticker.src, /^\/stickers\//, key);
 		assert.ok(
@@ -82,9 +86,32 @@ test('the web sticker resolver recognizes all 819 art keys and files exist', () 
 		);
 		assert.ok(sticker.width > 0 && sticker.height > 0, key);
 	}
-	assert.ok(withSticker > 0, 'expected generated stickers to resolve');
+	assert.equal(withSticker, 482);
+	assert.equal(missing.length, 337);
+	assert.equal(missing.filter((key) => key.startsWith('jigsaw.')).length, 0);
+	assert.equal(missing.filter((key) => key.startsWith('kind.')).length, 13);
 	assert.throws(() => stickerForKey('mystery.thing'), /Unknown art key namespace/);
 	assert.throws(() => stickerForKey(''), /non-empty string/);
+});
+
+test('jigsaw manifest covers exactly the 379 registry jigsaw keys with matching crops', () => {
+	const registry = buildArtRegistry();
+	const jigsawKeys = [...registry.keys()].filter((key) => key.startsWith('jigsaw.'));
+	const index = loadStickerIndex(repoRoot());
+	const manifestKeys = Object.keys(index.stickers).filter((key) => key.startsWith('jigsaw.'));
+	assert.equal(jigsawKeys.length, 379);
+	assert.deepEqual([...manifestKeys].sort(), [...jigsawKeys].sort());
+	for (const key of jigsawKeys) {
+		const descriptor = registry.get(key);
+		const crop = index.stickers[key].crop;
+		assert.ok(crop, key);
+		assert.equal(crop.scene, descriptor.props.scene, key);
+		assert.equal(crop.rows, descriptor.crop.rows, key);
+		assert.equal(crop.cols, descriptor.crop.cols, key);
+		assert.equal(crop.row, descriptor.crop.row, key);
+		assert.equal(crop.col, descriptor.crop.col, key);
+	}
+	assert.deepEqual(Object.keys(index.scenes).sort(), ['boat', 'flower', 'house', 'sun', 'tree']);
 });
 
 test('the exporter routes generated stickers to PNG and keeps legacy keys on PDF', () => {
@@ -98,12 +125,14 @@ test('the exporter routes generated stickers to PNG and keeps legacy keys on PDF
 		else png += 1;
 	}
 	assert.equal(plan.size, 819);
+	assert.equal(png, 482);
+	assert.equal(legacy, 337);
 	assert.equal(png, Object.keys(index.stickers).length);
 	assert.equal(png + legacy, 819);
 	assert.equal(plan.get('shape.red.circle').source, 'sticker');
 	assert.equal(plan.get('shadow.shape.red.heart').source, 'derived');
 	assert.equal(plan.get('opposite.size.apple.mid').source, 'derived');
-	assert.equal(plan.get('jigsaw.sun.2x2.0-0').source, 'legacy');
+	assert.equal(plan.get('jigsaw.sun.2x2.0-0').source, 'derived');
 });
 
 test('wrapped component prop mapping matches registry descriptors', () => {

@@ -117,6 +117,2659 @@ export const STICKER_MAP = Object.freeze({
 		source: 'master',
 		status: 'approved'
 	}),
+	'jigsaw.boat.2x3.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.2x3.0-0.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.2x3.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.2x3.0-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.2x3.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.2x3.0-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.2x3.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.2x3.1-0.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.2x3.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.2x3.1-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.2x3.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.2x3.1-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.0-0.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.0-1.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.0-2.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.0-3.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.1-0.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.1-1.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.1-2.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.1-3.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.2-0.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.2-1.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.2-2.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.3x4.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.3x4.2-3.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.0-0.webp',
+		width: 204,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.0-1.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.0-2.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.0-3.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.0-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.0-4.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.1-0.webp',
+		width: 204,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.1-1.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.1-2.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.1-3.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.1-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.1-4.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.2-0.webp',
+		width: 204,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.2-1.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.2-2.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.2-3.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.2-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.2-4.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.3-0.webp',
+		width: 204,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.3-1.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.3-2.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.3-3.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.4x5.3-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.4x5.3-4.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.0-0.webp',
+		width: 204,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.0-1.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.0-2.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.0-3.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.0-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.0-4.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.1-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.1-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.1-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.1-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.1-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.1-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.2-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.2-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.2-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.2-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.2-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.2-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.3-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.3-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.3-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.3-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.3-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.3-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.4-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.4-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.4-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.4-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.4-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.4-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.4-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.4-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x5.4-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x5.4-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.0-0.webp',
+		width: 170,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.0-1.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.0-2.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.0-3.webp',
+		width: 170,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.0-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.0-4.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.0-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.0-5.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.1-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.1-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.1-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.1-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.1-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.1-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.1-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.1-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.2-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.2-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.2-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.2-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.2-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.2-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.2-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.2-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.3-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.3-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.3-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.3-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.3-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.3-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.3-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.3-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.4-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.4-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.4-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.4-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.4-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.4-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.4-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.4-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.4-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.4-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.boat.5x6.4-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.boat.5x6.4-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.2x2.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.2x2.0-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.2x2.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.2x2.0-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.2x2.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.2x2.1-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.2x2.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.2x2.1-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.3x3.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.3x3.0-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.3x3.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.3x3.0-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.3x3.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.3x3.0-2.webp',
+		width: 256,
+		height: 255,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.3x3.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.3x3.1-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.3x3.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.3x3.1-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.3x3.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.3x3.1-2.webp',
+		width: 256,
+		height: 255,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.3x3.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.3x3.2-0.webp',
+		width: 255,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.3x3.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.3x3.2-1.webp',
+		width: 255,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.3x3.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.3x3.2-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.0-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.0-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.0-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.0-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.1-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.1-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.1-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.1-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.2-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.2-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.2-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.2-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.3-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.3-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.3-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.4x4.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.4x4.3-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.0-0.webp',
+		width: 204,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.0-1.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.0-2.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.0-3.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.0-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.0-4.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.1-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.1-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.1-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.1-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.1-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.1-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.2-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.2-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.2-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.2-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.2-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.2-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.3-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.3-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.3-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.3-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.3-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.3-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.4-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.4-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.4-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.4-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.4-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.4-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.4-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.4-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x5.4-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x5.4-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.0-0.webp',
+		width: 170,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.0-1.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.0-2.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.0-3.webp',
+		width: 170,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.0-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.0-4.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.0-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.0-5.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.1-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.1-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.1-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.1-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.1-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.1-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.1-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.1-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.2-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.2-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.2-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.2-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.2-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.2-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.2-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.2-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.3-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.3-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.3-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.3-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.3-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.3-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.3-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.3-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.4-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.4-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.4-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.4-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.4-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.4-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.4-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.4-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.4-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.4-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.flower.5x6.4-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.flower.5x6.4-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.2x4.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.2x4.0-0.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.2x4.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.2x4.0-1.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.2x4.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.2x4.0-2.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.2x4.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.2x4.0-3.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.2x4.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.2x4.1-0.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.2x4.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.2x4.1-1.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.2x4.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.2x4.1-2.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.2x4.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.2x4.1-3.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.0-0.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.0-1.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.0-2.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.0-3.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.1-0.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.1-1.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.1-2.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.1-3.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.2-0.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.2-1.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.2-2.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.3x4.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.3x4.2-3.webp',
+		width: 192,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.0-0.webp',
+		width: 204,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.0-1.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.0-2.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.0-3.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.0-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.0-4.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.1-0.webp',
+		width: 204,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.1-1.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.1-2.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.1-3.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.1-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.1-4.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.2-0.webp',
+		width: 204,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.2-1.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.2-2.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.2-3.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.2-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.2-4.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.3-0.webp',
+		width: 204,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.3-1.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.3-2.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.3-3.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.4x5.3-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.4x5.3-4.webp',
+		width: 205,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.0-0.webp',
+		width: 204,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.0-1.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.0-2.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.0-3.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.0-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.0-4.webp',
+		width: 205,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.1-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.1-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.1-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.1-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.1-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.1-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.2-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.2-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.2-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.2-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.2-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.2-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.3-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.3-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.3-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.3-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.3-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.3-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.4-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.4-0.webp',
+		width: 204,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.4-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.4-1.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.4-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.4-2.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.4-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.4-3.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.house.5x5.4-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.house.5x5.4-4.webp',
+		width: 205,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x2.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x2.0-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x2.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x2.0-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x2.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x2.1-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x2.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x2.1-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x4.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x4.0-0.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x4.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x4.0-1.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x4.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x4.0-2.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x4.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x4.0-3.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x4.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x4.1-0.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x4.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x4.1-1.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x4.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x4.1-2.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.2x4.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.2x4.1-3.webp',
+		width: 128,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.0-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.0-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.0-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.0-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.1-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.1-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.1-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.1-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.2-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.2-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.2-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.2-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.3-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.3-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.3-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x4.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x4.3-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.0-0.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.0-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.0-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.0-3.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.0-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.0-4.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.0-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.0-5.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.1-0.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.1-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.1-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.1-3.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.1-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.1-4.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.1-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.1-5.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.2-0.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.2-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.2-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.2-3.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.2-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.2-4.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.2-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.2-5.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.3-0.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.3-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.3-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.3-3.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.3-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.3-4.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.4x6.3-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.4x6.3-5.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.0-0.webp',
+		width: 170,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.0-1.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.0-2.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.0-3.webp',
+		width: 170,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.0-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.0-4.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.0-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.0-5.webp',
+		width: 171,
+		height: 204,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.1-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.1-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.1-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.1-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.1-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.1-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.1-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.1-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.2-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.2-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.2-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.2-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.2-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.2-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.2-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.2-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.3-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.3-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.3-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.3-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.3-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.3-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.3-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.3-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.4-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.4-0.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.4-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.4-1.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.4-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.4-2.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.4-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.4-3.webp',
+		width: 170,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.4-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.4-4.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.sun.5x6.4-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.sun.5x6.4-5.webp',
+		width: 171,
+		height: 205,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.2x3.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.2x3.0-0.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.2x3.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.2x3.0-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.2x3.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.2x3.0-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.2x3.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.2x3.1-0.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.2x3.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.2x3.1-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.2x3.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.2x3.1-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.3x3.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.3x3.0-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.3x3.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.3x3.0-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.3x3.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.3x3.0-2.webp',
+		width: 256,
+		height: 255,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.3x3.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.3x3.1-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.3x3.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.3x3.1-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.3x3.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.3x3.1-2.webp',
+		width: 256,
+		height: 255,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.3x3.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.3x3.2-0.webp',
+		width: 255,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.3x3.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.3x3.2-1.webp',
+		width: 255,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.3x3.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.3x3.2-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.0-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.0-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.0-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.0-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.1-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.1-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.1-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.1-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.2-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.2-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.2-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.2-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.3-0.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.3-1.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.3-2.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x4.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x4.3-3.webp',
+		width: 256,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.0-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.0-0.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.0-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.0-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.0-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.0-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.0-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.0-3.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.0-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.0-4.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.0-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.0-5.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.1-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.1-0.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.1-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.1-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.1-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.1-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.1-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.1-3.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.1-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.1-4.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.1-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.1-5.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.2-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.2-0.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.2-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.2-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.2-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.2-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.2-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.2-3.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.2-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.2-4.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.2-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.2-5.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.3-0': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.3-0.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.3-1': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.3-1.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.3-2': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.3-2.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.3-3': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.3-3.webp',
+		width: 170,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.3-4': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.3-4.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
+	'jigsaw.tree.4x6.3-5': Object.freeze({
+		src: '/stickers/jigsaw/crops/jigsaw.tree.4x6.3-5.webp',
+		width: 171,
+		height: 256,
+		source: 'derived',
+		status: 'pending'
+	}),
 	'kind.apple': Object.freeze({
 		src: '/stickers/kind/apple.webp',
 		width: 493,
@@ -724,6 +3377,40 @@ export const STICKER_MAP = Object.freeze({
 		width: 640,
 		height: 640,
 		source: 'master',
+		status: 'pending'
+	})
+});
+
+/** @type {Readonly<Record<string, { src: string, width: number, height: number, status: string }>>} */
+export const JIGSAW_SCENES = Object.freeze({
+	boat: Object.freeze({
+		src: '/stickers/jigsaw/scenes/boat.webp',
+		width: 512,
+		height: 512,
+		status: 'pending'
+	}),
+	flower: Object.freeze({
+		src: '/stickers/jigsaw/scenes/flower.webp',
+		width: 512,
+		height: 512,
+		status: 'pending'
+	}),
+	house: Object.freeze({
+		src: '/stickers/jigsaw/scenes/house.webp',
+		width: 512,
+		height: 512,
+		status: 'pending'
+	}),
+	sun: Object.freeze({
+		src: '/stickers/jigsaw/scenes/sun.webp',
+		width: 512,
+		height: 512,
+		status: 'pending'
+	}),
+	tree: Object.freeze({
+		src: '/stickers/jigsaw/scenes/tree.webp',
+		width: 512,
+		height: 512,
 		status: 'pending'
 	})
 });

@@ -23,6 +23,7 @@ const BATCHES = [
 	{ id: 'shapes', manifest: 'art/stickers/shapes/sources.json', collection: 'stickers' },
 	{ id: 'kind', manifest: 'art/stickers/kind/sources.json', collection: 'stickers' },
 	{ id: 'weather', manifest: 'art/stickers/weather/sources.json', collection: 'stickers' },
+	{ id: 'jigsaw', manifest: 'art/stickers/jigsaw/sources.json', collection: 'stickers' },
 	{ id: 'derived', manifest: 'art/stickers/derived/sources.json', collection: 'stickers' }
 ];
 
@@ -38,6 +39,8 @@ function urlForWeb(web) {
 export function buildStickerIndex({ root = ROOT } = {}) {
 	/** @type {Map<string, any>} */
 	const stickers = new Map();
+	/** @type {Map<string, any>} */
+	const scenes = new Map();
 	/** @type {Array<Record<string, unknown>>} */
 	const batches = [];
 
@@ -95,11 +98,58 @@ export function buildStickerIndex({ root = ROOT } = {}) {
 				...(entry.derived ? { derived: entry.derived } : {}),
 				...(derivedFrom ? { derivedFrom } : {}),
 				...(entry.derivation ? { derivation: entry.derivation } : {}),
+				...(entry.crop ? { crop: entry.crop } : {}),
 				...(entry.transparent ? { transparent: true } : {}),
 				...(entry.kind ? { kind: entry.kind } : { kind: 'leaf' })
 			};
 			stickers.set(artKey, record);
 			count += 1;
+		}
+		let scenesCount = 0;
+		if (manifest.scenes && typeof manifest.scenes === 'object') {
+			for (const [sceneName, raw] of Object.entries(manifest.scenes)) {
+				if (!raw || typeof raw !== 'object') {
+					throw new Error(`${batch.manifest}: scene '${sceneName}' is not an object`);
+				}
+				const entry = /** @type {Record<string, any>} */ (raw);
+				if (scenes.has(sceneName)) {
+					throw new Error(`Duplicate sticker scene '${sceneName}' in ${batch.manifest}`);
+				}
+				const web = entry.web;
+				if (typeof web !== 'string' || !fs.existsSync(path.join(root, web))) {
+					throw new Error(`${batch.manifest}: missing web scene asset for '${sceneName}': ${web}`);
+				}
+				const master = typeof entry.master === 'string' ? entry.master : null;
+				if (master && !fs.existsSync(path.join(root, master))) {
+					throw new Error(`${batch.manifest}: missing master for scene '${sceneName}': ${master}`);
+				}
+				if (!Array.isArray(entry.size) || entry.size.length !== 2) {
+					throw new Error(`${batch.manifest}: scene '${sceneName}' needs a [width, height] size`);
+				}
+				scenes.set(sceneName, {
+					scene: sceneName,
+					batch: batch.id,
+					name: sceneName,
+					source: 'master',
+					status: entry.status ?? 'pending',
+					master,
+					...(entry.metadata ? { metadata: entry.metadata } : {}),
+					web,
+					url: urlForWeb(web),
+					width: Number(entry.size[0]),
+					height: Number(entry.size[1]),
+					...(Array.isArray(entry.masterSize)
+						? {
+								masterWidth: Number(entry.masterSize[0]),
+								masterHeight: Number(entry.masterSize[1])
+							}
+						: {}),
+					...(typeof entry.seed === 'number' ? { seed: entry.seed } : {}),
+					...(entry.model ? { model: entry.model } : {}),
+					...(entry.imageId ? { imageId: entry.imageId } : {})
+				});
+				scenesCount += 1;
+			}
 		}
 		batches.push({
 			id: batch.id,
@@ -107,11 +157,15 @@ export function buildStickerIndex({ root = ROOT } = {}) {
 			title: manifest.title ?? batch.id,
 			status: manifest.status ?? (manifest.approved ? 'approved' : 'pending'),
 			approved: manifest.approved ?? null,
-			count
+			count,
+			...(scenesCount > 0 ? { scenes: scenesCount } : {})
 		});
 	}
 
 	const sorted = Object.fromEntries([...stickers.entries()].sort(([a], [b]) => a.localeCompare(b)));
+	const sortedScenes = Object.fromEntries(
+		[...scenes.entries()].sort(([a], [b]) => a.localeCompare(b))
+	);
 	return {
 		schemaVersion: 1,
 		style: 'A — Realistic 3D film',
@@ -121,6 +175,7 @@ export function buildStickerIndex({ root = ROOT } = {}) {
 		generatedBy: 'scripts/stickers/build-index.mjs',
 		note: 'Top-level shared sticker index (art key -> master/web asset). Per-batch sources.json files stay authoritative for generation metadata and approval notes. Keys without an entry stay on the legacy SVG/PDF path.',
 		batches,
+		scenes: sortedScenes,
 		stickers: sorted
 	};
 }
