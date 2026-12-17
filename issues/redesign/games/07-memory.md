@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: Colors and shapes (color-shapes)](06-color-shapes.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: Colors and shapes (color-shapes)](06-color-shapes.md) is closed.
+**Status:** open (frontier)
 **Order:** 07 of 101 — free set
 
 **Area:** Logic · **Access:** Free
