@@ -4,7 +4,7 @@
 Writes:
   static/stickers/shapes/<color>-<shape>.webp  trimmed transparent die-cut stickers
   art/stickers/shapes/review/contact-sheet.png  checkerboard alpha review sheet
-  art/stickers/shapes/sources.json              manifest (status pending approval)
+  art/stickers/shapes/sources.json              manifest (status approved in Colors and shapes round 4)
 
 Run from the repo root (needs PIL/numpy):
   /Users/ionutale/developer-playground/flux2-klein-mlx-studio/.venv/bin/python \
@@ -65,7 +65,7 @@ def main() -> int:
             "derived": None,
             "size": list(im.size),
             "bytes": dst.stat().st_size,
-            "status": "pending",
+            "status": "approved",
         }
         print(f"wrote {rel(dst)} {im.size} {dst.stat().st_size} bytes")
 
@@ -80,7 +80,7 @@ def main() -> int:
             "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 768x768, 4 steps, seeds 15101-15130",
             "note": "6 colors x 5 shapes; glossy 3D geometric toy look matching the style-pilot slice star. Pending per-game contact-sheet approval (colors-and-shapes iteration round).",
             "approved": None,
-            "status": "pending",
+            "status": "approved",
             "stickers": entries,
         },
     )

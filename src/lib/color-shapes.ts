@@ -1,6 +1,8 @@
 /**
- * Pure rules for "Colors and shapes". The child taps the named figure;
- * early levels name only the color, later ones color and shape.
+ * Pure rules for "Colors and shapes". Early levels name only the color, later
+ * ones color and shape. The redesigned web game is a toy crane truck in a
+ * sandbox: the child aims the crane hook at one of three shape blocks and
+ * presses Lift! to load the right shape onto the truck.
  */
 
 export type ColorId = 'red' | 'blue' | 'yellow' | 'green' | 'orange' | 'purple';
@@ -202,6 +204,13 @@ export function makeFigureOptions(
 	rand: () => number = Math.random
 ): Figure[] {
 	const others = allCombos(config).filter((figure) => !sameFigure(figure, correct));
+	// A color-only prompt ("Tap the red one.") names no shape, so another
+	// figure of the same color would also match: keep distractor colors apart.
+	if (!config.fullPrompt) {
+		const differentColor = others.filter((figure) => figure.color !== correct.color);
+		const distractors = shuffled(differentColor, rand).slice(0, 2);
+		return shuffled([correct, ...distractors], rand);
+	}
 	const sameShape = others.filter((figure) => figure.shape === correct.shape);
 	const sameColor = others.filter((figure) => figure.color === correct.color);
 	const rest = others.filter(
@@ -227,4 +236,24 @@ export function makeFigureOptions(
 		distractors = shuffled(others, rand).slice(0, 2);
 	}
 	return shuffled([correct, ...distractors], rand);
+}
+
+// ── Toy crane truck (the redesigned web game) ───────────────────────────────
+
+/** Horizontal aim positions (%) of the three shape blocks in the crane scene. */
+export const CRANE_SPOTS = [22, 50, 78] as const;
+
+/** Index of the shape block nearest a horizontal fraction (0..1) of the scene. */
+export function craneNearestSpot(fraction: number): number {
+	const percent = fraction * 100;
+	let best = 0;
+	let bestDist = Infinity;
+	for (let index = 0; index < CRANE_SPOTS.length; index++) {
+		const dist = Math.abs(CRANE_SPOTS[index] - percent);
+		if (dist < bestDist) {
+			bestDist = dist;
+			best = index;
+		}
+	}
+	return best;
 }

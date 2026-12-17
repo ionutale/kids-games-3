@@ -3146,210 +3146,210 @@ export const STICKER_MAP = Object.freeze({
 		width: 504,
 		height: 496,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.blue.heart': Object.freeze({
 		src: '/stickers/shapes/blue-heart.webp',
 		width: 512,
 		height: 490,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.blue.square': Object.freeze({
 		src: '/stickers/shapes/blue-square.webp',
 		width: 488,
 		height: 493,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.blue.star': Object.freeze({
 		src: '/stickers/shapes/blue-star.webp',
 		width: 500,
 		height: 512,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.blue.triangle': Object.freeze({
 		src: '/stickers/shapes/blue-triangle.webp',
 		width: 512,
 		height: 467,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.green.circle': Object.freeze({
 		src: '/stickers/shapes/green-circle.webp',
 		width: 512,
 		height: 506,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.green.heart': Object.freeze({
 		src: '/stickers/shapes/green-heart.webp',
 		width: 512,
 		height: 507,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.green.square': Object.freeze({
 		src: '/stickers/shapes/green-square.webp',
 		width: 502,
 		height: 512,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.green.star': Object.freeze({
 		src: '/stickers/shapes/green-star.webp',
 		width: 512,
 		height: 512,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.green.triangle': Object.freeze({
 		src: '/stickers/shapes/green-triangle.webp',
 		width: 512,
 		height: 492,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.orange.circle': Object.freeze({
 		src: '/stickers/shapes/orange-circle.webp',
 		width: 509,
 		height: 512,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.orange.heart': Object.freeze({
 		src: '/stickers/shapes/orange-heart.webp',
 		width: 512,
 		height: 506,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.orange.square': Object.freeze({
 		src: '/stickers/shapes/orange-square.webp',
 		width: 482,
 		height: 499,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.orange.star': Object.freeze({
 		src: '/stickers/shapes/orange-star.webp',
 		width: 512,
 		height: 507,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.orange.triangle': Object.freeze({
 		src: '/stickers/shapes/orange-triangle.webp',
 		width: 512,
 		height: 485,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.purple.circle': Object.freeze({
 		src: '/stickers/shapes/purple-circle.webp',
 		width: 491,
 		height: 504,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.purple.heart': Object.freeze({
 		src: '/stickers/shapes/purple-heart.webp',
 		width: 512,
 		height: 486,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.purple.square': Object.freeze({
 		src: '/stickers/shapes/purple-square.webp',
 		width: 460,
 		height: 477,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.purple.star': Object.freeze({
 		src: '/stickers/shapes/purple-star.webp',
 		width: 505,
 		height: 512,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.purple.triangle': Object.freeze({
 		src: '/stickers/shapes/purple-triangle.webp',
 		width: 512,
 		height: 484,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.red.circle': Object.freeze({
 		src: '/stickers/shapes/red-circle.webp',
 		width: 478,
 		height: 477,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.red.heart': Object.freeze({
 		src: '/stickers/shapes/red-heart.webp',
 		width: 510,
 		height: 490,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.red.square': Object.freeze({
 		src: '/stickers/shapes/red-square.webp',
 		width: 493,
 		height: 496,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.red.star': Object.freeze({
 		src: '/stickers/shapes/red-star.webp',
 		width: 512,
 		height: 500,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.red.triangle': Object.freeze({
 		src: '/stickers/shapes/red-triangle.webp',
 		width: 512,
 		height: 472,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.yellow.circle': Object.freeze({
 		src: '/stickers/shapes/yellow-circle.webp',
 		width: 499,
 		height: 512,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.yellow.heart': Object.freeze({
 		src: '/stickers/shapes/yellow-heart.webp',
 		width: 501,
 		height: 500,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.yellow.square': Object.freeze({
 		src: '/stickers/shapes/yellow-square.webp',
 		width: 512,
 		height: 492,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.yellow.star': Object.freeze({
 		src: '/stickers/shapes/yellow-star.webp',
 		width: 512,
 		height: 511,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'shape.yellow.triangle': Object.freeze({
 		src: '/stickers/shapes/yellow-triangle.webp',
 		width: 512,
 		height: 495,
 		source: 'master',
-		status: 'pending'
+		status: 'approved'
 	}),
 	'weather.cloudy': Object.freeze({
 		src: '/stickers/weather/cloudy.webp',

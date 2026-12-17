@@ -3,9 +3,9 @@
   "title": "Shapes (shared shape.* art keys)",
   "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
   "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 768x768, 4 steps, seeds 15101-15130",
-  "note": "6 colors x 5 shapes; glossy 3D geometric toy look matching the style-pilot slice star. Pending per-game contact-sheet approval (colors-and-shapes iteration round).",
-  "approved": null,
-  "status": "pending",
+  "note": "6 colors x 5 shapes; glossy 3D geometric toy look matching the style-pilot slice star. Approved in Colors and shapes round 4 (Sticker stickers reviewed across prototype rounds 2-4).",
+  "approved": "2026-12-17 — Colors and shapes round 4 (Prize claw — Toy crane truck, Sandbox gantry crane) chosen by user",
+  "status": "approved",
   "stickers": {
     "red-circle": {
       "artKey": "shape.red.circle",
@@ -21,7 +21,7 @@
         477
       ],
       "bytes": 10512,
-      "status": "pending"
+      "status": "approved"
     },
     "red-square": {
       "artKey": "shape.red.square",
@@ -37,7 +37,7 @@
         496
       ],
       "bytes": 6472,
-      "status": "pending"
+      "status": "approved"
     },
     "red-triangle": {
       "artKey": "shape.red.triangle",
@@ -53,7 +53,7 @@
         472
       ],
       "bytes": 12946,
-      "status": "pending"
+      "status": "approved"
     },
     "red-star": {
       "artKey": "shape.red.star",
@@ -69,7 +69,7 @@
         500
       ],
       "bytes": 24308,
-      "status": "pending"
+      "status": "approved"
     },
     "red-heart": {
       "artKey": "shape.red.heart",
@@ -85,7 +85,7 @@
         490
       ],
       "bytes": 11670,
-      "status": "pending"
+      "status": "approved"
     },
     "blue-circle": {
       "artKey": "shape.blue.circle",
@@ -101,7 +101,7 @@
         496
       ],
       "bytes": 10256,
-      "status": "pending"
+      "status": "approved"
     },
     "blue-square": {
       "artKey": "shape.blue.square",
@@ -117,7 +117,7 @@
         493
       ],
       "bytes": 5452,
-      "status": "pending"
+      "status": "approved"
     },
     "blue-triangle": {
       "artKey": "shape.blue.triangle",
@@ -133,7 +133,7 @@
         467
       ],
       "bytes": 11918,
-      "status": "pending"
+      "status": "approved"
     },
     "blue-star": {
       "artKey": "shape.blue.star",
@@ -149,7 +149,7 @@
         512
       ],
       "bytes": 31608,
-      "status": "pending"
+      "status": "approved"
     },
     "blue-heart": {
       "artKey": "shape.blue.heart",
@@ -165,7 +165,7 @@
         490
       ],
       "bytes": 24818,
-      "status": "pending"
+      "status": "approved"
     },
     "yellow-circle": {
       "artKey": "shape.yellow.circle",
@@ -181,7 +181,7 @@
         512
       ],
       "bytes": 30116,
-      "status": "pending"
+      "status": "approved"
     },
     "yellow-square": {
       "artKey": "shape.yellow.square",
@@ -197,7 +197,7 @@
         492
       ],
       "bytes": 16332,
-      "status": "pending"
+      "status": "approved"
     },
     "yellow-triangle": {
       "artKey": "shape.yellow.triangle",
@@ -213,7 +213,7 @@
         495
       ],
       "bytes": 29320,
-      "status": "pending"
+      "status": "approved"
     },
     "yellow-star": {
       "artKey": "shape.yellow.star",
@@ -229,7 +229,7 @@
         511
       ],
       "bytes": 32856,
-      "status": "pending"
+      "status": "approved"
     },
     "yellow-heart": {
       "artKey": "shape.yellow.heart",
@@ -245,7 +245,7 @@
         500
       ],
       "bytes": 11338,
-      "status": "pending"
+      "status": "approved"
     },
     "green-circle": {
       "artKey": "shape.green.circle",
@@ -261,7 +261,7 @@
         506
       ],
       "bytes": 17682,
-      "status": "pending"
+      "status": "approved"
     },
     "green-square": {
       "artKey": "shape.green.square",
@@ -277,7 +277,7 @@
         512
       ],
       "bytes": 12476,
-      "status": "pending"
+      "status": "approved"
     },
     "green-triangle": {
       "artKey": "shape.green.triangle",
@@ -293,7 +293,7 @@
         492
       ],
       "bytes": 15868,
-      "status": "pending"
+      "status": "approved"
     },
     "green-star": {
       "artKey": "shape.green.star",
@@ -309,7 +309,7 @@
         512
       ],
       "bytes": 19556,
-      "status": "pending"
+      "status": "approved"
     },
     "green-heart": {
       "artKey": "shape.green.heart",
@@ -325,7 +325,7 @@
         507
       ],
       "bytes": 9886,
-      "status": "pending"
+      "status": "approved"
     },
     "orange-circle": {
       "artKey": "shape.orange.circle",
@@ -341,7 +341,7 @@
         512
       ],
       "bytes": 19422,
-      "status": "pending"
+      "status": "approved"
     },
     "orange-square": {
       "artKey": "shape.orange.square",
@@ -357,7 +357,7 @@
         499
       ],
       "bytes": 5536,
-      "status": "pending"
+      "status": "approved"
     },
     "orange-triangle": {
       "artKey": "shape.orange.triangle",
@@ -373,7 +373,7 @@
         485
       ],
       "bytes": 15554,
-      "status": "pending"
+      "status": "approved"
     },
     "orange-star": {
       "artKey": "shape.orange.star",
@@ -389,7 +389,7 @@
         507
       ],
       "bytes": 36682,
-      "status": "pending"
+      "status": "approved"
     },
     "orange-heart": {
       "artKey": "shape.orange.heart",
@@ -405,7 +405,7 @@
         506
       ],
       "bytes": 18124,
-      "status": "pending"
+      "status": "approved"
     },
     "purple-circle": {
       "artKey": "shape.purple.circle",
@@ -421,7 +421,7 @@
         504
       ],
       "bytes": 9046,
-      "status": "pending"
+      "status": "approved"
     },
     "purple-square": {
       "artKey": "shape.purple.square",
@@ -437,7 +437,7 @@
         477
       ],
       "bytes": 4374,
-      "status": "pending"
+      "status": "approved"
     },
     "purple-triangle": {
       "artKey": "shape.purple.triangle",
@@ -453,7 +453,7 @@
         484
       ],
       "bytes": 25634,
-      "status": "pending"
+      "status": "approved"
     },
     "purple-star": {
       "artKey": "shape.purple.star",
@@ -469,7 +469,7 @@
         512
       ],
       "bytes": 31318,
-      "status": "pending"
+      "status": "approved"
     },
     "purple-heart": {
       "artKey": "shape.purple.heart",
@@ -485,7 +485,7 @@
         486
       ],
       "bytes": 19428,
-      "status": "pending"
+      "status": "approved"
     }
   }
 }

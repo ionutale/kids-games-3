@@ -1,7 +1,10 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import {
+	CRANE_SPOTS,
 	MAX_SHAPE_LEVEL,
 	SHAPE_ROUNDS_PER_LEVEL,
+	craneNearestSpot,
 	figurePhrase,
 	getShapeLevel,
 	makeFigureOptions,
@@ -10,6 +13,18 @@ import {
 } from './color-shapes';
 
 const key = (figure: Figure) => `${figure.color}-${figure.shape}`;
+
+/** Deterministic PRNG for option tests (mulberry32). */
+function seeded(seed: number): () => number {
+	let state = seed >>> 0;
+	return () => {
+		state = (state + 0x6d2b79f5) >>> 0;
+		let t = state;
+		t = Math.imul(t ^ (t >>> 15), t | 1);
+		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+}
 
 describe('shape levels', () => {
 	test('ten levels with at least three possible figures', () => {
@@ -84,6 +99,51 @@ describe('makeFigureOptions', () => {
 		const others = options.filter((figure) => key(figure) !== key(correct));
 		expect(others.some((figure) => figure.shape === 'star')).toBe(true);
 		expect(others.some((figure) => figure.color === 'blue')).toBe(true);
+	});
+
+	test('color-only prompts never repeat the target color among the options', () => {
+		for (const level of [1, 2, 3]) {
+			const config = getShapeLevel(level)!;
+			expect(config.fullPrompt).toBe(false);
+			for (let seed = 1; seed <= 12; seed++) {
+				const target = pickFigures(config, seeded(seed))[0];
+				const options = makeFigureOptions(config, target, seeded(seed * 7 + level));
+				expect(options).toHaveLength(3);
+				expect(new Set(options.map(key)).size).toBe(3);
+				expect(options.filter((option) => key(option) === key(target))).toHaveLength(1);
+				const sameColor = options.filter(
+					(option) => key(option) !== key(target) && option.color === target.color
+				);
+				expect(sameColor).toEqual([]);
+			}
+		}
+	});
+});
+
+describe('crane sandbox helpers', () => {
+	test('the crane snaps to the nearest of the three block spots', () => {
+		expect(CRANE_SPOTS).toEqual([22, 50, 78]);
+		expect(craneNearestSpot(0)).toBe(0);
+		expect(craneNearestSpot(0.35)).toBe(0);
+		expect(craneNearestSpot(0.37)).toBe(1);
+		expect(craneNearestSpot(0.5)).toBe(1);
+		expect(craneNearestSpot(0.63)).toBe(1);
+		expect(craneNearestSpot(0.65)).toBe(2);
+		expect(craneNearestSpot(1)).toBe(2);
+	});
+});
+
+describe('colors and shapes sticker assets', () => {
+	test('all 30 realistic shape stickers exist', () => {
+		const root = process.cwd();
+		const colors = ['red', 'blue', 'yellow', 'green', 'orange', 'purple'] as const;
+		const shapes = ['circle', 'square', 'triangle', 'star', 'heart'] as const;
+		for (const color of colors) {
+			for (const shape of shapes) {
+				const path = `${root}/static/stickers/shapes/${color}-${shape}.webp`;
+				expect(existsSync(path), `${color}-${shape}`).toBe(true);
+			}
+		}
 	});
 });
 

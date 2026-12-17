@@ -14,8 +14,8 @@ The glossy toy finish matches the style-pilot slice star; no faces.
 - **Web assets:** `static/stickers/shapes/<color>-<shape>.webp` — trimmed
   transparent die-cut cut-outs.
 - **Review:** `review/contact-sheet.png` (checkerboard alpha + key labels).
-  Status is `pending` per-game contact-sheet approval in the colors-and-shapes
-  iteration round.
+  Approved in Colors and shapes round 4 (Prize claw — Toy crane truck, Sandbox
+  gantry crane), chosen by the user after the sticker rounds.
 - **Manifest:** `sources.json`; folded into the top-level
   [`../sources.json`](../sources.json).
 
