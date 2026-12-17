@@ -1,5 +1,6 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { PATTERN_ROUNDS, getPatternLevel, pickRounds } from './pattern';
+import { PATTERN_LEVELS, PATTERN_ROUNDS, getPatternLevel, pickRounds } from './pattern';
 
 describe('color pattern levels', () => {
 	test('ten levels', () => {
@@ -40,3 +41,20 @@ function guessPeriod(row: string[]): number {
 	}
 	return 1;
 }
+
+describe('pattern sticker assets', () => {
+	test('every color used in a level has a realistic circle sticker WebP', () => {
+		const seen = new Set<string>();
+		for (const level of PATTERN_LEVELS) {
+			for (const color of level.colors) {
+				if (seen.has(color)) continue;
+				seen.add(color);
+				expect(
+					existsSync(`${process.cwd()}/static/stickers/shapes/${color}-circle.webp`),
+					color
+				).toBe(true);
+			}
+		}
+		expect(seen.size).toBe(6);
+	});
+});
