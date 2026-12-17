@@ -1,9 +1,9 @@
 # Game: What comes next? (`pattern`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
+**Assignee:** main agent (this session)
 **Blocked by:** None — [Game: Memory (memory)](07-memory.md) is closed.
-**Status:** open (frontier)
+**Status:** claimed (frontier; in progress)
 **Order:** 08 of 101 — free set
 
 **Area:** Logic · **Access:** Free
