@@ -1,0 +1,147 @@
+{
+  "batch": "senses",
+  "title": "Five senses cues (senses.* art keys)",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 768x768, 4 steps, seeds 20101-20108",
+  "note": "Realistic die-cut cue stickers for Five senses (Sense Squad): 8 senses.* cue keys (rainbow, book, drum, bell, flower, cookie, ice, soft). Pending approval in the iteration round.",
+  "approved": null,
+  "status": "pending",
+  "stickers": {
+    "rainbow": {
+      "artKey": "senses.rainbow",
+      "master": "art/stickers/senses/masters/rainbow.png",
+      "metadata": "art/stickers/senses/masters/rainbow.json",
+      "web": "static/stickers/senses/rainbow.webp",
+      "seed": 20101,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "42daade51fb74e90",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        304
+      ],
+      "bytes": 34120,
+      "status": "pending"
+    },
+    "book": {
+      "artKey": "senses.book",
+      "master": "art/stickers/senses/masters/book.png",
+      "metadata": "art/stickers/senses/masters/book.json",
+      "web": "static/stickers/senses/book.webp",
+      "seed": 20102,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "1873c4018afc0ae9",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        329
+      ],
+      "bytes": 12712,
+      "status": "pending"
+    },
+    "drum": {
+      "artKey": "senses.drum",
+      "master": "art/stickers/senses/masters/drum.png",
+      "metadata": "art/stickers/senses/masters/drum.json",
+      "web": "static/stickers/senses/drum.webp",
+      "seed": 20103,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "8e8c1acaf1752458",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        483,
+        512
+      ],
+      "bytes": 30748,
+      "status": "pending"
+    },
+    "bell": {
+      "artKey": "senses.bell",
+      "master": "art/stickers/senses/masters/bell.png",
+      "metadata": "art/stickers/senses/masters/bell.json",
+      "web": "static/stickers/senses/bell.webp",
+      "seed": 20104,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "5e7d50753b023c35",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        427,
+        512
+      ],
+      "bytes": 22086,
+      "status": "pending"
+    },
+    "flower": {
+      "artKey": "senses.flower",
+      "master": "art/stickers/senses/masters/flower.png",
+      "metadata": "art/stickers/senses/masters/flower.json",
+      "web": "static/stickers/senses/flower.webp",
+      "seed": 20105,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "f924a949b397a3c7",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        377,
+        512
+      ],
+      "bytes": 21236,
+      "status": "pending"
+    },
+    "cookie": {
+      "artKey": "senses.cookie",
+      "master": "art/stickers/senses/masters/cookie.png",
+      "metadata": "art/stickers/senses/masters/cookie.json",
+      "web": "static/stickers/senses/cookie.webp",
+      "seed": 20106,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "7f2dd1ee7aeff25c",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        475
+      ],
+      "bytes": 43908,
+      "status": "pending"
+    },
+    "ice": {
+      "artKey": "senses.ice",
+      "master": "art/stickers/senses/masters/ice.png",
+      "metadata": "art/stickers/senses/masters/ice.json",
+      "web": "static/stickers/senses/ice.webp",
+      "seed": 20107,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "9262c3e1418a976f",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        451,
+        490
+      ],
+      "bytes": 33164,
+      "status": "pending"
+    },
+    "soft": {
+      "artKey": "senses.soft",
+      "master": "art/stickers/senses/masters/soft.png",
+      "metadata": "art/stickers/senses/masters/soft.json",
+      "web": "static/stickers/senses/soft.webp",
+      "seed": 20108,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "501494b48f46d729",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        402
+      ],
+      "bytes": 29790,
+      "status": "pending"
+    }
+  }
+}
