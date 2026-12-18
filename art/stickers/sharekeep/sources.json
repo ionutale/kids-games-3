@@ -1,0 +1,113 @@
+{
+  "batch": "sharekeep",
+  "title": "Share or keep scenes (batch.share-keep.* art keys)",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 768x768, 4 steps, seeds 22101-22106",
+  "note": "Realistic die-cut scene stickers for Share or keep (Kindness baskets): 6 batch.share-keep.* keys (two-kids-toy, split-snack, pass-ball, hug-teddy, own-cup, private-box). Pending approval in the iteration round.",
+  "approved": null,
+  "status": "pending",
+  "stickers": {
+    "two-kids-toy": {
+      "artKey": "batch.share-keep.two-kids-toy",
+      "master": "art/stickers/sharekeep/masters/two-kids-toy.png",
+      "metadata": "art/stickers/sharekeep/masters/two-kids-toy.json",
+      "web": "static/stickers/sharekeep/two-kids-toy.webp",
+      "seed": 22101,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "bda6ac95f31e8a6d",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        364
+      ],
+      "bytes": 36238,
+      "status": "pending"
+    },
+    "split-snack": {
+      "artKey": "batch.share-keep.split-snack",
+      "master": "art/stickers/sharekeep/masters/split-snack.png",
+      "metadata": "art/stickers/sharekeep/masters/split-snack.json",
+      "web": "static/stickers/sharekeep/split-snack.webp",
+      "seed": 22102,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "9f96c51d7018f335",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        456
+      ],
+      "bytes": 53774,
+      "status": "pending"
+    },
+    "pass-ball": {
+      "artKey": "batch.share-keep.pass-ball",
+      "master": "art/stickers/sharekeep/masters/pass-ball.png",
+      "metadata": "art/stickers/sharekeep/masters/pass-ball.json",
+      "web": "static/stickers/sharekeep/pass-ball.webp",
+      "seed": 22103,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "7b1d62ae37509817",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        417
+      ],
+      "bytes": 48288,
+      "status": "pending"
+    },
+    "hug-teddy": {
+      "artKey": "batch.share-keep.hug-teddy",
+      "master": "art/stickers/sharekeep/masters/hug-teddy.png",
+      "metadata": "art/stickers/sharekeep/masters/hug-teddy.json",
+      "web": "static/stickers/sharekeep/hug-teddy.webp",
+      "seed": 22104,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "f55deead9b5bea5d",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        365,
+        512
+      ],
+      "bytes": 34130,
+      "status": "pending"
+    },
+    "own-cup": {
+      "artKey": "batch.share-keep.own-cup",
+      "master": "art/stickers/sharekeep/masters/own-cup.png",
+      "metadata": "art/stickers/sharekeep/masters/own-cup.json",
+      "web": "static/stickers/sharekeep/own-cup.webp",
+      "seed": 22105,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "6fa54d7d167bf983",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        319,
+        512
+      ],
+      "bytes": 23968,
+      "status": "pending"
+    },
+    "private-box": {
+      "artKey": "batch.share-keep.private-box",
+      "master": "art/stickers/sharekeep/masters/private-box.png",
+      "metadata": "art/stickers/sharekeep/masters/private-box.json",
+      "web": "static/stickers/sharekeep/private-box.webp",
+      "seed": 22106,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "4a08048b2d372370",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        364,
+        512
+      ],
+      "bytes": 33484,
+      "status": "pending"
+    }
+  }
+}
