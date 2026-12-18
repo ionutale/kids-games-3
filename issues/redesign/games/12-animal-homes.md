@@ -5,6 +5,7 @@
 **Blocked by:** None — [Game: Body parts (body-parts)](11-body-parts.md) is closed.
 **Status:** claimed (frontier; in progress)
 **Order:** 12 of 101 — free set
+**Mechanic chosen:** **A — Garden trails** (round 1): a sunny garden with a hub token and 2–5 dashed trails forking to destination tokens; tap a trail and the sticker hops along it to its match — green path + badge + sparks on the right one, coral trail wobble + Try again! on a wrong one. Picked by the user from `prototype/animal-homes/round-1` (`5f881cd`, pushed); round-1 B Hollow-tree doors and C Sticker scrapbook were also prototyped and not chosen.
 
 **Area:** World · **Access:** Free
 **Current shape:** kind `choice`; image via `HomeAnimalArt`; web `src/routes/play/animal-homes/`; iOS builder `scripts/ios/builders/world.mjs`.
