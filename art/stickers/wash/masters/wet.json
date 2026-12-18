@@ -1,0 +1,22 @@
+{
+  "image_id": "d700b95e992499a7",
+  "image_url": "http://192.168.1.10:4173/api/library/d700b95e992499a7/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a shiny chrome bathroom faucet with a gentle clear blue stream of water pouring down from the spout and a few sparkling water droplets splashing at the bottom, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 21101,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-18T18:35:48.985Z",
+  "name": "wet",
+  "requested_seed": 21101,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "wash.step.wet",
+  "subject": "a shiny chrome bathroom faucet with a gentle clear blue stream of water pouring down from the spout and a few sparkling water droplets splashing at the bottom"
+}
