@@ -1,9 +1,9 @@
 # Game: Wash your hands (`wash-hands`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Five senses (five-senses)](13-five-senses.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None — [Game: Five senses (five-senses)](13-five-senses.md) is closed.
+**Status:** claimed (frontier; in progress)
 **Order:** 14 of 101 — free set
 
 **Area:** Daily life · **Access:** Free
