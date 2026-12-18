@@ -9,6 +9,7 @@
 	 * Switchable by tabs or `?variant=A|B|C`. Never merged.
 	 */
 	import { onDestroy } from 'svelte';
+	import { dev } from '$app/environment';
 	import { page } from '$app/state';
 	import { getLocale, localizeHref, locales } from '#lib/paraglide/runtime.js';
 	import { m } from '#lib/paraglide/messages.js';
@@ -310,6 +311,37 @@
 		else cStart();
 	}
 
+	const MECHANIC_ORDER: PrototypeMechanicKey[] = ['A', 'B', 'C'];
+	function goVariant(key: PrototypeMechanicKey): void {
+		iteration = key;
+		if (typeof window === 'undefined') return;
+		const url = new URL(window.location.href);
+		url.searchParams.set('variant', key);
+		window.history.replaceState(window.history.state, '', url.toString());
+	}
+	function cycleVariant(delta: number): void {
+		const index = MECHANIC_ORDER.indexOf(iteration);
+		const next = MECHANIC_ORDER[(index + delta + MECHANIC_ORDER.length) % MECHANIC_ORDER.length];
+		goVariant(next);
+	}
+	function onSwitcherKey(event: KeyboardEvent): void {
+		if (!dev) return;
+		const target = event.target as HTMLElement | null;
+		if (
+			target &&
+			(target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+		) {
+			return;
+		}
+		if (event.key === 'ArrowLeft') {
+			event.preventDefault();
+			cycleVariant(-1);
+		} else if (event.key === 'ArrowRight') {
+			event.preventDefault();
+			cycleVariant(1);
+		}
+	}
+
 	onDestroy(() => {
 		aClear();
 		bClear();
@@ -404,7 +436,7 @@
 				role="tab"
 				aria-selected={iteration === item.key}
 				data-tab={item.key}
-				onclick={() => (iteration = item.key)}
+				onclick={() => goVariant(item.key)}
 			>
 				<span class="proto-tab-key">{item.key}</span>
 				<span class="proto-tab-copy">
@@ -631,10 +663,35 @@
 	</div>
 {/if}
 
+{#if dev}
+	<div class="proto-switcher" role="group" aria-label="Prototype variant switcher">
+		<button
+			class="proto-switcher-arrow"
+			type="button"
+			aria-label="Previous variant"
+			onclick={() => cycleVariant(-1)}
+		>
+			←
+		</button>
+		<span class="proto-switcher-label">
+			<strong>{iteration}</strong> · {active.label}
+		</span>
+		<button
+			class="proto-switcher-arrow"
+			type="button"
+			aria-label="Next variant"
+			onclick={() => cycleVariant(1)}
+		>
+			→
+		</button>
+	</div>
+{/if}
+
 <svelte:window
 	onpointermove={bPointerMove}
 	onpointerup={bPointerUp}
 	onpointercancel={bPointerCancel}
+	onkeydown={onSwitcherKey}
 />
 
 <style>
@@ -1572,6 +1629,59 @@
 		}
 	}
 
+	/* floating prototype switcher (dev only) ------------------------------ */
+	.proto-switcher {
+		position: fixed;
+		left: 50%;
+		bottom: calc(0.9rem + env(safe-area-inset-bottom));
+		transform: translateX(-50%);
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.35rem 0.45rem;
+		border-radius: 999px;
+		background: #2c2420;
+		color: #fff7ec;
+		box-shadow:
+			0 0.6rem 1.4rem rgba(40, 25, 10, 0.35),
+			0 0 0 2px rgba(255, 247, 236, 0.16);
+		font-size: 0.85rem;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	.proto-switcher-arrow {
+		display: grid;
+		place-items: center;
+		width: 2.15rem;
+		height: 2.15rem;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: rgba(255, 247, 236, 0.16);
+		color: #fff7ec;
+		font: inherit;
+		font-size: 1.1rem;
+		font-weight: 800;
+		line-height: 1;
+		cursor: pointer;
+		transition: background 140ms ease;
+	}
+
+	.proto-switcher-arrow:hover,
+	.proto-switcher-arrow:focus-visible {
+		background: #f5a623;
+		color: #2c2420;
+		outline: none;
+	}
+
+	.proto-switcher-label {
+		min-width: 10.5rem;
+		text-align: center;
+		line-height: 1.2;
+	}
+
 	/* responsive ---------------------------------------------------------- */
 	@media (max-width: 920px) {
 		.proto-work {
@@ -1597,6 +1707,19 @@
 		}
 		.proto-title {
 			font-size: 1.55rem;
+		}
+		.proto-switcher {
+			font-size: 0.76rem;
+			gap: 0.35rem;
+			padding: 0.28rem 0.35rem;
+		}
+		.proto-switcher-label {
+			min-width: 8.6rem;
+		}
+		.proto-switcher-arrow {
+			width: 1.95rem;
+			height: 1.95rem;
+			font-size: 1rem;
 		}
 		.bp-stage {
 			padding: 0.9rem 0.55rem 0.8rem;
@@ -1648,7 +1771,8 @@
 	@media (prefers-reduced-motion: reduce) {
 		.proto-tab,
 		.bp-pip,
-		.bp-plaster-chip {
+		.bp-plaster-chip,
+		.proto-switcher-arrow {
 			transition: none;
 		}
 		.bp-spark,
