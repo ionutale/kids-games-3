@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: Body parts (body-parts)](11-body-parts.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: Body parts (body-parts)](11-body-parts.md) is closed.
+**Status:** open (frontier)
 **Order:** 12 of 101 — free set
 
 **Area:** World · **Access:** Free
