@@ -1,9 +1,9 @@
 # Game: Animal homes (`animal-homes`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
+**Assignee:** main agent (this session)
 **Blocked by:** None — [Game: Body parts (body-parts)](11-body-parts.md) is closed.
-**Status:** open (frontier)
+**Status:** claimed (frontier; in progress)
 **Order:** 12 of 101 — free set
 
 **Area:** World · **Access:** Free
