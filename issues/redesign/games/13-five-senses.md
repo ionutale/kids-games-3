@@ -1,9 +1,9 @@
 # Game: Five senses (`five-senses`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
+**Assignee:** main agent (this session)
 **Blocked by:** None — [Game: Animal homes (animal-homes)](12-animal-homes.md) is closed.
-**Status:** open (frontier)
+**Status:** claimed (frontier; in progress)
 **Order:** 13 of 101 — free set
 
 **Area:** World · **Access:** Free
