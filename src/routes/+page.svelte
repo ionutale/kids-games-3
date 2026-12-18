@@ -1345,7 +1345,7 @@
 		<div class="row"><a class="btn" href={cleanHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedClean })}</span></div></div>
 </section>
 <section class="card game-card" aria-label={m.sharekeep_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="share-keep" scene="two-kids-toy" /></span></div>
+	<div class="thumb"><BatchSceneArt game="share-keep" scene="two-kids-toy" /></div>
 	<div><h2>{m.sharekeep_name()}</h2><p>{m.sharekeep_desc()}</p>
 		<div class="row"><a class="btn" href={shareHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedShare })}</span></div></div>
 </section>

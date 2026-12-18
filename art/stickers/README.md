@@ -18,6 +18,7 @@ art/stickers/
   home/        7 home.* homes + 4 homeanimal.* animals for Animal homes
   senses/      8 senses.* cue stickers for Five senses
   wash/        6 wash.step.* step stickers for Wash your hands
+  sharekeep/   6 batch.share-keep.* scene stickers for Share or keep
   jigsaw/      5 square 1024px scene masters + 379 jigsaw.* crop WebPs + scene previews
   fruits/      existing approved fruit.* pilot (sources.json unchanged)
   opposites/   existing approved opposite.sky.*/way.* pilot (sources.json unchanged)
@@ -41,7 +42,8 @@ art/stickers/
   Wrapped components: `FruitArt`, `ShapeArt`, `KindArt` (5 shared keys; other
   `kind.*` fall back to SVG), `WeatherArt`, `SeasonArt`, `BodyArt`, `HomeArt`
   (`home.*`), `HomeAnimalArt` (`homeanimal.*`; shared `kind.cat|dog|fish` for
-  cat/dog/fish), `FiveSensesArt` (`senses.*`), `StepArt` (`wash.step.*`), `BunnyFace` (composed `face.*`), `OppositeArt`
+  cat/dog/fish), `FiveSensesArt` (`senses.*`), `StepArt` (`wash.step.*`), `BatchSceneArt` (`batch.*`,
+  e.g. `batch.share-keep.*`), `BunnyFace` (composed `face.*`), `OppositeArt`
   (`opposite.sky.*`/`way.*`) and `JigsawSceneArt` (whole-scene sticker preview
   for the ghost board and `JigsawPiece`, legacy SVG per scene fallback). The
   generated map also resolves all 379 `jigsaw.*` crop keys to their WebPs.
@@ -70,9 +72,9 @@ node scripts/stickers/build-map.mjs
 
 ## Remaining work (not generated here)
 
-- 307 legacy art keys: 13 single-game `kind.*` keys plus the remaining 294
+- 301 legacy art keys: 13 single-game `kind.*` keys plus the remaining 288
   single-game leaf/scene keys (each game ticket generates/approves its own).
-  512 of 819 keys are covered by generated/derived stickers.
+  518 of 819 keys are covered by generated/derived stickers.
 - Wiring for composite/non-key web art (`SinkFloatTank`, `RecycleArt`,
   `FirstSoundArt` first/last namespace, `happy` expression variants,
   `HandsWash`, `KidBath`, `ClockArt`, `ScaleArt`, `LumiSun`, plus per-cell

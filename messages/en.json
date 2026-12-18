@@ -780,6 +780,7 @@
 	"sharekeep_desc": "See a kind choice. Tap share or keep.",
 	"sharekeep_prompt": "Share or keep?",
 	"sharekeep_hint": "Sharing means taking turns. Some things are just yours.",
+	"sharekeep_play_help": "Drag the picture into Share or Keep — or just tap the right container.",
 	"sharekeep_share": "Share",
 	"sharekeep_keep": "Keep",
 	"askgrab_name": "Ask or grab",

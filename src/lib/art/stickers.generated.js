@@ -5,6 +5,48 @@ export const STICKER_STYLE_VERSION = 1;
 
 /** @type {Readonly<Record<string, { src: string, width: number, height: number, source: string, status: string }>>} */
 export const STICKER_MAP = Object.freeze({
+	'batch.share-keep.hug-teddy': Object.freeze({
+		src: '/stickers/sharekeep/hug-teddy.webp',
+		width: 365,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'batch.share-keep.own-cup': Object.freeze({
+		src: '/stickers/sharekeep/own-cup.webp',
+		width: 319,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'batch.share-keep.pass-ball': Object.freeze({
+		src: '/stickers/sharekeep/pass-ball.webp',
+		width: 512,
+		height: 417,
+		source: 'master',
+		status: 'approved'
+	}),
+	'batch.share-keep.private-box': Object.freeze({
+		src: '/stickers/sharekeep/private-box.webp',
+		width: 364,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'batch.share-keep.split-snack': Object.freeze({
+		src: '/stickers/sharekeep/split-snack.webp',
+		width: 512,
+		height: 456,
+		source: 'master',
+		status: 'approved'
+	}),
+	'batch.share-keep.two-kids-toy': Object.freeze({
+		src: '/stickers/sharekeep/two-kids-toy.webp',
+		width: 512,
+		height: 364,
+		source: 'master',
+		status: 'approved'
+	}),
 	'body.figure': Object.freeze({
 		src: '/stickers/body/figure.webp',
 		width: 236,

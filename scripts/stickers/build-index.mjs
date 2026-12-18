@@ -28,6 +28,7 @@ const BATCHES = [
 	{ id: 'home', manifest: 'art/stickers/home/sources.json', collection: 'stickers' },
 	{ id: 'senses', manifest: 'art/stickers/senses/sources.json', collection: 'stickers' },
 	{ id: 'wash', manifest: 'art/stickers/wash/sources.json', collection: 'stickers' },
+	{ id: 'sharekeep', manifest: 'art/stickers/sharekeep/sources.json', collection: 'stickers' },
 	{ id: 'jigsaw', manifest: 'art/stickers/jigsaw/sources.json', collection: 'stickers' },
 	{ id: 'derived', manifest: 'art/stickers/derived/sources.json', collection: 'stickers' }
 ];

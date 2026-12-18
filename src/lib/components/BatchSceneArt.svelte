@@ -1,12 +1,20 @@
 <script lang="ts">
-	/** Compact scene art for batch-25 classify games. */
-	let { game, scene }: { game: string; scene: string } = $props();
-	const label = $derived(scene.replace(/-/g, ' '));
+	/** Scene art for batch-25 classify games: realistic sticker when available, legacy SVG otherwise. */
+	import { artKeyForComponent, stickerForKey } from '#lib/art/stickers.js';
+	import StickerImage from './StickerImage.svelte';
+
+	let { game, scene, label = '' }: { game: string; scene: string; label?: string } = $props();
+	const artKey = $derived(artKeyForComponent('BatchSceneArt', { game, scene }) ?? '');
+	const sticker = $derived(artKey ? stickerForKey(artKey) : null);
+	const fallbackLabel = $derived(scene.replace(/-/g, ' '));
 	const hue = $derived(
 		[...`${game}:${scene}`].reduce((n, c) => n + c.charCodeAt(0), 0) % 360
 	);
 </script>
 
+{#if sticker}
+	<StickerImage {artKey} {label} class="batch-scene-art" />
+{:else}
 <svg class="batch-scene-art" viewBox="0 0 120 120" role="img" aria-hidden="true">
 	<rect width="120" height="120" rx="18" fill={`hsl(${hue} 45% 88%)`} />
 	{#if scene.includes('light') || scene === 'red-light' || scene === 'green-light'}
@@ -125,13 +133,14 @@
 			text-anchor="middle"
 			font-size="14"
 			font-weight="700"
-			fill="#4a2c2a">{label.slice(0, 10)}</text
+			fill="#4a2c2a">{fallbackLabel.slice(0, 10)}</text
 		>
 	{/if}
 </svg>
+{/if}
 
 <style>
-	.batch-scene-art { width: 11rem; height: 11rem; display: block; margin: 0.35rem auto; }
+	:global(.batch-scene-art) { width: 11rem; height: 11rem; display: block; margin: 0.35rem auto; }
 	.pulse { animation: pulse 1.2s ease-in-out infinite; }
 	.bounce { animation: bounce 0.9s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 	.bob { animation: bob 1.5s ease-in-out infinite; }

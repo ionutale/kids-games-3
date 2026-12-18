@@ -780,6 +780,7 @@
 	"sharekeep_desc": "Guarda una scelta gentile. Tocca condividi o tieni.",
 	"sharekeep_prompt": "Condividi o tieni?",
 	"sharekeep_hint": "Condividere vuol dire fare a turni. Alcune cose sono solo tue.",
+	"sharekeep_play_help": "Trascina l'immagine in Condividi o Tieni — oppure tocca il contenitore giusto.",
 	"sharekeep_share": "Condividi",
 	"sharekeep_keep": "Tieni",
 	"askgrab_name": "Chiedere o prendere",

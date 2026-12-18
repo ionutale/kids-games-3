@@ -1,0 +1,22 @@
+{
+  "image_id": "f55deead9b5bea5d",
+  "image_url": "http://192.168.1.10:4173/api/library/f55deead9b5bea5d/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of one young child hugging a soft fluffy brown teddy bear tightly with eyes closed and a big happy smile, waist-up, isolated subjects only on a plain flat background, no room interior, no furniture, no shelves, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 22104,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-18T20:15:51.013Z",
+  "name": "hug-teddy",
+  "requested_seed": 22104,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "batch.share-keep.hug-teddy",
+  "subject": "one young child hugging a soft fluffy brown teddy bear tightly with eyes closed and a big happy smile, waist-up, isolated subjects only on a plain flat background, no room interior, no furniture, no shelves"
+}
