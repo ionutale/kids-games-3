@@ -563,6 +563,7 @@
 	"homes_prompt_home": "Unde locuiește {animal}?",
 	"homes_prompt_animal": "Cine locuiește în {home}?",
 	"homes_hint": "Gândește-te unde doarme sau înoată acel animal.",
+	"homes_garden_help": "Citește întrebarea, apoi atinge panoul care duce la răspuns.",
 	"homes_bird": "pasărea",
 	"homes_fish": "peștele",
 	"homes_bunny": "iepurașul",

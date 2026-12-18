@@ -124,6 +124,83 @@ export const STICKER_MAP = Object.freeze({
 		source: 'master',
 		status: 'approved'
 	}),
+	'home.burrow': Object.freeze({
+		src: '/stickers/home/burrow.webp',
+		width: 512,
+		height: 363,
+		source: 'master',
+		status: 'approved'
+	}),
+	'home.cave': Object.freeze({
+		src: '/stickers/home/cave.webp',
+		width: 512,
+		height: 434,
+		source: 'master',
+		status: 'approved'
+	}),
+	'home.cushion': Object.freeze({
+		src: '/stickers/home/cushion.webp',
+		width: 512,
+		height: 380,
+		source: 'master',
+		status: 'approved'
+	}),
+	'home.hive': Object.freeze({
+		src: '/stickers/home/hive.webp',
+		width: 394,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'home.kennel': Object.freeze({
+		src: '/stickers/home/kennel.webp',
+		width: 474,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'home.nest': Object.freeze({
+		src: '/stickers/home/nest.webp',
+		width: 512,
+		height: 486,
+		source: 'master',
+		status: 'approved'
+	}),
+	'home.water': Object.freeze({
+		src: '/stickers/home/water.webp',
+		width: 512,
+		height: 405,
+		source: 'master',
+		status: 'approved'
+	}),
+	'homeanimal.bear': Object.freeze({
+		src: '/stickers/home/bear.webp',
+		width: 373,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'homeanimal.bee': Object.freeze({
+		src: '/stickers/home/bee.webp',
+		width: 512,
+		height: 412,
+		source: 'master',
+		status: 'approved'
+	}),
+	'homeanimal.bird': Object.freeze({
+		src: '/stickers/home/bird.webp',
+		width: 375,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'homeanimal.bunny': Object.freeze({
+		src: '/stickers/home/bunny.webp',
+		width: 282,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
 	'jigsaw.boat.2x3.0-0': Object.freeze({
 		src: '/stickers/jigsaw/crops/jigsaw.boat.2x3.0-0.webp',
 		width: 171,

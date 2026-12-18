@@ -1,0 +1,22 @@
+{
+  "image_id": "84bdf82b34dd4a5f",
+  "image_url": "http://192.168.1.10:4173/api/library/84bdf82b34dd4a5f/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a small cute realistic blue songbird standing, round plump body, soft sky-blue feathers with a pale cream belly, small orange beak, bright friendly dark eyes, tiny feet, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 19108,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-18T12:10:25.715Z",
+  "name": "bird",
+  "requested_seed": 19108,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "homeanimal.bird",
+  "subject": "a small cute realistic blue songbird standing, round plump body, soft sky-blue feathers with a pale cream belly, small orange beak, bright friendly dark eyes, tiny feet"
+}

@@ -144,6 +144,10 @@ export function artKeyForComponent(component, props) {
 			return typeof record.season === 'string' ? `season.${record.season}` : null;
 		case 'BodyArt':
 			return 'body.figure';
+		case 'HomeArt':
+			return typeof record.home === 'string' ? `home.${record.home}` : null;
+		case 'HomeAnimalArt':
+			return typeof record.animal === 'string' ? `homeanimal.${record.animal}` : null;
 		case 'BunnyFace':
 			return typeof record.emotion === 'string' ? `face.${record.emotion}` : null;
 		case 'OppositeArt':

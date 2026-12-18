@@ -563,6 +563,7 @@
 	"homes_prompt_home": "Where does the {animal} live?",
 	"homes_prompt_animal": "Who lives in the {home}?",
 	"homes_hint": "Think where that animal sleeps or swims.",
+	"homes_garden_help": "Read the question, then tap the signpost that leads to the answer.",
 	"homes_bird": "bird",
 	"homes_fish": "fish",
 	"homes_bunny": "bunny",

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import {
 	ANIMAL_FOR,
@@ -7,6 +8,7 @@ import {
 	isHomeId,
 	pickRounds
 } from './animal-homes';
+import { artKeyForComponent, stickerForKey } from './art/stickers.js';
 
 describe('animal-homes levels', () => {
 	test('ten levels', () => {
@@ -40,6 +42,38 @@ describe('pickRounds', () => {
 					expect(round.answer).toBe(round.animal);
 				}
 			}
+		}
+	});
+});
+
+describe('animal-homes sticker assets', () => {
+	test('realistic home.*, homeanimal.* and shared kind.* stickers resolve', () => {
+		const root = process.cwd();
+		expect(artKeyForComponent('HomeArt', { home: 'nest' })).toBe('home.nest');
+		expect(artKeyForComponent('HomeAnimalArt', { animal: 'bird' })).toBe('homeanimal.bird');
+		const homes = ['nest', 'water', 'burrow', 'kennel', 'cave', 'hive', 'cushion'];
+		for (const home of homes) {
+			const sticker = stickerForKey(`home.${home}`);
+			expect(sticker, `home.${home}`).not.toBeNull();
+			expect(sticker?.src).toBe(`/stickers/home/${home}.webp`);
+			expect(sticker?.status).toBe('approved');
+			expect(sticker?.width).toBeGreaterThan(0);
+			expect(sticker?.height).toBeGreaterThan(0);
+			expect(existsSync(`${root}/static/stickers/home/${home}.webp`)).toBe(true);
+		}
+		const animals = ['bird', 'bunny', 'bear', 'bee'];
+		for (const animal of animals) {
+			const sticker = stickerForKey(`homeanimal.${animal}`);
+			expect(sticker, `homeanimal.${animal}`).not.toBeNull();
+			expect(sticker?.src).toBe(`/stickers/home/${animal}.webp`);
+			expect(sticker?.status).toBe('approved');
+			expect(existsSync(`${root}/static/stickers/home/${animal}.webp`)).toBe(true);
+		}
+		// Shared kind.* stickers are reused for cat, dog and fish.
+		for (const animal of ['cat', 'dog', 'fish']) {
+			const sticker = stickerForKey(`kind.${animal}`);
+			expect(sticker, `kind.${animal}`).not.toBeNull();
+			expect(sticker?.src).toBe(`/stickers/kind/${animal}.webp`);
 		}
 	});
 });

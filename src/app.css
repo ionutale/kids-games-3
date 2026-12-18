@@ -2544,36 +2544,23 @@ a.level-tile:hover {
 	place-items: center;
 	width: 3.6rem;
 	height: 3.6rem;
-	border-radius: 0.85rem;
-	background: linear-gradient(160deg, #e8f6e8 0%, #c8e8c0 100%);
-	border: 3px solid #7aba6a;
-	overflow: hidden;
 }
 
-.homes-thumb .home-art,
-.homes-thumb .home-animal-art,
-.homes-thumb .home-animal-wrap,
 .homes-thumb svg {
-	width: 2.6rem;
-	height: auto;
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 0.75rem;
+	border: 3px solid #a9743f;
+	background: #fffdf7;
+	box-shadow: 0 3px 0 rgba(96, 62, 30, 0.16);
 }
 
 .homes-thumb .home-animal-wrap {
 	display: grid;
 	place-items: center;
-}
-
-.homes-thumb.big {
-	width: 5.2rem;
-	height: 5.2rem;
-	border-radius: 1.1rem;
-}
-
-.homes-thumb.big .home-art,
-.homes-thumb.big .home-animal-art,
-.homes-thumb.big .home-animal-wrap,
-.homes-thumb.big svg {
-	width: 4rem;
+	width: 100%;
+	height: 100%;
 }
 
 .game-card .homes-thumb {
@@ -2581,51 +2568,14 @@ a.level-tile:hover {
 	height: 4.6rem;
 }
 
-.game-card .homes-thumb .home-art,
-.game-card .homes-thumb .home-animal-art,
-.game-card .homes-thumb .home-animal-wrap,
-.game-card .homes-thumb svg {
-	width: 3.4rem;
-}
-
 .level-tile .homes-thumb {
 	width: 2.8rem;
 	height: 2.8rem;
-	border-width: 2px;
 }
 
-.level-tile .homes-thumb .home-art,
-.level-tile .homes-thumb .home-animal-art,
-.level-tile .homes-thumb .home-animal-wrap,
 .level-tile .homes-thumb svg {
-	width: 2rem;
-}
-
-.homes-stage {
-	display: flex;
-	justify-content: center;
-	margin: 0.75rem 0 0.5rem;
-}
-
-.homes-answers {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
-	gap: 0.65rem;
-}
-
-.homes-btn {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.3rem;
-	padding: 0.55rem 0.4rem;
-	min-height: auto;
-}
-
-.homes-label {
-	font-size: 0.95rem;
-	font-weight: 700;
-	text-align: center;
+	border-radius: 0.55rem;
+	border-width: 2px;
 }
 
 .daynight-thumb {

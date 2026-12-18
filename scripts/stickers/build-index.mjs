@@ -25,6 +25,7 @@ const BATCHES = [
 	{ id: 'weather', manifest: 'art/stickers/weather/sources.json', collection: 'stickers' },
 	{ id: 'seasons', manifest: 'art/stickers/seasons/sources.json', collection: 'stickers' },
 	{ id: 'body', manifest: 'art/stickers/body/sources.json', collection: 'stickers' },
+	{ id: 'home', manifest: 'art/stickers/home/sources.json', collection: 'stickers' },
 	{ id: 'jigsaw', manifest: 'art/stickers/jigsaw/sources.json', collection: 'stickers' },
 	{ id: 'derived', manifest: 'art/stickers/derived/sources.json', collection: 'stickers' }
 ];

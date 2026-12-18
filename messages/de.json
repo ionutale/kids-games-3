@@ -563,6 +563,7 @@
 	"homes_prompt_home": "Wo wohnt {animal}?",
 	"homes_prompt_animal": "Wer wohnt in {home}?",
 	"homes_hint": "Denk nach, wo das Tier schläft oder schwimmt.",
+	"homes_garden_help": "Lies die Frage und tippe dann auf das Schild, das zur Antwort führt.",
 	"homes_bird": "der Vogel",
 	"homes_fish": "der Fisch",
 	"homes_bunny": "das Häschen",

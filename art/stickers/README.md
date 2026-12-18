@@ -13,6 +13,9 @@ art/stickers/
   shapes/      30 shared shape.* masters + review contact sheet + sources.json
   kind/        5 shared kind.* masters (apple, ball, cat, dog, fish)
   weather/     4 shared weather.* scene tiles (sunny, cloudy, rainy, snowy)
+  seasons/     4 shared season.* scene tiles (spring, summer, autumn, winter)
+  body/        1 body.figure realistic kid figure sticker
+  home/        7 home.* homes + 4 homeanimal.* animals for Animal homes
   jigsaw/      5 square 1024px scene masters + 379 jigsaw.* crop WebPs + scene previews
   fruits/      existing approved fruit.* pilot (sources.json unchanged)
   opposites/   existing approved opposite.sky.*/way.* pilot (sources.json unchanged)
@@ -34,12 +37,14 @@ art/stickers/
 - **Web resolver:** `src/lib/art/stickers.js` (`stickerForKey`, `stickerSrc`,
   `artKeyForComponent`, `requireSticker`) + `src/lib/components/StickerImage.svelte`.
   Wrapped components: `FruitArt`, `ShapeArt`, `KindArt` (5 shared keys; other
-  `kind.*` fall back to SVG), `WeatherArt`, `BunnyFace` (composed `face.*`),
-  `OppositeArt` (`opposite.sky.*`/`way.*`) and `JigsawSceneArt` (whole-scene
-  sticker preview for the ghost board and `JigsawPiece`, legacy SVG per scene
-  fallback). The generated map also resolves all 379 `jigsaw.*` crop keys to
-  their WebPs. `/ios-art?legacy=1` disables sticker rendering so the exporter
-  still gets legacy SVG for PDF keys.
+  `kind.*` fall back to SVG), `WeatherArt`, `SeasonArt`, `BodyArt`, `HomeArt`
+  (`home.*`), `HomeAnimalArt` (`homeanimal.*`; shared `kind.cat|dog|fish` for
+  cat/dog/fish), `BunnyFace` (composed `face.*`), `OppositeArt`
+  (`opposite.sky.*`/`way.*`) and `JigsawSceneArt` (whole-scene sticker preview
+  for the ghost board and `JigsawPiece`, legacy SVG per scene fallback). The
+  generated map also resolves all 379 `jigsaw.*` crop keys to their WebPs.
+  `/ios-art?legacy=1` disables sticker rendering so the exporter still gets
+  legacy SVG for PDF keys.
 - **iOS exporter:** `scripts/ios/art-export.mjs` reads the index and writes PNG
   imagesets + a schemaVersion 2 (`mixed`/`png`) manifest for sticker keys while
   keeping the SVG→PDF path per legacy key, the 819 keys, `assetNameForKey`,
@@ -63,8 +68,9 @@ node scripts/stickers/build-map.mjs
 
 ## Remaining work (not generated here)
 
-- 337 legacy art keys: 13 single-game `kind.*` keys plus the remaining 324
+- 321 legacy art keys: 13 single-game `kind.*` keys plus the remaining 308
   single-game leaf/scene keys (each game ticket generates/approves its own).
+  498 of 819 keys are covered by generated/derived stickers.
 - Wiring for composite/non-key web art (`SinkFloatTank`, `RecycleArt`,
   `FirstSoundArt` first/last namespace, `happy` expression variants,
   `HandsWash`, `KidBath`, `ClockArt`, `ScaleArt`, `LumiSun`, plus per-cell
