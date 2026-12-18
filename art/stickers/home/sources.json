@@ -1,0 +1,198 @@
+{
+  "batch": "home",
+  "title": "Animal homes (home.* homes + homeanimal.* animals)",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 768x768, 4 steps, seeds 19101-19111",
+  "note": "Realistic die-cut stickers for Animal homes Garden trails: 7 home.* homes (nest, water, burrow, kennel, cave, hive, cushion) and 4 homeanimal.* animals (bird, bunny, bear, bee); shared kind.cat|dog|fish reused from the kind batch. Pending approval in the iteration round.",
+  "approved": null,
+  "status": "pending",
+  "stickers": {
+    "nest": {
+      "artKey": "home.nest",
+      "master": "art/stickers/home/masters/nest.png",
+      "metadata": "art/stickers/home/masters/nest.json",
+      "web": "static/stickers/home/nest.webp",
+      "seed": 19101,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "117f18e437845098",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        486
+      ],
+      "bytes": 60692,
+      "status": "pending"
+    },
+    "water": {
+      "artKey": "home.water",
+      "master": "art/stickers/home/masters/water.png",
+      "metadata": "art/stickers/home/masters/water.json",
+      "web": "static/stickers/home/water.webp",
+      "seed": 19102,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "28d04dc2036dae3c",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        405
+      ],
+      "bytes": 34176,
+      "status": "pending"
+    },
+    "burrow": {
+      "artKey": "home.burrow",
+      "master": "art/stickers/home/masters/burrow.png",
+      "metadata": "art/stickers/home/masters/burrow.json",
+      "web": "static/stickers/home/burrow.webp",
+      "seed": 19103,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "87c436afb8d55b43",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        363
+      ],
+      "bytes": 48420,
+      "status": "pending"
+    },
+    "kennel": {
+      "artKey": "home.kennel",
+      "master": "art/stickers/home/masters/kennel.png",
+      "metadata": "art/stickers/home/masters/kennel.json",
+      "web": "static/stickers/home/kennel.webp",
+      "seed": 19104,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "08d37b81c9f7664b",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        474,
+        512
+      ],
+      "bytes": 24044,
+      "status": "pending"
+    },
+    "cave": {
+      "artKey": "home.cave",
+      "master": "art/stickers/home/masters/cave.png",
+      "metadata": "art/stickers/home/masters/cave.json",
+      "web": "static/stickers/home/cave.webp",
+      "seed": 19105,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "cca0110837ac3499",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        434
+      ],
+      "bytes": 34560,
+      "status": "pending"
+    },
+    "hive": {
+      "artKey": "home.hive",
+      "master": "art/stickers/home/masters/hive.png",
+      "metadata": "art/stickers/home/masters/hive.json",
+      "web": "static/stickers/home/hive.webp",
+      "seed": 19106,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "4abcc7d49373e314",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        394,
+        512
+      ],
+      "bytes": 26968,
+      "status": "pending"
+    },
+    "cushion": {
+      "artKey": "home.cushion",
+      "master": "art/stickers/home/masters/cushion.png",
+      "metadata": "art/stickers/home/masters/cushion.json",
+      "web": "static/stickers/home/cushion.webp",
+      "seed": 19107,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "937b109be8b68940",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        380
+      ],
+      "bytes": 25746,
+      "status": "pending"
+    },
+    "bird": {
+      "artKey": "homeanimal.bird",
+      "master": "art/stickers/home/masters/bird.png",
+      "metadata": "art/stickers/home/masters/bird.json",
+      "web": "static/stickers/home/bird.webp",
+      "seed": 19108,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "84bdf82b34dd4a5f",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        375,
+        512
+      ],
+      "bytes": 26582,
+      "status": "pending"
+    },
+    "bunny": {
+      "artKey": "homeanimal.bunny",
+      "master": "art/stickers/home/masters/bunny.png",
+      "metadata": "art/stickers/home/masters/bunny.json",
+      "web": "static/stickers/home/bunny.webp",
+      "seed": 19109,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "a246eddebe9da088",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        282,
+        512
+      ],
+      "bytes": 17824,
+      "status": "pending"
+    },
+    "bear": {
+      "artKey": "homeanimal.bear",
+      "master": "art/stickers/home/masters/bear.png",
+      "metadata": "art/stickers/home/masters/bear.json",
+      "web": "static/stickers/home/bear.webp",
+      "seed": 19110,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "8269beef3d5f0645",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        373,
+        512
+      ],
+      "bytes": 45358,
+      "status": "pending"
+    },
+    "bee": {
+      "artKey": "homeanimal.bee",
+      "master": "art/stickers/home/masters/bee.png",
+      "metadata": "art/stickers/home/masters/bee.json",
+      "web": "static/stickers/home/bee.webp",
+      "seed": 19111,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "14440e6581b3cfbf",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        512,
+        412
+      ],
+      "bytes": 39618,
+      "status": "pending"
+    }
+  }
+}
