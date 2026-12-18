@@ -1,9 +1,9 @@
 # Game: Add the fruit (`adding`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Share or keep (share-keep)](15-share-keep.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None — [Game: Share or keep (share-keep)](15-share-keep.md) is closed.
+**Status:** claimed (frontier; in progress)
 **Order:** 16 of 101 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
