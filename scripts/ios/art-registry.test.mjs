@@ -86,8 +86,8 @@ test('the web sticker resolver recognizes all 819 art keys and files exist', () 
 		);
 		assert.ok(sticker.width > 0 && sticker.height > 0, key);
 	}
-	assert.equal(withSticker, 498);
-	assert.equal(missing.length, 321);
+	assert.equal(withSticker, 506);
+	assert.equal(missing.length, 313);
 	assert.equal(missing.filter((key) => key.startsWith('jigsaw.')).length, 0);
 	assert.equal(missing.filter((key) => key.startsWith('kind.')).length, 13);
 	assert.throws(() => stickerForKey('mystery.thing'), /Unknown art key namespace/);
@@ -125,8 +125,8 @@ test('the exporter routes generated stickers to PNG and keeps legacy keys on PDF
 		else png += 1;
 	}
 	assert.equal(plan.size, 819);
-	assert.equal(png, 498);
-	assert.equal(legacy, 321);
+	assert.equal(png, 506);
+	assert.equal(legacy, 313);
 	assert.equal(png, Object.keys(index.stickers).length);
 	assert.equal(png + legacy, 819);
 	assert.equal(plan.get('shape.red.circle').source, 'sticker');
@@ -146,6 +146,7 @@ test('wrapped component prop mapping matches registry descriptors', () => {
 		'BodyArt',
 		'HomeArt',
 		'HomeAnimalArt',
+		'FiveSensesArt',
 		'BunnyFace',
 		'OppositeArt'
 	]);

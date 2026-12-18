@@ -3106,6 +3106,62 @@ export const STICKER_MAP = Object.freeze({
 		source: 'master',
 		status: 'approved'
 	}),
+	'senses.bell': Object.freeze({
+		src: '/stickers/senses/bell.webp',
+		width: 427,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'senses.book': Object.freeze({
+		src: '/stickers/senses/book.webp',
+		width: 512,
+		height: 329,
+		source: 'master',
+		status: 'approved'
+	}),
+	'senses.cookie': Object.freeze({
+		src: '/stickers/senses/cookie.webp',
+		width: 512,
+		height: 475,
+		source: 'master',
+		status: 'approved'
+	}),
+	'senses.drum': Object.freeze({
+		src: '/stickers/senses/drum.webp',
+		width: 483,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'senses.flower': Object.freeze({
+		src: '/stickers/senses/flower.webp',
+		width: 377,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'senses.ice': Object.freeze({
+		src: '/stickers/senses/ice.webp',
+		width: 451,
+		height: 490,
+		source: 'master',
+		status: 'approved'
+	}),
+	'senses.rainbow': Object.freeze({
+		src: '/stickers/senses/rainbow.webp',
+		width: 512,
+		height: 304,
+		source: 'master',
+		status: 'approved'
+	}),
+	'senses.soft': Object.freeze({
+		src: '/stickers/senses/soft.webp',
+		width: 512,
+		height: 402,
+		source: 'master',
+		status: 'approved'
+	}),
 	'shadow.face.angry': Object.freeze({
 		src: '/stickers/derived/shadow.face.angry.webp',
 		width: 519,

@@ -1,0 +1,22 @@
+{
+  "image_id": "42daade51fb74e90",
+  "image_url": "http://192.168.1.10:4173/api/library/42daade51fb74e90/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of a bright glossy rainbow arc with soft fluffy white clouds at both ends, shiny bands of red, orange, yellow, green and blue, cheerful and glowing, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 20101,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-18T16:41:25.443Z",
+  "name": "rainbow",
+  "requested_seed": 20101,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "senses.rainbow",
+  "subject": "a bright glossy rainbow arc with soft fluffy white clouds at both ends, shiny bands of red, orange, yellow, green and blue, cheerful and glowing"
+}

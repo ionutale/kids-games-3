@@ -648,6 +648,7 @@
 	"senses_desc": "Guarda indizio. Tocca il senso.",
 	"senses_prompt": "Quale senso?",
 	"senses_hint": "Occhi vedono. Orecchie sentono. Naso odora. Bocca gusta. Mani toccano.",
+	"senses_playroom_help": "Trascina l'immagine al compagno di senso che può percepirla — oppure tocca un compagno.",
 	"senses_see": "Vista",
 	"senses_hear": "Udito",
 	"senses_smell": "Olfatto",

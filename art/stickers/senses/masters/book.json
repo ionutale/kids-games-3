@@ -1,0 +1,22 @@
+{
+  "image_id": "1873c4018afc0ae9",
+  "image_url": "http://192.168.1.10:4173/api/library/1873c4018afc0ae9/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "Sticker of an open colorful children's picture book with thick chunky pages, a teal cover and simple bright picture shapes like a sun, a tree and a balloon on the pages, no words, kid-friendly, centered. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 768,
+  "seed": 20102,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-18T16:41:57.501Z",
+  "name": "book",
+  "requested_seed": 20102,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "senses.book",
+  "subject": "an open colorful children's picture book with thick chunky pages, a teal cover and simple bright picture shapes like a sun, a tree and a balloon on the pages, no words"
+}

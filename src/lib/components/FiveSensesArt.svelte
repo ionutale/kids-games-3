@@ -1,11 +1,26 @@
 <script lang="ts">
 	import type { SenseCue } from '#lib/five-senses.js';
+	import { artKeyForComponent, stickerForKey } from '#lib/art/stickers.js';
 	import KindArt from '#lib/components/KindArt.svelte';
-	let { cue }: { cue: SenseCue } = $props();
+	import StickerImage from './StickerImage.svelte';
+
+	interface Props {
+		cue: SenseCue;
+		label?: string;
+		/** Stagger index for the idle motion phase. */
+		i?: number;
+	}
+
+	let { cue, label = '', i = 0 }: Props = $props();
+
+	const artKey = $derived(artKeyForComponent('FiveSensesArt', { cue }) as string);
+	const sticker = $derived(stickerForKey(artKey));
 </script>
 
-<span class="senses-art" data-cue={cue}>
-	{#if cue === 'cookie'}
+<span class="senses-art" class:sticker-art={!!sticker} data-cue={cue}>
+	{#if sticker}
+		<StickerImage {artKey} {label} class="senses-sticker idle-bob" {i} />
+	{:else if cue === 'cookie'}
 		<span class="pulse"><KindArt face="cookie" /></span>
 	{:else if cue === 'rainbow'}
 		<svg class="shimmer" viewBox="0 0 80 80" role="img" aria-hidden="true">
@@ -16,7 +31,16 @@
 		</svg>
 	{:else if cue === 'book'}
 		<svg class="pulse" viewBox="0 0 80 80" role="img" aria-hidden="true">
-			<rect x="16" y="18" width="48" height="44" rx="4" fill="#7ec8e8" stroke="#4a8fc0" stroke-width="3" />
+			<rect
+				x="16"
+				y="18"
+				width="48"
+				height="44"
+				rx="4"
+				fill="#7ec8e8"
+				stroke="#4a8fc0"
+				stroke-width="3"
+			/>
 			<path d="M40,18 V62" stroke="#4a8fc0" stroke-width="3" />
 		</svg>
 	{:else if cue === 'drum'}
@@ -27,7 +51,12 @@
 		</svg>
 	{:else if cue === 'bell'}
 		<svg class="swing" viewBox="0 0 80 80" role="img" aria-hidden="true">
-			<path d="M28,34 Q28,18 40,16 Q52,18 52,34 L58,50 H22 Z" fill="#f5c84c" stroke="#e0a820" stroke-width="3" />
+			<path
+				d="M28,34 Q28,18 40,16 Q52,18 52,34 L58,50 H22 Z"
+				fill="#f5c84c"
+				stroke="#e0a820"
+				stroke-width="3"
+			/>
 			<circle cx="40" cy="56" r="5" fill="#e0a820" />
 		</svg>
 	{:else if cue === 'flower'}
@@ -60,29 +89,74 @@
 		width: 100%;
 		height: auto;
 	}
-	.pulse { animation: sense-pulse 1.8s ease-in-out infinite; display: grid; }
-	.bounce { animation: sense-bounce 0.9s ease-in-out infinite; }
-	.swing { animation: sense-swing 1.2s ease-in-out infinite; transform-origin: 40px 16px; }
-	.sway { animation: sense-sway 2s ease-in-out infinite; transform-origin: 40px 70px; }
-	.shimmer { animation: sense-shimmer 1.6s ease-in-out infinite; }
+	.senses-art.sticker-art :global(svg) {
+		width: 100%;
+		height: 100%;
+		display: block;
+	}
+	.pulse {
+		animation: sense-pulse 1.8s ease-in-out infinite;
+		display: grid;
+	}
+	.bounce {
+		animation: sense-bounce 0.9s ease-in-out infinite;
+	}
+	.swing {
+		animation: sense-swing 1.2s ease-in-out infinite;
+		transform-origin: 40px 16px;
+	}
+	.sway {
+		animation: sense-sway 2s ease-in-out infinite;
+		transform-origin: 40px 70px;
+	}
+	.shimmer {
+		animation: sense-shimmer 1.6s ease-in-out infinite;
+	}
 	@keyframes sense-pulse {
-		0%, 100% { transform: scale(1); }
-		50% { transform: scale(1.08); }
+		0%,
+		100% {
+			transform: scale(1);
+		}
+		50% {
+			transform: scale(1.08);
+		}
 	}
 	@keyframes sense-bounce {
-		0%, 100% { transform: translateY(0); }
-		50% { transform: translateY(-8px); }
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-8px);
+		}
 	}
 	@keyframes sense-swing {
-		0%, 100% { transform: rotate(-10deg); }
-		50% { transform: rotate(10deg); }
+		0%,
+		100% {
+			transform: rotate(-10deg);
+		}
+		50% {
+			transform: rotate(10deg);
+		}
 	}
 	@keyframes sense-sway {
-		0%, 100% { transform: rotate(-4deg); }
-		50% { transform: rotate(4deg); }
+		0%,
+		100% {
+			transform: rotate(-4deg);
+		}
+		50% {
+			transform: rotate(4deg);
+		}
 	}
 	@keyframes sense-shimmer {
-		0%, 100% { opacity: 0.85; filter: brightness(1); }
-		50% { opacity: 1; filter: brightness(1.15); }
+		0%,
+		100% {
+			opacity: 0.85;
+			filter: brightness(1);
+		}
+		50% {
+			opacity: 1;
+			filter: brightness(1.15);
+		}
 	}
 </style>

@@ -648,6 +648,7 @@
 	"senses_desc": "See a cue. Tap which sense.",
 	"senses_prompt": "Which sense?",
 	"senses_hint": "Eyes see. Ears hear. Nose smells. Mouth tastes. Hands touch.",
+	"senses_playroom_help": "Drag the picture to the sense buddy that can sense it — or just tap a buddy.",
 	"senses_see": "See",
 	"senses_hear": "Hear",
 	"senses_smell": "Smell",

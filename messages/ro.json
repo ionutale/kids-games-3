@@ -648,6 +648,7 @@
 	"senses_desc": "Vezi un indiciu. Atinge simțul potrivit.",
 	"senses_prompt": "Care simț?",
 	"senses_hint": "Ochii văd. Urechile aud. Nasul miroase. Gura simte gustul. Mâinile pipăie.",
+	"senses_playroom_help": "Trage imaginea la prietenul simțului care o poate simți — sau atinge un prieten.",
 	"senses_see": "Văz",
 	"senses_hear": "Auz",
 	"senses_smell": "Miros",
