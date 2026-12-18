@@ -150,6 +150,8 @@ export function artKeyForComponent(component, props) {
 			return typeof record.animal === 'string' ? `homeanimal.${record.animal}` : null;
 		case 'FiveSensesArt':
 			return typeof record.cue === 'string' ? `senses.${record.cue}` : null;
+		case 'StepArt':
+			return typeof record.step === 'string' ? `wash.step.${record.step}` : null;
 		case 'BunnyFace':
 			return typeof record.emotion === 'string' ? `face.${record.emotion}` : null;
 		case 'OppositeArt':

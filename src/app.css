@@ -223,6 +223,12 @@ button,
 	padding: 0.5rem;
 }
 
+.game-card .thumb .step-art svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
 .game-card h2 {
 	margin: 0 0 0.25rem;
 	font-size: 1.7rem;

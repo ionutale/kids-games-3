@@ -3519,6 +3519,48 @@ export const STICKER_MAP = Object.freeze({
 		source: 'master',
 		status: 'approved'
 	}),
+	'wash.step.dry': Object.freeze({
+		src: '/stickers/wash/step-dry.webp',
+		width: 494,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'wash.step.fingers': Object.freeze({
+		src: '/stickers/wash/step-fingers.webp',
+		width: 512,
+		height: 392,
+		source: 'master',
+		status: 'approved'
+	}),
+	'wash.step.rinse': Object.freeze({
+		src: '/stickers/wash/step-rinse.webp',
+		width: 481,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
+	'wash.step.rub': Object.freeze({
+		src: '/stickers/wash/step-rub.webp',
+		width: 512,
+		height: 451,
+		source: 'master',
+		status: 'approved'
+	}),
+	'wash.step.soap': Object.freeze({
+		src: '/stickers/wash/step-soap.webp',
+		width: 512,
+		height: 452,
+		source: 'master',
+		status: 'approved'
+	}),
+	'wash.step.wet': Object.freeze({
+		src: '/stickers/wash/step-wet.webp',
+		width: 325,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
 	'weather.cloudy': Object.freeze({
 		src: '/stickers/weather/cloudy.webp',
 		width: 640,

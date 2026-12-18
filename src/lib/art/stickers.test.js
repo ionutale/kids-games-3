@@ -49,7 +49,7 @@ describe('web sticker resolver', () => {
 			const budget = manifestEntry.kind === 'scene' ? 250 * 1024 : 200 * 1024;
 			expect(statSync(file).size, `${key} size budget`).toBeLessThanOrEqual(budget);
 		}
-		expect(Object.keys(STICKER_MAP).length).toBe(506);
+		expect(Object.keys(STICKER_MAP).length).toBe(512);
 	});
 
 	test('all 379 jigsaw crop keys resolve to sized WebPs', () => {
@@ -171,6 +171,7 @@ describe('web sticker resolver', () => {
 			'HomeArt',
 			'HomeAnimalArt',
 			'FiveSensesArt',
+			'StepArt',
 			'BunnyFace',
 			'OppositeArt'
 		]);

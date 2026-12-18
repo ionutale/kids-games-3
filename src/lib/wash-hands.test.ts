@@ -1,4 +1,6 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
+import { artKeyForComponent, stickerForKey } from './art/stickers.js';
 import {
 	MAX_WASH_LEVEL,
 	WASH_ORDER,
@@ -38,5 +40,22 @@ describe('dealing', () => {
 		expect(isNextStep(order, 0, 'soap')).toBe(false);
 		expect(isNextStep(order, 2, 'rub')).toBe(true);
 		expect(nextStep(order, order.length)).toBeUndefined();
+	});
+});
+
+describe('wash-hands sticker assets', () => {
+	test('realistic wash.step.* stickers resolve to approved WebPs', () => {
+		const root = process.cwd();
+		const steps = ['wet', 'soap', 'rub', 'fingers', 'rinse', 'dry'] as const;
+		for (const step of steps) {
+			expect(artKeyForComponent('StepArt', { step })).toBe(`wash.step.${step}`);
+			const sticker = stickerForKey(`wash.step.${step}`);
+			expect(sticker, `wash.step.${step}`).not.toBeNull();
+			expect(sticker?.src).toBe(`/stickers/wash/step-${step}.webp`);
+			expect(sticker?.status).toBe('approved');
+			expect(sticker?.width).toBeGreaterThan(0);
+			expect(sticker?.height).toBeGreaterThan(0);
+			expect(existsSync(`${root}/static/stickers/wash/step-${step}.webp`)).toBe(true);
+		}
 	});
 });
