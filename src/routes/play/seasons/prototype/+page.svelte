@@ -1,10 +1,11 @@
 <script lang="ts">
 	/**
-	 * THROWAWAY PROTOTYPE — Seasons redesign, round 1 (mechanics).
-	 * Three genuinely different mechanics over the same four demo boards:
-	 *   A Season wheel   — tap the season word on the wooden year wheel around the picture.
-	 *   B Season mail    — tap or drag the scene postcard into the labelled mailbox.
-	 *   C Season railway — tap a station sign and the toy train rolls there.
+	 * THROWAWAY PROTOTYPE — Seasons redesign, round 2 (Season mail iterations).
+	 * Three interaction + sticker/UI iterations of the chosen Season mail
+	 * mechanic, sharing one state machine over the same four demo boards:
+	 *   A Golden afternoon post office
+	 *   B Red van village
+	 *   C Sorting office conveyor
 	 * Switchable by tabs or `?variant=A|B|C`. Never merged.
 	 */
 	import { onDestroy } from 'svelte';
@@ -14,23 +15,19 @@
 	import type { SeasonId } from '#lib/seasons.js';
 	import {
 		DEMO_BOARDS,
-		PROTOTYPE_MECHANICS,
-		RAIL_HOME_PERCENT,
+		PROTOTYPE_ITERATIONS,
 		TOTAL_DEMO_BOARDS,
 		isPrototypeKey,
-		stationPercent,
-		wheelPositions,
-		type PrototypeMechanicKey
+		iterationConfig,
+		type PrototypeIterationKey
 	} from '#lib/seasons-prototype.js';
 	import Confetti from '#lib/components/Confetti.svelte';
+	import SeasonStickerPhoto from '#lib/components/SeasonStickerPhoto.svelte';
 
 	const WRONG_MS = 900;
-	const WHEEL_HOLD_MS = 900;
-	const MAIL_FLY_MS = 420;
-	const MAIL_HOLD_MS = 780;
-	const RAIL_MOVE_MS = 520;
-	const RAIL_HOLD_MS = 850;
+	const HOLD_MS = 850;
 	const DRAG_THRESHOLD = 8;
+	const ALL_SEASONS: SeasonId[] = ['spring', 'summer', 'autumn', 'winter'];
 
 	const SPARKS = [
 		{ x: '-2.1rem', y: '-1.6rem', r: '-25deg', d: 0 },
@@ -42,10 +39,8 @@
 	] as const;
 
 	const variant = page.url.searchParams.get('variant');
-	let iteration = $state<PrototypeMechanicKey>(isPrototypeKey(variant) ? variant : 'A');
-	const active = $derived(
-		PROTOTYPE_MECHANICS.find((item) => item.key === iteration) ?? PROTOTYPE_MECHANICS[0]
-	);
+	let iteration = $state<PrototypeIterationKey>(isPrototypeKey(variant) ? variant : 'A');
+	const active = $derived(iterationConfig(iteration));
 	const locale = $derived(getLocale() as (typeof locales)[number]);
 	const backHref = $derived(localizeHref('/play/seasons', { locale }));
 
@@ -56,77 +51,18 @@
 		return m.season_winter();
 	}
 
-	// ── A — Season wheel ──────────────────────────────────────────────────────
-	let swBoard = $state(0);
-	let swPips = $state<boolean[]>([false, false, false, false]);
-	let swFeedback = $state<'correct' | 'wrong' | null>(null);
-	let swWrong = $state<SeasonId | null>(null);
-	let swCorrect = $state<SeasonId | null>(null);
-	let swMisses = $state(0);
-	let swDone = $state(false);
-	const swTimers = new Set<ReturnType<typeof setTimeout>>();
-	const swCurrent = $derived(swDone ? null : (DEMO_BOARDS[swBoard] ?? null));
-	const swLocked = $derived(swFeedback !== null);
-
-	function swLater(ms: number, fn: () => void): void {
-		const timer = setTimeout(() => {
-			swTimers.delete(timer);
-			fn();
-		}, ms);
-		swTimers.add(timer);
-	}
-	function swClear(): void {
-		for (const timer of swTimers) clearTimeout(timer);
-		swTimers.clear();
-	}
-	function swStart(): void {
-		swClear();
-		swBoard = 0;
-		swPips = [false, false, false, false];
-		swFeedback = null;
-		swWrong = null;
-		swCorrect = null;
-		swMisses = 0;
-		swDone = false;
-	}
-	function swPick(option: SeasonId): void {
-		if (swDone || swLocked) return;
-		const board = DEMO_BOARDS[swBoard];
-		if (!board || !board.options.includes(option)) return;
-		if (option === board.scene) {
-			swFeedback = 'correct';
-			swCorrect = option;
-			swWrong = null;
-			swLater(WHEEL_HOLD_MS, () => {
-				swPips = swPips.map((done, index) => (index === swBoard ? true : done));
-				swFeedback = null;
-				swCorrect = null;
-				if (swBoard + 1 >= DEMO_BOARDS.length) swDone = true;
-				else swBoard += 1;
-			});
-		} else {
-			swFeedback = 'wrong';
-			swWrong = option;
-			swMisses += 1;
-			swLater(WRONG_MS, () => {
-				swFeedback = null;
-				swWrong = null;
-			});
-		}
-	}
-
-	// ── B — Season mail ───────────────────────────────────────────────────────
-	let smBoard = $state(0);
-	let smPips = $state<boolean[]>([false, false, false, false]);
-	let smMisses = $state(0);
-	let smDone = $state(false);
-	let smPhase = $state<'idle' | 'flying' | 'landed'>('idle');
-	let smTarget = $state<SeasonId | null>(null);
-	let smWrong = $state<SeasonId | null>(null);
-	let smOver = $state<SeasonId | null>(null);
-	let smDragging = $state(false);
-	let smGhost = $state<{ x: number; y: number } | null>(null);
-	let smFlight = $state<{
+	// ── shared Season mail state machine ─────────────────────────────────────
+	let board = $state(0);
+	let pips = $state<boolean[]>([false, false, false, false]);
+	let misses = $state(0);
+	let done = $state(false);
+	let phase = $state<'idle' | 'flying' | 'landed'>('idle');
+	let target = $state<SeasonId | null>(null);
+	let wrong = $state<SeasonId | null>(null);
+	let over = $state<SeasonId | null>(null);
+	let dragging = $state(false);
+	let ghost = $state<{ x: number; y: number } | null>(null);
+	let flight = $state<{
 		left: number;
 		top: number;
 		width: number;
@@ -135,294 +71,171 @@
 		dy: number;
 		scale: number;
 	} | null>(null);
-	let smCardEl: HTMLDivElement | undefined = $state();
-	let smStageEl: HTMLDivElement | undefined = $state();
-	let smPointerId = -1;
-	let smStartX = 0;
-	let smStartY = 0;
-	const smTimers = new Set<ReturnType<typeof setTimeout>>();
-	const smCurrent = $derived(smDone ? null : (DEMO_BOARDS[smBoard] ?? null));
-	const smBusy = $derived(smPhase !== 'idle' || smWrong !== null);
-	const smFeedback = $derived(
-		smPhase === 'flying' || smPhase === 'landed' ? 'correct' : smWrong ? 'wrong' : null
+	let cardEl: HTMLDivElement | undefined = $state();
+	let stageEl: HTMLDivElement | undefined = $state();
+	let pointerId = -1;
+	let startX = 0;
+	let startY = 0;
+	const timers = new Set<ReturnType<typeof setTimeout>>();
+
+	const current = $derived(done ? null : (DEMO_BOARDS[board] ?? null));
+	const busy = $derived(phase !== 'idle' || wrong !== null);
+	const feedback = $derived(
+		phase === 'flying' || phase === 'landed' ? 'correct' : wrong ? 'wrong' : null
 	);
 
-	function smLater(ms: number, fn: () => void): void {
+	function later(ms: number, fn: () => void): void {
 		const timer = setTimeout(() => {
-			smTimers.delete(timer);
+			timers.delete(timer);
 			fn();
 		}, ms);
-		smTimers.add(timer);
+		timers.add(timer);
 	}
-	function smClear(): void {
-		for (const timer of smTimers) clearTimeout(timer);
-		smTimers.clear();
+	function clearTimers(): void {
+		for (const timer of timers) clearTimeout(timer);
+		timers.clear();
 	}
-	function smStart(): void {
-		smClear();
-		smBoard = 0;
-		smPips = [false, false, false, false];
-		smMisses = 0;
-		smDone = false;
-		smPhase = 'idle';
-		smTarget = null;
-		smWrong = null;
-		smOver = null;
-		smDragging = false;
-		smGhost = null;
-		smFlight = null;
-		smPointerId = -1;
+	function start(): void {
+		clearTimers();
+		board = 0;
+		pips = [false, false, false, false];
+		misses = 0;
+		done = false;
+		phase = 'idle';
+		target = null;
+		wrong = null;
+		over = null;
+		dragging = false;
+		ghost = null;
+		flight = null;
+		pointerId = -1;
 	}
-	function smPost(option: SeasonId): void {
-		if (smDone || smBusy) return;
-		const board = DEMO_BOARDS[smBoard];
-		if (!board || !board.options.includes(option)) return;
-		if (option === board.scene) {
-			smWrong = null;
-			smOver = null;
-			smGhost = null;
-			smDragging = false;
-			smTarget = option;
-			const cardRect = smCardEl?.getBoundingClientRect();
-			const slotRect = smStageEl
-				?.querySelector(`.sm-box[data-sm-box="${option}"] .sm-slot`)
+	function chooseIteration(key: PrototypeIterationKey): void {
+		if (key === iteration) return;
+		iteration = key;
+		start();
+	}
+	function post(option: SeasonId): void {
+		if (done || busy) return;
+		const currentBoard = DEMO_BOARDS[board];
+		if (!currentBoard || !currentBoard.options.includes(option)) return;
+		if (option === currentBoard.scene) {
+			wrong = null;
+			over = null;
+			ghost = null;
+			dragging = false;
+			target = option;
+			const photoRect = cardEl?.querySelector('.card-photo')?.getBoundingClientRect();
+			const slotRect = stageEl
+				?.querySelector(`.mail-box[data-box="${option}"] .box-slot`)
 				?.getBoundingClientRect();
-			if (cardRect && slotRect) {
-				const scale = 0.7;
-				const toLeft = slotRect.left + slotRect.width / 2 - (cardRect.width * scale) / 2;
-				const toTop = slotRect.top + slotRect.height / 2 - (cardRect.height * scale) / 2;
-				smFlight = {
-					left: cardRect.left,
-					top: cardRect.top,
-					width: cardRect.width,
-					height: cardRect.height,
-					dx: toLeft - cardRect.left,
-					dy: toTop - cardRect.top,
+			if (photoRect && slotRect) {
+				const scale = 0.4;
+				const toLeft = slotRect.left + slotRect.width / 2 - (photoRect.width * scale) / 2;
+				const toTop = slotRect.top + slotRect.height / 2 - (photoRect.height * scale) / 2;
+				flight = {
+					left: photoRect.left,
+					top: photoRect.top,
+					width: photoRect.width,
+					height: photoRect.height,
+					dx: toLeft - photoRect.left,
+					dy: toTop - photoRect.top,
 					scale
 				};
 			} else {
-				smFlight = null;
+				flight = null;
 			}
-			smPhase = 'flying';
-			smLater(MAIL_FLY_MS, () => {
-				smFlight = null;
-				smPhase = 'landed';
-				smLater(MAIL_HOLD_MS, () => {
-					smPips = smPips.map((done, index) => (index === smBoard ? true : done));
-					smPhase = 'idle';
-					smTarget = null;
-					smWrong = null;
-					if (smBoard + 1 >= DEMO_BOARDS.length) smDone = true;
-					else smBoard += 1;
+			phase = 'flying';
+			later(active.flightMs, () => {
+				flight = null;
+				phase = 'landed';
+				later(HOLD_MS, () => {
+					pips = pips.map((has, index) => (index === board ? true : has));
+					phase = 'idle';
+					target = null;
+					wrong = null;
+					if (board + 1 >= DEMO_BOARDS.length) done = true;
+					else board += 1;
 				});
 			});
 		} else {
-			smWrong = option;
-			smMisses += 1;
-			smTarget = null;
-			smPhase = 'idle';
-			smOver = null;
-			smLater(WRONG_MS, () => {
-				smWrong = null;
+			wrong = option;
+			misses += 1;
+			target = null;
+			phase = 'idle';
+			over = null;
+			later(WRONG_MS, () => {
+				wrong = null;
 			});
 		}
 	}
-	function smPointerDown(event: PointerEvent): void {
-		if (smDone || smBusy || smCurrent === null) return;
+	function pointerDown(event: PointerEvent): void {
+		if (done || busy || current === null) return;
 		if (event.pointerType === 'mouse' && event.button !== 0) return;
-		smPointerId = event.pointerId;
-		smStartX = event.clientX;
-		smStartY = event.clientY;
+		pointerId = event.pointerId;
+		startX = event.clientX;
+		startY = event.clientY;
 		(event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
 	}
-	function smPointerMove(event: PointerEvent): void {
-		if (smPointerId === -1 || event.pointerId !== smPointerId) return;
-		if (!smDragging) {
-			if (Math.hypot(event.clientX - smStartX, event.clientY - smStartY) < DRAG_THRESHOLD) return;
-			smDragging = true;
+	function pointerMove(event: PointerEvent): void {
+		if (pointerId === -1 || event.pointerId !== pointerId) return;
+		if (!dragging) {
+			if (Math.hypot(event.clientX - startX, event.clientY - startY) < DRAG_THRESHOLD) return;
+			dragging = true;
 		}
-		smGhost = { x: event.clientX, y: event.clientY };
+		ghost = { x: event.clientX, y: event.clientY };
 		const under = document.elementFromPoint(event.clientX, event.clientY) as HTMLElement | null;
-		const box = under?.closest('[data-sm-box]') as HTMLElement | null;
-		const season = box?.getAttribute('data-sm-box') as SeasonId | null;
-		smOver = season && smCurrent?.options.includes(season) ? season : null;
+		const box = under?.closest('[data-box]') as HTMLElement | null;
+		const season = box?.getAttribute('data-box') as SeasonId | null;
+		over = season && current?.options.includes(season) ? season : null;
 	}
-	function smPointerUp(event: PointerEvent): void {
-		if (smPointerId === -1 || event.pointerId !== smPointerId) return;
-		smPointerId = -1;
-		const wasDragging = smDragging;
-		const target = smOver;
-		smDragging = false;
-		smGhost = null;
-		smOver = null;
-		if (wasDragging && target) smPost(target);
+	function pointerUp(event: PointerEvent): void {
+		if (pointerId === -1 || event.pointerId !== pointerId) return;
+		pointerId = -1;
+		const wasDragging = dragging;
+		const picked = over;
+		dragging = false;
+		ghost = null;
+		over = null;
+		if (wasDragging && picked) post(picked);
 	}
-	function smPointerCancel(event: PointerEvent): void {
-		if (smPointerId !== -1 && event.pointerId !== smPointerId) return;
-		smPointerId = -1;
-		smDragging = false;
-		smGhost = null;
-		smOver = null;
-	}
-
-	// ── C — Season railway ────────────────────────────────────────────────────
-	let stBoard = $state(0);
-	let stPips = $state<boolean[]>([false, false, false, false]);
-	let stMisses = $state(0);
-	let stDone = $state(false);
-	let stPhase = $state<'idle' | 'moving' | 'landed' | 'wrong'>('idle');
-	let stTarget = $state<SeasonId | null>(null);
-	let stWrong = $state<SeasonId | null>(null);
-	let stTrainLeft = $state(RAIL_HOME_PERCENT);
-	let stNoMove = $state(false);
-	const stTimers = new Set<ReturnType<typeof setTimeout>>();
-	const stCurrent = $derived(stDone ? null : (DEMO_BOARDS[stBoard] ?? null));
-	const stFeedback = $derived(
-		stPhase === 'landed' ? 'correct' : stPhase === 'wrong' ? 'wrong' : null
-	);
-
-	function stLater(ms: number, fn: () => void): void {
-		const timer = setTimeout(() => {
-			stTimers.delete(timer);
-			fn();
-		}, ms);
-		stTimers.add(timer);
-	}
-	function stClear(): void {
-		for (const timer of stTimers) clearTimeout(timer);
-		stTimers.clear();
-	}
-	function stJumpHome(): void {
-		stNoMove = true;
-		stTrainLeft = RAIL_HOME_PERCENT;
-		if (typeof requestAnimationFrame === 'function') {
-			requestAnimationFrame(() =>
-				requestAnimationFrame(() => {
-					stNoMove = false;
-				})
-			);
-		} else {
-			stNoMove = false;
-		}
-	}
-	function stStart(): void {
-		stClear();
-		stBoard = 0;
-		stPips = [false, false, false, false];
-		stMisses = 0;
-		stDone = false;
-		stPhase = 'idle';
-		stTarget = null;
-		stWrong = null;
-		stJumpHome();
-	}
-	function stGo(option: SeasonId): void {
-		if (stDone || stPhase !== 'idle') return;
-		const board = DEMO_BOARDS[stBoard];
-		if (!board || !board.options.includes(option)) return;
-		const index = board.options.indexOf(option);
-		stTarget = option;
-		stPhase = 'moving';
-		stTrainLeft = stationPercent(index, board.options.length);
-		stLater(RAIL_MOVE_MS, () => {
-			if (option === board.scene) {
-				stPhase = 'landed';
-				stWrong = null;
-				stLater(RAIL_HOLD_MS, () => {
-					stPips = stPips.map((done, i) => (i === stBoard ? true : done));
-					stPhase = 'idle';
-					stTarget = null;
-					stWrong = null;
-					if (stBoard + 1 >= DEMO_BOARDS.length) stDone = true;
-					else stBoard += 1;
-					stJumpHome();
-				});
-			} else {
-				stPhase = 'wrong';
-				stWrong = option;
-				stMisses += 1;
-				stLater(WRONG_MS, () => {
-					stPhase = 'idle';
-					stWrong = null;
-					stTarget = null;
-					stJumpHome();
-				});
-			}
-		});
-	}
-
-	function resetActive(): void {
-		if (iteration === 'A') swStart();
-		else if (iteration === 'B') smStart();
-		else stStart();
+	function pointerCancel(event: PointerEvent): void {
+		if (pointerId !== -1 && event.pointerId !== pointerId) return;
+		pointerId = -1;
+		dragging = false;
+		ghost = null;
+		over = null;
 	}
 
 	onDestroy(() => {
-		for (const timer of swTimers) clearTimeout(timer);
-		for (const timer of smTimers) clearTimeout(timer);
-		for (const timer of stTimers) clearTimeout(timer);
+		for (const timer of timers) clearTimeout(timer);
 	});
 
 	const statePanel = $derived.by(() => {
-		if (iteration === 'A') {
-			return {
-				board: swDone
-					? `${DEMO_BOARDS.length} / ${DEMO_BOARDS.length}`
-					: `${swBoard + 1} / ${DEMO_BOARDS.length}`,
-				scene: swDone ? '—' : (DEMO_BOARDS[swBoard]?.scene ?? '—'),
-				choice: swCorrect ?? swWrong ?? '—',
-				result: swDone ? 'done' : (swFeedback ?? 'idle'),
-				misses: swMisses
-			};
-		}
-		if (iteration === 'B') {
-			let choice: string = '—';
-			if (smPhase === 'flying') choice = `flying → ${smTarget}`;
-			else if (smPhase === 'landed') choice = `landed → ${smTarget}`;
-			else if (smDragging) choice = smOver ? `drag → ${smOver}` : 'dragging';
-			else if (smWrong) choice = smWrong;
-			const result = smDone
-				? 'done'
-				: smPhase === 'flying'
-					? 'flying'
-					: smPhase === 'landed'
-						? 'correct'
-						: smWrong
-							? 'wrong'
-							: smDragging
-								? 'dragging'
-								: 'idle';
-			return {
-				board: smDone
-					? `${DEMO_BOARDS.length} / ${DEMO_BOARDS.length}`
-					: `${smBoard + 1} / ${DEMO_BOARDS.length}`,
-				scene: smDone ? '—' : (DEMO_BOARDS[smBoard]?.scene ?? '—'),
-				choice,
-				result,
-				misses: smMisses
-			};
-		}
 		let choice: string = '—';
-		if (stPhase === 'moving') choice = `train → ${stTarget}`;
-		else if (stPhase === 'landed') choice = `arrived → ${stTarget}`;
-		else if (stPhase === 'wrong') choice = `wrong → ${stWrong}`;
-		const result = stDone
+		if (phase === 'flying') choice = `flying → ${target}`;
+		else if (phase === 'landed') choice = `landed → ${target}`;
+		else if (dragging) choice = over ? `drag → ${over}` : 'dragging';
+		else if (wrong) choice = wrong;
+		const result = done
 			? 'done'
-			: stPhase === 'moving'
-				? 'moving'
-				: stPhase === 'landed'
+			: phase === 'flying'
+				? 'flying'
+				: phase === 'landed'
 					? 'correct'
-					: stPhase === 'wrong'
+					: wrong
 						? 'wrong'
-						: 'idle';
+						: dragging
+							? 'dragging'
+							: 'idle';
 		return {
-			board: stDone
+			board: done
 				? `${DEMO_BOARDS.length} / ${DEMO_BOARDS.length}`
-				: `${stBoard + 1} / ${DEMO_BOARDS.length}`,
-			scene: stDone ? '—' : (DEMO_BOARDS[stBoard]?.scene ?? '—'),
+				: `${board + 1} / ${DEMO_BOARDS.length}`,
+			scene: done ? '—' : (DEMO_BOARDS[board]?.scene ?? '—'),
 			choice,
 			result,
-			misses: stMisses
+			misses
 		};
 	});
 </script>
@@ -493,327 +306,69 @@
 	</span>
 {/snippet}
 
-{#snippet sceneArt(scene: SeasonId, uid: string)}
-	<svg
-		class="ss-scene ss-{scene}"
-		viewBox="0 0 240 160"
-		preserveAspectRatio="xMidYMid slice"
-		role="img"
-		aria-label={labelFor(scene)}
-		data-scene={scene}
-	>
-		<defs>
-			<linearGradient id={`ss-sky-${scene}-${uid}`} x1="0" y1="0" x2="0" y2="1">
-				{#if scene === 'spring'}
-					<stop offset="0" stop-color="#9fd4f4" /><stop offset="1" stop-color="#eaf6ff" />
-				{:else if scene === 'summer'}
-					<stop offset="0" stop-color="#57b6f7" /><stop offset="1" stop-color="#c8ecff" />
-				{:else if scene === 'autumn'}
-					<stop offset="0" stop-color="#f0b35c" /><stop offset="1" stop-color="#fde4b5" />
-				{:else}
-					<stop offset="0" stop-color="#aec6df" /><stop offset="1" stop-color="#eef5fb" />
-				{/if}
-			</linearGradient>
-		</defs>
-		<rect width="240" height="160" fill={`url(#ss-sky-${scene}-${uid})`} />
-		{#if scene === 'summer'}
-			<circle cx="196" cy="30" r="20" fill="#ffe27a" opacity="0.45" />
-			<circle cx="196" cy="30" r="13" fill="#ffd23f" />
-			<g stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round">
-				<line x1="196" y1="9" x2="196" y2="2" />
-				<line x1="196" y1="58" x2="196" y2="51" />
-				<line x1="175" y1="30" x2="168" y2="30" />
-				<line x1="224" y1="30" x2="217" y2="30" />
-				<line x1="211" y1="15" x2="217" y2="9" />
-				<line x1="181" y1="45" x2="175" y2="51" />
-				<line x1="211" y1="45" x2="217" y2="51" />
-				<line x1="181" y1="15" x2="175" y2="9" />
-			</g>
-		{:else if scene === 'spring'}
-			<circle cx="198" cy="28" r="13" fill="#fff0ba" opacity="0.75" />
-			<circle cx="198" cy="28" r="8" fill="#ffe07a" />
-		{:else if scene === 'autumn'}
-			<circle cx="196" cy="42" r="15" fill="#ffd37a" opacity="0.8" />
-			<circle cx="196" cy="42" r="10" fill="#ffc247" />
-		{:else}
-			<circle cx="198" cy="28" r="10" fill="#f3f9ff" opacity="0.9" />
-		{/if}
-		<g
-			fill={scene === 'winter' ? '#e2ecf6' : '#ffffff'}
-			opacity={scene === 'autumn' ? '0.7' : '0.9'}
-		>
-			{#if scene === 'spring'}
-				<ellipse cx="44" cy="34" rx="20" ry="8" /><ellipse cx="58" cy="29" rx="14" ry="7" />
-				<ellipse cx="120" cy="48" rx="14" ry="5" />
-			{:else if scene === 'summer'}
-				<ellipse cx="48" cy="28" rx="17" ry="7" /><ellipse cx="60" cy="24" rx="12" ry="6" />
-				<ellipse cx="150" cy="58" rx="14" ry="5" />
-			{:else if scene === 'autumn'}
-				<ellipse cx="52" cy="34" rx="22" ry="8" /><ellipse cx="68" cy="29" rx="15" ry="7" />
-				<ellipse cx="128" cy="24" rx="16" ry="6" />
-			{:else}
-				<ellipse cx="46" cy="30" rx="22" ry="9" /><ellipse cx="64" cy="25" rx="16" ry="8" />
-				<ellipse cx="126" cy="40" rx="18" ry="7" />
-			{/if}
-		</g>
-		<path
-			d="M0,110 Q55,88 112,104 T240,98 V160 H0 Z"
-			fill={scene === 'spring'
-				? '#b5dd9a'
-				: scene === 'summer'
-					? '#8ecb7a'
-					: scene === 'autumn'
-						? '#d9a55a'
-						: '#d7e5f2'}
+{#snippet vanArt()}
+	<svg class="van-svg" viewBox="0 0 120 76">
+		<ellipse cx="62" cy="68" rx="48" ry="5" fill="#9c8f7a" opacity="0.25" />
+		<path d="M62,26 H88 Q98,26 103,38 L110,50 V54 H62 Z" fill="#f06a5e" />
+		<rect x="68" y="31" width="24" height="13" rx="3" fill="#cfefff" />
+		<rect x="12" y="22" width="66" height="32" rx="8" fill="#e2574f" />
+		<rect x="12" y="28" width="48" height="13" rx="4" fill="#fff3df" />
+		<rect
+			x="24"
+			y="32"
+			width="18"
+			height="12"
+			rx="2"
+			fill="#fffdf7"
+			stroke="#e2574f"
+			stroke-width="2"
 		/>
-		<path
-			d="M0,126 Q58,114 118,124 T240,120 V160 H0 Z"
-			fill={scene === 'spring'
-				? '#8fce6e'
-				: scene === 'summer'
-					? '#65b55a'
-					: scene === 'autumn'
-						? '#c98a3f'
-						: '#f3f9fe'}
-		/>
-		<g>
-			<rect
-				x="160"
-				y="92"
-				width="50"
-				height="34"
-				rx="3"
-				fill={scene === 'winter' ? '#f3e9dc' : '#f8ebd4'}
-				stroke="#b88a5a"
-				stroke-width="1.5"
-			/>
-			<path d="M154,94 L185,72 L216,94 Z" fill={scene === 'autumn' ? '#a84f38' : '#c85a45'} />
-			{#if scene === 'winter'}
-				<path
-					d="M154,94 L185,72 L216,94"
-					fill="none"
-					stroke="#f8fcff"
-					stroke-width="5"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				/>
-				<rect x="170" y="121" width="24" height="5" rx="2.5" fill="#f8fcff" />
-			{/if}
-			<rect x="179" y="104" width="12" height="22" rx="2" fill="#8f5d3a" />
-			<rect
-				x="166"
-				y="100"
-				width="9"
-				height="9"
-				rx="2"
-				fill="#ffe08a"
-				stroke="#8f5d3a"
-				stroke-width="1.2"
-			/>
-			<rect
-				x="196"
-				y="100"
-				width="9"
-				height="9"
-				rx="2"
-				fill="#ffe08a"
-				stroke="#8f5d3a"
-				stroke-width="1.2"
-			/>
-			{#if scene === 'autumn'}
-				<g fill="#ffffff" opacity="0.6">
-					<circle cx="208" cy="68" r="4" /><circle cx="213" cy="60" r="5" />
-				</g>
-			{:else if scene === 'winter'}
-				<g fill="#ffffff" opacity="0.65">
-					<circle cx="209" cy="68" r="4" /><circle cx="214" cy="61" r="4.5" />
-				</g>
-			{/if}
+		<path d="M24,32 L33,40 L42,32" stroke="#e2574f" stroke-width="2" fill="none" />
+		<circle cx="52" cy="36" r="3.2" fill="#f5c542" />
+		<rect x="12" y="51" width="98" height="5" rx="2.5" fill="#3d4a5c" />
+		<circle cx="34" cy="58" r="9" fill="#2d3748" /><circle cx="34" cy="58" r="3.5" fill="#d9dee5" />
+		<circle cx="86" cy="58" r="9" fill="#2d3748" /><circle cx="86" cy="58" r="3.5" fill="#d9dee5" />
+		<rect x="103" y="44" width="6" height="5" rx="2" fill="#ffe08a" />
+		<g class="van-puff">
+			<circle cx="6" cy="46" r="4" fill="#ffffff" opacity="0.8" />
+			<circle cx="0" cy="40" r="3" fill="#ffffff" opacity="0.6" />
 		</g>
-		<g>
-			<rect x="58" y="82" width="10" height="42" rx="3" fill="#8a5a3b" />
-			{#if scene === 'winter'}
-				<path
-					d="M63,88 L42,70 M63,94 L86,74 M63,84 L64,58 M54,84 L36,86 M72,84 L90,88"
-					stroke="#8a5a3b"
-					stroke-width="4"
-					stroke-linecap="round"
-					fill="none"
-				/>
-				<path
-					d="M42,69 Q49,62 56,67 M86,73 Q77,65 69,70 M48,82 Q55,74 61,78 M65,64 Q70,59 75,62"
-					stroke="#f8fcff"
-					stroke-width="4"
-					stroke-linecap="round"
-					fill="none"
-				/>
-			{:else if scene === 'spring'}
-				<circle cx="63" cy="70" r="26" fill="#f4abc5" />
-				<circle cx="44" cy="78" r="16" fill="#f8bfd4" />
-				<circle cx="82" cy="76" r="17" fill="#f0a0be" />
-				<circle cx="53" cy="59" r="7" fill="#ffd6e4" />
-				<circle cx="76" cy="62" r="6" fill="#ffd6e4" />
-				<circle cx="62" cy="84" r="5" fill="#97d06c" />
-				<circle cx="46" cy="66" r="3.5" fill="#97d06c" />
-				<circle cx="86" cy="68" r="3.5" fill="#97d06c" />
-			{:else if scene === 'summer'}
-				<circle cx="63" cy="68" r="28" fill="#4f9f4a" />
-				<circle cx="44" cy="76" r="17" fill="#63b358" />
-				<circle cx="82" cy="74" r="18" fill="#59a950" />
-				<circle cx="54" cy="56" r="11" fill="#77c569" />
-				<circle cx="74" cy="58" r="8" fill="#6fbe61" />
-			{:else}
-				<circle cx="63" cy="70" r="26" fill="#e08a2e" />
-				<circle cx="44" cy="78" r="16" fill="#cc6622" />
-				<circle cx="82" cy="76" r="17" fill="#f0a23e" />
-				<circle cx="54" cy="60" r="8" fill="#f6bf5b" />
-				<circle cx="74" cy="62" r="6.5" fill="#b8541d" />
-				<circle cx="63" cy="84" r="5" fill="#f4b24a" />
-			{/if}
-		</g>
-		{#if scene === 'spring'}
-			<g>
-				<line x1="30" y1="142" x2="30" y2="134" stroke="#4f9a4a" stroke-width="2" />
-				<circle cx="30" cy="132" r="4" fill="#f4a3c0" /><circle
-					cx="30"
-					cy="132"
-					r="1.5"
-					fill="#fff3b0"
-				/>
-				<line x1="108" y1="148" x2="108" y2="140" stroke="#4f9a4a" stroke-width="2" />
-				<circle cx="108" cy="138" r="4" fill="#ffe27a" /><circle
-					cx="108"
-					cy="138"
-					r="1.4"
-					fill="#e08a2e"
-				/>
-				<line x1="148" y1="140" x2="148" y2="132" stroke="#4f9a4a" stroke-width="2" />
-				<circle cx="148" cy="130" r="3.6" fill="#ffffff" /><circle
-					cx="148"
-					cy="130"
-					r="1.3"
-					fill="#ffd23f"
-				/>
-				<g fill="#f7c0d8">
-					<ellipse cx="92" cy="136" rx="3" ry="1.6" transform="rotate(-25 92 136)" />
-					<ellipse cx="84" cy="150" rx="2.6" ry="1.5" transform="rotate(20 84 150)" />
-				</g>
-				<g fill="#ffe27a" opacity="0.95">
-					<circle cx="176" cy="142" r="2.4" /><circle cx="194" cy="148" r="2" />
-					<circle cx="206" cy="138" r="2.2" />
-				</g>
-			</g>
-		{:else if scene === 'summer'}
-			<g>
-				<g fill="#ffffff">
-					<circle cx="32" cy="140" r="3.4" /><circle cx="108" cy="146" r="3" />
-					<circle cx="148" cy="138" r="3.2" /><circle cx="176" cy="150" r="2.6" />
-					<circle cx="208" cy="140" r="3" />
-				</g>
-				<g fill="#ffd23f">
-					<circle cx="32" cy="140" r="1.5" /><circle cx="108" cy="146" r="1.3" />
-					<circle cx="148" cy="138" r="1.4" /><circle cx="176" cy="150" r="1.2" />
-					<circle cx="208" cy="140" r="1.3" />
-				</g>
-				<g fill="#9fe28a">
-					<circle cx="116" cy="52" r="1.6" /><circle cx="128" cy="68" r="1.3" />
-					<circle cx="118" cy="66" r="1.1" />
-				</g>
-			</g>
-		{:else if scene === 'autumn'}
-			<g>
-				<g fill="#e07a2f">
-					<ellipse cx="28" cy="140" rx="3.4" ry="1.8" transform="rotate(-25 28 140)" />
-					<ellipse cx="106" cy="146" rx="3" ry="1.6" transform="rotate(20 106 146)" />
-					<ellipse cx="148" cy="138" rx="3.2" ry="1.7" transform="rotate(-15 148 138)" />
-				</g>
-				<g fill="#c45c26">
-					<ellipse cx="88" cy="150" rx="2.8" ry="1.5" transform="rotate(30 88 150)" />
-					<ellipse cx="176" cy="142" rx="3" ry="1.6" transform="rotate(-30 176 142)" />
-					<ellipse cx="210" cy="150" rx="2.6" ry="1.5" transform="rotate(15 210 150)" />
-				</g>
-				<g fill="#f0a04b">
-					<ellipse cx="44" cy="70" rx="2.4" ry="1.4" transform="rotate(30 44 70)" />
-					<ellipse cx="96" cy="86" rx="2.6" ry="1.4" transform="rotate(-20 96 86)" />
-					<ellipse cx="120" cy="60" rx="2.2" ry="1.3" transform="rotate(40 120 60)" />
-					<ellipse cx="30" cy="98" rx="2.4" ry="1.4" transform="rotate(-35 30 98)" />
-				</g>
-			</g>
-		{:else}
-			<g>
-				<circle cx="116" cy="140" r="10" fill="#f8fcff" stroke="#cfe2f1" stroke-width="1.5" />
-				<circle cx="116" cy="124" r="7" fill="#f8fcff" stroke="#cfe2f1" stroke-width="1.5" />
-				<circle cx="113.5" cy="122.5" r="1" fill="#4a342e" />
-				<circle cx="118.5" cy="122.5" r="1" fill="#4a342e" />
-				<path d="M116,124.5 L120,126 L116,127 Z" fill="#ef8c3b" />
-				<path
-					d="M109,128 Q116,131 123,128"
-					stroke="#5aa9e6"
-					stroke-width="2.2"
-					fill="none"
-					stroke-linecap="round"
-				/>
-				<g stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.95">
-					<path d="M34,24 V32 M30,28 H38 M31.5,25.5 L36.5,30.5 M36.5,25.5 L31.5,30.5" />
-					<path d="M110,44 V50 M107,47 H113 M108,45 L112,49 M112,45 L108,49" />
-					<path d="M170,132 V138 M167,135 H173 M168,133 L172,137 M172,133 L168,137" />
-				</g>
-				<g fill="#ffffff" opacity="0.95">
-					<circle cx="44" cy="122" r="2" /><circle cx="90" cy="132" r="1.8" />
-					<circle cx="140" cy="146" r="1.8" /><circle cx="192" cy="144" r="1.6" />
-					<circle cx="208" cy="130" r="1.8" /><circle cx="26" cy="106" r="1.5" />
-				</g>
-			</g>
-		{/if}
-	</svg>
-{/snippet}
-
-{#snippet trainArt()}
-	<svg class="st-train-svg" viewBox="0 0 120 70" aria-hidden="true">
-		<g class="st-smoke">
-			<circle cx="26" cy="14" r="6" fill="#ffffff" opacity="0.85" />
-			<circle cx="16" cy="7" r="4.5" fill="#ffffff" opacity="0.7" />
-			<circle cx="36" cy="6" r="4" fill="#ffffff" opacity="0.6" />
-		</g>
-		<rect x="22" y="24" width="8" height="14" rx="2" fill="#3d4a5c" />
-		<rect x="19" y="20" width="14" height="5" rx="2.5" fill="#3d4a5c" />
-		<rect x="14" y="36" width="48" height="20" rx="8" fill="#e2574f" />
-		<rect x="14" y="43" width="48" height="4" fill="#f5c542" opacity="0.9" />
-		<rect x="58" y="24" width="34" height="32" rx="5" fill="#3e88c9" />
-		<rect x="64" y="30" width="22" height="12" rx="2.5" fill="#d6efff" />
-		<rect x="54" y="54" width="44" height="6" rx="3" fill="#2d3748" />
-		<circle cx="30" cy="58" r="8" fill="#2d3748" /><circle cx="30" cy="58" r="3" fill="#f5c542" />
-		<circle cx="50" cy="58" r="8" fill="#2d3748" /><circle cx="50" cy="58" r="3" fill="#f5c542" />
-		<circle cx="78" cy="58" r="8" fill="#2d3748" /><circle cx="78" cy="58" r="3" fill="#f5c542" />
-		<circle cx="15" cy="40" r="3.5" fill="#ffe9a6" />
 	</svg>
 {/snippet}
 
 <svelte:head>
-	<title>Lumi — Seasons redesign round 1 (3 mechanics)</title>
+	<title>Lumi — Seasons redesign round 2 (Season mail iterations)</title>
 </svelte:head>
 
 <a class="btn back-link" href={backHref}>← {m.season_name()}</a>
 
 <div class="proto-shell">
 	<section class="proto-banner">
-		<span class="proto-badge">Prototype · round 1 · not shipped</span>
-		<h1>Seasons — 3 mechanics</h1>
+		<span class="proto-badge">Prototype · round 2 · not shipped</span>
+		<h1>Season mail — 3 iterations</h1>
 		<p>
 			Learning goal: <strong>See a scene. Tap spring, summer, autumn, or winter.</strong>
-			Three genuinely different ways to recognise the season in a picture and pick its word:
-			<strong>A Season wheel</strong>, <strong>B Season mail</strong> and
-			<strong>C Season railway</strong>. Each runs the same four demo boards (2 choices → 3 choices
-			→ 3 neighbouring choices → all 4 seasons) with wrong answers wobbling coral, a short lock and
-			Try again!. Play all three, then pick one. The scene pictures here are temporary
-			illustrations; the realistic 3D film
-			<code>season.spring/summer/autumn/winter</code> scene stickers will be generated for the iteration
-			round.
+			You picked <strong>B — Season mail</strong> from round 1, so this round explores three fresh
+			interaction + sticker/UI directions on the same four demo postcards (2 choices → 3 choices → 3
+			neighbouring choices → all 4 seasons), using the realistic 3D film
+			<code>season.spring/summer/autumn/winter</code> scene stickers:
+			<strong>A Golden afternoon post office</strong>
+			(sunlit honey-wood desk with a cream stitched mat, mug, plant and brass scale; chunky wooden mailboxes
+			with brass slots, a white-bordered photo postcard with a postage stamp, matching stamp pips and
+			a measured arcing flight), <strong>B Red van village</strong>
+			(toy-town street with clouds, cobblestones and a little red post van; airmail-striped postcard and
+			classic rounded pillar postboxes with enamel labels, the van hops on delivery) and
+			<strong>C Sorting office conveyor</strong>
+			(sage sorting room with hanging lamp, wall clock, parcel shelf and a rolling green conveyor belt;
+			kraft-clipped photo postcard, wooden pigeonhole cubbies, a big red POSTED stamp thump and round
+			ink-stamp pips). Tap a mailbox or drag the postcard into it in every iteration; wrong choices shake
+			coral with Try again!, drop-away is calm, Play again / Reset are on every screen. Play all three,
+			then choose one.
 		</p>
 	</section>
 
-	<div class="proto-tabs" role="tablist" aria-label="Seasons mechanics">
-		{#each PROTOTYPE_MECHANICS as item (item.key)}
+	<div class="proto-tabs" role="tablist" aria-label="Season mail iterations">
+		{#each PROTOTYPE_ITERATIONS as item (item.key)}
 			<button
 				class="proto-tab"
 				class:active={iteration === item.key}
@@ -821,7 +376,7 @@
 				role="tab"
 				aria-selected={iteration === item.key}
 				data-tab={item.key}
-				onclick={() => (iteration = item.key)}
+				onclick={() => chooseIteration(item.key)}
 			>
 				<span class="proto-tab-key">{item.key}</span>
 				<span class="proto-tab-copy">
@@ -833,250 +388,165 @@
 
 	<div class="proto-work" role="tabpanel" aria-label={active.label}>
 		<div class="card proto-play-card">
-			{#if iteration === 'A'}
-				{#if swDone}
-					<div class="proto-done">
-						<Confetti />
-						<span class="proto-done-mark" aria-hidden="true">✓</span>
-						<h2>Season wheel complete!</h2>
-						<p>All 4 seasonal scenes are matched on the year wheel.</p>
-						<button class="btn" type="button" onclick={swStart}>Play again</button>
-					</div>
-				{:else if swCurrent}
-					<p class="proto-kicker">Board {swBoard + 1} of {TOTAL_DEMO_BOARDS} · {swCurrent.label}</p>
-					<h2 class="proto-title">{m.season_prompt()}</h2>
-					<p class="proto-sub">
-						Look at the picture in the middle of the year wheel, then tap the season word that
-						matches it.
-					</p>
-					<div class="sw-stage" data-feedback={swFeedback ?? ''} data-board={swCurrent.id}>
-						<span class="sw-sunbeam" aria-hidden="true"></span>
-						<div class="sw-wheel">
-							<span class="sw-rim" aria-hidden="true"></span>
-							<div
-								class="sw-hub"
-								class:correct={swFeedback === 'correct'}
-								class:wrong={swFeedback === 'wrong'}
-							>
-								<div class="sw-scene-wrap">{@render sceneArt(swCurrent.scene, 'wheel')}</div>
-								{#if swFeedback === 'correct'}{@render sparks()}{/if}
-							</div>
-							{#each wheelPositions(swCurrent.options.length) as pos, index (index)}
-								{@const option = swCurrent.options[index]}
-								<button
-									class="sw-medallion"
-									class:correct={swCorrect === option}
-									class:shake={swFeedback === 'wrong' && swWrong === option}
-									class:faded={swLocked && swCorrect !== option && swWrong !== option}
-									style={`--cos:${pos.cos.toFixed(4)}; --sin:${pos.sin.toFixed(4)};`}
-									type="button"
-									data-season={option}
-									disabled={swLocked}
-									onclick={() => swPick(option)}
-								>
-									{@render emblem(option)}
-									<span class="sw-word">{labelFor(option)}</span>
-								</button>
-							{/each}
-						</div>
-					</div>
-					<p
-						class="feedback"
-						class:good={swFeedback === 'correct'}
-						class:retry={swFeedback === 'wrong'}
-						data-feedback={swFeedback ?? ''}
-					>
-						{#if swFeedback === 'correct'}{m.correctTap()}{:else if swFeedback === 'wrong'}{m.tryAgain()}{/if}
-					</p>
-					<div class="pips" aria-hidden="true">
-						{#each swPips as done, index (index)}<span class="pip" class:full={done}></span>{/each}
-					</div>
-				{/if}
-			{:else if iteration === 'B'}
-				{#if smDone}
-					<div class="proto-done">
-						<Confetti />
-						<span class="proto-done-mark" aria-hidden="true">✓</span>
-						<h2>Season mail complete!</h2>
-						<p>All 4 postcards are in the right mailboxes.</p>
-						<button class="btn" type="button" onclick={smStart}>Play again</button>
-					</div>
-				{:else if smCurrent}
-					<p class="proto-kicker">Board {smBoard + 1} of {TOTAL_DEMO_BOARDS} · {smCurrent.label}</p>
-					<h2 class="proto-title">{m.season_prompt()}</h2>
-					<p class="proto-sub">
-						Look at the postcard, then tap its mailbox or drag the postcard into the right mailbox.
-					</p>
-					<div
-						class="sm-stage"
-						bind:this={smStageEl}
-						data-feedback={smFeedback ?? ''}
-						data-phase={smPhase}
-						data-board={smCurrent.id}
-					>
-						<div class="sm-desk">
-							{#if smPhase !== 'idle' && smTarget}
-								<div class="sm-sent-note" class:landed={smPhase === 'landed'} aria-hidden="true">
-									<span class="sm-sent-mark">{smPhase === 'landed' ? '✓' : '✉'}</span>
-									<span>{smPhase === 'landed' ? 'Posted!' : 'Sending…'}</span>
-								</div>
-							{/if}
-							<div
-								class="sm-postcard"
-								class:sent={smPhase !== 'idle'}
-								class:shake={smWrong !== null}
-								bind:this={smCardEl}
-								role="img"
-								aria-label={labelFor(smCurrent.scene)}
-								data-postcard
-								onpointerdown={smPointerDown}
-							>
-								<span class="sm-stamp" aria-hidden="true">★</span>
-								<div class="sm-photo">{@render sceneArt(smCurrent.scene, 'card')}</div>
-								<p class="sm-card-caption">{m.season_prompt()}</p>
-							</div>
-						</div>
-						<div class="sm-mailboxes cols-{smCurrent.options.length}">
-							{#each smCurrent.options as option (option)}
-								<button
-									class="sm-box"
-									class:over={smDragging && smOver === option}
-									class:shake={smWrong === option}
-									class:flying-to={smPhase === 'flying' && smTarget === option}
-									class:filled={smPhase === 'landed' && smTarget === option}
-									class:faded={smBusy && smTarget !== option && smWrong !== option}
-									type="button"
-									data-sm-box={option}
-									disabled={smBusy}
-									onclick={() => smPost(option)}
-								>
-									<span class="sm-flag" aria-hidden="true"></span>
-									<span class="sm-roof" aria-hidden="true"></span>
-									<span class="sm-slot" aria-hidden="true"></span>
-									<span class="sm-box-label">
-										{@render emblem(option)}<span>{labelFor(option)}</span>
-									</span>
-									{#if smPhase === 'landed' && smTarget === option}{@render sparks()}{/if}
-								</button>
-							{/each}
-						</div>
-						{#if smGhost}
-							<div
-								class="sm-ghost"
-								style={`left:${smGhost.x}px; top:${smGhost.y}px;`}
-								aria-hidden="true"
-							>
-								<div class="sm-photo">{@render sceneArt(smCurrent.scene, 'ghost')}</div>
-							</div>
-						{/if}
-						{#if smFlight}
-							<div
-								class="sm-flight"
-								aria-hidden="true"
-								style={`left:${smFlight.left}px; top:${smFlight.top}px; width:${smFlight.width}px; height:${smFlight.height}px; --fly-x:${smFlight.dx}px; --fly-y:${smFlight.dy}px; --fly-s:${smFlight.scale};`}
-							>
-								<div class="sm-flight-inner">{@render sceneArt(smCurrent.scene, 'flight')}</div>
-							</div>
-						{/if}
-					</div>
-					<p
-						class="feedback"
-						class:good={smFeedback === 'correct'}
-						class:retry={smFeedback === 'wrong'}
-						data-feedback={smFeedback ?? ''}
-					>
-						{#if smFeedback === 'correct'}{m.correctTap()}{:else if smFeedback === 'wrong'}{m.tryAgain()}{/if}
-					</p>
-					<div class="pips" aria-hidden="true">
-						{#each smPips as done, index (index)}<span class="pip" class:full={done}></span>{/each}
-					</div>
-				{/if}
-			{:else if stDone}
+			{#if done}
 				<div class="proto-done">
 					<Confetti />
 					<span class="proto-done-mark" aria-hidden="true">✓</span>
-					<h2>Season railway complete!</h2>
-					<p>The toy train visited all four seasonal stations.</p>
-					<button class="btn" type="button" onclick={stStart}>Play again</button>
-				</div>
-			{:else if stCurrent}
-				<p class="proto-kicker">Board {stBoard + 1} of {TOTAL_DEMO_BOARDS} · {stCurrent.label}</p>
-				<h2 class="proto-title">{m.season_prompt()}</h2>
-				<p class="proto-sub">
-					Look at the picture board, then tap the station sign that matches the season. The toy
-					train rolls there.
-				</p>
-				<div
-					class="st-stage"
-					data-feedback={stFeedback ?? ''}
-					data-phase={stPhase}
-					data-board={stCurrent.id}
-				>
-					<div class="st-board">
-						<span class="st-board-pin p1" aria-hidden="true"></span>
-						<span class="st-board-pin p2" aria-hidden="true"></span>
-						<div
-							class="st-scene-wrap"
-							class:correct={stPhase === 'landed'}
-							class:wrong={stPhase === 'wrong'}
-						>
-							{@render sceneArt(stCurrent.scene, 'rail')}
-							{#if stPhase === 'landed'}{@render sparks()}{/if}
-						</div>
-						<p class="st-board-caption">{m.season_prompt()}</p>
+					<h2>{active.doneTitle}</h2>
+					<p>{active.doneSubtitle}</p>
+					<div class="done-scenes" aria-hidden="true">
+						{#each ALL_SEASONS as season (season)}
+							<span class="done-scene">
+								<span class="done-scene-photo"><SeasonStickerPhoto scene={season} alt="" /></span>
+								<span>{labelFor(season)}</span>
+							</span>
+						{/each}
 					</div>
-					<div class="st-railway">
-						<div class="st-stations" style={`--n:${stCurrent.options.length};`}>
-							{#each stCurrent.options as option (option)}
-								<button
-									class="st-station"
-									class:shake={stPhase === 'wrong' && stWrong === option}
-									class:arrived={stPhase === 'landed' && stTarget === option}
-									class:flying-to={stPhase === 'moving' && stTarget === option}
-									class:faded={stPhase !== 'idle' && stTarget !== option && stWrong !== option}
-									type="button"
-									data-station={option}
-									disabled={stPhase !== 'idle'}
-									onclick={() => stGo(option)}
-								>
-									<span class="st-sign">
-										{@render emblem(option)}
-										<span>{labelFor(option)}</span>
-									</span>
-									<span class="st-hut" aria-hidden="true">
-										<i class="roof"></i><i class="wall"></i><i class="door"></i>
-									</span>
-									{#if stPhase === 'landed' && stTarget === option}{@render sparks()}{/if}
-								</button>
-							{/each}
+					<button class="btn" type="button" onclick={start}>Play again</button>
+				</div>
+			{:else if current}
+				<p class="proto-kicker">
+					Postcard {board + 1} of {TOTAL_DEMO_BOARDS} · {current.label}
+				</p>
+				<h2 class="proto-title">{m.season_prompt()}</h2>
+				<p class="proto-sub">{active.subtitle}</p>
+				<div
+					class="mail-stage iter-{iteration}"
+					class:busy
+					bind:this={stageEl}
+					data-iteration={iteration}
+					data-board={current.id}
+					data-phase={phase}
+					data-feedback={feedback ?? ''}
+				>
+					{#if iteration === 'A'}
+						<span class="deco-sunbeam" aria-hidden="true"></span>
+						<span class="deco-glow" aria-hidden="true"></span>
+						<span class="deco-plant" aria-hidden="true">
+							<i class="pot"></i><i class="leaf l1"></i><i class="leaf l2"></i><i class="leaf l3"
+							></i>
+						</span>
+						<span class="deco-mug" aria-hidden="true">
+							<i class="handle"></i><i class="body"></i><i class="steam s1"></i><i class="steam s2"
+							></i>
+						</span>
+						<span class="deco-scale" aria-hidden="true">
+							<i class="post"></i><i class="beam"></i><i class="pan p1"></i><i class="pan p2"></i>
+						</span>
+					{:else if iteration === 'B'}
+						<span class="deco-cloud c1" aria-hidden="true"></span>
+						<span class="deco-cloud c2" aria-hidden="true"></span>
+						<div class="deco-van" class:cheer={phase === 'landed'} aria-hidden="true">
+							{@render vanArt()}
 						</div>
-						<div class="st-track" aria-hidden="true">
-							<span class="st-rail top"></span>
-							<span class="st-rail bottom"></span>
-							<span class="st-sleepers"></span>
-						</div>
+						<span class="deco-pavement" aria-hidden="true"></span>
+					{:else}
+						<span class="deco-lamp" aria-hidden="true"></span>
+						<span class="deco-clock" aria-hidden="true"></span>
+						<span class="deco-shelf" aria-hidden="true"><i></i><i></i><i></i></span>
+					{/if}
+
+					<div class="mail-desk">
+						{#if iteration === 'C'}
+							<span class="deco-belt" aria-hidden="true"></span>
+						{/if}
+						{#if phase !== 'idle' && target}
+							<div class="sent-note" class:landed={phase === 'landed'} aria-hidden="true">
+								<span class="sent-mark">{phase === 'landed' ? '✓' : '✉'}</span>
+								<span>{phase === 'landed' ? 'Posted!' : 'Sending…'}</span>
+							</div>
+						{/if}
 						<div
-							class="st-train"
-							class:no-move={stNoMove}
-							class:moving={stPhase === 'moving'}
-							class:landed={stPhase === 'landed'}
-							style={`left:${stTrainLeft}%;`}
+							class="mail-postcard"
+							class:sent={phase !== 'idle'}
+							class:shake={wrong !== null}
+							bind:this={cardEl}
+							role="img"
+							aria-label={labelFor(current.scene)}
+							data-postcard
+							onpointerdown={pointerDown}
+						>
+							<div class="card-inner">
+								{#if iteration === 'A'}
+									<span class="card-stamp stamp-a" aria-hidden="true"></span>
+								{:else if iteration === 'B'}
+									<span class="card-stamp stamp-b" aria-hidden="true"></span>
+								{:else}
+									<span class="card-clip" aria-hidden="true"></span>
+									<span class="card-stamp stamp-c" aria-hidden="true"></span>
+								{/if}
+								<div class="card-photo">
+									<SeasonStickerPhoto scene={current.scene} alt={labelFor(current.scene)} />
+								</div>
+								<p class="card-caption">{m.season_prompt()}</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="mailboxes cols-{current.options.length}">
+						{#each current.options as option (option)}
+							<button
+								class="mail-box"
+								class:over={dragging && over === option}
+								class:shake={wrong === option}
+								class:flying-to={phase === 'flying' && target === option}
+								class:filled={phase === 'landed' && target === option}
+								class:faded={busy && target !== option && wrong !== option}
+								type="button"
+								data-box={option}
+								disabled={busy}
+								onclick={() => post(option)}
+							>
+								{#if iteration === 'B'}
+									<span class="pillar-cap" aria-hidden="true"></span>
+								{/if}
+								<span class="box-flag" aria-hidden="true"><i></i></span>
+								<span class="box-slot" aria-hidden="true"></span>
+								<span class="box-label">
+									{@render emblem(option)}<span>{labelFor(option)}</span>
+								</span>
+								{#if phase === 'landed' && target === option}{@render sparks()}{/if}
+							</button>
+						{/each}
+					</div>
+
+					{#if iteration === 'C' && phase === 'landed'}
+						<span class="c-stamp" aria-hidden="true"><span>POSTED</span></span>
+					{/if}
+
+					{#if ghost && current}
+						<div
+							class="drag-ghost iter-{iteration}"
+							style={`left:${ghost.x}px; top:${ghost.y}px;`}
 							aria-hidden="true"
 						>
-							{@render trainArt()}
+							<div class="card-photo"><SeasonStickerPhoto scene={current.scene} alt="" /></div>
 						</div>
-					</div>
+					{/if}
+					{#if flight && current}
+						<div
+							class="flight-card iter-{iteration}"
+							aria-hidden="true"
+							style={`left:${flight.left}px; top:${flight.top}px; width:${flight.width}px; height:${flight.height}px; --fly-x:${flight.dx}px; --fly-y:${flight.dy}px; --fly-s:${flight.scale}; --fly-ms:${active.flightMs}ms; --fly-rot:${active.flightRotate};`}
+						>
+							<div class="card-photo"><SeasonStickerPhoto scene={current.scene} alt="" /></div>
+						</div>
+					{/if}
 				</div>
 				<p
 					class="feedback"
-					class:good={stFeedback === 'correct'}
-					class:retry={stFeedback === 'wrong'}
-					data-feedback={stFeedback ?? ''}
+					class:good={feedback === 'correct'}
+					class:retry={feedback === 'wrong'}
+					data-feedback={feedback ?? ''}
 				>
-					{#if stFeedback === 'correct'}{m.correctTap()}{:else if stFeedback === 'wrong'}{m.tryAgain()}{/if}
+					{#if feedback === 'correct'}{m.correctTap()}{:else if feedback === 'wrong'}{m.tryAgain()}{/if}
 				</p>
-				<div class="pips" aria-hidden="true">
-					{#each stPips as done, index (index)}<span class="pip" class:full={done}></span>{/each}
+				<div class="pips-wrap" aria-hidden="true">
+					<div class="iter-pips">
+						{#each pips as full, index (index)}
+							<span class="iter-pip" class:full></span>
+						{/each}
+					</div>
 				</div>
 			{/if}
 		</div>
@@ -1085,8 +555,8 @@
 			<h3>Prototype state</h3>
 			<dl>
 				<div>
-					<dt>Mechanic</dt>
-					<dd data-state="mechanic">{active.label}</dd>
+					<dt>Iteration</dt>
+					<dd data-state="iteration">{active.label}</dd>
 				</div>
 				<div>
 					<dt>Board</dt>
@@ -1109,15 +579,15 @@
 					<dd data-state="misses">{statePanel.misses}</dd>
 				</div>
 			</dl>
-			<button class="btn secondary proto-reset" type="button" onclick={resetActive}>Reset</button>
+			<button class="btn secondary proto-reset" type="button" onclick={start}>Reset</button>
 		</aside>
 	</div>
 </div>
 
 <svelte:window
-	onpointermove={smPointerMove}
-	onpointerup={smPointerUp}
-	onpointercancel={smPointerCancel}
+	onpointermove={pointerMove}
+	onpointerup={pointerUp}
+	onpointercancel={pointerCancel}
 />
 
 <style>
@@ -1156,7 +626,7 @@
 		margin: 0;
 		color: var(--ink-soft);
 		line-height: 1.5;
-		font-size: 0.95rem;
+		font-size: 0.93rem;
 	}
 
 	.proto-banner code {
@@ -1176,8 +646,8 @@
 	.proto-tab {
 		display: flex;
 		align-items: center;
-		gap: 0.65rem;
-		padding: 0.65rem 0.75rem;
+		gap: 0.6rem;
+		padding: 0.62rem 0.7rem;
 		border-radius: 1rem;
 		border: 2px solid #ecd9bd;
 		background: #fffdf7;
@@ -1216,15 +686,16 @@
 		display: flex;
 		flex-direction: column;
 		line-height: 1.2;
+		min-width: 0;
 	}
 
 	.proto-tab-copy strong {
-		font-size: 0.95rem;
+		font-size: 0.9rem;
 	}
 
 	.proto-tab-copy small {
 		margin-top: 0.15rem;
-		font-size: 0.74rem;
+		font-size: 0.72rem;
 		color: var(--ink-soft);
 	}
 
@@ -1236,7 +707,7 @@
 	}
 
 	.proto-play-card {
-		padding: 1.2rem 1.25rem 1.1rem;
+		padding: 1.15rem 1.2rem 1.05rem;
 		min-width: 0;
 	}
 
@@ -1253,21 +724,21 @@
 	.proto-title {
 		margin: 0.25rem 0 0.25rem;
 		text-align: center;
-		font-size: 1.85rem;
+		font-size: 1.8rem;
 	}
 
 	.proto-sub {
-		margin: 0 auto 0.85rem;
-		max-width: 32rem;
+		margin: 0 auto 0.8rem;
+		max-width: 33rem;
 		text-align: center;
 		color: var(--ink-soft);
-		font-size: 0.9rem;
+		font-size: 0.88rem;
 		line-height: 1.4;
 	}
 
 	.feedback {
 		min-height: 1.6rem;
-		margin: 0.55rem 0 0.25rem;
+		margin: 0.5rem 0 0.2rem;
 		text-align: center;
 		font-size: 1.05rem;
 		font-weight: 800;
@@ -1300,16 +771,16 @@
 	.proto-state dl {
 		margin: 0;
 		display: grid;
-		gap: 0.35rem;
+		gap: 0.32rem;
 	}
 
 	.proto-state dl div {
 		display: flex;
 		justify-content: space-between;
 		gap: 0.5rem;
-		font-size: 0.82rem;
+		font-size: 0.8rem;
 		border-bottom: 1px dashed #f0e2cc;
-		padding-bottom: 0.25rem;
+		padding-bottom: 0.22rem;
 	}
 
 	.proto-state dt {
@@ -1331,48 +802,73 @@
 	.proto-done {
 		position: relative;
 		text-align: center;
-		padding: 1.5rem 0.5rem 1.2rem;
+		padding: 1.3rem 0.5rem 1rem;
 	}
 
 	.proto-done-mark {
 		display: grid;
 		place-items: center;
-		width: 3.2rem;
-		height: 3.2rem;
+		width: 3.1rem;
+		height: 3.1rem;
 		margin: 0 auto 0.5rem;
 		border-radius: 999px;
 		background: #e5f6e3;
 		color: #3f8f42;
-		font-size: 1.7rem;
+		font-size: 1.6rem;
 		font-weight: 800;
 		border: 2px solid #8bd08d;
 	}
 
 	.proto-done h2 {
 		margin: 0 0 0.3rem;
-		font-size: 1.65rem;
+		font-size: 1.55rem;
 	}
 
 	.proto-done p {
-		margin: 0 0 0.8rem;
+		margin: 0 0 0.65rem;
 		color: var(--ink-soft);
 	}
 
-	/* scene + emblem + sparks ------------------------------------------------ */
-	.ss-scene {
-		display: block;
-		width: 100%;
-		height: 100%;
+	.done-scenes {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.65rem;
+		margin: 0.65rem 0 0.9rem;
 	}
 
+	.done-scene {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.2rem;
+		width: 5.2rem;
+		font-size: 0.78rem;
+		font-weight: 800;
+		color: #7a5a3a;
+	}
+
+	.done-scene-photo {
+		display: block;
+		width: 4.6rem;
+		height: 4.6rem;
+		border-radius: 0.85rem;
+		overflow: hidden;
+		border: 3px solid #ffffff;
+		box-shadow:
+			0 0 0 1.5px #e2c69b,
+			0 0.3rem 0.6rem rgba(90, 55, 20, 0.2);
+	}
+
+	/* shared emblem + sparks ------------------------------------------------ */
 	.sp-emblem {
-		width: 1.55rem;
-		height: 1.55rem;
+		width: 1.5rem;
+		height: 1.5rem;
 		flex: none;
 		display: grid;
 		place-items: center;
 		border-radius: 999px;
-		padding: 0.28rem;
+		padding: 0.27rem;
 	}
 
 	.sp-emblem svg {
@@ -1444,16 +940,16 @@
 		}
 	}
 
-	@keyframes proto-shake {
+	@keyframes shake-box {
 		0%,
 		100% {
 			transform: translateX(0) rotate(0deg);
 		}
 		20% {
-			transform: translateX(-5px) rotate(-2deg);
+			transform: translateX(-5px) rotate(-2.5deg);
 		}
 		40% {
-			transform: translateX(5px) rotate(2deg);
+			transform: translateX(5px) rotate(2.5deg);
 		}
 		60% {
 			transform: translateX(-4px) rotate(-1.5deg);
@@ -1463,340 +959,227 @@
 		}
 	}
 
-	@keyframes proto-shake-centered {
+	@keyframes shake-card {
 		0%,
 		100% {
-			transform: translate(-50%, -50%) rotate(0deg);
+			transform: rotate(-1.5deg) translateX(0);
 		}
-		20% {
-			transform: translate(calc(-50% - 5px), -50%) rotate(-2deg);
+		25% {
+			transform: rotate(-3deg) translateX(-5px);
 		}
-		40% {
-			transform: translate(calc(-50% + 5px), -50%) rotate(2deg);
+		50% {
+			transform: rotate(-0.5deg) translateX(5px);
 		}
-		60% {
-			transform: translate(calc(-50% - 4px), -50%) rotate(-1.5deg);
-		}
-		80% {
-			transform: translate(calc(-50% + 3px), -50%) rotate(1deg);
+		75% {
+			transform: rotate(-2.5deg) translateX(-3px);
 		}
 	}
 
-	/* A — Season wheel ------------------------------------------------------- */
-	.sw-stage {
+	/* shared mail layout ---------------------------------------------------- */
+	.mail-stage {
 		position: relative;
-		display: grid;
-		place-items: center;
-		min-height: 26rem;
-		padding: 1.35rem 1rem;
-		border-radius: 1.3rem;
-		border: 1px solid #e2c69b;
-		background: radial-gradient(circle at 50% 32%, #fff4de 0%, #f6e3c2 55%, #e8cea2 100%);
+		padding: 1.25rem 1rem 1rem;
+		border-radius: 1.35rem;
+		border: 1px solid #e0cdb0;
 		overflow: hidden;
+		box-sizing: border-box;
 	}
 
-	.sw-sunbeam {
-		position: absolute;
-		inset: -25% -15% auto auto;
-		width: 75%;
-		height: 160%;
-		background: linear-gradient(115deg, rgba(255, 255, 255, 0.42), transparent 62%);
-		transform: rotate(10deg);
-		pointer-events: none;
-	}
-
-	.sw-wheel {
-		--ring-r: 37%;
+	.mail-desk {
 		position: relative;
-		width: min(25rem, 100%);
-		aspect-ratio: 1;
-		z-index: 1;
-	}
-
-	.sw-rim {
-		position: absolute;
-		inset: 3%;
-		border-radius: 50%;
-		border: 0.35rem solid #b57b42;
-		background: radial-gradient(circle at 35% 28%, #eec188, #cf9558 55%, #ab7038 100%);
-		box-shadow:
-			inset 0 0 0 0.5rem rgba(122, 76, 35, 0.22),
-			inset 0 0.45rem 0.9rem rgba(255, 255, 255, 0.32),
-			0 1rem 2rem rgba(120, 75, 30, 0.22);
-	}
-
-	.sw-rim::before {
-		content: '';
-		position: absolute;
-		inset: 11%;
-		border-radius: 50%;
-		border: 0.28rem dashed rgba(255, 247, 230, 0.55);
-	}
-
-	.sw-hub {
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		width: 51%;
-		aspect-ratio: 1;
-		transform: translate(-50%, -50%);
-		display: grid;
-		place-items: center;
-		border-radius: 50%;
-		background: #fffaf0;
-		box-shadow:
-			inset 0 0 0 0.3rem #e2b77f,
-			0 0.5rem 1rem rgba(120, 75, 30, 0.22);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		min-height: 17.6rem;
+		margin-bottom: 0.75rem;
 		z-index: 2;
-		transition:
-			box-shadow 160ms ease,
-			transform 160ms ease;
+		box-sizing: border-box;
 	}
 
-	.sw-hub.correct {
-		box-shadow:
-			inset 0 0 0 0.3rem #67b96a,
-			0 0 0 0.38rem rgba(103, 185, 106, 0.4),
-			0 0.5rem 1rem rgba(120, 75, 30, 0.22);
-		transform: translate(-50%, -50%) scale(1.04);
-	}
-
-	.sw-hub.wrong {
-		animation: proto-shake-centered 420ms ease;
-	}
-
-	.sw-scene-wrap {
-		width: 79%;
-		aspect-ratio: 1;
-		border-radius: 50%;
-		overflow: hidden;
-		border: 3px solid #ffffff;
-		box-shadow: 0 0.25rem 0.7rem rgba(90, 55, 20, 0.26);
-		background: #e8d8bf;
-	}
-
-	.sw-medallion {
-		position: absolute;
-		left: calc(50% + var(--cos) * var(--ring-r));
-		top: calc(50% + var(--sin) * var(--ring-r));
-		transform: translate(-50%, -50%);
-		display: flex;
-		align-items: center;
-		gap: 0.35rem;
-		padding: 0.42rem 0.8rem 0.42rem 0.5rem;
-		border-radius: 999px;
-		border: 2.5px solid #b57b42;
-		background: #fffdf7;
-		color: #4a342e;
-		font-weight: 800;
-		font-size: 0.98rem;
-		white-space: nowrap;
-		cursor: pointer;
-		z-index: 3;
-		box-shadow:
-			0 0.28rem 0 rgba(120, 75, 30, 0.24),
-			0 0.45rem 0.8rem rgba(90, 55, 20, 0.18);
-		transition:
-			transform 140ms ease,
-			box-shadow 140ms ease,
-			background 140ms ease,
-			opacity 140ms ease;
-	}
-
-	.sw-medallion:hover:not(:disabled) {
-		transform: translate(-50%, -50%) scale(1.06);
-	}
-
-	.sw-medallion:active:not(:disabled) {
-		transform: translate(-50%, -50%) scale(0.97);
-	}
-
-	.sw-medallion:disabled {
-		cursor: default;
-	}
-
-	.sw-medallion.correct {
-		background: #e8f7e6;
-		border-color: #4f9f4a;
-		box-shadow:
-			0 0 0 0.28rem rgba(103, 185, 106, 0.34),
-			0 0.35rem 0 rgba(79, 159, 74, 0.26);
-		transform: translate(-50%, -50%) scale(1.08);
-	}
-
-	.sw-medallion.shake {
-		background: #ffe9e7;
-		border-color: #e4574f;
-		animation: proto-shake-centered 420ms ease;
-	}
-
-	.sw-medallion.faded {
-		opacity: 0.48;
-	}
-
-	.sw-word {
-		line-height: 1;
-	}
-
-	/* B — Season mail -------------------------------------------------------- */
-	.sm-stage {
+	.mail-postcard {
 		position: relative;
-		padding: 1.1rem 1rem 1rem;
-		border-radius: 1.3rem;
-		border: 1px solid #e2c69b;
-		background: linear-gradient(160deg, #f9edd9, #f3dfc0 58%, #ead0a8);
-		overflow: hidden;
-	}
-
-	.sm-stage::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: repeating-linear-gradient(
-			90deg,
-			rgba(255, 255, 255, 0.14) 0 2px,
-			transparent 2px 46px
-		);
-		pointer-events: none;
-	}
-
-	.sm-desk {
-		display: flex;
-		justify-content: center;
-		margin-bottom: 1.1rem;
-		position: relative;
-		z-index: 1;
-	}
-
-	.sm-sent-note {
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		transform: translate(-50%, -50%) rotate(-1.5deg);
-		z-index: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 0.2rem;
-		width: min(13rem, 70%);
-		min-height: 5.2rem;
-		padding: 0.55rem;
-		border-radius: 0.7rem;
-		border: 2px dashed #c8a878;
-		background: rgba(255, 253, 247, 0.82);
-		color: #9a744a;
-		font-weight: 800;
-		font-size: 0.95rem;
-	}
-
-	.sm-sent-note.landed {
-		border-color: #67b96a;
-		background: #f4fcf3;
-		color: #3f8f42;
-	}
-
-	.sm-sent-mark {
-		font-size: 1.5rem;
-		line-height: 1;
-	}
-
-	.sm-postcard {
-		position: relative;
-		width: min(19rem, 84%);
-		padding: 0.6rem 0.6rem 0.5rem;
+		z-index: 2;
+		width: min(15.2rem, 80%);
+		padding: 0.62rem 0.62rem 0.5rem;
 		border-radius: 0.7rem;
 		background: #fffdf7;
 		box-shadow:
-			0 0.45rem 1.1rem rgba(96, 62, 30, 0.28),
+			0 0.5rem 1.1rem rgba(96, 62, 30, 0.28),
 			0 0 0 1px #eadbc3;
 		transform: rotate(-1.5deg);
 		cursor: grab;
 		touch-action: none;
 		user-select: none;
-		transition: visibility 0s linear 0s;
+		transition: box-shadow 140ms ease;
 	}
 
-	.sm-postcard.sent {
+	.mail-postcard.sent {
 		visibility: hidden;
-		transition: visibility 0s linear 0s;
 	}
 
-	.sm-postcard.shake {
-		animation: proto-shake 420ms ease;
+	.mail-postcard.shake {
+		animation: shake-card 420ms ease;
 	}
 
-	.sm-photo {
-		aspect-ratio: 3 / 2;
-		border-radius: 0.45rem;
+	.card-inner {
+		position: relative;
+	}
+
+	.card-photo {
+		aspect-ratio: 1;
+		border-radius: 0.48rem;
 		overflow: hidden;
-		background: #e8d8bf;
+		background: #eadbc4;
+		box-shadow: inset 0 0 0 1px rgba(120, 90, 50, 0.16);
 	}
 
-	.sm-stamp {
-		position: absolute;
-		top: 0.95rem;
-		right: 0.95rem;
-		z-index: 2;
-		width: 1.75rem;
-		height: 2rem;
-		display: grid;
-		place-items: center;
-		border-radius: 0.25rem;
-		border: 2px dashed #d99a4e;
-		background: #fbe7b5;
-		color: #c96b4a;
-		font-size: 0.85rem;
-		transform: rotate(4deg);
-		box-shadow: 0 2px 4px rgba(90, 55, 20, 0.2);
+	.card-photo :global(img),
+	.card-photo :global(.sticker-photo-fallback) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
-	.sm-card-caption {
+	.card-caption {
 		margin: 0.42rem 0 0;
 		text-align: center;
-		font-size: 0.92rem;
 		font-weight: 800;
+		font-size: 0.9rem;
 		color: #7a5a3a;
 	}
 
-	.sm-mailboxes {
-		position: relative;
-		z-index: 1;
+	.card-stamp {
+		position: absolute;
+		z-index: 3;
 		display: grid;
-		gap: 0.65rem;
+		place-items: center;
 	}
 
-	.sm-mailboxes.cols-2 {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		max-width: 28rem;
+	.stamp-a {
+		top: 0.9rem;
+		right: 0.9rem;
+		width: 1.55rem;
+		height: 1.85rem;
+		border-radius: 0.2rem;
+		border: 1.5px dashed #c98e46;
+		background: #fff3d6;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+		transform: rotate(4deg);
+	}
+
+	.stamp-a::before {
+		content: '★';
+		color: #c96f2a;
+		font-size: 0.85rem;
+		line-height: 1;
+	}
+
+	.stamp-b {
+		top: 1.15rem;
+		right: 1.15rem;
+		width: 1.55rem;
+		height: 1.85rem;
+		border-radius: 0.22rem;
+		border: 2px solid #e2574f;
+		background: linear-gradient(135deg, #3e88c9 0 44%, #fffdf7 44% 56%, #e2574f 56% 100%);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+		transform: rotate(3deg);
+	}
+
+	.stamp-c {
+		top: 1.15rem;
+		right: 1.15rem;
+		width: 1.5rem;
+		height: 1.8rem;
+		border-radius: 0.15rem;
+		border: 1.5px dashed #b59162;
+		background: #fff7ea;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+		transform: rotate(-3deg);
+	}
+
+	.stamp-c::before {
+		content: '★';
+		color: #3f7d6c;
+		font-size: 0.8rem;
+		line-height: 1;
+	}
+
+	.sent-note {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%) rotate(-1.5deg);
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.2rem;
+		width: min(12rem, 68%);
+		min-height: 5rem;
+		padding: 0.55rem;
+		border-radius: 0.7rem;
+		border: 2px dashed #c8a878;
+		background: rgba(255, 253, 247, 0.86);
+		color: #9a744a;
+		font-weight: 800;
+		font-size: 0.95rem;
+	}
+
+	.sent-note.landed {
+		border-color: #67b96a;
+		background: #f4fcf3;
+		color: #3f8f42;
+	}
+
+	.sent-mark {
+		font-size: 1.45rem;
+		line-height: 1;
+	}
+
+	.mailboxes {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		gap: 0.7rem;
+		max-width: 46rem;
 		margin: 0 auto;
 	}
 
-	.sm-mailboxes.cols-3 {
+	.mailboxes.cols-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-width: 27rem;
+	}
+
+	.mailboxes.cols-3 {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
-	.sm-mailboxes.cols-4 {
+	.mailboxes.cols-4 {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
-	.sm-box {
+	.mail-box {
 		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: flex-end;
+		gap: 0.3rem;
 		min-width: 0;
-		min-height: 8.4rem;
-		padding: 1.5rem 0.35rem 0.55rem;
-		border-radius: 0.9rem 0.9rem 0.6rem 0.6rem;
+		min-height: 9.2rem;
+		padding: 1.65rem 0.4rem 0.6rem;
 		border: 2.5px solid #b0794a;
+		border-radius: 0.95rem 0.95rem 0.65rem 0.65rem;
 		background: #fffdf7;
 		color: #4a342e;
 		cursor: pointer;
+		box-sizing: border-box;
 		box-shadow:
 			0 0.28rem 0 rgba(120, 75, 30, 0.22),
-			0 0.4rem 0.7rem rgba(90, 55, 20, 0.15);
+			0 0.42rem 0.75rem rgba(90, 55, 20, 0.15);
 		transition:
 			transform 140ms ease,
 			box-shadow 140ms ease,
@@ -1805,67 +1188,29 @@
 			opacity 140ms ease;
 	}
 
-	.sm-box:disabled {
+	.mail-box:disabled {
 		cursor: default;
 	}
 
-	.sm-box.over {
-		transform: translateY(-4px) scale(1.04);
-		border-color: #f5a623;
-		background: #fff6df;
-		box-shadow:
-			0 0 0 0.3rem rgba(245, 166, 35, 0.32),
-			0 0.4rem 0.8rem rgba(90, 55, 20, 0.2);
+	.mail-box:focus-visible {
+		outline: 3px solid #5aa9e6;
+		outline-offset: 2px;
 	}
 
-	.sm-box.shake {
-		border-color: #e4574f;
-		background: #ffe9e7;
-		animation: proto-shake 420ms ease;
+	.mail-box.faded {
+		opacity: 0.45;
 	}
 
-	.sm-box.flying-to {
-		border-color: #5aa9e6;
-		background: #f3fbff;
-		box-shadow:
-			0 0 0 0.28rem rgba(90, 169, 230, 0.28),
-			0 0.28rem 0 rgba(120, 75, 30, 0.22);
-	}
-
-	.sm-box.filled {
-		border-color: #4f9f4a;
-		background: #e9f8e7;
-		box-shadow:
-			0 0 0 0.3rem rgba(103, 185, 106, 0.32),
-			0 0.35rem 0 rgba(79, 159, 74, 0.24);
-		transform: translateY(-3px);
-	}
-
-	.sm-box.faded {
-		opacity: 0.48;
-	}
-
-	.sm-roof {
-		position: absolute;
-		left: 0;
-		right: 0;
-		top: 0;
-		height: 1rem;
-		border-radius: 0.6rem 0.6rem 0 0;
-		background: linear-gradient(180deg, #e9b06e, #d89654);
-		border-bottom: 2px solid #b0794a;
-	}
-
-	.sm-flag {
+	.box-flag {
 		position: absolute;
 		right: 0.5rem;
-		top: 0.45rem;
-		width: 1.15rem;
-		height: 1.5rem;
-		z-index: 2;
+		top: 0.42rem;
+		width: 1.1rem;
+		height: 1.45rem;
+		z-index: 4;
 	}
 
-	.sm-flag::before {
+	.box-flag::before {
 		content: '';
 		position: absolute;
 		left: 2px;
@@ -1876,13 +1221,13 @@
 		background: #8f6b47;
 	}
 
-	.sm-flag::after {
-		content: '';
+	.box-flag i {
 		position: absolute;
 		left: 4px;
 		bottom: 2px;
 		width: 0.8rem;
 		height: 0.62rem;
+		display: block;
 		background: #e4574f;
 		clip-path: polygon(0 0, 100% 50%, 0 100%);
 		transform-origin: left bottom;
@@ -1892,375 +1237,1274 @@
 			background 220ms ease;
 	}
 
-	.sm-box.filled .sm-flag::after {
+	.mail-box.filled .box-flag i {
 		transform: rotate(0deg);
 		background: #4f9f4a;
 	}
 
-	.sm-slot {
-		display: block;
-		width: 62%;
-		height: 0.46rem;
-		border-radius: 999px;
-		background: #5c402a;
-		box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.28);
-		margin-bottom: 0.42rem;
-		flex: none;
-	}
-
-	.sm-box-label {
+	.box-label {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.22rem;
+		gap: 0.2rem;
 		min-width: 0;
-		font-size: 0.96rem;
 		font-weight: 800;
+		font-size: 0.95rem;
 		line-height: 1.05;
 		text-align: center;
 	}
 
-	.sm-box-label .sp-emblem {
-		width: 1.5rem;
-		height: 1.5rem;
+	/* shared pip strip ------------------------------------------------------- */
+	.pips-wrap {
+		display: flex;
+		justify-content: center;
+		margin-top: 0.3rem;
 	}
 
-	.sm-ghost {
+	.iter-pips {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+	}
+
+	.iter-pip {
+		position: relative;
+		width: 1.4rem;
+		height: 1.4rem;
+		border-radius: 0.25rem;
+		border: 1.5px solid #d9c3a0;
+		background: #fffdf7;
+		transition:
+			background 160ms ease,
+			border-color 160ms ease,
+			transform 160ms ease;
+	}
+
+	.iter-pip::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 46%;
+		width: 0.3rem;
+		height: 0.55rem;
+		border: solid #ffffff;
+		border-width: 0 0.15rem 0.15rem 0;
+		transform: translate(-50%, -50%) rotate(45deg) scale(0);
+		transition: transform 160ms ease;
+	}
+
+	.iter-pip.full {
+		transform: scale(1.04);
+	}
+
+	.iter-pip.full::after {
+		transform: translate(-50%, -50%) rotate(45deg) scale(1);
+	}
+
+	/* drag ghost + measured flight ------------------------------------------ */
+	.drag-ghost {
 		position: fixed;
 		z-index: 80;
-		width: 10.5rem;
+		width: 10.4rem;
 		padding: 0.4rem;
-		border-radius: 0.6rem;
+		border-radius: 0.65rem;
 		background: #fffdf7;
-		box-shadow: 0 0.7rem 1.4rem rgba(60, 35, 15, 0.35);
+		box-shadow: 0 0.7rem 1.4rem rgba(50, 30, 10, 0.35);
 		transform: translate(-50%, -50%) rotate(-4deg) scale(1.04);
 		pointer-events: none;
+		box-sizing: border-box;
 	}
 
-	.sm-ghost .sm-photo {
-		border-radius: 0.35rem;
+	.drag-ghost .card-photo {
+		border-radius: 0.42rem;
+		box-shadow: none;
 	}
 
-	.sm-flight {
+	.flight-card {
 		position: fixed;
 		z-index: 70;
-		border-radius: 0.6rem;
+		border-radius: 0.42rem;
 		overflow: hidden;
-		background: #fffdf7;
-		box-shadow: 0 0.7rem 1.4rem rgba(60, 35, 15, 0.35);
 		pointer-events: none;
 		transform-origin: top left;
-		animation: sm-fly 420ms cubic-bezier(0.3, 0.7, 0.3, 1) forwards;
+		animation: card-fly var(--fly-ms, 540ms) cubic-bezier(0.3, 0.7, 0.3, 1) forwards;
+		box-shadow:
+			0 0 0 0.3rem #fffdf7,
+			0 0.7rem 1.3rem rgba(50, 30, 10, 0.3);
 	}
 
-	.sm-flight-inner {
+	.flight-card .card-photo {
 		width: 100%;
 		height: 100%;
+		aspect-ratio: auto;
+		border-radius: 0.3rem;
+		box-shadow: none;
 	}
 
-	@keyframes sm-fly {
+	@keyframes card-fly {
 		from {
 			transform: translate(0, 0) scale(1) rotate(-1.5deg);
 		}
 		to {
-			transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-s)) rotate(4deg);
+			transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-s))
+				rotate(var(--fly-rot, 7deg));
 		}
 	}
 
-	/* C — Season railway ----------------------------------------------------- */
-	.st-stage {
-		position: relative;
-		padding: 1.15rem 1rem 0.9rem;
-		border-radius: 1.3rem;
-		border: 1px solid #d9c9a8;
-		background: linear-gradient(180deg, #eaf5e1 0%, #f8f0df 55%, #f0dfc2 100%);
-		overflow: hidden;
+	/* ═════════════════════════════════════════════════════════════════════════
+	   A — Golden afternoon post office
+	   ═════════════════════════════════════════════════════════════════════════ */
+	.iter-A.mail-stage {
+		background:
+			radial-gradient(circle at 78% 10%, #fff6e4 0%, transparent 45%),
+			linear-gradient(180deg, #f9e9cc 0%, #f2d9b0 52%, #e6c48e 100%);
+		border-color: #e2c69b;
 	}
 
-	.st-board {
-		position: relative;
-		width: min(25rem, 92%);
-		margin: 0 auto 0.7rem;
-		padding: 0.55rem 0.55rem 0.4rem;
-		border-radius: 1rem;
-		border: 0.38rem solid #c18a52;
-		background: #fffdf7;
-		box-shadow:
-			0 0.45rem 0 rgba(120, 75, 30, 0.22),
-			0 0.75rem 1.2rem rgba(90, 55, 20, 0.18);
-		transform: rotate(-0.8deg);
-	}
-
-	.st-board-pin {
+	.iter-A.mail-stage::before {
+		content: '';
 		position: absolute;
-		top: -0.9rem;
-		width: 0.8rem;
-		height: 0.8rem;
-		border-radius: 50%;
-		background: radial-gradient(circle at 35% 30%, #f6d27a, #c68b32);
-		box-shadow: 0 2px 2px rgba(80, 50, 20, 0.4);
-		z-index: 2;
+		inset: 0;
+		background: repeating-linear-gradient(
+			90deg,
+			rgba(255, 255, 255, 0.16) 0 2px,
+			transparent 2px 64px
+		);
+		pointer-events: none;
 	}
 
-	.st-board-pin.p1 {
-		left: 1.3rem;
-	}
-	.st-board-pin.p2 {
-		right: 1.3rem;
-	}
-
-	.st-scene-wrap {
-		position: relative;
-		aspect-ratio: 3 / 2;
-		border-radius: 0.65rem;
-		overflow: hidden;
-		background: #e8d8bf;
-		box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
-	}
-
-	.st-scene-wrap.correct {
-		box-shadow:
-			0 0 0 0.24rem #67b96a,
-			inset 0 0 0 2px rgba(255, 255, 255, 0.6);
-	}
-
-	.st-scene-wrap.wrong {
-		animation: proto-shake 420ms ease;
-		box-shadow:
-			0 0 0 0.24rem #e4574f,
-			inset 0 0 0 2px rgba(255, 255, 255, 0.6);
-	}
-
-	.st-board-caption {
-		margin: 0.38rem 0 0;
-		text-align: center;
-		font-size: 0.92rem;
-		font-weight: 800;
-		color: #7a5a3a;
-	}
-
-	.st-railway {
-		position: relative;
-		padding: 0.55rem 0 4.6rem;
-	}
-
-	.st-stations {
-		position: relative;
-		z-index: 2;
-		display: grid;
-		grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
-		align-items: end;
-	}
-
-	.st-station {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.3rem;
-		min-width: 0;
-		padding: 0 0.1rem 0.25rem;
-		border: 0;
-		background: transparent;
-		cursor: pointer;
-		transition: opacity 140ms ease;
-	}
-
-	.st-station:disabled {
-		cursor: default;
-	}
-
-	.st-station.faded {
-		opacity: 0.48;
-	}
-
-	.st-sign {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.28rem;
-		max-width: 100%;
-		padding: 0.3rem 0.55rem;
-		border-radius: 0.65rem;
-		border: 2.5px solid #b0794a;
-		background: #fffdf7;
-		color: #4a342e;
-		font-size: 0.94rem;
-		font-weight: 800;
-		line-height: 1.05;
-		white-space: nowrap;
-		box-shadow: 0 0.22rem 0 rgba(120, 75, 30, 0.22);
-		transition:
-			transform 140ms ease,
-			background 140ms ease,
-			border-color 140ms ease,
-			box-shadow 140ms ease;
-	}
-
-	.st-sign .sp-emblem {
-		width: 1.35rem;
-		height: 1.35rem;
-	}
-
-	.st-station.flying-to .st-sign {
-		border-color: #5aa9e6;
-		background: #f2fbff;
-		box-shadow: 0 0 0 0.24rem rgba(90, 169, 230, 0.25);
-	}
-
-	.st-station.arrived .st-sign {
-		border-color: #4f9f4a;
-		background: #e8f7e6;
-		box-shadow: 0 0 0 0.26rem rgba(103, 185, 106, 0.32);
-		transform: translateY(-2px);
-	}
-
-	.st-station.shake .st-sign {
-		border-color: #e4574f;
-		background: #ffe9e7;
-		animation: proto-shake 420ms ease;
-	}
-
-	.st-hut {
-		position: relative;
-		display: block;
-		width: 2.4rem;
-		height: 1.65rem;
-		flex: none;
-	}
-
-	.st-hut .wall {
+	.deco-sunbeam {
 		position: absolute;
-		left: 0.25rem;
-		right: 0.25rem;
+		top: -30%;
+		right: -12%;
+		width: 65%;
+		height: 150%;
+		background: linear-gradient(115deg, rgba(255, 255, 255, 0.52), transparent 62%);
+		transform: rotate(12deg);
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.deco-glow {
+		position: absolute;
+		inset: -10%;
+		background: radial-gradient(circle at 72% 18%, rgba(255, 245, 216, 0.65), transparent 50%);
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.deco-plant {
+		position: absolute;
+		left: 1.2rem;
+		bottom: 0.9rem;
+		width: 4.4rem;
+		height: 4.6rem;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.deco-plant .pot {
+		position: absolute;
 		bottom: 0;
-		height: 0.95rem;
-		border-radius: 0 0 3px 3px;
-		border: 1.5px solid #a8794a;
-		background: #f6e7ce;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 2.4rem;
+		height: 1.7rem;
+		border-radius: 0.35rem 0.35rem 0.7rem 0.7rem;
+		background: linear-gradient(180deg, #d9875e, #b9633f);
+		box-shadow: inset 0 0.2rem 0 rgba(255, 255, 255, 0.25);
 	}
 
-	.st-hut .roof {
+	.deco-plant .leaf {
+		position: absolute;
+		left: 50%;
+		bottom: 1.4rem;
+		width: 1.1rem;
+		height: 2.4rem;
+		border-radius: 999px 999px 0.4rem 0.4rem;
+		background: linear-gradient(180deg, #7fbf6a, #4f9a4a);
+		transform-origin: bottom center;
+	}
+
+	.deco-plant .l1 {
+		transform: translateX(-50%) rotate(-34deg);
+	}
+
+	.deco-plant .l2 {
+		height: 2.8rem;
+		transform: translateX(-50%) rotate(0deg);
+	}
+
+	.deco-plant .l3 {
+		transform: translateX(-50%) rotate(34deg);
+	}
+
+	.deco-mug {
+		position: absolute;
+		left: 1.3rem;
+		top: 1rem;
+		width: 3.4rem;
+		height: 3rem;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.deco-mug .body {
+		position: absolute;
+		right: 0;
+		bottom: 0.2rem;
+		width: 2rem;
+		height: 1.7rem;
+		border-radius: 0.25rem 0.25rem 0.7rem 0.7rem;
+		background: linear-gradient(180deg, #fffaf0, #e9d7ba);
+		border: 1.5px solid #b98b58;
+	}
+
+	.deco-mug .handle {
+		position: absolute;
+		right: 1.55rem;
+		bottom: 0.55rem;
+		width: 0.9rem;
+		height: 1.05rem;
+		border: 2px solid #b98b58;
+		border-right: 0;
+		border-radius: 999px 0 0 999px;
+	}
+
+	.deco-mug .steam {
+		position: absolute;
+		bottom: 2.15rem;
+		width: 0.28rem;
+		height: 0.95rem;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.85);
+		animation: steam-rise 2.4s ease-in-out infinite;
+	}
+
+	.deco-mug .s1 {
+		right: 1.2rem;
+	}
+
+	.deco-mug .s2 {
+		right: 0.65rem;
+		height: 0.75rem;
+		animation-delay: 0.8s;
+	}
+
+	.deco-mug .s2 {
+		right: 0.65rem;
+		height: 0.75rem;
+		animation-delay: 0.8s;
+	}
+
+	@keyframes steam-rise {
+		0%,
+		100% {
+			opacity: 0.35;
+			transform: translateY(0) scaleY(0.9);
+		}
+		50% {
+			opacity: 0.9;
+			transform: translateY(-3px) scaleY(1.08);
+		}
+	}
+
+	.deco-scale {
+		position: absolute;
+		right: 1.2rem;
+		top: 1rem;
+		width: 4.4rem;
+		height: 4rem;
+		z-index: 0;
+		pointer-events: none;
+		opacity: 0.92;
+	}
+
+	.deco-scale .post {
+		position: absolute;
+		left: 50%;
+		top: 0.4rem;
+		bottom: 0;
+		width: 0.22rem;
+		transform: translateX(-50%);
+		border-radius: 999px;
+		background: linear-gradient(180deg, #e7c37b, #b68740);
+	}
+
+	.deco-scale .beam {
+		position: absolute;
+		left: 0.35rem;
+		right: 0.35rem;
+		top: 0.35rem;
+		height: 0.2rem;
+		border-radius: 999px;
+		background: #c49546;
+		transform: rotate(-4deg);
+	}
+
+	.deco-scale .pan {
+		position: absolute;
+		top: 0.72rem;
+		width: 1.35rem;
+		height: 0.75rem;
+		border-radius: 0 0 999px 999px;
+		background: linear-gradient(180deg, #f1d17f, #c3923e);
+		border: 1.5px solid #a97a36;
+	}
+
+	.deco-scale .pan::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		bottom: 100%;
+		width: 1px;
+		height: 0.5rem;
+		background: #a97a36;
+	}
+
+	.deco-scale .p1 {
+		left: 0.1rem;
+	}
+
+	.deco-scale .p2 {
+		right: 0.1rem;
+		top: 0.95rem;
+	}
+
+	.iter-A .mail-desk::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 0.3rem;
+		bottom: 0.3rem;
+		width: min(24rem, 94%);
+		transform: translateX(-50%);
+		border-radius: 1rem;
+		background: #fffaf0;
+		border: 2px dashed #e7cfa9;
+		box-shadow:
+			inset 0 0 0 0.35rem rgba(255, 255, 255, 0.55),
+			0 0.3rem 0.7rem rgba(120, 80, 35, 0.08);
+		z-index: 0;
+	}
+
+	.iter-A .mail-postcard {
+		box-shadow:
+			0 0.5rem 1.1rem rgba(96, 62, 30, 0.28),
+			0 0 0 1px #eadbc3;
+	}
+
+	.iter-A .card-inner {
+		padding: 0;
+	}
+
+	.iter-A .mail-box {
+		min-height: 9.2rem;
+		padding: 1.7rem 0.45rem 0.6rem;
+		border: 2.5px solid #a9743f;
+		border-radius: 1rem 1rem 0.7rem 0.7rem;
+		background: linear-gradient(180deg, #fffdf7 0%, #f9efdd 100%);
+		box-shadow:
+			0 0.32rem 0 rgba(120, 75, 30, 0.25),
+			0 0.5rem 0.9rem rgba(90, 55, 20, 0.16);
+	}
+
+	.iter-A .mail-box::before {
+		content: '';
 		position: absolute;
 		left: 0;
 		right: 0;
 		top: 0;
-		height: 0.95rem;
-		border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-		border: 1.5px solid #a8794a;
-		background: #c85a45;
+		height: 1.15rem;
+		border-radius: 0.72rem 0.72rem 0 0;
+		background: linear-gradient(180deg, #e9b170, #cf8f52);
+		border-bottom: 2px solid #a9743f;
 	}
 
-	.st-hut .door {
-		position: absolute;
-		left: 50%;
-		bottom: 2px;
-		width: 0.42rem;
-		height: 0.6rem;
-		transform: translateX(-50%);
-		border-radius: 2px 2px 0 0;
-		background: #8f5d3a;
-	}
-
-	.st-track {
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: 0.2rem;
-		height: 2.9rem;
+	.iter-A .box-slot {
+		display: block;
+		width: 62%;
+		height: 0.5rem;
+		border-radius: 999px;
+		background: #5c402a;
+		box-shadow:
+			inset 0 2px 0 rgba(0, 0, 0, 0.3),
+			0 0 0 2px #e7c48d;
+		margin-bottom: 0.15rem;
+		flex: none;
+		position: relative;
 		z-index: 1;
 	}
 
-	.st-rail {
+	.iter-A .mail-box.over {
+		transform: translateY(-4px) scale(1.04);
+		border-color: #f5a623;
+		background: linear-gradient(180deg, #fffdf7, #fff3da);
+		box-shadow:
+			0 0 0 0.3rem rgba(245, 166, 35, 0.34),
+			0 0.42rem 0.8rem rgba(90, 55, 20, 0.2);
+	}
+
+	.iter-A .mail-box.shake {
+		border-color: #e4574f;
+		background: #ffe9e7;
+		animation: shake-box 420ms ease;
+	}
+
+	.iter-A .mail-box.flying-to {
+		border-color: #5aa9e6;
+		background: #f3fbff;
+		box-shadow:
+			0 0 0 0.28rem rgba(90, 169, 230, 0.28),
+			0 0.28rem 0 rgba(120, 75, 30, 0.22);
+	}
+
+	.iter-A .mail-box.filled {
+		border-color: #4f9f4a;
+		background: linear-gradient(180deg, #f4fcf3, #e4f6e2);
+		box-shadow:
+			0 0 0 0.3rem rgba(103, 185, 106, 0.32),
+			0 0.34rem 0 rgba(79, 159, 74, 0.24);
+		transform: translateY(-3px);
+	}
+
+	.iter-A .iter-pips {
+		gap: 0.4rem;
+		padding: 0.28rem 0.4rem;
+		border-radius: 0.55rem;
+		background: #fffaf0;
+		border: 1.5px dashed #e2c79b;
+	}
+
+	.iter-A .iter-pip {
+		width: 1.5rem;
+		height: 1.75rem;
+		border-radius: 0.18rem;
+		border: 1.5px dashed #c98e46;
+		background: #fff3dc;
+		box-shadow: inset 0 0 0 2px #fffaf0;
+	}
+
+	.iter-A .iter-pip.full {
+		background: #f5a623;
+		border-color: #d18a12;
+		border-style: solid;
+		box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+	}
+
+	/* ═════════════════════════════════════════════════════════════════════════
+	   B — Red van village
+	   ═════════════════════════════════════════════════════════════════════════ */
+	.iter-B.mail-stage {
+		background: linear-gradient(180deg, #d5ecfc 0%, #e9f5fe 43%, #e6ddcc 43%, #d8ccb6 100%);
+		border-color: #bcd3e5;
+	}
+
+	.deco-cloud {
 		position: absolute;
-		left: 0;
-		right: 0;
-		height: 0.32rem;
+		z-index: 0;
 		border-radius: 999px;
-		background: linear-gradient(180deg, #c9d2dc, #7b8794);
-		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+		background: #ffffff;
+		opacity: 0.92;
+		pointer-events: none;
 	}
 
-	.st-rail.top {
-		top: 0.85rem;
-	}
-	.st-rail.bottom {
-		top: 2.15rem;
+	.deco-cloud::before,
+	.deco-cloud::after {
+		content: '';
+		position: absolute;
+		border-radius: 50%;
+		background: #ffffff;
 	}
 
-	.st-sleepers {
+	.deco-cloud.c1 {
+		top: 1.2rem;
+		right: 5%;
+		width: 5.2rem;
+		height: 1.9rem;
+	}
+
+	.deco-cloud.c1::before {
+		left: 0.8rem;
+		top: -0.8rem;
+		width: 2.6rem;
+		height: 2.4rem;
+	}
+
+	.deco-cloud.c1::after {
+		right: 0.8rem;
+		top: -0.5rem;
+		width: 2rem;
+		height: 1.9rem;
+	}
+
+	.deco-cloud.c2 {
+		top: 2.5rem;
+		right: 28%;
+		width: 3.4rem;
+		height: 1.3rem;
+		opacity: 0.8;
+	}
+
+	.deco-cloud.c2::before {
+		left: 0.6rem;
+		top: -0.5rem;
+		width: 1.7rem;
+		height: 1.5rem;
+	}
+
+	.deco-pavement {
 		position: absolute;
 		left: 0;
 		right: 0;
-		top: 1.05rem;
-		height: 1.25rem;
-		border-radius: 3px;
-		background: repeating-linear-gradient(90deg, #9a6a3d 0 0.55rem, transparent 0.55rem 1.15rem);
-		opacity: 0.85;
-	}
-
-	.st-train {
-		position: absolute;
-		bottom: 0.45rem;
-		width: 4.8rem;
-		transform: translateX(-50%);
-		z-index: 3;
+		bottom: 0;
+		height: 57%;
+		z-index: 0;
 		pointer-events: none;
-		transition: left 520ms cubic-bezier(0.34, 1.16, 0.64, 1);
+		border-top: 4px solid #c5b69f;
+		background-color: #d9cdb9;
+		background-image:
+			radial-gradient(#c5b79e 1.4px, transparent 1.6px),
+			repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 34px),
+			repeating-linear-gradient(90deg, rgba(120, 100, 75, 0.12) 0 2px, transparent 2px 46px);
+		background-size:
+			22px 16px,
+			auto,
+			auto;
 	}
 
-	.st-train.no-move {
-		transition: none;
+	.deco-van {
+		position: absolute;
+		left: 1.1rem;
+		top: 1rem;
+		width: 6.3rem;
+		z-index: 1;
+		pointer-events: none;
 	}
 
-	.st-train-svg {
+	.van-svg {
 		display: block;
 		width: 100%;
 		height: auto;
-		filter: drop-shadow(0 0.25rem 0.3rem rgba(80, 50, 20, 0.25));
+		filter: drop-shadow(0 0.2rem 0.25rem rgba(70, 50, 30, 0.2));
 	}
 
-	.st-train.moving .st-train-svg {
-		animation: st-bob 260ms ease-in-out infinite alternate;
+	.deco-van.cheer .van-svg {
+		animation: van-hop 500ms ease;
 	}
 
-	.st-train.landed .st-train-svg {
-		animation: st-hop 450ms ease;
+	@keyframes van-hop {
+		0%,
+		100% {
+			transform: translateY(0) rotate(0deg);
+		}
+		35% {
+			transform: translateY(-7px) rotate(-3deg);
+		}
+		65% {
+			transform: translateY(-3px) rotate(2deg);
+		}
 	}
 
-	.st-smoke circle {
-		animation: st-puff 1.1s ease-in-out infinite;
+	.iter-B .mail-postcard {
+		padding: 0.34rem;
+		border-radius: 0.82rem;
+		background: repeating-linear-gradient(
+			45deg,
+			#e2574f 0 0.48rem,
+			#fffdf7 0.48rem 0.96rem,
+			#3e88c9 0.96rem 1.44rem,
+			#fffdf7 1.44rem 1.92rem
+		);
+		box-shadow: 0 0.55rem 1.15rem rgba(70, 95, 120, 0.3);
+		transform: rotate(1.2deg);
 	}
 
-	@keyframes st-bob {
+	.iter-B .card-inner {
+		padding: 0.45rem 0.45rem 0.38rem;
+		background: #fffdf7;
+		border-radius: 0.52rem;
+	}
+
+	.iter-B .card-photo {
+		border-radius: 0.4rem;
+	}
+
+	.iter-B .card-caption {
+		color: #3e6f95;
+	}
+
+	.iter-B .mail-box {
+		min-height: 10rem;
+		padding: 2rem 0.45rem 0.7rem;
+		border-radius: 1.55rem 1.55rem 0.55rem 0.55rem;
+		border: 2.5px solid #8f2e24;
+		background: linear-gradient(180deg, #e65d4e 0%, #d2463a 55%, #b7372d 100%);
+		color: #fffaf2;
+		box-shadow:
+			inset 0 0.35rem 0.5rem rgba(255, 255, 255, 0.28),
+			inset 0 -0.4rem 0.6rem rgba(90, 20, 15, 0.25),
+			0 0.32rem 0 #8f2e24,
+			0 0.55rem 0.9rem rgba(70, 35, 25, 0.22);
+	}
+
+	.iter-B .pillar-cap {
+		position: absolute;
+		left: 50%;
+		top: -0.5rem;
+		transform: translateX(-50%);
+		width: 72%;
+		height: 1.05rem;
+		border-radius: 999px 999px 0.25rem 0.25rem;
+		background: linear-gradient(180deg, #ec6b5c, #c84236);
+		border: 2.5px solid #8f2e24;
+		box-shadow: inset 0 0.2rem 0.25rem rgba(255, 255, 255, 0.35);
+		z-index: 3;
+	}
+
+	.iter-B .box-flag {
+		top: -0.15rem;
+		right: 0.55rem;
+		height: 1.7rem;
+	}
+
+	.iter-B .box-flag::before {
+		background: #5b6b7a;
+	}
+
+	.iter-B .box-flag i {
+		background: #f4c542;
+	}
+
+	.iter-B .box-slot {
+		display: block;
+		width: 58%;
+		height: 0.55rem;
+		border-radius: 0.22rem;
+		background: #231f1d;
+		box-shadow:
+			inset 0 2px 0 rgba(255, 255, 255, 0.14),
+			0 0 0 2.5px #f6e7c8;
+		margin-bottom: 0.28rem;
+		flex: none;
+		position: relative;
+		z-index: 1;
+	}
+
+	.iter-B .box-label {
+		flex-direction: column;
+		gap: 0.12rem;
+		background: #fff7e8;
+		color: #4a342e;
+		border-radius: 0.55rem;
+		padding: 0.25rem 0.5rem;
+		border: 1.5px solid #e4cfa9;
+		box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+		font-size: 0.86rem;
+	}
+
+	.iter-B .box-label .sp-emblem {
+		width: 1.35rem;
+		height: 1.35rem;
+	}
+
+	.iter-B .mail-box.over {
+		transform: translateY(-4px) scale(1.04);
+		background: linear-gradient(180deg, #f07b6a, #da5144);
+		box-shadow:
+			0 0 0 0.32rem rgba(245, 166, 35, 0.55),
+			0 0.55rem 0.9rem rgba(70, 35, 25, 0.25);
+	}
+
+	.iter-B .mail-box.shake {
+		animation: shake-box 420ms ease;
+		background: linear-gradient(180deg, #f2877a, #e05548);
+		box-shadow:
+			0 0 0 0.32rem rgba(255, 255, 255, 0.75),
+			0 0 0 0.48rem #e4574f,
+			0 0.45rem 0.8rem rgba(70, 35, 25, 0.25);
+	}
+
+	.iter-B .mail-box.shake::after {
+		content: '✕';
+		position: absolute;
+		top: -0.85rem;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 1.6rem;
+		height: 1.6rem;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: #fffdf7;
+		color: #d9534f;
+		font-weight: 900;
+		font-size: 0.9rem;
+		box-shadow: 0 0.15rem 0.3rem rgba(0, 0, 0, 0.22);
+		z-index: 5;
+	}
+
+	.iter-B .mail-box.flying-to {
+		border-color: #5aa9e6;
+		background: linear-gradient(180deg, #f07b6a, #e15a4d);
+		box-shadow:
+			0 0 0 0.28rem rgba(90, 169, 230, 0.5),
+			0 0.32rem 0 #8f2e24;
+	}
+
+	.iter-B .mail-box.filled {
+		border-color: #2f6f34;
+		background: linear-gradient(180deg, #6cbb62, #3f8f42);
+		box-shadow:
+			0 0 0 0.32rem rgba(103, 185, 106, 0.42),
+			inset 0 0.35rem 0.5rem rgba(255, 255, 255, 0.3),
+			0 0.45rem 0.8rem rgba(50, 80, 50, 0.25);
+		transform: translateY(-3px);
+	}
+
+	.iter-B .sent-note {
+		border: 3px solid #fffdf7;
+		border-radius: 0.5rem;
+		background: #fffdf7;
+		color: #3e6f95;
+		box-shadow:
+			0 0 0 2px #e2574f,
+			0 0 0 4px #3e88c9;
+	}
+
+	.iter-B .sent-note.landed {
+		color: #3f8f42;
+		box-shadow:
+			0 0 0 2px #4f9f4a,
+			0 0 0 4px #dff3dd;
+	}
+
+	.iter-B .iter-pips {
+		gap: 0.45rem;
+	}
+
+	.iter-B .iter-pip {
+		width: 1.55rem;
+		height: 1.25rem;
+		border-radius: 0.25rem;
+		border: 1.5px solid #e2574f;
+		background: #fffdf7;
+		box-shadow: 0 0.12rem 0 rgba(120, 75, 30, 0.18);
+		transform: rotate(-3deg);
+	}
+
+	.iter-B .iter-pip:nth-child(even) {
+		transform: rotate(2.5deg);
+	}
+
+	.iter-B .iter-pip::before {
+		content: '';
+		position: absolute;
+		left: 0.28rem;
+		right: 0.28rem;
+		top: 0.22rem;
+		height: 42%;
+		background:
+			linear-gradient(to bottom right, transparent 46%, #e2574f 47% 53%, transparent 54%),
+			linear-gradient(to bottom left, transparent 46%, #e2574f 47% 53%, transparent 54%);
+	}
+
+	.iter-B .iter-pip.full {
+		background: #e2574f;
+		border-color: #b7372d;
+	}
+
+	.iter-B .iter-pip.full::before {
+		display: none;
+	}
+
+	.iter-B.drag-ghost {
+		padding: 0.3rem;
+		background: repeating-linear-gradient(
+			45deg,
+			#e2574f 0 0.4rem,
+			#fffdf7 0.4rem 0.8rem,
+			#3e88c9 0.8rem 1.2rem,
+			#fffdf7 1.2rem 1.6rem
+		);
+	}
+
+	.iter-B.drag-ghost .card-photo {
+		border: 3px solid #fffdf7;
+		border-radius: 0.3rem;
+	}
+
+	.iter-B.flight-card {
+		box-shadow:
+			0 0 0 0.22rem #fffdf7,
+			0 0 0 0.38rem #e2574f,
+			0 0 0 0.52rem #3e88c9,
+			0 0.7rem 1.3rem rgba(50, 30, 10, 0.3);
+	}
+
+	/* ═════════════════════════════════════════════════════════════════════════
+	   C — Sorting office conveyor
+	   ═════════════════════════════════════════════════════════════════════════ */
+	.iter-C.mail-stage {
+		background: linear-gradient(180deg, #e8efe2 0%, #f3f0e2 46%, #d9c6a8 46%, #c9b18e 100%);
+		border-color: #c9c2a8;
+	}
+
+	.iter-C.mail-stage::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: repeating-linear-gradient(
+			90deg,
+			rgba(255, 255, 255, 0.28) 0 2px,
+			transparent 2px 58px
+		);
+		opacity: 0.5;
+		pointer-events: none;
+	}
+
+	.deco-lamp {
+		position: absolute;
+		left: 1.6rem;
+		top: 0;
+		width: 4.2rem;
+		height: 4.8rem;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.deco-lamp::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 0;
+		width: 0.16rem;
+		height: 1.8rem;
+		background: #7a6a55;
+		transform: translateX(-50%);
+	}
+
+	.deco-lamp::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 1.7rem;
+		width: 3.2rem;
+		height: 2.1rem;
+		transform: translateX(-50%);
+		background: linear-gradient(180deg, #e7c37b, #c18e45);
+		clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%);
+	}
+
+	.deco-clock {
+		position: absolute;
+		right: 1.4rem;
+		top: 1rem;
+		width: 2.7rem;
+		height: 2.7rem;
+		border-radius: 50%;
+		border: 3px solid #8b7a5f;
+		background: radial-gradient(circle at 40% 35%, #fffdf7, #f1e7d2);
+		box-shadow: 0 0.2rem 0.4rem rgba(70, 50, 25, 0.2);
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.deco-clock::before,
+	.deco-clock::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		background: #4a342e;
+		transform-origin: bottom center;
+		border-radius: 999px;
+	}
+
+	.deco-clock::before {
+		width: 0.12rem;
+		height: 0.8rem;
+		transform: translate(-50%, -100%) rotate(25deg);
+	}
+
+	.deco-clock::after {
+		width: 0.16rem;
+		height: 0.55rem;
+		transform: translate(-50%, -100%) rotate(110deg);
+	}
+
+	.deco-shelf {
+		position: absolute;
+		left: 5.8rem;
+		top: 1rem;
+		width: 7.4rem;
+		height: 2rem;
+		z-index: 0;
+		pointer-events: none;
+		display: flex;
+		align-items: flex-end;
+		gap: 0.25rem;
+		padding: 0 0.4rem;
+		border-bottom: 0.28rem solid #a98a5f;
+	}
+
+	.deco-shelf i {
+		display: block;
+		border-radius: 0.18rem;
+		background: linear-gradient(180deg, #d9b27d, #bb8e58);
+		box-shadow: inset 0 0.18rem 0 rgba(255, 255, 255, 0.25);
+	}
+
+	.deco-shelf i:nth-child(1) {
+		width: 1.5rem;
+		height: 1.4rem;
+	}
+
+	.deco-shelf i:nth-child(2) {
+		width: 2.5rem;
+		height: 1.1rem;
+	}
+
+	.deco-shelf i:nth-child(3) {
+		width: 1.7rem;
+		height: 1.65rem;
+	}
+
+	.deco-belt {
+		position: absolute;
+		left: 6%;
+		right: 6%;
+		bottom: 0.35rem;
+		height: 2.55rem;
+		border-radius: 999px;
+		border: 0.22rem solid #d8b06a;
+		background: linear-gradient(180deg, #4f9583 0%, #357567 55%, #2a6054 100%);
+		box-shadow:
+			inset 0 0.3rem 0.55rem rgba(255, 255, 255, 0.26),
+			inset 0 -0.2rem 0.35rem rgba(0, 0, 0, 0.2),
+			0 0.35rem 0.6rem rgba(60, 45, 25, 0.22);
+		z-index: 0;
+		overflow: hidden;
+		box-sizing: border-box;
+		pointer-events: none;
+	}
+
+	.iter-C .mail-desk .deco-belt::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 50%;
+		height: 0.38rem;
+		transform: translateY(-50%);
+		background: repeating-linear-gradient(
+			90deg,
+			rgba(255, 255, 255, 0.35) 0 1.1rem,
+			transparent 1.1rem 2.2rem
+		);
+		animation: belt-move 1.2s linear infinite;
+		animation-play-state: paused;
+	}
+
+	.iter-C .mail-desk .deco-belt::after {
+		content: '';
+		position: absolute;
+		left: 0.55rem;
+		right: 0.55rem;
+		top: 50%;
+		height: 0.72rem;
+		transform: translateY(-50%);
+		background: radial-gradient(circle at 0.36rem 50%, #e7c37b 0 0.3rem, transparent 0.35rem) 0 0 /
+			2.2rem 100% repeat-x;
+		opacity: 0.9;
+	}
+
+	.mail-stage.busy .deco-belt::before {
+		animation-play-state: running;
+	}
+
+	@keyframes belt-move {
 		from {
-			transform: translateY(0) rotate(-1deg);
+			background-position: 0 0;
 		}
 		to {
-			transform: translateY(-2px) rotate(1deg);
+			background-position: 1.1rem 0;
 		}
 	}
 
-	@keyframes st-hop {
-		0%,
-		100% {
-			transform: translateY(0);
+	.iter-C .mail-postcard {
+		padding: 0.42rem;
+		border-radius: 0.35rem;
+		background: linear-gradient(180deg, #f3e5cd, #ead6b6);
+		box-shadow:
+			0 0.45rem 1rem rgba(70, 50, 25, 0.28),
+			0 0 0 1px #cdb68f;
+		transform: rotate(-0.9deg);
+	}
+
+	.iter-C .card-inner {
+		padding: 0.45rem 0.45rem 0.38rem;
+		background: #fffdf7;
+		border-radius: 0.22rem;
+		box-shadow: 0 0 0 1px #d8c6a5;
+	}
+
+	.iter-C .card-photo {
+		border-radius: 0.22rem;
+	}
+
+	.iter-C .card-caption {
+		color: #7c6547;
+	}
+
+	.card-clip {
+		position: absolute;
+		left: 50%;
+		top: -1.05rem;
+		transform: translateX(-50%) rotate(4deg);
+		width: 1.4rem;
+		height: 1.95rem;
+		border-radius: 0.26rem;
+		background: linear-gradient(180deg, #e6bc82, #c48e52);
+		box-shadow: 0 0.18rem 0.32rem rgba(60, 40, 20, 0.3);
+		z-index: 3;
+	}
+
+	.card-clip::before {
+		content: '';
+		position: absolute;
+		left: 14%;
+		right: 14%;
+		top: 38%;
+		height: 0.34rem;
+		border-radius: 999px;
+		background: linear-gradient(180deg, #dfe5ea, #8e99a3);
+		box-shadow: 0 0 0 1px #6d7780;
+	}
+
+	.card-clip::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 55%;
+		width: 2px;
+		height: 0.7rem;
+		transform: translateX(-50%);
+		background: rgba(90, 60, 30, 0.35);
+	}
+
+	.iter-C .mail-box {
+		min-height: 9.6rem;
+		padding: 1.65rem 0.5rem 0.6rem;
+		border: 2.5px solid #8a6238;
+		border-radius: 0.7rem;
+		background: linear-gradient(180deg, #b98650 0%, #9c6b3b 100%);
+		box-shadow:
+			inset 0 0.45rem 0.7rem rgba(60, 35, 15, 0.35),
+			0 0.3rem 0 #7a5530,
+			0 0.5rem 0.85rem rgba(60, 45, 25, 0.22);
+	}
+
+	.iter-C .mail-box::before {
+		content: '';
+		position: absolute;
+		inset: 0.28rem;
+		border-radius: 0.5rem;
+		border: 1.5px solid rgba(255, 240, 215, 0.25);
+		pointer-events: none;
+	}
+
+	.iter-C .box-flag {
+		top: 0.45rem;
+		right: 0.45rem;
+	}
+
+	.iter-C .box-flag::before {
+		background: #6a4a2a;
+	}
+
+	.iter-C .box-flag i {
+		background: #f5c542;
+	}
+
+	.iter-C .box-slot {
+		display: block;
+		width: 76%;
+		height: 1.05rem;
+		border-radius: 0.35rem;
+		background: linear-gradient(180deg, #2f2216, #4a3522);
+		border: 2px solid #6f4e2b;
+		box-shadow:
+			inset 0 0.18rem 0.35rem rgba(0, 0, 0, 0.55),
+			0 1px 0 rgba(255, 235, 205, 0.25);
+		margin-bottom: 0.25rem;
+		flex: none;
+		position: relative;
+		z-index: 1;
+	}
+
+	.iter-C .box-label {
+		flex-direction: row;
+		gap: 0.28rem;
+		background: #f7ecd6;
+		color: #4a342e;
+		border: 1.5px solid #c9ae84;
+		border-radius: 0.42rem;
+		padding: 0.22rem 0.45rem;
+		font-size: 0.85rem;
+		box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+	}
+
+	.iter-C .box-label .sp-emblem {
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
+	.iter-C .mail-box.over {
+		transform: translateY(-4px) scale(1.04);
+		border-color: #f5a623;
+		box-shadow:
+			0 0 0 0.3rem rgba(245, 166, 35, 0.5),
+			inset 0 0.45rem 0.7rem rgba(60, 35, 15, 0.25),
+			0 0.45rem 0.8rem rgba(60, 45, 25, 0.22);
+	}
+
+	.iter-C .mail-box.shake {
+		animation: shake-box 420ms ease;
+		box-shadow:
+			0 0 0 0.3rem rgba(228, 87, 79, 0.6),
+			0 0.45rem 0.8rem rgba(60, 45, 25, 0.25);
+	}
+
+	.iter-C .mail-box.shake::after {
+		content: '✕';
+		position: absolute;
+		top: -0.8rem;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 1.55rem;
+		height: 1.55rem;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: #fffdf7;
+		color: #d9534f;
+		font-weight: 900;
+		font-size: 0.85rem;
+		box-shadow: 0 0.15rem 0.3rem rgba(0, 0, 0, 0.22);
+		z-index: 5;
+	}
+
+	.iter-C .mail-box.flying-to {
+		border-color: #5aa9e6;
+		box-shadow:
+			0 0 0 0.28rem rgba(90, 169, 230, 0.5),
+			inset 0 0.45rem 0.7rem rgba(60, 35, 15, 0.25),
+			0 0.3rem 0 #7a5530;
+	}
+
+	.iter-C .mail-box.filled {
+		border-color: #4f9f4a;
+		box-shadow:
+			0 0 0 0.32rem rgba(103, 185, 106, 0.5),
+			inset 0 0.45rem 0.7rem rgba(60, 35, 15, 0.25),
+			0 0.3rem 0 #7a5530;
+		transform: translateY(-3px);
+	}
+
+	.iter-C .mail-box.filled .box-label {
+		background: #e8f7e6;
+		border-color: #8bc78c;
+	}
+
+	.iter-C .sent-note {
+		border: 2px dashed #b59162;
+		border-radius: 0.3rem;
+		background: #f6ead4;
+		color: #7c6547;
+	}
+
+	.iter-C .sent-note.landed {
+		border-color: #4f9f4a;
+		background: #eef8ec;
+		color: #3f8f42;
+	}
+
+	.c-stamp {
+		position: absolute;
+		top: 0.85rem;
+		left: 50%;
+		z-index: 7;
+		padding: 0.25rem 0.55rem 0.2rem;
+		border: 3px double #c0392b;
+		border-radius: 0.35rem;
+		background: rgba(255, 250, 240, 0.78);
+		color: #c0392b;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		font-size: 0.95rem;
+		line-height: 1.1;
+		text-transform: uppercase;
+		transform: translateX(-50%) rotate(-8deg);
+		animation: stamp-thump 320ms ease;
+		pointer-events: none;
+		white-space: nowrap;
+	}
+
+	@keyframes stamp-thump {
+		0% {
+			opacity: 0.2;
+			transform: translateX(-50%) rotate(-8deg) scale(1.45);
 		}
-		45% {
-			transform: translateY(-5px);
+		55% {
+			opacity: 1;
+			transform: translateX(-50%) rotate(-8deg) scale(0.94);
+		}
+		100% {
+			opacity: 1;
+			transform: translateX(-50%) rotate(-8deg) scale(1);
 		}
 	}
 
-	@keyframes st-puff {
-		0%,
-		100% {
-			opacity: 0.45;
-			transform: translateY(1px) scale(0.9);
-		}
-		50% {
-			opacity: 0.95;
-			transform: translateY(-2px) scale(1.05);
-		}
+	.iter-C .iter-pips {
+		gap: 0.45rem;
+		padding: 0.28rem 0.5rem;
+		border-radius: 999px;
+		background: #e6ede5;
+		border: 1.5px solid #b8c8b8;
+	}
+
+	.iter-C .iter-pip {
+		width: 1.4rem;
+		height: 1.4rem;
+		border-radius: 50%;
+		border: 1.5px dashed #8ba596;
+		background: #fffdf7;
+	}
+
+	.iter-C .iter-pip.full {
+		background: #4f9b86;
+		border-color: #3b7f6d;
+		border-style: solid;
+	}
+
+	.iter-C.drag-ghost {
+		padding: 0.35rem;
+		background: #f1e2c8;
+	}
+
+	.iter-C.drag-ghost .card-photo {
+		border: 3px solid #fffdf7;
+		border-radius: 0.2rem;
+	}
+
+	.iter-C.flight-card {
+		box-shadow:
+			0 0 0 0.26rem #f1e2c8,
+			0 0 0 0.4rem #fffdf7,
+			0 0.7rem 1.3rem rgba(50, 30, 10, 0.3);
 	}
 
 	/* responsive ------------------------------------------------------------- */
@@ -2284,104 +2528,130 @@
 			font-size: 1.4rem;
 		}
 		.proto-play-card {
-			padding: 0.95rem 0.8rem 0.9rem;
+			padding: 0.95rem 0.8rem 0.85rem;
 		}
 		.proto-title {
 			font-size: 1.55rem;
 		}
-		.sw-stage {
-			min-height: 21rem;
-			padding: 1rem 0.55rem;
+		.mail-stage {
+			padding: 0.85rem 0.6rem 0.8rem;
 		}
-		.sw-wheel {
-			--ring-r: 35%;
-			width: min(19.5rem, 100%);
+		.mail-desk {
+			min-height: 15.6rem;
+			margin-bottom: 0.55rem;
 		}
-		.sw-medallion {
-			padding: 0.34rem 0.6rem 0.34rem 0.38rem;
-			gap: 0.25rem;
-			font-size: 0.8rem;
-			border-width: 2px;
+		.mail-postcard {
+			width: min(13.5rem, 86%);
 		}
-		.sw-medallion .sp-emblem {
-			width: 1.25rem;
-			height: 1.25rem;
+		.mailboxes {
+			gap: 0.55rem;
 		}
-		.sm-stage {
-			padding: 0.85rem 0.65rem 0.75rem;
-		}
-		.sm-postcard {
-			width: min(16rem, 92%);
-		}
-		.sm-mailboxes.cols-3,
-		.sm-mailboxes.cols-4 {
+		.mailboxes.cols-3,
+		.mailboxes.cols-4 {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.sm-box {
-			min-height: 6.9rem;
-			padding-top: 1.25rem;
+		.mail-box {
+			min-height: 7.8rem;
+			padding: 1.35rem 0.3rem 0.5rem;
 		}
-		.sm-box-label {
-			font-size: 0.84rem;
+		.box-label {
+			font-size: 0.82rem;
 		}
-		.st-stage {
-			padding: 0.9rem 0.55rem 0.8rem;
+		.box-label .sp-emblem {
+			width: 1.3rem;
+			height: 1.3rem;
 		}
-		.st-board {
+		.deco-plant,
+		.deco-mug,
+		.deco-scale,
+		.deco-sunbeam,
+		.deco-glow,
+		.deco-cloud,
+		.deco-lamp,
+		.deco-clock,
+		.deco-shelf {
+			display: none;
+		}
+		.iter-A .mail-desk::before {
 			width: 96%;
 		}
-		.st-sign {
-			flex-direction: column;
-			gap: 0.08rem;
-			padding: 0.22rem 0.28rem;
-			font-size: 0.74rem;
+		.iter-A .mail-box {
+			min-height: 7.9rem;
+			padding: 1.4rem 0.35rem 0.5rem;
 		}
-		.st-sign .sp-emblem {
-			width: 1.1rem;
-			height: 1.1rem;
+		.iter-B .mail-desk {
+			min-height: 18.4rem;
+			padding-top: 2.2rem;
 		}
-		.st-hut {
-			width: 1.9rem;
-			height: 1.35rem;
+		.deco-van {
+			left: 0.6rem;
+			top: 0.55rem;
+			width: 4.4rem;
 		}
-		.st-hut .wall {
-			height: 0.78rem;
+		.iter-B .mail-box {
+			min-height: 8.5rem;
+			padding: 1.75rem 0.35rem 0.55rem;
 		}
-		.st-hut .roof {
-			height: 0.76rem;
+		.iter-B .box-label {
+			font-size: 0.78rem;
+			padding: 0.2rem 0.35rem;
 		}
-		.st-train {
+		.iter-B .box-label .sp-emblem {
+			width: 1.15rem;
+			height: 1.15rem;
+		}
+		.iter-C .mail-box {
+			min-height: 8.4rem;
+			padding: 1.4rem 0.35rem 0.5rem;
+		}
+		.iter-C .box-label {
+			font-size: 0.76rem;
+			padding: 0.18rem 0.3rem;
+			gap: 0.2rem;
+		}
+		.iter-C .box-label .sp-emblem {
+			width: 1.08rem;
+			height: 1.08rem;
+		}
+		.iter-C .mail-desk .deco-belt {
+			height: 2.25rem;
+		}
+		.c-stamp {
+			top: 0.45rem;
+			font-size: 0.72rem;
+			padding: 0.15rem 0.35rem;
+			border-width: 2px;
+		}
+		.done-scene {
+			width: 4.5rem;
+			font-size: 0.72rem;
+		}
+		.done-scene-photo {
 			width: 4rem;
+			height: 4rem;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.proto-tab,
-		.sw-medallion,
-		.sw-hub,
-		.sm-box,
-		.sm-postcard,
-		.sm-flag::after,
-		.st-sign,
-		.st-station,
-		.st-train {
+		.mail-postcard,
+		.mail-box,
+		.box-flag i,
+		.iter-pip {
 			transition: none;
 		}
 		.sp-spark,
-		.sw-hub.wrong,
-		.sw-medallion.shake,
-		.sm-box.shake,
-		.sm-postcard.shake,
-		.sm-flight,
-		.st-scene-wrap.wrong,
-		.st-station.shake .st-sign,
-		.st-train.moving .st-train-svg,
-		.st-train.landed .st-train-svg,
-		.st-smoke circle {
+		.mail-box.shake,
+		.mail-postcard.shake,
+		.flight-card,
+		.c-stamp,
+		.deco-van.cheer .van-svg,
+		.deco-mug .steam,
+		.iter-C .mail-desk .deco-belt::before {
 			animation: none;
 		}
 		.sp-sparks,
-		.sm-flight {
+		.flight-card {
 			display: none;
 		}
 	}

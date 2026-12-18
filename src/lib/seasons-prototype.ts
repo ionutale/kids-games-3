@@ -1,34 +1,57 @@
 /**
- * THROWAWAY PROTOTYPE — Seasons redesign, round 1 (mechanics).
- * Three genuinely different mechanics that teach the same learning goal:
- * "See a scene. Tap spring, summer, autumn, or winter."
- * Never merged.
+ * THROWAWAY PROTOTYPE — Seasons redesign, round 2 (Season mail iterations).
+ * Three concrete interaction + sticker/UI iterations of the chosen
+ * "B — Season mail" mechanic, sharing the same four demo boards.
+ * Switchable by tabs or `?variant=A|B|C`. Never merged.
  */
 import type { SeasonId } from './seasons.js';
 
-export type PrototypeMechanicKey = 'A' | 'B' | 'C';
+export type PrototypeIterationKey = 'A' | 'B' | 'C';
 
-export interface PrototypeMechanic {
-	key: PrototypeMechanicKey;
+export interface PrototypeIteration {
+	key: PrototypeIterationKey;
 	label: string;
 	tagline: string;
+	subtitle: string;
+	doneTitle: string;
+	doneSubtitle: string;
+	flightMs: number;
+	flightRotate: string;
 }
 
-export const PROTOTYPE_MECHANICS: PrototypeMechanic[] = [
+export const PROTOTYPE_ITERATIONS: PrototypeIteration[] = [
 	{
 		key: 'A',
-		label: 'Season wheel',
-		tagline: 'Tap the season word on the wooden year wheel around the picture'
+		label: 'Golden afternoon post office',
+		tagline: 'Sunlit wooden desk with photo postcards and brass-slot mailboxes',
+		subtitle:
+			'Tap a wooden mailbox or drag the photo postcard across the sunlit desk into the right slot.',
+		doneTitle: 'Golden afternoon post office complete!',
+		doneSubtitle: 'All four seasonal photo postcards are delivered on the golden desk.',
+		flightMs: 560,
+		flightRotate: '7deg'
 	},
 	{
 		key: 'B',
-		label: 'Season mail',
-		tagline: 'Tap or drag the scene postcard into a labelled mailbox'
+		label: 'Red van village',
+		tagline: 'Toy-town street with a little red post van and classic pillar boxes',
+		subtitle:
+			'Tap a pillar postbox or drag the airmail postcard down the toy-town street into the right box.',
+		doneTitle: 'Red van village route complete!',
+		doneSubtitle: 'The red post van collected every seasonal postcard in the village.',
+		flightMs: 500,
+		flightRotate: '-10deg'
 	},
 	{
 		key: 'C',
-		label: 'Season railway',
-		tagline: 'Send the toy train along the rails to the matching station'
+		label: 'Sorting office conveyor',
+		tagline: 'Roller-belt counter with wooden pigeonholes and a POSTED stamp',
+		subtitle:
+			'Tap a sorting cubby or drag the photo postcard off the conveyor into the right pigeonhole.',
+		doneTitle: 'Sorting office shift complete!',
+		doneSubtitle: 'Every seasonal postcard is sorted and stamped in its pigeonhole.',
+		flightMs: 520,
+		flightRotate: '12deg'
 	}
 ];
 
@@ -39,7 +62,7 @@ export interface SeasonsDemoBoard {
 	label: string;
 }
 
-/** Four demo boards that mirror the real level ladder: 2, 3, 3-tight and 4 choices. */
+/** The same four demo boards from round 1: 2, 3, 3-tight and 4 choices. */
 export const DEMO_BOARDS: SeasonsDemoBoard[] = [
 	{ id: 1, scene: 'spring', options: ['winter', 'spring'], label: '2 choices · spring' },
 	{ id: 2, scene: 'summer', options: ['summer', 'spring', 'winter'], label: '3 choices · summer' },
@@ -59,7 +82,7 @@ export const DEMO_BOARDS: SeasonsDemoBoard[] = [
 
 export const TOTAL_DEMO_BOARDS = DEMO_BOARDS.length;
 
-export function isPrototypeKey(value: string | null): value is PrototypeMechanicKey {
+export function isPrototypeKey(value: string | null): value is PrototypeIterationKey {
 	return value === 'A' || value === 'B' || value === 'C';
 }
 
@@ -67,18 +90,6 @@ export function demoBoard(index: number): SeasonsDemoBoard {
 	return DEMO_BOARDS[index] ?? DEMO_BOARDS[0];
 }
 
-/** Ring positions (cos/sin on the unit circle) for the wheel medallions, top first. */
-export function wheelPositions(count: number): { cos: number; sin: number }[] {
-	const total = Math.max(1, count);
-	return Array.from({ length: total }, (_, index) => {
-		const angle = ((360 / total) * index - 90) * (Math.PI / 180);
-		return { cos: Math.cos(angle), sin: Math.sin(angle) };
-	});
+export function iterationConfig(key: PrototypeIterationKey): PrototypeIteration {
+	return PROTOTYPE_ITERATIONS.find((item) => item.key === key) ?? PROTOTYPE_ITERATIONS[0];
 }
-
-/** Horizontal percentage of a station in the railway row. */
-export function stationPercent(index: number, count: number): number {
-	return ((index + 0.5) / Math.max(1, count)) * 100;
-}
-
-export const RAIL_HOME_PERCENT = 50;
