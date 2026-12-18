@@ -1309,23 +1309,6 @@ a.level-tile:hover {
 	width: 4.6rem;
 }
 
-.season-prompt {
-	display: flex;
-	justify-content: center;
-	margin-top: 1rem;
-}
-
-.season-prompt.hint-pulse {
-	animation: pulse 1s ease-in-out infinite;
-}
-
-.season-prompt svg {
-	width: 9.5rem;
-	height: auto;
-	display: block;
-	filter: drop-shadow(0 6px 10px rgba(48, 36, 24, 0.12));
-}
-
 .season-thumb {
 	display: grid;
 	place-items: center;
@@ -1334,16 +1317,28 @@ a.level-tile:hover {
 }
 
 .season-thumb svg {
+	display: block;
 	width: 100%;
+	height: 100%;
+	border-radius: 0.75rem;
+	border: 3px solid #a9743f;
+	background: #fffdf7;
+	box-shadow: 0 3px 0 rgba(96, 62, 30, 0.16);
 }
 
-.game-card .season-thumb svg {
+.game-card .season-thumb {
 	width: 4.6rem;
+	height: 4.6rem;
 }
 
 .level-tile .season-thumb {
 	width: 2.8rem;
 	height: 2.8rem;
+}
+
+.level-tile .season-thumb svg {
+	border-radius: 0.55rem;
+	border-width: 2px;
 }
 
 .weather-prompt {

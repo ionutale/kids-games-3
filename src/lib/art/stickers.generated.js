@@ -2994,6 +2994,34 @@ export const STICKER_MAP = Object.freeze({
 		source: 'master',
 		status: 'approved'
 	}),
+	'season.autumn': Object.freeze({
+		src: '/stickers/seasons/autumn.webp',
+		width: 640,
+		height: 640,
+		source: 'master',
+		status: 'approved'
+	}),
+	'season.spring': Object.freeze({
+		src: '/stickers/seasons/spring.webp',
+		width: 640,
+		height: 640,
+		source: 'master',
+		status: 'approved'
+	}),
+	'season.summer': Object.freeze({
+		src: '/stickers/seasons/summer.webp',
+		width: 640,
+		height: 640,
+		source: 'master',
+		status: 'approved'
+	}),
+	'season.winter': Object.freeze({
+		src: '/stickers/seasons/winter.webp',
+		width: 640,
+		height: 640,
+		source: 'master',
+		status: 'approved'
+	}),
 	'shadow.face.angry': Object.freeze({
 		src: '/stickers/derived/shadow.face.angry.webp',
 		width: 519,
@@ -3387,30 +3415,30 @@ export const JIGSAW_SCENES = Object.freeze({
 		src: '/stickers/jigsaw/scenes/boat.webp',
 		width: 512,
 		height: 512,
-		status: 'pending'
+		status: 'approved'
 	}),
 	flower: Object.freeze({
 		src: '/stickers/jigsaw/scenes/flower.webp',
 		width: 512,
 		height: 512,
-		status: 'pending'
+		status: 'approved'
 	}),
 	house: Object.freeze({
 		src: '/stickers/jigsaw/scenes/house.webp',
 		width: 512,
 		height: 512,
-		status: 'pending'
+		status: 'approved'
 	}),
 	sun: Object.freeze({
 		src: '/stickers/jigsaw/scenes/sun.webp',
 		width: 512,
 		height: 512,
-		status: 'pending'
+		status: 'approved'
 	}),
 	tree: Object.freeze({
 		src: '/stickers/jigsaw/scenes/tree.webp',
 		width: 512,
 		height: 512,
-		status: 'pending'
+		status: 'approved'
 	})
 });

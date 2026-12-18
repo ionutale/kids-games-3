@@ -1,0 +1,22 @@
+{
+  "image_id": "d3aadf247f77b683",
+  "image_url": "http://192.168.1.10:4173/api/library/d3aadf247f77b683/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "A square children's picture tile of a cozy countryside meadow with one big tree on the left and a small cream cottage with a red roof on the right, a winding path in the foreground, springtime: the tree covered in pink and white blossoms with fresh light-green leaves, the meadow dotted with pink, yellow and white wildflowers, soft blue sky with fluffy white clouds and gentle warm sunshine, tiny butterflies, kid-friendly, centered composition, no people, no text. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Square full-bleed scene tile with softly rounded corners, opaque background, no sticker border, no text, no logos, no watermark.",
+  "width": 768,
+  "height": 768,
+  "seed": 17101,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-18T07:20:16.301Z",
+  "name": "spring",
+  "requested_seed": 17101,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "season.spring",
+  "scene": "a cozy countryside meadow with one big tree on the left and a small cream cottage with a red roof on the right, a winding path in the foreground, springtime: the tree covered in pink and white blossoms with fresh light-green leaves, the meadow dotted with pink, yellow and white wildflowers, soft blue sky with fluffy white clouds and gentle warm sunshine, tiny butterflies"
+}

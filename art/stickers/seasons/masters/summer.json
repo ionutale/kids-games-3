@@ -1,0 +1,22 @@
+{
+  "image_id": "003fbdf50f233fa1",
+  "image_url": "http://192.168.1.10:4173/api/library/003fbdf50f233fa1/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "A square children's picture tile of a cozy countryside meadow with one big tree on the left and a small cream cottage with a red roof on the right, a winding path in the foreground, midsummer: the tree full of lush deep-green leaves, tall bright-green meadow grass and white daisies, a clear vivid blue sky with a bright golden sun and a few fluffy white clouds, kid-friendly, centered composition, no people, no text. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Square full-bleed scene tile with softly rounded corners, opaque background, no sticker border, no text, no logos, no watermark.",
+  "width": 768,
+  "height": 768,
+  "seed": 17102,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-18T07:20:48.687Z",
+  "name": "summer",
+  "requested_seed": 17102,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "season.summer",
+  "scene": "a cozy countryside meadow with one big tree on the left and a small cream cottage with a red roof on the right, a winding path in the foreground, midsummer: the tree full of lush deep-green leaves, tall bright-green meadow grass and white daisies, a clear vivid blue sky with a bright golden sun and a few fluffy white clouds"
+}

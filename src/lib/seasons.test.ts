@@ -1,5 +1,7 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { SEASON_ROUNDS, getSeasonLevel, pickRounds } from './seasons';
+import { SEASON_ORDER, SEASON_ROUNDS, getSeasonLevel, pickRounds } from './seasons';
+import { artKeyForComponent, stickerForKey } from './art/stickers.js';
 
 describe('seasons levels', () => {
 	test('ten levels', () => {
@@ -28,6 +30,21 @@ describe('pickRounds', () => {
 					expect(config.seasons).toContain(option);
 				}
 			}
+		}
+	});
+});
+
+describe('seasons sticker assets', () => {
+	test('the four realistic season scenes resolve to approved WebPs', () => {
+		const root = process.cwd();
+		for (const season of SEASON_ORDER) {
+			const artKey = `season.${season}`;
+			expect(artKeyForComponent('SeasonArt', { season })).toBe(artKey);
+			const sticker = stickerForKey(artKey);
+			expect(sticker, artKey).not.toBeNull();
+			expect(sticker?.src).toBe(`/stickers/seasons/${season}.webp`);
+			expect(sticker?.status).toBe('approved');
+			expect(existsSync(`${root}/static/stickers/seasons/${season}.webp`), season).toBe(true);
 		}
 	});
 });

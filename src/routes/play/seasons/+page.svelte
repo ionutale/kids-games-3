@@ -3,7 +3,7 @@
 	import { getLocale, localizeHref, locales } from '#lib/paraglide/runtime.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isLevelOpen } from '#lib/count-fruit.js';
-	import { MAX_SEASON_LEVEL, SEASON_LEVELS } from '#lib/seasons.js';
+	import { MAX_SEASON_LEVEL, SEASON_LEVELS, SEASON_ORDER } from '#lib/seasons.js';
 	import { loadProgress } from '#lib/progress.js';
 	import SeasonArt from '#lib/components/SeasonArt.svelte';
 
@@ -45,7 +45,7 @@
 					{/if}
 					{#if open}
 						<span class="season-thumb" aria-hidden="true">
-							<SeasonArt season="spring" />
+							<SeasonArt season={SEASON_ORDER[(entry.level - 1) % SEASON_ORDER.length]} />
 						</span>
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>

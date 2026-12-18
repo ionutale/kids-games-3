@@ -140,6 +140,8 @@ export function artKeyForComponent(component, props) {
 			return typeof record.face === 'string' ? `kind.${record.face}` : null;
 		case 'WeatherArt':
 			return typeof record.weather === 'string' ? `weather.${record.weather}` : null;
+		case 'SeasonArt':
+			return typeof record.season === 'string' ? `season.${record.season}` : null;
 		case 'BunnyFace':
 			return typeof record.emotion === 'string' ? `face.${record.emotion}` : null;
 		case 'OppositeArt':
