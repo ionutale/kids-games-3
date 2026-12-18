@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: Animal homes (animal-homes)](12-animal-homes.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: Animal homes (animal-homes)](12-animal-homes.md) is closed.
+**Status:** open (frontier)
 **Order:** 13 of 101 — free set
 
 **Area:** World · **Access:** Free
