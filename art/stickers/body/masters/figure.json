@@ -1,0 +1,22 @@
+{
+  "image_id": "60c72405d392bcc9",
+  "image_url": "http://192.168.1.10:4173/api/library/60c72405d392bcc9/file",
+  "engine": "mflux",
+  "model": "flux2-klein-4b-bf16",
+  "mode": "create",
+  "prompt": "A single cute full-body realistic 3D animated-film child standing facing forward, head to shoes fully visible and centered, arms relaxed slightly out to the sides with both hands visible and open, legs slightly apart with both feet and sneakers visible, wearing a plain sunny-yellow short-sleeve t-shirt and teal shorts, natural warm skin, big friendly expressive eyes, small nose, happy open smiling mouth, both ears clearly visible, short brown hair that does not cover the ears. Kid-friendly, full-body composition with generous margin. Style: realistic 3D animated-film still — studio 3D render with realistic materials and textures, soft cinematic studio lighting, shallow depth of field, high detail, photorealistic surfaces. Thick white die-cut sticker border around the sticker, subtle soft drop shadow. Flat warm cream background (#FFF7EC), no text, no logos, no watermark, single sticker only.",
+  "width": 768,
+  "height": 1024,
+  "seed": 18101,
+  "steps": 4,
+  "cfg": null,
+  "transparent": false,
+  "favorite": false,
+  "source_image_id": null,
+  "created_at": "2026-12-18T10:16:35.144Z",
+  "name": "figure",
+  "requested_seed": 18101,
+  "service": "http://192.168.1.10:4173/mcp",
+  "artKey": "body.figure",
+  "subject": "full-body friendly child figure"
+}

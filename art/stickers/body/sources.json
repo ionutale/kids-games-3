@@ -1,0 +1,28 @@
+{
+  "batch": "body",
+  "title": "Body parts figure (shared body.figure art key)",
+  "style": "A — Realistic 3D film (locked in issues/redesign/03-sticker-style-pilot.md)",
+  "generator": "qwen-image-studio MCP (http://192.168.1.10:4173/mcp), flux2-klein-4b-bf16, 768x1024, 4 steps, seed 18101",
+  "note": "Realistic 3D film kid figure die-cut sticker (transparent cutout) for the Body parts check-up poster. Approved with the Sunlit clinic poster fold (2026-12-18).",
+  "approved": "2026-12-18 — Body parts round 2 (Sunlit clinic poster) chosen by user; realistic body.figure kid sticker reviewed and folded into the web game",
+  "status": "approved",
+  "stickers": {
+    "figure": {
+      "artKey": "body.figure",
+      "master": "art/stickers/body/masters/figure.png",
+      "metadata": "art/stickers/body/masters/figure.json",
+      "web": "static/stickers/body/figure.webp",
+      "seed": 18101,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "60c72405d392bcc9",
+      "derived": null,
+      "kind": "leaf",
+      "size": [
+        236,
+        512
+      ],
+      "bytes": 24278,
+      "status": "approved"
+    }
+  }
+}

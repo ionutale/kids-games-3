@@ -5,6 +5,13 @@ export const STICKER_STYLE_VERSION = 1;
 
 /** @type {Readonly<Record<string, { src: string, width: number, height: number, source: string, status: string }>>} */
 export const STICKER_MAP = Object.freeze({
+	'body.figure': Object.freeze({
+		src: '/stickers/body/figure.webp',
+		width: 236,
+		height: 512,
+		source: 'master',
+		status: 'approved'
+	}),
 	'face.angry': Object.freeze({
 		src: '/stickers/feelings/face-angry.webp',
 		width: 519,

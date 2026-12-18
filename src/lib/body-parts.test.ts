@@ -1,5 +1,7 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { BODY_ROUNDS, getBodyLevel, pickRounds } from './body-parts';
+import { artKeyForComponent, stickerForKey } from './art/stickers.js';
 
 describe('body-parts levels', () => {
 	test('ten levels', () => {
@@ -27,5 +29,19 @@ describe('pickRounds', () => {
 				}
 			}
 		}
+	});
+});
+
+describe('body-parts sticker assets', () => {
+	test('the realistic body.figure sticker resolves to an approved WebP', () => {
+		const root = process.cwd();
+		expect(artKeyForComponent('BodyArt', {})).toBe('body.figure');
+		const sticker = stickerForKey('body.figure');
+		expect(sticker).not.toBeNull();
+		expect(sticker?.src).toBe('/stickers/body/figure.webp');
+		expect(sticker?.width).toBe(236);
+		expect(sticker?.height).toBe(512);
+		expect(sticker?.status).toBe('approved');
+		expect(existsSync(`${root}/static/stickers/body/figure.webp`)).toBe(true);
 	});
 });

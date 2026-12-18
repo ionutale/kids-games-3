@@ -1905,24 +1905,16 @@ a.level-tile:hover {
 	place-items: center;
 	width: 3.6rem;
 	height: 3.6rem;
-	border-radius: 0.85rem;
-	background: linear-gradient(160deg, #fff8e8 0%, #f0d6a8 100%);
-	border: 3px solid #d4a574;
-	overflow: hidden;
-	font-size: 1.5rem;
 }
 
-.body-thumb .body-art,
 .body-thumb svg {
-	width: 2.4rem;
-	height: auto;
-}
-
-.body-thumb.big {
-	width: 5.2rem;
-	height: 5.2rem;
-	font-size: 2.4rem;
-	border-radius: 1.1rem;
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 0.75rem;
+	border: 3px solid #a9743f;
+	background: #fffdf7;
+	box-shadow: 0 3px 0 rgba(96, 62, 30, 0.16);
 }
 
 .game-card .body-thumb {
@@ -1930,28 +1922,14 @@ a.level-tile:hover {
 	height: 4.6rem;
 }
 
-.game-card .body-thumb .body-art,
-.game-card .body-thumb svg {
-	width: 3.2rem;
-}
-
 .level-tile .body-thumb {
 	width: 2.8rem;
 	height: 2.8rem;
+}
+
+.level-tile .body-thumb svg {
+	border-radius: 0.55rem;
 	border-width: 2px;
-	font-size: 1.1rem;
-}
-
-.body-stage {
-	display: flex;
-	justify-content: center;
-	margin-top: 0.75rem;
-}
-
-.body-stage .body-art,
-.body-stage svg {
-	width: 7.5rem;
-	height: auto;
 }
 
 .place-thumb {
@@ -3693,65 +3671,195 @@ a.level-tile:hover {
 }
 
 /* Batch-16 game thumbs */
-.plantani-thumb, .sinkfloat-thumb, .dayjobs-thumb, .recycle-thumb,
-.hunger-thumb, .safe-thumb, .senses-thumb, .samenum-thumb, .numba-thumb,
-.maketen-thumb, .firstsound-thumb, .wordlen-thumb, .sentord-thumb,
-.nearfar-thumb, .openclosed-thumb, .updown-thumb, .num-thumb {
-	display: grid; place-items: center; width: 3.6rem; height: 3.6rem;
-	border-radius: 0.85rem; overflow: hidden; border: 3px solid #a09078;
+.plantani-thumb,
+.sinkfloat-thumb,
+.dayjobs-thumb,
+.recycle-thumb,
+.hunger-thumb,
+.safe-thumb,
+.senses-thumb,
+.samenum-thumb,
+.numba-thumb,
+.maketen-thumb,
+.firstsound-thumb,
+.wordlen-thumb,
+.sentord-thumb,
+.nearfar-thumb,
+.openclosed-thumb,
+.updown-thumb,
+.num-thumb {
+	display: grid;
+	place-items: center;
+	width: 3.6rem;
+	height: 3.6rem;
+	border-radius: 0.85rem;
+	overflow: hidden;
+	border: 3px solid #a09078;
 	background: linear-gradient(160deg, #f5efe4, #d8e8f0);
-	font-weight: 800; font-size: 1.1rem; color: var(--ink);
+	font-weight: 800;
+	font-size: 1.1rem;
+	color: var(--ink);
 }
-.sinkfloat-thumb { width: 4.6rem; height: 5rem; }
-.game-card .sinkfloat-thumb { width: 4.6rem; height: 5rem; }
-.game-card .sinkfloat-thumb :global(.sf-tank) { width: 4rem; height: 4.4rem; transform: scale(0.85); }
-.plantani-thumb.big, .dayjobs-thumb.big, .hunger-thumb.big, .safe-thumb.big,
-.senses-thumb.big, .firstsound-thumb.big, .nearfar-thumb.big,
-.openclosed-thumb.big, .updown-thumb.big { width: 6.5rem; height: 6.5rem; }
-.plantani-stage, .sinkfloat-stage, .dayjobs-stage, .recycle-stage,
-.hunger-stage, .safe-stage, .senses-stage, .samenum-stage, .numba-stage,
-.maketen-stage, .firstsound-stage, .wordlen-stage, .sentord-stage,
-.nearfar-stage, .openclosed-stage, .updown-stage {
-	display: flex; justify-content: center; align-items: center; gap: 0.75rem;
-	margin: 0.75rem 0 0.5rem; flex-wrap: wrap;
+.sinkfloat-thumb {
+	width: 4.6rem;
+	height: 5rem;
 }
-.samenum-stage .compare-pile { display: flex; flex-wrap: wrap; gap: 0.2rem; max-width: 6rem; justify-content: center; }
-.maketen-shown, .numba-anchor {
-	display: grid; place-items: center; min-width: 3.5rem; min-height: 3.5rem;
-	border-radius: 1rem; background: #fff8e8; border: 3px solid #e0c060;
-	font-size: 2rem; font-weight: 800;
+.game-card .sinkfloat-thumb {
+	width: 4.6rem;
+	height: 5rem;
 }
-.maketen-plus, .maketen-eq, .maketen-q { font-size: 1.6rem; font-weight: 800; }
-.wordlen-stage { gap: 1rem; }
+.game-card .sinkfloat-thumb :global(.sf-tank) {
+	width: 4rem;
+	height: 4.4rem;
+	transform: scale(0.85);
+}
+.plantani-thumb.big,
+.dayjobs-thumb.big,
+.hunger-thumb.big,
+.safe-thumb.big,
+.senses-thumb.big,
+.firstsound-thumb.big,
+.nearfar-thumb.big,
+.openclosed-thumb.big,
+.updown-thumb.big {
+	width: 6.5rem;
+	height: 6.5rem;
+}
+.plantani-stage,
+.sinkfloat-stage,
+.dayjobs-stage,
+.recycle-stage,
+.hunger-stage,
+.safe-stage,
+.senses-stage,
+.samenum-stage,
+.numba-stage,
+.maketen-stage,
+.firstsound-stage,
+.wordlen-stage,
+.sentord-stage,
+.nearfar-stage,
+.openclosed-stage,
+.updown-stage {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0.75rem 0 0.5rem;
+	flex-wrap: wrap;
+}
+.samenum-stage .compare-pile {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.2rem;
+	max-width: 6rem;
+	justify-content: center;
+}
+.maketen-shown,
+.numba-anchor {
+	display: grid;
+	place-items: center;
+	min-width: 3.5rem;
+	min-height: 3.5rem;
+	border-radius: 1rem;
+	background: #fff8e8;
+	border: 3px solid #e0c060;
+	font-size: 2rem;
+	font-weight: 800;
+}
+.maketen-plus,
+.maketen-eq,
+.maketen-q {
+	font-size: 1.6rem;
+	font-weight: 800;
+}
+.wordlen-stage {
+	gap: 1rem;
+}
 .wordlen-card {
-	padding: 0.6rem 1rem; border-radius: 0.85rem; background: #fff8e8;
-	border: 3px solid #d4b896; font-size: 1.3rem; font-weight: 800;
+	padding: 0.6rem 1rem;
+	border-radius: 0.85rem;
+	background: #fff8e8;
+	border: 3px solid #d4b896;
+	font-size: 1.3rem;
+	font-weight: 800;
 }
-.sentord-stage { gap: 0.5rem; }
+.sentord-stage {
+	gap: 0.5rem;
+}
 .sentord-card {
-	padding: 0.25rem; border: 3px solid #d4b896; border-radius: 0.85rem;
-	background: #fff; cursor: pointer;
+	padding: 0.25rem;
+	border: 3px solid #d4b896;
+	border-radius: 0.85rem;
+	background: #fff;
+	cursor: pointer;
 }
-.sentord-card :global(svg) { width: 4.5rem; height: auto; display: block; }
-.level-tile .plantani-thumb, .level-tile .dayjobs-thumb, .level-tile .firstsound-thumb,
-.level-tile .nearfar-thumb, .level-tile .openclosed-thumb, .level-tile .updown-thumb,
-.level-tile .sentord-thumb, .level-tile .wordlen-thumb, .level-tile .num-thumb,
-.level-tile .numba-thumb, .level-tile .maketen-thumb, .level-tile .samenum-thumb,
-.level-tile .hunger-thumb, .level-tile .safe-thumb, .level-tile .senses-thumb,
-.level-tile .recycle-thumb { width: 2.8rem; height: 2.8rem; border-width: 2px; font-size: 0.85rem; }
+.sentord-card :global(svg) {
+	width: 4.5rem;
+	height: auto;
+	display: block;
+}
+.level-tile .plantani-thumb,
+.level-tile .dayjobs-thumb,
+.level-tile .firstsound-thumb,
+.level-tile .nearfar-thumb,
+.level-tile .openclosed-thumb,
+.level-tile .updown-thumb,
+.level-tile .sentord-thumb,
+.level-tile .wordlen-thumb,
+.level-tile .num-thumb,
+.level-tile .numba-thumb,
+.level-tile .maketen-thumb,
+.level-tile .samenum-thumb,
+.level-tile .hunger-thumb,
+.level-tile .safe-thumb,
+.level-tile .senses-thumb,
+.level-tile .recycle-thumb {
+	width: 2.8rem;
+	height: 2.8rem;
+	border-width: 2px;
+	font-size: 0.85rem;
+}
 
 .batch25-thumb {
-	display: grid; place-items: center; width: 3.6rem; height: 3.6rem;
-	border-radius: 0.85rem; overflow: hidden; border: 3px solid #a09078;
+	display: grid;
+	place-items: center;
+	width: 3.6rem;
+	height: 3.6rem;
+	border-radius: 0.85rem;
+	overflow: hidden;
+	border: 3px solid #a09078;
 	background: linear-gradient(160deg, #f5efe4, #d8e8f0);
-	font-weight: 800; color: var(--ink);
+	font-weight: 800;
+	color: var(--ink);
 }
-.batch25-thumb.num { font-size: 1rem; }
+.batch25-thumb.num {
+	font-size: 1rem;
+}
 .batch25-thumb :global(.hc-art),
-.batch25-thumb :global(.batch-scene-art) { width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; }
-.game-card .batch25-thumb { width: 4.6rem; height: 4.6rem; }
-.level-tile .batch25-thumb { width: 2.8rem; height: 2.8rem; border-width: 2px; }
-.batch25-stage { display: flex; justify-content: center; margin: 0.75rem 0 0.5rem; flex-wrap: wrap; gap: 0.75rem; }
+.batch25-thumb :global(.batch-scene-art) {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+}
+.game-card .batch25-thumb {
+	width: 4.6rem;
+	height: 4.6rem;
+}
+.level-tile .batch25-thumb {
+	width: 2.8rem;
+	height: 2.8rem;
+	border-width: 2px;
+}
+.batch25-stage {
+	display: flex;
+	justify-content: center;
+	margin: 0.75rem 0 0.5rem;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
 
 /* Idle motion — gentle ambient loops for scene art (transform/opacity/filter only).
    Stagger instances with `--mn-d` (e.g. style="--mn-d: 140ms"). */

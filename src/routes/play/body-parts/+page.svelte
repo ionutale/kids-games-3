@@ -5,6 +5,7 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_BODY_LEVEL, BODY_LEVELS } from '#lib/body-parts.js';
 	import { loadProgress } from '#lib/progress.js';
+	import BodyArt from '#lib/components/BodyArt.svelte';
 
 	let cleared = $state(0);
 
@@ -45,7 +46,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="body-thumb" aria-hidden="true">👤</span>
+						<span class="body-thumb" aria-hidden="true"><BodyArt /></span>
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

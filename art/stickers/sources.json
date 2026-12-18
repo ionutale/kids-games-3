@@ -64,6 +64,14 @@
       "count": 4
     },
     {
+      "id": "body",
+      "manifest": "art/stickers/body/sources.json",
+      "title": "Body parts figure (shared body.figure art key)",
+      "status": "approved",
+      "approved": "2026-12-18 — Body parts round 2 (Sunlit clinic poster) chosen by user; realistic body.figure kid sticker reviewed and folded into the web game",
+      "count": 1
+    },
+    {
       "id": "jigsaw",
       "manifest": "art/stickers/jigsaw/sources.json",
       "title": "Jigsaw scenes and crops (shared jigsaw.* art keys)",
@@ -174,6 +182,23 @@
     }
   },
   "stickers": {
+    "body.figure": {
+      "artKey": "body.figure",
+      "batch": "body",
+      "name": "figure",
+      "source": "master",
+      "status": "approved",
+      "master": "art/stickers/body/masters/figure.png",
+      "metadata": "art/stickers/body/masters/figure.json",
+      "web": "static/stickers/body/figure.webp",
+      "url": "/stickers/body/figure.webp",
+      "width": 236,
+      "height": 512,
+      "seed": 18101,
+      "model": "flux2-klein-4b-bf16",
+      "imageId": "60c72405d392bcc9",
+      "kind": "leaf"
+    },
     "face.angry": {
       "artKey": "face.angry",
       "batch": "feelings-faces",
