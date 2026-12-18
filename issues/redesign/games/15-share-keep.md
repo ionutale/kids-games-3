@@ -1,9 +1,9 @@
 # Game: Share or keep (`share-keep`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Wash your hands (wash-hands)](14-wash-hands.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None — [Game: Wash your hands (wash-hands)](14-wash-hands.md) is closed.
+**Status:** claimed (frontier; in progress)
 **Order:** 15 of 101 — free set
 
 **Area:** Daily life · **Access:** Free
