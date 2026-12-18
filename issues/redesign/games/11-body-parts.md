@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:prototype
 **Assignee:** —
-**Blocked by:** [Game: Seasons (seasons)](10-seasons.md)
-**Status:** open (blocked)
+**Blocked by:** None — [Game: Seasons (seasons)](10-seasons.md) is closed.
+**Status:** open (frontier)
 **Order:** 11 of 101 — free set
 
 **Area:** World · **Access:** Free
