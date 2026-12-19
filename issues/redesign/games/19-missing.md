@@ -1,9 +1,10 @@
 # Game: What is missing? (`missing`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Small to big (small-big)](18-small-big.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None — parallel lane window 18–20 (user-authorized 2026-12-19); [Game: Small to big (small-big)](18-small-big.md) runs in the same lane.
+**Status:** claimed (parallel lane 18–20; in progress)
+**Parallel lane:** round 1 running in parallel with games 18 and 20.
 **Order:** 19 of 101 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid

@@ -4,6 +4,7 @@
 **Assignee:** main agent (this session)
 **Blocked by:** None — [Game: Take some away (subtract)](17-subtract.md) is closed.
 **Status:** claimed (frontier; in progress)
+**Parallel lane:** round 1 running in parallel with games 19–20 (user-authorized 2026-12-19).
 **Order:** 18 of 101 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
