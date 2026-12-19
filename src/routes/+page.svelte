@@ -578,7 +578,7 @@
 
 <section class="card game-card" aria-label={m.miss_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="tile-letter">?</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.miss_name()}</h2>
@@ -606,7 +606,7 @@
 
 <section class="card game-card" aria-label={m.match_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="tile-letter">4</span>
+		<FruitArt fruit="strawberry" />
 	</div>
 	<div>
 		<h2>{m.match_name()}</h2>

@@ -5,6 +5,21 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_MISSING_LEVEL, MISSING_LEVELS } from '#lib/missing.js';
 	import { loadProgress } from '#lib/progress.js';
+	import type { FruitId } from '#lib/count-fruit.js';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS: FruitId[] = [
+		'apple',
+		'pear',
+		'orange',
+		'banana',
+		'grapes',
+		'lemon',
+		'peach',
+		'cherry',
+		'strawberry',
+		'watermelon'
+	];
 
 	let cleared = $state(0);
 
@@ -28,7 +43,7 @@
 	<p style="margin: 0.25rem 0 0; color: var(--ink-soft);">{m.chooseLevel()}</p>
 
 	<ol class="level-path">
-		{#each MISSING_LEVELS as entry (entry.level)}
+		{#each MISSING_LEVELS as entry, i (entry.level)}
 			{@const open = isLevelOpen(cleared, entry.level)}
 			<li>
 				<a
@@ -43,7 +58,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="tile-letter">?</span>
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}
