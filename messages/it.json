@@ -127,6 +127,7 @@
 	"adding_name": "Somma la frutta",
 	"adding_desc": "Due gruppi di frutta. Tocca quanti sono insieme.",
 	"adding_hint_count": "Conta un gruppo, poi l'altro.",
+	"adding_market_help": "Tocca un frutto e fallo salire sul nastro fino al posto successivo — poi premi il tasto della cassa per quanti sono insieme.",
 	"wash_name": "Lavati le mani",
 	"wash_desc": "Tocca i passi nell'ordine giusto.",
 	"wash_prompt": "Cosa viene dopo?",

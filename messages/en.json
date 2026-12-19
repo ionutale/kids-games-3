@@ -127,6 +127,7 @@
 	"adding_name": "Add the fruit",
 	"adding_desc": "Two groups of fruit. Tap how many there are together.",
 	"adding_hint_count": "Count one group, then the other.",
+	"adding_market_help": "Tap a fruit to ride the belt into the next spot — then press the register key for how many altogether.",
 	"wash_name": "Wash your hands",
 	"wash_desc": "Tap the steps in the right order.",
 	"wash_prompt": "What comes next?",
