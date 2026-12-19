@@ -234,6 +234,8 @@
 	"miss_desc": "Lipsește un număr. Atinge-l pe cel potrivit.",
 	"miss_prompt": "Care număr lipsește?",
 	"miss_hint": "Numără pe rând.",
+	"missing_stall_help": "Atinge moneda de lemn cu numărul care se potrivește în șirul de lăzi — capacul lăzii goale se deschide și se umple cu atâtea fructe.",
+	"missing_stall_hint": "Numără de-a lungul șirului ca să găsești numărul lipsă, apoi atinge moneda lui.",
 	"pos_name": "Primul sau ultimul",
 	"pos_desc": "Un șir de fructe. Atinge primul sau ultimul.",
 	"pos_tap": "Atinge-l pe acesta.",

@@ -234,6 +234,8 @@
 	"miss_desc": "Manca un numero. Tocca quello giusto.",
 	"miss_prompt": "Quale numero manca?",
 	"miss_hint": "Conta lungo la riga.",
+	"missing_stall_help": "Tocca la moneta di legno con il numero giusto per la fila di casse: il coperchio della cassa vuota si apre e la cassa si riempie di frutta.",
+	"missing_stall_hint": "Conta lungo la fila per trovare il numero che manca, poi tocca la sua moneta.",
 	"pos_name": "Il primo o l'ultimo",
 	"pos_desc": "Una fila di frutta. Tocca il primo o l'ultimo.",
 	"pos_tap": "Tocca questo.",

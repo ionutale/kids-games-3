@@ -234,6 +234,8 @@
 	"miss_desc": "Eine Zahl fehlt. Tippe die passende an.",
 	"miss_prompt": "Welche Zahl fehlt?",
 	"miss_hint": "Zähle die Reihe entlang.",
+	"missing_stall_help": "Tippe die Münze aus Holz an, deren Zahl in die Kistenreihe passt — der Deckel der leeren Kiste klappt auf und sie füllt sich mit so vielen Früchten.",
+	"missing_stall_hint": "Zähle die Reihe entlang, um die fehlende Zahl zu finden, tippe dann auf ihre Münze.",
 	"pos_name": "Der erste oder der letzte",
 	"pos_desc": "Eine Reihe Obst. Tippe den ersten oder den letzten an.",
 	"pos_tap": "Tippe diesen an.",

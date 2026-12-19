@@ -234,6 +234,8 @@
 	"miss_desc": "A number is missing. Tap the one that fits.",
 	"miss_prompt": "Which number is missing?",
 	"miss_hint": "Count along the row.",
+	"missing_stall_help": "Tap the wooden number coin that fits the crate row — the empty crate's lid flips open and fills with that many fruit.",
+	"missing_stall_hint": "Count along the row to find the missing number, then tap its coin.",
 	"pos_name": "First or last",
 	"pos_desc": "A row of fruit. Tap the first one or the last one.",
 	"pos_tap": "Tap this one.",
