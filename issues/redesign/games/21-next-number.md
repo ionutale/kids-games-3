@@ -1,9 +1,10 @@
 # Game: What number is next? (`next-number`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Match the number (match-count)](20-match-count.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None — [Game: Match the number (match-count)](20-match-count.md) is closed.
+**Status:** claimed (rolling parallel lane 21–23; in progress)
+**Parallel lane:** round 1 starting in parallel with games 22–23 (user-authorized 2026-12-19).
 **Order:** 21 of 101 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid

@@ -1,9 +1,10 @@
 # Game: One less (`one-less`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: What number is next? (next-number)](21-next-number.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None — rolling parallel lane window 21–23 (user-authorized 2026-12-19); [Game: What number is next? (next-number)](21-next-number.md) runs in the same lane.
+**Status:** claimed (rolling parallel lane 21–23; in progress)
+**Parallel lane:** round 1 starting in parallel with games 21 and 23 (user-authorized 2026-12-19).
 **Order:** 22 of 101 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
