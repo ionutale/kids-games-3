@@ -1,9 +1,9 @@
 # Game: Small to big (`small-big`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Take some away (subtract)](17-subtract.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None — [Game: Take some away (subtract)](17-subtract.md) is closed.
+**Status:** claimed (frontier; in progress)
 **Order:** 18 of 101 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
