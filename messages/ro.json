@@ -249,6 +249,8 @@
 	"match_desc": "Vezi un număr. Atinge grupul cu atâtea fructe.",
 	"match_tap": "Atinge grupul.",
 	"match_hint": "Numără fructele din fiecare grup.",
+	"match_picnic_help": "Citește numărul de pe cartonaș, apoi atinge o farfurie și numără împreună — atinge farfuria cu exact atâtea fructe.",
+	"match_picnic_hint": "Numără fructele de pe fiecare farfurie. Farfuria cu atâtea fructe primește un bravo!",
 	"pat_name": "Ce urmează?",
 	"pat_desc": "Atinge lada care vine în continuare. Macaraua din poiană o ridică în tren!",
 	"pat_prompt": "Ce urmează?",

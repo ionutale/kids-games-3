@@ -249,6 +249,8 @@
 	"match_desc": "Vedi un numero. Tocca il gruppo con tanti frutti.",
 	"match_tap": "Tocca il gruppo.",
 	"match_hint": "Conta la frutta in ogni gruppo.",
+	"match_picnic_help": "Leggi il numero sul cartoncino, poi tocca un piatto e conta insieme: scegli il piatto con esattamente tanti frutti.",
+	"match_picnic_hint": "Conta la frutta in ogni piatto. Il piatto che ne ha quanti ne dice il numero si prende un evviva.",
 	"pat_name": "Cosa viene dopo?",
 	"pat_desc": "Tocca la cassa che viene dopo. La gru del prato la solleva sul treno!",
 	"pat_prompt": "Cosa viene dopo?",

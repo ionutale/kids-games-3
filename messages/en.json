@@ -249,6 +249,8 @@
 	"match_desc": "See a number. Tap the pile with that many fruit.",
 	"match_tap": "Tap the pile.",
 	"match_hint": "Count the fruit in each pile.",
+	"match_picnic_help": "Read the number on the card, then tap a plate and count along — tap the plate with exactly that many fruit.",
+	"match_picnic_hint": "Count the fruit on every plate. The plate with that many fruit gets the cheer.",
 	"pat_name": "What comes next?",
 	"pat_desc": "Tap the crate that comes next. The meadow crane lifts it into the train!",
 	"pat_prompt": "What comes next?",

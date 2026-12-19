@@ -249,6 +249,8 @@
 	"match_desc": "Sieh eine Zahl. Tippe die Gruppe mit genauso viel Obst.",
 	"match_tap": "Tippe die Gruppe.",
 	"match_hint": "Zähle das Obst in jeder Gruppe.",
+	"match_picnic_help": "Lies die Zahl auf der Karte, tippe dann auf einen Teller und zähle mit — tippe auf den Teller mit genau so vielen Früchten.",
+	"match_picnic_hint": "Zähle die Früchte auf jedem Teller. Der Teller mit genau so vielen Früchten bekommt ein Hurra!",
 	"pat_name": "Was kommt danach?",
 	"pat_desc": "Tippe auf die Kiste, die als Nächstes kommt. Der Wiesenkran hebt sie in den Zug!",
 	"pat_prompt": "Was kommt danach?",
