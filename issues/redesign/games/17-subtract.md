@@ -1,9 +1,9 @@
 # Game: Take some away (`subtract`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Add the fruit (adding)](16-adding.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None — [Game: Add the fruit (adding)](16-adding.md) is closed.
+**Status:** claimed (frontier; in progress)
 **Order:** 17 of 101 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
