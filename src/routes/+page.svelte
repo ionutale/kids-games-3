@@ -765,9 +765,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.shadow_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="shadow-art" aria-hidden="true"><FruitArt fruit="apple" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.shadow_name()}</h2>
 		<p>{m.shadow_desc()}</p>

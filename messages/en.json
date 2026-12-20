@@ -310,6 +310,8 @@
 	"shadow_desc": "See a silhouette. Tap the matching picture.",
 	"shadow_prompt": "Which picture matches the shadow?",
 	"shadow_hint": "Look at the outline. Find the same shape.",
+	"shadow_puppet_hint": "Which picture on the stage front matches the shadow on the screen?",
+	"shadow_puppet_help": "The shadow shows the shape without the color. Look at the outline on the puppet screen, then tap the picture that has the same outline.",
 	"time_name": "What time?",
 	"time_desc": "See a clock. Tap morning, day, night — or the hour.",
 	"time_prompt_part": "Is it morning, day, or night?",

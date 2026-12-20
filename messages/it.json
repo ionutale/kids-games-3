@@ -310,6 +310,8 @@
 	"shadow_desc": "Vedi una silhouette. Tocca la figura uguale.",
 	"shadow_prompt": "Quale figura corrisponde all'ombra?",
 	"shadow_hint": "Guarda il contorno. Trova la stessa forma.",
+	"shadow_puppet_hint": "Quale figura sul proscenio corrisponde all'ombra sullo schermo?",
+	"shadow_puppet_help": "L'ombra mostra la forma senza il colore. Guarda il contorno sullo schermo del teatrino, poi tocca la figura con lo stesso contorno.",
 	"time_name": "Che ora è?",
 	"time_desc": "Vedi un orologio. Tocca mattina, giorno, notte — o l'ora.",
 	"time_prompt_part": "È mattina, giorno o notte?",
