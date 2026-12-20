@@ -680,6 +680,8 @@
 	"numba_hint": "Dinainte înseamnă cu unu mai mic. După înseamnă cu unu mai mare.",
 	"numba_ask_before": "Ce vine înainte de {n}?",
 	"numba_ask_after": "Ce vine după {n}?",
+	"numba_train_hint": "Citește întrebarea, apoi atinge biletul de pe peron care umple vagonul gol al trenului.",
+	"numba_train_help": "Dinainte înseamnă cu unu mai mic, după înseamnă cu unu mai mare. Uită-te la numărul din mijloc și alege vecinul potrivit.",
 	"maketen_name": "Fă 10",
 	"maketen_desc": "Vezi un număr. Atinge ce face 10.",
 	"maketen_prompt": "Ce face 10?",

@@ -1284,7 +1284,9 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.numba_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="numba-thumb" aria-hidden="true">5</span></div>
+	<div class="thumb">
+		<FruitArt fruit="apple" />
+	</div>
 	<div>
 		<h2>{m.numba_name()}</h2>
 		<p>{m.numba_desc()}</p>

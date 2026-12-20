@@ -680,6 +680,8 @@
 	"numba_hint": "Prima è uno in meno. Dopo è uno in più.",
 	"numba_ask_before": "Cosa viene prima di {n}?",
 	"numba_ask_after": "Cosa viene dopo {n}?",
+	"numba_train_hint": "Leggi la domanda, poi tocca il biglietto sul binario che riempie il vagone vuoto del treno.",
+	"numba_train_help": "Prima è uno in meno, dopo è uno in più. Guarda il numero in mezzo e scegli il vicino giusto.",
 	"maketen_name": "Fai 10",
 	"maketen_desc": "Guarda un numero. Tocca cosa fa 10.",
 	"maketen_prompt": "Cosa fa 10?",

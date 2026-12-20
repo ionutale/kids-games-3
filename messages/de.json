@@ -680,6 +680,8 @@
 	"numba_hint": "Davor heißt eins weniger. Danach heißt eins mehr.",
 	"numba_ask_before": "Was kommt vor {n}?",
 	"numba_ask_after": "Was kommt nach {n}?",
+	"numba_train_hint": "Lies die Frage und tippe dann das Bahnsteigticket an, das den leeren Waggon des Zuges füllt.",
+	"numba_train_help": "Davor heißt eins weniger, danach heißt eins mehr. Schau dir die mittlere Zahl an und wähle die passende Nachbarzahl.",
 	"maketen_name": "Mach 10",
 	"maketen_desc": "Sieh dir eine Zahl an. Tippe, was 10 ergibt.",
 	"maketen_prompt": "Was ergibt 10?",
