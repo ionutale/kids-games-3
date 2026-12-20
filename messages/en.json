@@ -670,6 +670,8 @@
 	"samenum_hint": "Count each pile. Are the numbers equal?",
 	"samenum_same": "Same",
 	"samenum_different": "Different",
+	"samenum_tea_hint": "Count the fruit on both cake stands, then drag or tap the Same or Different tea token onto the tray.",
+	"samenum_tea_help": "Count the fruit on both plates. If both have the same number, choose Same. If one plate has more, choose Different.",
 	"numba_name": "Number before / after",
 	"numba_desc": "See a number. Tap the one before or after.",
 	"numba_prompt": "What number fits?",
