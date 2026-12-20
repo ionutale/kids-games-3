@@ -1,10 +1,11 @@
 # Game: First or last (`position`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Shadow match (shadow-match)](53-shadow-match.md)
-**Status:** open (blocked)
-**Order:** 54 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — expanded parallel lane (user-authorized max-parallel window, 2026-12-20); adjacent Logic tickets run in the same lane.
+**Status:** claimed (parallel lane; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with position; rolled into the lane freed by real-word round 1 alongside 36–53 round 1.
+**Order:** 54 of 100 — remaining, area order
 
 **Area:** Logic · **Access:** Paid
 **Current shape:** kind `choice`; native `itemRow`; web `src/routes/play/position/`; iOS builder `scripts/ios/builders/logic.mjs`.
