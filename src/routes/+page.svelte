@@ -946,7 +946,7 @@
 
 <section class="card game-card" aria-label={m.case_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="case-thumb" aria-hidden="true">Aa</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.case_name()}</h2>

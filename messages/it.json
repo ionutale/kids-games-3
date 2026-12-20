@@ -471,6 +471,8 @@
 	"case_prompt_lower": "Trova la lettera minuscola.",
 	"case_prompt_upper": "Trova la lettera maiuscola.",
 	"case_hint": "Stessa lettera, forma diversa. Cerca la gemella.",
+	"case_doors_hint": "Tocca la porticina con la lettera gemella.",
+	"case_doors_help": "Guarda la lettera grande sulla targhetta. Cerca la stessa lettera nell'altro carattere su una delle porticine.",
 	"spell_name": "Scrivi la parola",
 	"spell_desc": "Vedi un'immagine. Tocca le lettere nelle caselle per scrivere la parola.",
 	"spell_prompt": "Scrivi la parola.",
