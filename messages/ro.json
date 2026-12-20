@@ -268,6 +268,8 @@
 	"sides_desc": "Vezi o formă. Atinge câte laturi are.",
 	"sides_prompt": "Câte laturi?",
 	"sides_hint": "Numără laturile drepte.",
+	"sides_garden_hint": "Numără laturile formei, apoi atinge ghiveciul cu numărul potrivit.",
+	"sides_garden_help": "Pornește de la un colț și numără fiecare latură dreaptă, pe rând. Atinge ghiveciul cu acel număr.",
 	"shp_name": "Forma următoare",
 	"shp_desc": "Forme la rând. Atinge forma care urmează.",
 	"shp_prompt": "Care formă urmează?",
