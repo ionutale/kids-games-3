@@ -1,10 +1,11 @@
 # Game: Last sound (`last-sound`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Word or picture (word-or-picture)](46-word-or-picture.md)
-**Status:** open (blocked)
-**Order:** 47 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — expanded parallel lane (user-authorized 15-game window, 2026-12-20); adjacent Letters tickets run in the same lane.
+**Status:** claimed (parallel lane; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with last-sound; rolled into the freed Same number fold lane alongside 36–46 round 1 and 31/33/35 folds.
+**Order:** 47 of 100 — remaining, area order
 
 **Area:** Letters · **Access:** Paid
 **Current shape:** kind `choice`; image via `FirstSoundArt`; web `src/routes/play/last-sound/`; iOS builder `scripts/ios/builders/letters.mjs`.
