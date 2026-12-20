@@ -464,6 +464,8 @@
 	"blend_desc": "Vezi două părți de sunet. Atinge imaginea cuvântului.",
 	"blend_prompt": "Unește sunetele. Care imagine e?",
 	"blend_hint": "Spune primul sunet, apoi restul. Ce cuvânt auzi?",
+	"blend_smoothie_hint": "Atinge imaginea care se amestecă în cuvânt.",
+	"blend_smoothie_help": "Cele două pahare au primul sunet și restul. Pune-le împreună, apoi atinge imaginea care formează cuvântul.",
 	"case_name": "Majusculă și minusculă",
 	"case_desc": "Vezi o literă. Atinge perechea ei mare sau mică.",
 	"case_prompt_lower": "Găsește litera mică.",

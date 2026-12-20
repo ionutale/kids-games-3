@@ -464,6 +464,8 @@
 	"blend_desc": "Vedi due parti di suono. Tocca l'immagine della parola.",
 	"blend_prompt": "Unisci i suoni. Quale immagine è?",
 	"blend_hint": "Di' il primo suono, poi il resto. Che parola senti?",
+	"blend_smoothie_hint": "Tocca l'immagine che si trasforma nella parola.",
+	"blend_smoothie_help": "I due bicchieri hanno il primo suono e il resto. Uniscili, poi tocca l'immagine che forma la parola.",
 	"case_name": "Maiuscola e minuscola",
 	"case_desc": "Vedi una lettera. Tocca la sua gemella maiuscola o minuscola.",
 	"case_prompt_lower": "Trova la lettera minuscola.",

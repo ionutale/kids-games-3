@@ -464,6 +464,8 @@
 	"blend_desc": "Sieh zwei Lautteile. Tippe das Bild zum Wort.",
 	"blend_prompt": "Verbinde die Laute. Welches Bild ist es?",
 	"blend_hint": "Sag den ersten Laut, dann den Rest. Welches Wort hörst du?",
+	"blend_smoothie_hint": "Tippe das Bild, das im Mixer zum Wort wird.",
+	"blend_smoothie_help": "Die zwei Becher halten den ersten Laut und den Rest. Sprich sie zusammen und tippe dann das Bild, das das Wort ergibt.",
 	"case_name": "Groß und klein",
 	"case_desc": "Sieh einen Buchstaben. Tippe seinen großen oder kleinen Zwilling.",
 	"case_prompt_lower": "Finde den kleinen Buchstaben.",
