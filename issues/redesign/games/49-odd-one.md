@@ -1,10 +1,11 @@
 # Game: Odd one out (`odd-one`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Sentence order (sentence-order)](48-sentence-order.md)
-**Status:** open (blocked)
-**Order:** 49 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — expanded parallel lane (user-authorized 15-game window, 2026-12-20); adjacent Letters/Logic tickets run in the same lane.
+**Status:** claimed (parallel lane; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with odd-one; rolled into the freed Read the word fold lane alongside 36–48 round 1 and 31 fold.
+**Order:** 49 of 100 — remaining, area order
 
 **Area:** Logic · **Access:** Paid
 **Current shape:** kind `choice`; native `itemRow`; web `src/routes/play/odd-one/`; iOS builder `scripts/ios/builders/logic.mjs`.
