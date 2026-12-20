@@ -272,6 +272,8 @@
 	"shp_desc": "Formen in einer Reihe. Tippe die nächste Form.",
 	"shp_prompt": "Welche Form kommt danach?",
 	"shp_hint": "Die Formen wiederholen sich. Schau nach vorn.",
+	"shp_bead_hint": "Tippe die Perle, die als Nächste auf die Schnur kommt.",
+	"shp_bead_help": "Schau auf den Anfang der Perlenschnur. Die Formen wiederholen sich. Welche Perle kommt als Nächstes?",
 	"same_name": "Gleich oder nicht",
 	"same_desc": "Zwei Bilder. Tippe, ob sie gleich sind.",
 	"same_prompt": "Sind sie gleich?",
