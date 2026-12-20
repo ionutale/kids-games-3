@@ -725,7 +725,7 @@
 
 <section class="card game-card" aria-label={m.syl_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="tile-letter">2</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.syl_name()}</h2>

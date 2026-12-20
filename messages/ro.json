@@ -302,6 +302,8 @@
 	"syl_desc": "Vezi un cuvânt. Atinge câte părți are.",
 	"syl_prompt": "Câte părți?",
 	"syl_hint": "Spune cuvântul încet. Bate din palme pentru fiecare parte.",
+	"syl_clap_hint": "Bate din palme cu iepurașul, apoi atinge numărul de bătăi.",
+	"syl_clap_help": "Spune cuvântul încet și bate din palme o dată pentru fiecare parte. Numără bătăile și atinge numărul potrivit.",
 	"sort_name": "Sortează după culoare",
 	"sort_desc": "Atinge o formă, apoi grupul ei de culoare.",
 	"sort_prompt": "Pune fiecare formă la culoarea ei.",

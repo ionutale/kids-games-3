@@ -302,6 +302,8 @@
 	"syl_desc": "Vedi una parola. Tocca quante parti ha.",
 	"syl_prompt": "Quante parti?",
 	"syl_hint": "Dì la parola piano. Batti le mani per ogni parte.",
+	"syl_clap_hint": "Batti le mani con Bunny, poi tocca il numero di battiti.",
+	"syl_clap_help": "Dì la parola piano e batti le mani una volta per ogni parte. Conta i battiti e tocca il numero giusto.",
 	"sort_name": "Ordina per colore",
 	"sort_desc": "Tocca una figura, poi il suo gruppo di colore.",
 	"sort_prompt": "Metti ogni figura nel suo colore.",
