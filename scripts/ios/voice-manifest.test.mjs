@@ -99,7 +99,7 @@ test('validateVoiceManifest rejects duplicate keys, bad folders and collisions',
 test('the generated voice manifest covers all four locales with one clip each', () => {
 	const manifest = buildVoiceManifest();
 	assert.equal(manifest.schemaVersion, 1);
-	assert.equal(manifest.entries.length, 24_252);
+	assert.equal(manifest.entries.length, 24_004);
 
 	const keyLocales = new Map();
 	const perLocale = new Map();
@@ -113,11 +113,11 @@ test('the generated voice manifest covers all four locales with one clip each', 
 		perLocale.set(entry.locale, (perLocale.get(entry.locale) ?? 0) + 1);
 	}
 
-	assert.equal(keyLocales.size, 6_063);
+	assert.equal(keyLocales.size, 6_001);
 	for (const [key, locales] of keyLocales) {
 		assert.deepEqual([...locales].sort(), ['de', 'en', 'it', 'ro'], `${key}: locales`);
 	}
-	assert.deepEqual(Object.fromEntries(perLocale), { it: 6_063, ro: 6_063, en: 6_063, de: 6_063 });
+	assert.deepEqual(Object.fromEntries(perLocale), { it: 6_001, ro: 6_001, en: 6_001, de: 6_001 });
 
 	assert.doesNotThrow(() => validateVoiceManifest(manifest));
 });

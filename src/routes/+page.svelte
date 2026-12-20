@@ -80,7 +80,6 @@
 	let clearedWeather = $state(0);
 	let clearedLr = $state(0);
 	let clearedJigsaw = $state(0);
-	let clearedOless = $state(0);
 	let clearedMonths = $state(0);
 	let clearedSkip = $state(0);
 	let clearedKind = $state(0);
@@ -182,7 +181,6 @@
 	const weatherHref = $derived(localizeHref('/play/weather', { locale }));
 	const lrHref = $derived(localizeHref('/play/left-right', { locale }));
 	const jigsawHref = $derived(localizeHref('/play/jigsaw', { locale }));
-	const olessHref = $derived(localizeHref('/play/one-less', { locale }));
 	const monthsHref = $derived(localizeHref('/play/months', { locale }));
 	const skipHref = $derived(localizeHref('/play/skip-count', { locale }));
 	const kindHref = $derived(localizeHref('/play/sort-kind', { locale }));
@@ -285,7 +283,6 @@
 		clearedWeather = progress.weather.cleared;
 		clearedLr = progress['left-right'].cleared;
 		clearedJigsaw = progress.jigsaw.cleared;
-		clearedOless = progress['one-less'].cleared;
 		clearedMonths = progress.months.cleared;
 		clearedSkip = progress['skip-count'].cleared;
 		clearedKind = progress['sort-kind'].cleared;
@@ -879,20 +876,6 @@
 		<div class="row">
 			<a class="btn" href={jigsawHref}>{m.play()}</a>
 			<span class="progress-note">{m.progress({ done: clearedJigsaw })}</span>
-		</div>
-	</div>
-</section>
-
-<section class="card game-card" aria-label={m.oless_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="oless-thumb" aria-hidden="true">−1</span>
-	</div>
-	<div>
-		<h2>{m.oless_name()}</h2>
-		<p>{m.oless_desc()}</p>
-		<div class="row">
-			<a class="btn" href={olessHref}>{m.play()}</a>
-			<span class="progress-note">{m.progress({ done: clearedOless })}</span>
 		</div>
 	</div>
 </section>

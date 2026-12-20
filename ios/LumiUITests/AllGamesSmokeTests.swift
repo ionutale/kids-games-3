@@ -1,13 +1,13 @@
 import XCTest
 
-/// Every one of the 100 shipped games opens its level-one surface.
+/// Every one of the 99 shipped games opens its level-one surface.
 ///
 /// The app is launched once per game through the Task 24 DEBUG hooks:
 /// `-openGame <id> -openLevel 1 -unlockAll -freshProgress -lang en`. That opens
 /// the game after content loads, grants the full catalogue in memory (no
 /// StoreKit write) and starts from empty progress, so the run does not depend on
 /// a previous test's save or on a purchase. The list is the content manifest's
-/// ids in area order; it is committed here so the smoke pins the shipped 100.
+/// ids in area order; it is committed here so the smoke pins the shipped 99.
 ///
 /// For each game the test asserts the shell title, the round prompt and a first
 /// engine option all exist within five seconds, and that the app is still in the
@@ -15,9 +15,9 @@ import XCTest
 /// exact set: the smoke never skips a game.
 @MainActor
 final class AllGamesSmokeTests: XCTestCase {
-    /// The 100 game ids, in the manifest's area order.
+    /// The 99 game ids, in the manifest's area order.
     static let gameIDs: [String] = [
-        // Numbers (20)
+        // Numbers (19)
         "count-fruit",
         "adding",
         "subtract",
@@ -26,7 +26,6 @@ final class AllGamesSmokeTests: XCTestCase {
         "missing",
         "match-count",
         "next-number",
-        "one-less",
         "skip-count",
         "half-share",
         "compare-numbers",
@@ -142,8 +141,8 @@ final class AllGamesSmokeTests: XCTestCase {
     }
 
     func testEveryGameOpensItsLevelOneSurface() {
-        XCTAssertEqual(Self.gameIDs.count, 100, "the smoke pins the 100 shipped games")
-        XCTAssertEqual(Set(Self.gameIDs).count, 100, "the smoke list has no duplicate ids")
+        XCTAssertEqual(Self.gameIDs.count, 99, "the smoke pins the 99 shipped games")
+        XCTAssertEqual(Set(Self.gameIDs).count, 99, "the smoke list has no duplicate ids")
 
         for id in Self.gameIDs {
             XCTContext.runActivity(named: "Open \(id) at level 1") { _ in

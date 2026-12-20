@@ -37,7 +37,6 @@ import {
 import { getMissingLevel, pickRounds as pickMissingRounds } from '../../../src/lib/missing.ts';
 import { getMatchLevel, pickRounds as pickMatchRounds } from '../../../src/lib/match-count.ts';
 import { getNextLevel, pickRounds as pickNextRounds } from '../../../src/lib/next-number.ts';
-import { getOneLessLevel, pickRounds as pickOneLessRounds } from '../../../src/lib/one-less.ts';
 import { getSkipLevel, pickRounds as pickSkipRounds } from '../../../src/lib/skip-count.ts';
 import {
 	getCompareLevel,
@@ -290,34 +289,6 @@ function buildNextNumber(locale, id, spec) {
 				prompt,
 				hint,
 				scene: numbersScene(spec, numberRowItems([...round.shown, null])),
-				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
-			})
-		);
-	});
-	return buildGame(locale, { id, spec, levels });
-}
-
-function buildOneLess(locale, id, spec) {
-	const levels = buildLevels(id, (level, rand) => {
-		const config = getOneLessLevel(level);
-		if (!config) throw new Error(`one-less has no level ${level}`);
-		const rounds = pickOneLessRounds(config, rand);
-		const prompt = leadWordTail(
-			locale,
-			'oless_prompt_lead',
-			'oless_prompt_word',
-			'oless_prompt_tail'
-		);
-		const hint = message(locale, 'oless_hint');
-
-		return rounds.map((round, roundIndex) =>
-			makeRound({
-				gameId: id,
-				level,
-				roundIndex,
-				prompt,
-				hint,
-				scene: shownFruitScene(spec, config.fruit, round.shown),
 				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
 			})
 		);
@@ -760,7 +731,6 @@ const NUMBER_BUILDERS = {
 	missing: buildMissing,
 	'match-count': buildMatchCount,
 	'next-number': buildNextNumber,
-	'one-less': buildOneLess,
 	'skip-count': buildSkipCount,
 	'compare-numbers': buildCompareNumbers,
 	'same-number': buildSameNumber,

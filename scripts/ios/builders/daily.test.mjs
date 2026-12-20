@@ -1250,14 +1250,14 @@ test('the daily partial pack is separate from the numbers, letters, logic and wo
 });
 
 test('Numbers, Letters, Logic, World and the manifest are unchanged by the Daily builder', () => {
-	assert.equal(buildNumbers('en').length, 20);
+	assert.equal(buildNumbers('en').length, 19);
 	assert.equal(buildLetters('en').length, 16);
 	assert.equal(buildLogic('en').length, 21);
 	assert.equal(buildWorld('en').length, 28);
 
 	const manifest = buildManifest();
 	assert.equal(manifest.schemaVersion, 1);
-	assert.equal(Object.keys(manifest.games).length, 100);
+	assert.equal(Object.keys(manifest.games).length, 99);
 	assert.equal(MANIFEST_DAILY_IDS.length, 15);
 	assert.equal(manifest.games['wash-hands'].kind, 'sequence');
 	assert.equal(manifest.games['wash-hands'].sceneLayout, 'image');

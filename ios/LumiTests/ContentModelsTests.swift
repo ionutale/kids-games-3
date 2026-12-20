@@ -219,7 +219,7 @@ private final class FixtureBundleToken: NSObject {}
         let pack = try fixturePack()
 
         #expect(throws: ContentError.self) {
-            try ContentValidation.validate(pack, expectations: ContentExpectations(games: 100))
+            try ContentValidation.validate(pack, expectations: ContentExpectations(games: 99))
         }
         #expect(throws: ContentError.self) {
             try ContentValidation.validate(pack, expectations: ContentExpectations(levels: 10))

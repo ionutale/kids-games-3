@@ -43,7 +43,7 @@ import Testing
 
     // MARK: - Content
 
-    @Test func loadReadsAll100GamesAcrossFiveAreas() throws {
+    @Test func loadReadsAll99GamesAcrossFiveAreas() throws {
         let directory = try makeTemporaryDirectory()
         defer { remove(directory) }
 
@@ -52,11 +52,11 @@ import Testing
 
         #expect(model.loadError == nil)
         let pack = try #require(model.pack)
-        #expect(pack.games.count == 100)
-        #expect(model.allGames.count == 100)
+        #expect(pack.games.count == 99)
+        #expect(model.allGames.count == 99)
         #expect(Area.allCases.count == 5, "five areas")
 
-        #expect(model.games(in: .numbers).count == 20)
+        #expect(model.games(in: .numbers).count == 19)
         #expect(model.games(in: .letters).count == 16)
         #expect(model.games(in: .logic).count == 21)
         #expect(model.games(in: .world).count == 28)

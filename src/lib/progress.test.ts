@@ -57,7 +57,6 @@ describe('progress', () => {
 			weather: { cleared: 0 },
 			'left-right': { cleared: 0 },
 			jigsaw: { cleared: 0 },
-			'one-less': { cleared: 0 },
 			months: { cleared: 0 },
 			'skip-count': { cleared: 0 },
 			'sort-kind': { cleared: 0 },
@@ -165,7 +164,6 @@ describe('progress', () => {
 		expect(clearLevel(progress, 'weather', 1)).toBe(1);
 		expect(clearLevel(progress, 'left-right', 1)).toBe(1);
 		expect(clearLevel(progress, 'jigsaw', 1)).toBe(1);
-		expect(clearLevel(progress, 'one-less', 1)).toBe(1);
 		expect(clearLevel(progress, 'months', 1)).toBe(1);
 		expect(clearLevel(progress, 'skip-count', 1)).toBe(1);
 		expect(clearLevel(progress, 'sort-kind', 1)).toBe(1);
@@ -220,7 +218,6 @@ describe('progress', () => {
 			weather: { cleared: 0 },
 			'left-right': { cleared: 0 },
 			jigsaw: { cleared: 0 },
-			'one-less': { cleared: 0 },
 			months: { cleared: 0 },
 			'skip-count': { cleared: 0 },
 			'sort-kind': { cleared: 0 },
@@ -333,7 +330,6 @@ describe('progress', () => {
 			weather: { cleared: 0 },
 			'left-right': { cleared: 0 },
 			jigsaw: { cleared: 0 },
-			'one-less': { cleared: 0 },
 			months: { cleared: 0 },
 			'skip-count': { cleared: 0 },
 			'sort-kind': { cleared: 0 },

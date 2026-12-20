@@ -37,7 +37,7 @@ The 15 complete games, all ten levels each, available without the Unlock.
 _Avoid_: trial, demo, lite version
 
 **Unlock**:
-The one-time non-consumable purchase that opens all 100 games.
+The one-time non-consumable purchase that opens all 99 games.
 _Avoid_: subscription, premium, full version
 
 **Parental gate**:

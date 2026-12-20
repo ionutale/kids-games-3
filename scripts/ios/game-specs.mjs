@@ -65,7 +65,6 @@ const SPEC_ROWS = [
 	['missing', 'numbers', 'choice', 'numberRow', null],
 	['match-count', 'numbers', 'choice', 'fruitGroup', null],
 	['next-number', 'numbers', 'choice', 'numberRow', null],
-	['one-less', 'numbers', 'choice', 'fruitGroup', null],
 	['skip-count', 'numbers', 'choice', 'numberRow', null],
 	['half-share', 'numbers', 'choice', 'fruitGroup', null],
 	['compare-numbers', 'numbers', 'choice', 'numberCard', null],

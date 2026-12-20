@@ -174,7 +174,7 @@ struct ArtManifest: Decodable {
         let keys = try contentKeys()
         let jigsaw = keys.filter { $0.hasPrefix("jigsaw.") }
         #expect(jigsaw.count == 379)
-        #expect(keys.count == 819, "Full 100-game pack: 379 jigsaw + 440 leaf/scene keys")
+        #expect(keys.count == 819, "Full 99-game pack: 379 jigsaw + 440 leaf/scene keys")
     }
 
     @Test func manifestCountsMatchTheFullPack() throws {
