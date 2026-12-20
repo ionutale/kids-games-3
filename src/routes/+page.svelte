@@ -673,7 +673,7 @@
 
 <section class="card game-card" aria-label={m.next_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="tile-letter">3</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.next_name()}</h2>

@@ -280,6 +280,8 @@
 	"next_desc": "Zahlen in einer Reihe. Tippe die nächste Zahl.",
 	"next_prompt": "Welche Zahl kommt danach?",
 	"next_hint": "Zähle weiter. Was kommt nach der letzten Zahl?",
+	"next_trail_help": "Hüpfe den Obstgartenpfad entlang und zähle in Einerschritten oder mit dem gezeigten Schritt. Tippe die Münze an, die zeigt, was als Nächstes kommt.",
+	"next_trail_hint": "Addiere jedes Mal denselben Schritt. Welche Zahl kommt nach der letzten?",
 	"abc_name": "A, B, C",
 	"abc_desc": "Buchstaben in einer Reihe. Tippe den nächsten Buchstaben.",
 	"abc_prompt": "Welcher Buchstabe kommt danach?",

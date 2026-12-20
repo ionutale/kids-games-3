@@ -280,6 +280,8 @@
 	"next_desc": "Numere în șir. Atinge numărul care urmează.",
 	"next_prompt": "Ce număr urmează?",
 	"next_hint": "Continuă numărătoarea. Ce vine după ultimul?",
+	"next_trail_help": "Sari pe poteca livezii și numără din unu în unu sau cu pasul arătat. Atinge moneda care arată ce număr urmează.",
+	"next_trail_hint": "Adaugă de fiecare dată același pas. Ce număr vine după ultimul?",
 	"abc_name": "A, B, C",
 	"abc_desc": "Litere în șir. Atinge litera care urmează.",
 	"abc_prompt": "Ce literă urmează?",

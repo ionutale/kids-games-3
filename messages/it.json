@@ -280,6 +280,8 @@
 	"next_desc": "Numeri in fila. Tocca il numero che viene dopo.",
 	"next_prompt": "Che numero viene dopo?",
 	"next_hint": "Continua a contare. Cosa viene dopo l'ultimo?",
+	"next_trail_help": "Salta lungo il sentiero del frutteto e conta di uno o del passo indicato. Tocca la moneta che mostra il numero successivo.",
+	"next_trail_hint": "Aggiungi ogni volta lo stesso passo. Quale numero viene dopo l'ultimo?",
 	"abc_name": "A, B, C",
 	"abc_desc": "Lettere in fila. Tocca la lettera che viene dopo.",
 	"abc_prompt": "Quale lettera viene dopo?",
