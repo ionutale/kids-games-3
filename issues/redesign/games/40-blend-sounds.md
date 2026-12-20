@@ -20,3 +20,7 @@ Redesign **Blend sounds** (`blend-sounds`) with the Lumi per-game loop (see [the
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `blend-sounds` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/blend-sounds/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/blend-sounds/round-1` (`8930bcb`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Sound train / Bunny's sound smoothie / Sound bridge. localized `blend_prompt` + two sound-part cards; tap the picture that blends them: sound train couples cars, blender purées, sound bridge joins banks. Verified end-to-end (**1248 checks**, zero page/console errors, zero bad responses, screenshots in `blend-sounds-r1-shots/`).

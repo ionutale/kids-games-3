@@ -20,3 +20,7 @@ Redesign **How many sides?** (`sides`) with the Lumi per-game loop (see [the map
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `sides` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/sides/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/sides/round-1` (`97f03fe`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Shape garden / Geoboard workshop / Shape-bot scanner. localized `sides_prompt`; shape via existing `SidesArt`; tap the number of sides; on right honey side-markers appear one per side and the shape glows green. Verified end-to-end (**1316 checks**, zero page/console errors, zero bad responses, screenshots in `sides-r1-shots/`).

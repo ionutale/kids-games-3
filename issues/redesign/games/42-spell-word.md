@@ -20,3 +20,7 @@ Redesign **Spell the word** (`spell-word`) with the Lumi per-game loop (see [the
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `spell-word` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/spell-word/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/spell-word/round-1` (`ec1b473`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Chalkboard spell / Spelling train / Spelling garden. localized `spell_prompt`/`spell_tap`; tap letters one by one into boxes; right letters lock green, wrong locks 900 ms keeping typed progress; chunks revealed on completion. Verified end-to-end (**3625 checks**, zero page/console errors, zero bad responses, screenshots in `spell-word-r1-shots/`).

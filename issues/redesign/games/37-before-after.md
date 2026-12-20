@@ -20,3 +20,7 @@ Redesign **Before or after** (`before-after`) with the Lumi per-game loop (see [
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `before-after` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/before-after/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/before-after/round-1` (`519bc43`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Bunny's alphabet path / Missing-letter train / Alphabet bookshelf. localized `bef_prompt_before`/`bef_prompt_after` + hints; alphabet path fills neighbor stone, letter train fills `[?][letter][letter+1]` or `[letter−1][letter][?]` wagon, bookshelf fills gap book. Verified end-to-end (**1297 checks**, zero page/console errors, zero bad responses, screenshots in `before-after-r1-shots/`).

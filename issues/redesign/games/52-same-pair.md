@@ -20,3 +20,7 @@ Redesign **Same or not** (`same-pair`) with the Lumi per-game loop (see [the map
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `same-pair` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/same-pair/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/same-pair/round-1` (`b0a7a17`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Mirror frames / Bunny's photo booth / Twin-bot scanner. localized `same_prompt` + `same_yes`/`same_no`; two pictures via existing art; tap Same or Different; picture source kinds follow levels. Verified by main-session Playwright smoke (140 checks across same-pair + shadow-match: A/B/C full 4-board runs, wrong lock probes, win card, Play again, locales, mobile 390×844 fit, zero errors; screenshots not captured).

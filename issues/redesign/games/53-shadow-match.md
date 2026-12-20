@@ -20,3 +20,7 @@ Redesign **Shadow match** (`shadow-match`) with the Lumi per-game loop (see [the
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `shadow-match` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/shadow-match/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/shadow-match/round-1` (`9eabd68`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Shadow puppet theater / Sunny wall shadows / Shadow-bot matcher. localized `shadow_prompt`; dark silhouette of the answer picture + colored option pictures via existing art; tap the matching picture. Verified by main-session Playwright smoke (140 checks across same-pair + shadow-match: A/B/C full 4-board runs, wrong lock probes, win card, Play again, locales, mobile 390×844 fit, zero errors; screenshots not captured).

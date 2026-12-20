@@ -20,3 +20,7 @@ Redesign **Odd one out** (`odd-one`) with the Lumi per-game loop (see [the map](
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `odd-one` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/odd-one/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/odd-one/round-1` (`7978cf6`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Odd-one picnic / Toy shelf / Detective magnifier. localized `odd_prompt`; four pictures via FruitArt/ShapeArt/BunnyFace; tap the one that is different (3 same glow honey). Verified end-to-end (**1283 checks**, zero page/console errors, zero bad responses, screenshots in `odd-one-r1-shots/`).

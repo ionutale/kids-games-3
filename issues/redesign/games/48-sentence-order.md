@@ -20,3 +20,7 @@ Redesign **Sentence order** (`sentence-order`) with the Lumi per-game loop (see 
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `sentence-order` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/sentence-order/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/sentence-order/round-1` (`6fd5cf9`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Storybook table / Story train / Photo line. localized `sentord_ask_first/next/last`; pictures via existing `SentenceOrderArt`; tap the picture that is first/next/last; on right 1-2-3 honey medals show story order. Verified end-to-end (**1224 checks**, zero page/console errors, zero bad responses, screenshots in `sentence-order-r1-shots/`).

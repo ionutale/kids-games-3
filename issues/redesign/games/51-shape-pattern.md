@@ -20,3 +20,7 @@ Redesign **Shape pattern** (`shape-pattern`) with the Lumi per-game loop (see [t
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `shape-pattern` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/shape-pattern/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/shape-pattern/round-1` (`af1e3d6`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Pattern train / Shape caterpillar / Pattern bead string. localized `shp_prompt`; shapes via existing `ShapeArt`; shown pattern row with empty `?` slot; tap the shape that continues the pattern. Verified end-to-end (**1092 checks**, zero page/console errors, zero bad responses, screenshots in `shape-pattern-r1-shots/`).

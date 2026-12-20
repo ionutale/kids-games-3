@@ -20,3 +20,7 @@ Redesign **Word or picture** (`word-or-picture`) with the Lumi per-game loop (se
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `word-or-picture` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/word-or-picture/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/word-or-picture/round-1` (`408fd6d`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Storybook match / Market word baskets / Word-bot matcher. localized `wop_prompt_word`/`wop_prompt_pic`; tap matching picture/word card (both modes), honey pair link + green ring. Verified end-to-end (**1415 checks**, zero page/console errors, zero bad responses, screenshots in `word-or-picture-r1-shots/`).

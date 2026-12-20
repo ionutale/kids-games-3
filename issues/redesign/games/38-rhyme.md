@@ -20,3 +20,7 @@ Redesign **Rhyming pair** (`rhyme`) with the Lumi per-game loop (see [the map](.
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `rhyme` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/rhyme/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/rhyme/round-1` (`29280a6`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Rhyme picnic plates / Bunny's rhyme stage / Rhyme bookshelf. localized `rhyme_prompt` + bank words/emoji per locale; tap rhyming word card on picnic plate, lyric sheet or book spine; honey link between rhyming endings. Verified end-to-end (**1284 checks**, zero page/console errors, zero bad responses, screenshots in `rhyme-r1-shots/`).

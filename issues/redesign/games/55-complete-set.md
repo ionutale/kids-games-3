@@ -20,3 +20,7 @@ Redesign **Complete the set** (`complete-set`) with the Lumi per-game loop (see 
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `complete-set` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/complete-set/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 builder was interrupted by the OpenCode Go weekly usage limit after writing only `src/lib/complete-set-prototype.ts` (no page yet); ticket stays claimed for a follow-up.**
