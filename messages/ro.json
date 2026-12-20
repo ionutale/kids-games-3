@@ -696,6 +696,8 @@
 	"firstsound_desc": "Vezi o imagine. Atinge sunetul de la început.",
 	"firstsound_prompt": "Cu ce sunet începe?",
 	"firstsound_hint": "Spune cuvântul încet. Ascultă primul sunet.",
+	"firstsound_garden_hint": "Privește imaginea. Atinge floarea cu primul ei sunet.",
+	"firstsound_garden_help": "Spune încet cuvântul de pe semn. Ascultă primul sunet, apoi atinge floarea care arată acea literă în centru.",
 	"wordlen_name": "Cuvânt scurt sau lung",
 	"wordlen_desc": "Două cuvinte. Atinge cuvântul mai lung sau mai scurt.",
 	"wordlen_ask_longer": "Care cuvânt e mai lung?",

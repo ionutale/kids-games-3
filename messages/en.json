@@ -696,6 +696,8 @@
 	"firstsound_desc": "See a picture. Tap the starting sound.",
 	"firstsound_prompt": "What sound does it start with?",
 	"firstsound_hint": "Say the word slowly. Listen to the first sound.",
+	"firstsound_garden_hint": "Look at the picture. Tap the flower with its first sound.",
+	"firstsound_garden_help": "Say the word on the sign slowly. Listen to the first sound, then tap the flower whose centre shows that letter.",
 	"wordlen_name": "Short or long word",
 	"wordlen_desc": "Two words. Tap the longer or shorter one.",
 	"wordlen_ask_longer": "Which word is longer?",
