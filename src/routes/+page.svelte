@@ -499,7 +499,7 @@
 
 <section class="card game-card" aria-label={m.odd_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<ShapeArt shape="star" color="yellow" />
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.odd_name()}</h2>

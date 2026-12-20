@@ -183,6 +183,8 @@
 	"odd_desc": "Patru imagini. Atinge-o pe cea diferită.",
 	"odd_prompt": "Care e diferit?",
 	"odd_hint": "Trei sunt la fel. Găsește-l pe celălalt.",
+	"odd_shelf_hint": "Atinge jucăria diferită de pe raft.",
+	"odd_shelf_help": "Uită-te la toate cele patru jucării de pe raft. Trei sunt la fel și una este diferită. Atinge-o pe cea diferită!",
 	"more_name": "Mai mult sau mai puțin",
 	"more_desc": "Două grupuri de fructe. Atinge-l pe cel cu mai multe, sau pe cel cu mai puține.",
 	"more_prompt_lead": "Care grup are ",
