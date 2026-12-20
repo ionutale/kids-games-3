@@ -274,6 +274,8 @@
 	"shp_desc": "Shapes in a row. Tap the shape that comes next.",
 	"shp_prompt": "Which shape comes next?",
 	"shp_hint": "The shapes repeat. Look back at the start.",
+	"shp_bead_hint": "Tap the bead that comes next on the string.",
+	"shp_bead_help": "Look at the start of the bead string. The shapes repeat in a pattern. Which bead comes next?",
 	"same_name": "Same or not",
 	"same_desc": "Two pictures. Tap if they match.",
 	"same_prompt": "Are they the same?",

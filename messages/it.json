@@ -274,6 +274,8 @@
 	"shp_desc": "Forme in fila. Tocca la forma che viene dopo.",
 	"shp_prompt": "Quale forma viene dopo?",
 	"shp_hint": "Le forme si ripetono. Guarda l'inizio.",
+	"shp_bead_hint": "Tocca la perla che viene dopo sulla cordicella.",
+	"shp_bead_help": "Guarda l'inizio della cordicella. Le forme si ripetono in un ritmo. Quale perla viene dopo?",
 	"same_name": "Uguali o no",
 	"same_desc": "Due figure. Tocca se sono uguali.",
 	"same_prompt": "Sono uguali?",

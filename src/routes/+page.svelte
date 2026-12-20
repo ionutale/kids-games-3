@@ -639,7 +639,7 @@
 
 <section class="card game-card" aria-label={m.shp_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<ShapeArt shape="star" color="yellow" />
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.shp_name()}</h2>
