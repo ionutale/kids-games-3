@@ -1,10 +1,11 @@
 # Game: Read the word (`read-word`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Money coins (money-coins)](34-money-coins.md)
-**Status:** open (blocked)
-**Order:** 35 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Letters ticket runs in the same lane.
+**Status:** claimed (rolling parallel lane 5; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with 35 read-word; 31 make-ten, 32 same-number, 33 num-before-after and 34 money-coins wrap up round 1 / await picks.
+**Order:** 35 of 100 — remaining, area order
 
 **Area:** Letters · **Access:** Paid
 **Current shape:** kind `choice`; native `word`; web `src/routes/play/read-word/`; iOS builder `scripts/ios/builders/letters.mjs`.
