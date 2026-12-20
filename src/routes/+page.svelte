@@ -1706,7 +1706,7 @@
 </section>
 <section class="card game-card" aria-label={m.wop_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true"><KindArt face="cat" /></span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.wop_name()}</h2>

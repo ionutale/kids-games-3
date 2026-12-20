@@ -861,6 +861,8 @@
 	"wop_prompt_word": "Quale figura corrisponde alla parola?",
 	"wop_prompt_pic": "Quale parola corrisponde alla figura?",
 	"wop_hint": "Guarda bene. Trova la coppia giusta.",
+	"wop_story_hint": "Tocca la carta sulla pagina di destra che corrisponde alla parola o all'immagine sulla pagina di sinistra.",
+	"wop_story_help": "Guarda la parola o l'immagine sulla pagina di sinistra. Trova sulla pagina di destra la carta che le corrisponde: l'immagine per una parola, o la parola per un'immagine.",
 	"inonunder_name": "Dentro, sopra, sotto",
 	"inonunder_desc": "Guarda dov'è. Tocca dentro, sopra o sotto.",
 	"inonunder_prompt": "Dov'è?",
