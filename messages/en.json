@@ -294,6 +294,8 @@
 	"bef_prompt_after": "Which letter comes after?",
 	"bef_hint_before": "Say the alphabet. What comes just before?",
 	"bef_hint_after": "Say the alphabet. What comes just after?",
+	"bef_train_hint": "Tap the ticket that completes the letter train.",
+	"bef_train_help": "Say the alphabet. Find the letter just before or after the middle wagon, then tap its ticket.",
 	"rhyme_name": "Rhyming pair",
 	"rhyme_desc": "See a word. Tap the word that rhymes.",
 	"rhyme_prompt": "Which word rhymes?",

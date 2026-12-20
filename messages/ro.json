@@ -294,6 +294,8 @@
 	"bef_prompt_after": "Ce literă vine după?",
 	"bef_hint_before": "Spune alfabetul. Ce vine chiar înainte?",
 	"bef_hint_after": "Spune alfabetul. Ce vine chiar după?",
+	"bef_train_hint": "Atinge biletul care completează trenul literelor.",
+	"bef_train_help": "Spune alfabetul. Găsește litera chiar înainte sau chiar după vagonul din mijloc, apoi atinge biletul ei.",
 	"rhyme_name": "Rimă",
 	"rhyme_desc": "Vezi un cuvânt. Atinge cuvântul care rimează.",
 	"rhyme_prompt": "Care cuvânt rimează?",

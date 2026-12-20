@@ -696,9 +696,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.bef_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="tile-letter">B</span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.bef_name()}</h2>
 		<p>{m.bef_desc()}</p>
