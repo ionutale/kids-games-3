@@ -444,6 +444,8 @@
 	"cmp_prompt_tail": "?",
 	"cmp_hint_bigger": "Uită-te la ambele numere. Care e mai mult?",
 	"cmp_hint_smaller": "Uită-te la ambele numere. Care e mai puțin?",
+	"cmp_derby_help": "Uită-te la ambele viteze de pe melci. Atinge melcul care crezi că este mai mare sau mai mic, apoi urmărește cursa. Numărul mai mare aleargă mereu mai repede!",
+	"cmp_derby_hint": "Compară ambele viteze. Atinge un melc, apoi urmărește cursa!",
 	"place_name": "Zeci și unități",
 	"place_desc": "Vezi bețișoare de 10 și cuburi de 1. Atinge numărul — sau numără zecile ori unitățile.",
 	"place_prompt_number": "Ce număr este?",

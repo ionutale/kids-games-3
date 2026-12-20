@@ -910,7 +910,7 @@
 
 <section class="card game-card" aria-label={m.cmp_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="cmp-thumb" aria-hidden="true">&gt;</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.cmp_name()}</h2>
