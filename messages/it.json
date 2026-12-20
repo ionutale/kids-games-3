@@ -183,6 +183,8 @@
 	"odd_desc": "Quattro figure. Tocca quella diversa.",
 	"odd_prompt": "Qual è diverso?",
 	"odd_hint": "Tre sono uguali. Trova l'altro.",
+	"odd_shelf_hint": "Tocca il giocattolo diverso sullo scaffale.",
+	"odd_shelf_help": "Guarda tutti e quattro i giocattoli sullo scaffale. Tre sono uguali e uno è diverso. Tocca quello diverso!",
 	"more_name": "Più o meno",
 	"more_desc": "Due gruppi di frutta. Tocca quello con più, o quello con meno.",
 	"more_prompt_lead": "Quale gruppo ha ",

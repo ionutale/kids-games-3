@@ -2,15 +2,23 @@
 	import { onMount } from 'svelte';
 	import { getLocale, localizeHref, locales } from '#lib/paraglide/runtime.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import type { ColorId, ShapeId } from '#lib/color-shapes.js';
-	import type { FruitId } from '#lib/count-fruit.js';
 	import { isLevelOpen } from '#lib/count-fruit.js';
-	import type { EmotionId } from '#lib/feelings.js';
 	import { MAX_ODD_LEVEL, ODD_LEVELS } from '#lib/odd-one.js';
 	import { loadProgress } from '#lib/progress.js';
-	import BunnyFace from '#lib/components/BunnyFace.svelte';
 	import FruitArt from '#lib/components/FruitArt.svelte';
-	import ShapeArt from '#lib/components/ShapeArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
 
@@ -49,15 +57,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						{#if entry.kind === 'fruit'}
-							<FruitArt fruit={entry.pool[0] as FruitId} i={i} />
-						{:else if entry.kind === 'color'}
-							<ShapeArt shape="circle" color={entry.pool[0] as ColorId} i={i} />
-						{:else if entry.kind === 'shape'}
-							<ShapeArt shape={entry.pool[0] as ShapeId} color={entry.color} i={i} />
-						{:else}
-							<BunnyFace emotion={entry.pool[0] as EmotionId} i={i} />
-						{/if}
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}
