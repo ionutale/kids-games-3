@@ -278,6 +278,8 @@
 	"same_yes": "Same",
 	"same_no": "Different",
 	"same_hint": "Look at both pictures.",
+	"same_frame_hint": "Compare the two framed pictures. Tap Same or Different.",
+	"same_frame_help": "Look closely at both framed pictures. Do they show the same thing? Tap Same if they match, or Different if they do not.",
 	"next_name": "What number is next?",
 	"next_desc": "Numbers in a row. Tap the number that comes next.",
 	"next_prompt": "What number is next?",

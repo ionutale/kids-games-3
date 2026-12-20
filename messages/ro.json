@@ -278,6 +278,8 @@
 	"same_yes": "La fel",
 	"same_no": "Diferite",
 	"same_hint": "Uită-te la amândouă.",
+	"same_frame_hint": "Compară cele două imagini din rame. Atinge La fel sau Diferite.",
+	"same_frame_help": "Uită-te atent la ambele imagini din rame. Sunt la fel? Atinge La fel dacă se potrivesc, sau Diferite dacă nu.",
 	"next_name": "Ce număr urmează?",
 	"next_desc": "Numere în șir. Atinge numărul care urmează.",
 	"next_prompt": "Ce număr urmează?",

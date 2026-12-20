@@ -278,6 +278,8 @@
 	"same_yes": "Gleich",
 	"same_no": "Verschieden",
 	"same_hint": "Schau dir beide an.",
+	"same_frame_hint": "Vergleiche die beiden gerahmten Bilder. Tippe auf Gleich oder Verschieden.",
+	"same_frame_help": "Schau dir beide gerahmten Bilder genau an. Sind sie gleich? Tippe auf Gleich, wenn sie passen, oder auf Verschieden, wenn nicht.",
 	"next_name": "Welche Zahl kommt danach?",
 	"next_desc": "Zahlen in einer Reihe. Tippe die nächste Zahl.",
 	"next_prompt": "Welche Zahl kommt danach?",

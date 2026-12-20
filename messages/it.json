@@ -278,6 +278,8 @@
 	"same_yes": "Uguali",
 	"same_no": "Diverse",
 	"same_hint": "Guarda bene le due figure.",
+	"same_frame_hint": "Confronta le due figure incorniciate. Tocca Uguali o Diverse.",
+	"same_frame_help": "Guarda bene le due figure incorniciate. Sono la stessa cosa? Tocca Uguali se sono uguali, oppure Diverse se sono diverse.",
 	"next_name": "Che numero viene dopo?",
 	"next_desc": "Numeri in fila. Tocca il numero che viene dopo.",
 	"next_prompt": "Che numero viene dopo?",
