@@ -3,7 +3,7 @@
 **Label:** wayfinder:prototype
 **Assignee:** main agent (this session)
 **Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
-**Status:** claimed (rolling parallel lane 5; in progress)
+**Status:** closed (folded Garden derby)
 **Parallel lane:** 26 compare-numbers round 2 (snail speed-race iterations) in progress 2026-12-20, alongside the other two Numbers round-2 lanes and 30 how-many-more round 1.
 **Order:** 26 of 100 — remaining, area order
 
@@ -42,3 +42,12 @@ Then fold the chosen design into the real SvelteKit `compare-numbers` game (page
 
 
 - **Pick & fold decision (user, 2026-12-20):** chose **A Garden derby** from the round-2 speed-race iterations and chose **Fold** (no further iterations). Fold in progress on branch `feat/fold-compare-numbers` from main line `bc9d4b7`: real rules (`COMPARE_LEVELS`, `pickRounds`, 3 rounds, 10 levels), sunny garden derby scene with two speed-plated snails, start lamps, bigger-speed race, verdict only after finish, smaller-is-right copy, new localized keys `cmp_derby_help`/`cmp_derby_hint`, realistic fruit home/overview thumbs, win card with apple + watermelon.
+
+## Resolution
+
+- **Verdict (user, 2026-12-20):** chose **A Garden derby** from round-2 speed-race iterations and chose **Fold** (no further iterations).
+- **Chosen mechanic:** the two numbers are the snails' speeds; tap a snail, three overhead start lamps count down, the bigger speed really wins the race (1300 ms vs `min(2800, round(1300 × bigger / smaller))`), and only after the finish does the verdict appear: chosen snail greens + 6 sparks + localized `Yes!` + 1040 ms hold (honey pip waits) or corals + `Try again!` + 900 ms lock then race resets to the same round (misses counted, no fail state). When “smaller” is asked and the smaller snail is picked, the bigger snail still wins the race while the slower chosen snail greens as correct; a numeral cue `smaller < bigger` and the race make the relationship clear.
+- **Fold (`feat/fold-compare-numbers` @ `12ccf31`, pushed; integrated on `feat/game-redesign` as `bb95edc`):** production page `src/routes/play/compare-numbers/[level]/+page.svelte` rebuilt as Garden derby over real rules (`COMPARE_LEVELS`, `pickRounds`, 3 rounds, 10 levels, MAX, `hintStage` 20 s idle + `? Help` + stage-1 `cmp_derby_help` + stage-2 `shapes_hint_this`, sounds, `clearLevel`/`saveProgress`, locked/invalid guards, reduced-motion static race path, mobile 390×844 two-digit speeds fit, win card with `<Confetti />` + realistic apple/watermelon in dashed wooden frame + 3 stars + Next/Play again/All levels). Overview now shows 10 realistic per-level fruit thumbs (`FruitArt`); home compare card uses realistic apple thumb. Rules/exports/tests untouched. Sticker keys: none generated or changed (shared fruit `fruit.*` only; index unchanged 518/819, 301 legacy).
+- **Copy:** +2 keys/locale (`cmp_derby_help`, `cmp_derby_hint`; 887 → 889 keys/locale at fold; merged tree 895 after all four folds), existing `cmp_*` keys preserved.
+- **Verification:** fold smoke **1769 checks** zero errors; merged-fold smoke on main dev **232 checks** (4 folds, full level-1 wins desktop, locales, mobile, assets, removed routes) zero errors; `vitest` 102 files / 260 tests; iOS node tests 173; `vite build` succeeds; `svelte-check` baseline unchanged (5 errors / 3 warnings in the same 3 unrelated files); prettier clean.
+- **iOS impact:** rules/payload kind unchanged (`choice` / `numberCard`); later iOS batch port needs the Garden derby scene/engine (two speed-plated snails, start lamps, timed race toward bigger side, post-finish verdict, smaller-is-right cue, static reduced-motion path), the shared realistic `fruit.*` imagesets for win/overview/home thumbs, and 2 new voice/UI strings (`cmp_derby_help`, `cmp_derby_hint`). Prototypes `prototype/compare-numbers/round-1` (`2f1bb39`) and `round-2` (`7d677c1`) remain throwaway history.

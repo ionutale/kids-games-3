@@ -3,7 +3,7 @@
 **Label:** wayfinder:prototype
 **Assignee:** main agent (this session)
 **Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
-**Status:** claimed (rolling parallel lane 5; in progress)
+**Status:** closed (folded simplified Tens & ones tray)
 **Parallel lane:** 27 place-value round 2 (simplified single design) in progress 2026-12-20, alongside the other two Numbers round-2 lanes and 30 how-many-more round 1.
 **Order:** 27 of 100 — remaining, area order
 
@@ -41,3 +41,12 @@ Then fold the chosen design into the real SvelteKit `place-value` game (page, lo
 
 
 - **Pick & fold decision (user, 2026-12-20):** after trying the simplified single design, chose **Fold this simple tray** (no more iterations). Fold in progress on branch `feat/fold-place-value` from main line `bc9d4b7`: real rules (`PLACE_LEVELS`, `pickRounds`, 3 rounds, 10 levels), calm cream mat with CSS tens rods + ones cubes, wooden number tiles, hint stages, win card with apple + watermelon, new localized keys `place_tray_help`/`place_tray_hint`, realistic fruit home/overview thumbs.
+
+## Resolution
+
+- **Verdict (user, 2026-12-20):** after the round-1 scenes felt too complicated, the user chose “Try one stripped-down design first”, then after seeing the simplified prototype chose **Fold this simple tray** (no further iterations).
+- **Chosen mechanic:** one calm cream mat with honey wooden **tens rods** (10 bead segments each, 4/row desktop, 3/row mobile) and soft-teal **ones cubes** beside them; one short localized prompt (`What number is this?` / `How many tens?` / `How many ones?`), no answer or total printed on the mat; tap one of the chunky wooden number tiles below. Right tile → greens/hops, blocks glow honey, 6 sparks, localized `Yes!`, 1040 ms hold (honey pip waits empty) then fills/advances; wrong tile → coral shake + localized `Try again!` + 900 ms lock (misses counted, no fail state). Only 2 decorative symbolic caption chips (10-bead rod / single cube) with localized aria-labels, no English captions.
+- **Fold (`feat/fold-place-value` @ `5f1747c`, pushed; integrated on `feat/game-redesign` as `be89800`):** production page `src/routes/play/place-value/[level]/+page.svelte` rebuilt as the simple tray over real rules (`PLACE_LEVELS`, `pickRounds`, 3 rounds, 10 levels, mixed asks at levels 8–10, MAX, `hintStage` 20 s idle + `? Help` + stage-1 `place_tray_help` + stage-2 `shapes_hint_this`, subtle mat look cue, sounds, `clearLevel`/`saveProgress`, locked/invalid guards, reduced-motion sun/transitions/sparks off, mobile fits up to 9 rods + 9 cubes, win card `<Confetti />` + realistic apple/watermelon in dashed frame + 3 stars + Next/Play again/All levels). Overview uses 10 realistic `FruitArt` thumbs; home card uses realistic apple thumb. Rules/exports/tests untouched. Sticker keys: none generated or changed (pure CSS rods/cubes; shared `fruit.*` only for thumbs/win; index unchanged 518/819, 301 legacy).
+- **Copy:** +2 keys/locale (`place_tray_help`, `place_tray_hint`; 887 → 889 at fold; merged 895), existing `place_*` keys preserved.
+- **Verification:** fold smoke **3489 checks** zero errors (incl. level 10 max counts desktop/mobile, count 1/2 edge cases, locked/invalid, locales, reduced motion, pips timing); merged-fold smoke 232 checks zero errors; `vitest` 102/260; iOS node 173; `vite build` succeeds; `svelte-check` baseline unchanged; prettier clean.
+- **iOS impact:** rules/payload kind unchanged (`choice` / `placeValue`); later iOS batch port needs the simplified tray scene/engine (cream mat, CSS/asset tens rods + ones cubes, wooden tiles, hint look cue, holds/locks, reduced motion), shared `fruit.*` imagesets for overview/home/win, and 2 new strings (`place_tray_help`, `place_tray_hint`). Prototypes `prototype/place-value/round-1` (`f203365`) and `round-2` (`21dbe61`) remain throwaway history.

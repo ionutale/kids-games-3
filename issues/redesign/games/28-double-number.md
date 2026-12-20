@@ -3,7 +3,7 @@
 **Label:** wayfinder:prototype
 **Assignee:** main agent (this session)
 **Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
-**Status:** claimed (rolling parallel lane 5; in progress)
+**Status:** closed (folded Sunny garden bead-wire)
 **Parallel lane:** 28 double-number round 2 (bead-wire iterations) in progress 2026-12-20, alongside the other two Numbers round-2 lanes and 30 how-many-more round 1.
 **Order:** 28 of 100 — remaining, area order
 
@@ -41,3 +41,12 @@ Then fold the chosen design into the real SvelteKit `double-number` game (page, 
 
 
 - **Pick & fold decision (user, 2026-12-20):** chose **A Sunny garden bead-wire** from the round-2 bead-wire iterations and chose **Fold** (no further iterations). Fold in progress on branch `feat/fold-double-number` from main line `bc9d4b7`: real rules (`DOUBLE_NUMBER_LEVELS`, `pickRounds`, 3 rounds, 10 levels), sunny garden 0–20 wire with draggable/tappable honey bead, equal fruit groups + ribbon, new localized keys `doublenum_wire_help`/`doublenum_wire_hint`, realistic fruit home/overview thumbs, win card with apple + watermelon.
+
+## Resolution
+
+- **Verdict (user, 2026-12-20):** chose **A Sunny garden bead-wire** from round-2 bead-wire iterations and chose **Fold** (no further iterations).
+- **Chosen mechanic:** a sunny garden with a wooden **0–20 number wire** (21 ticks, labels 0, 2, …, 20), a card showing `shown` + that many realistic fruit stickers, and a honey bead starting at **0**; drag the bead (nearest-tick snapping, release auto-checks) or tap the wire to slide it to the double. Right tick → bead/leaf plates green, two equal groups of `shown` fruit pop out (45 ms stagger) with honey ribbon `shown + shown = answer`, 6 sparks, bunny hop, localized `Yes!`, 1040 ms hold (pip waits) then advance; wrong tick → bead wobble coral + localized `Try again!` + 900 ms lock (input ignored) then bead springs back to 0 (misses counted, no fail state).
+- **Fold (`feat/fold-double-number` @ `99db5c6`, pushed; integrated on `feat/game-redesign` as `d5941b1`):** production page `src/routes/play/double-number/[level]/+page.svelte` rebuilt as Sunny garden bead-wire over real rules (`DOUBLE_NUMBER_LEVELS`, `pickRounds`, 3 rounds, 10 levels, MAX, `hintStage` 20 s idle + `? Help` + stage-1 `doublenum_wire_help` + stage-2 `shapes_hint_this`, pointer drag + wire tap, sounds, `clearLevel`/`saveProgress`, locked/invalid guards, reduced-motion static snap path, mobile 390×844 wire + ≥44 px bead handle, win card `<Confetti />` + realistic apple/watermelon + 3 stars + Next/Play again/All levels). Deterministic round fruit `LEVEL_FRUITS[(levelNumber - 1 + roundIndex) % 10]`; overview 10 realistic thumbs; home realistic apple thumb. Rules/exports/tests untouched. Sticker keys: none generated or changed (shared 10 `fruit.*` + shared bunny `face.happy`; index unchanged 518/819, 301 legacy).
+- **Copy:** +2 keys/locale (`doublenum_wire_help`, `doublenum_wire_hint`; 887 → 889 at fold; merged 895), existing `doublenum_*` keys preserved.
+- **Verification:** fold smoke **513 checks** zero errors (incl. drag wrong/right, wire taps, level 10 targets up to 20, mobile full 3-round win, reduced motion, locales); merged-fold smoke 232 checks zero errors; `vitest` 102/260; iOS node 173; `vite build` succeeds; `svelte-check` baseline unchanged; prettier clean.
+- **iOS impact:** rules/payload kind unchanged (`choice` / `numberCard`); later iOS batch port needs the Sunny garden bead-wire scene/engine (0–20 wire, drag/tap bead, equal-group reveal + ribbon, bunny, holds/locks, reduced motion), shared `fruit.*` + bunny `face.happy` imagesets, and 2 new strings (`doublenum_wire_help`, `doublenum_wire_hint`). Prototypes `prototype/double-number/round-1` (`e384af8`) and `round-2` (`abc83f6`) remain throwaway history.
