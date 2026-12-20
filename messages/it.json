@@ -268,6 +268,8 @@
 	"sides_desc": "Vedi una forma. Tocca quanti lati ha.",
 	"sides_prompt": "Quanti lati?",
 	"sides_hint": "Conta i lati dritti.",
+	"sides_garden_hint": "Conta i lati della forma, poi tocca il vaso di fiori con il numero giusto.",
+	"sides_garden_help": "Parti da un angolo e conta ogni lato dritto, uno alla volta. Tocca il vaso di fiori con quel numero.",
 	"shp_name": "La forma dopo",
 	"shp_desc": "Forme in fila. Tocca la forma che viene dopo.",
 	"shp_prompt": "Quale forma viene dopo?",

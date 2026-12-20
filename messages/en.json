@@ -268,6 +268,8 @@
 	"sides_desc": "See a shape. Tap how many sides it has.",
 	"sides_prompt": "How many sides?",
 	"sides_hint": "Count the straight edges.",
+	"sides_garden_hint": "Count the shape's sides, then tap the matching number flower pot.",
+	"sides_garden_help": "Start at one corner and count each straight side, one by one. Tap the flower pot with that number.",
 	"shp_name": "Shape pattern",
 	"shp_desc": "Shapes in a row. Tap the shape that comes next.",
 	"shp_prompt": "Which shape comes next?",

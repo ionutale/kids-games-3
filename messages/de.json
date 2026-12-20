@@ -268,6 +268,8 @@
 	"sides_desc": "Sieh eine Form. Tippe, wie viele Seiten sie hat.",
 	"sides_prompt": "Wie viele Seiten?",
 	"sides_hint": "Zähle die geraden Kanten.",
+	"sides_garden_hint": "Zähle die Seiten der Form und tippe auf den passenden Blumentopf mit der Zahl.",
+	"sides_garden_help": "Fang an einer Ecke an und zähle jede gerade Seite einzeln. Tippe auf den Blumentopf mit dieser Zahl.",
 	"shp_name": "Welche Form kommt?",
 	"shp_desc": "Formen in einer Reihe. Tippe die nächste Form.",
 	"shp_prompt": "Welche Form kommt danach?",

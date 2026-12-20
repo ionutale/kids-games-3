@@ -6,7 +6,6 @@
 	import FruitArt from '#lib/components/FruitArt.svelte';
 	import ShapeArt from '#lib/components/ShapeArt.svelte';
 	import JigsawSceneArt from '#lib/components/JigsawSceneArt.svelte';
-	import SidesArt from '#lib/components/SidesArt.svelte';
 	import BunnyFace from '#lib/components/BunnyFace.svelte';
 	import StepArt from '#lib/components/StepArt.svelte';
 	import BrushArt from '#lib/components/BrushArt.svelte';
@@ -626,7 +625,7 @@
 
 <section class="card game-card" aria-label={m.sides_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<SidesArt shape="triangle" />
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.sides_name()}</h2>
