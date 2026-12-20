@@ -936,9 +936,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.blend_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="blend-thumb" aria-hidden="true">c+at</span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.blend_name()}</h2>
 		<p>{m.blend_desc()}</p>
