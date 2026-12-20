@@ -544,7 +544,7 @@
 
 <section class="card game-card" aria-label={m.read_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<FruitArt fruit="cherry" />
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.read_name()}</h2>

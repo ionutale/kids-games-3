@@ -223,6 +223,8 @@
 	"read_desc": "Sieh das Wort. Tippe das passende Bild an.",
 	"read_tap": "Tippe das Bild an.",
 	"read_hint": "Lies das Wort, dann finde das Bild.",
+	"read_storybook_hint": "Lies das Wort auf der Buchseite und tippe dann die Bildkarte an, die dazu passt.",
+	"read_storybook_help": "Lies das Wort auf der linken Seite. Sag es langsam und suche dann das Bild auf der Karte, das es zeigt.",
 	"order_name": "Von klein nach groß",
 	"order_desc": "Drei Gruppen Obst. Tippe sie von wenig nach viel.",
 	"order_prompt": "Tippe zuerst die kleinste Gruppe.",

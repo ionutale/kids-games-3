@@ -5,9 +5,20 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_READ_LEVEL, READ_LEVELS } from '#lib/read-word.js';
 	import { loadProgress } from '#lib/progress.js';
-	import BunnyFace from '#lib/components/BunnyFace.svelte';
 	import FruitArt from '#lib/components/FruitArt.svelte';
-	import ShapeArt from '#lib/components/ShapeArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
 
@@ -48,13 +59,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						{#if entry.kinds[0] === 'shape'}
-							<ShapeArt shape={entry.shapes[0]} color="red" i={i} />
-						{:else if entry.kinds[0] === 'feeling'}
-							<BunnyFace emotion={entry.emotions[0]} i={i} />
-						{:else}
-							<FruitArt fruit={entry.fruits[0]} i={i} />
-						{/if}
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

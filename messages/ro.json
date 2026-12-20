@@ -223,6 +223,8 @@
 	"read_desc": "Vezi cuvântul. Atinge imaginea potrivită.",
 	"read_tap": "Atinge imaginea.",
 	"read_hint": "Citește cuvântul, apoi găsește imaginea.",
+	"read_storybook_hint": "Citește cuvântul de pe pagina cărții, apoi atinge cartonașul cu imaginea potrivită.",
+	"read_storybook_help": "Citește cuvântul de pe pagina din stânga. Spune-l încet, apoi găsește imaginea de pe cartonașul care îl arată.",
 	"order_name": "De la mic la mare",
 	"order_desc": "Trei grupuri de fructe. Atinge-le de la cele mai puține la cele mai multe.",
 	"order_prompt": "Atinge întâi grupul cel mai mic.",
