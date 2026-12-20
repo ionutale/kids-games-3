@@ -539,6 +539,8 @@
 	"money_prompt_value": "Wieviel ist diese Münze wert?",
 	"money_prompt_coin": "Welche Münze ist so viel wert?",
 	"money_hint": "Schau die Zahl auf der Münze an. Finde dieselbe Zahl.",
+	"money_stand_hint": "Tippe auf die Preiskarte, die zur Münze passt — oder auf die Münze, die zum Preisschild passt.",
+	"money_stand_help": "Schau dir die Zahl auf der Münze oder dem Preisschild an und finde dann am Obststand die passende Zahl oder Münze.",
 	"dress_name": "Anziehen nach Wetter",
 	"dress_desc": "Sieh das Wetter. Tippe Hut bei Sonne, Mantel bei Kälte.",
 	"dress_prompt": "Es ist {weather}. Was ziehst du an?",

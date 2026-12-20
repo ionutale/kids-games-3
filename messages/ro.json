@@ -539,6 +539,8 @@
 	"money_prompt_value": "Cât valorează această monedă?",
 	"money_prompt_coin": "Care monedă valorează atât?",
 	"money_hint": "Uită-te la numărul de pe monedă. Potrivește-l cu același număr.",
+	"money_stand_hint": "Atinge cartonașul cu prețul care se potrivește cu moneda — sau atinge moneda care se potrivește cu eticheta de preț.",
+	"money_stand_help": "Uită-te la numărul de pe monedă sau de pe eticheta de preț, apoi găsește la taraba cu fructe numărul sau moneda potrivită.",
 	"dress_name": "Îmbracă-te după vreme",
 	"dress_desc": "Vezi vremea. Atinge o pălărie pentru soare, o haină pentru frig.",
 	"dress_prompt": "Este {weather}. Ce te îmbraci?",

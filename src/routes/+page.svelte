@@ -21,7 +21,6 @@
 	import FoodArt from '#lib/components/FoodArt.svelte';
 	import SetFaceArt from '#lib/components/SetFaceArt.svelte';
 	import PathArt from '#lib/components/PathArt.svelte';
-	import CoinArt from '#lib/components/CoinArt.svelte';
 	import ClothesArt from '#lib/components/ClothesArt.svelte';
 	import WeightArt from '#lib/components/WeightArt.svelte';
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
@@ -1063,9 +1062,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.money_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="coin-thumb" aria-hidden="true"><CoinArt value={5} /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.money_name()}</h2>
 		<p>{m.money_desc()}</p>

@@ -539,6 +539,8 @@
 	"money_prompt_value": "How much is this coin?",
 	"money_prompt_coin": "Which coin is this much?",
 	"money_hint": "Look at the number on the coin. Match it to the same number.",
+	"money_stand_hint": "Tap the price card that matches the coin — or tap the coin that matches the price tag.",
+	"money_stand_help": "Look at the number on the coin or the price tag, then find the matching number or coin at the fruit stand.",
 	"dress_name": "Dress for weather",
 	"dress_desc": "See the weather. Tap a hat for sun, a coat for cold, and more.",
 	"dress_prompt": "It is {weather}. What should you wear?",
