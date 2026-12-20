@@ -1299,7 +1299,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.maketen_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="maketen-thumb" aria-hidden="true">10</span></div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.maketen_name()}</h2>
 		<p>{m.maketen_desc()}</p>

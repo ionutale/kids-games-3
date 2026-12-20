@@ -680,6 +680,8 @@
 	"maketen_desc": "Vezi un număr. Atinge ce face 10.",
 	"maketen_prompt": "Ce face 10?",
 	"maketen_hint": "Găsește numărul care împreună face 10.",
+	"maketen_orchard_hint": "Numără fructele din tabloul cu 10. Atinge numărul care completează restul până la 10.",
+	"maketen_orchard_help": "Tabloul cu 10 are 10 căsuțe. Numără fructele care sunt deja acolo și căsuțele goale. Atinge plăcuța care arată câte fructe mai sunt necesare pentru a face 10.",
 	"firstsound_name": "Primul sunet",
 	"firstsound_desc": "Vezi o imagine. Atinge sunetul de la început.",
 	"firstsound_prompt": "Cu ce sunet începe?",

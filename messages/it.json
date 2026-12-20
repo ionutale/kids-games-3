@@ -680,6 +680,8 @@
 	"maketen_desc": "Guarda un numero. Tocca cosa fa 10.",
 	"maketen_prompt": "Cosa fa 10?",
 	"maketen_hint": "Trova il numero che fa 10.",
+	"maketen_orchard_hint": "Conta la frutta nel riquadro del 10. Tocca il numero che riempie il resto fino a 10.",
+	"maketen_orchard_help": "Il riquadro del 10 contiene 10 caselle. Conta la frutta già presente e le caselle vuote. Tocca la tessera che mostra quanta altra frutta serve per fare 10.",
 	"firstsound_name": "Primo suono",
 	"firstsound_desc": "Guarda la figura. Tocca il suono iniziale.",
 	"firstsound_prompt": "Con quale suono inizia?",
