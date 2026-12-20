@@ -850,6 +850,8 @@
 	"lastsound_desc": "Sieh dir ein Bild an. Tippe den letzten Laut.",
 	"lastsound_prompt": "Mit welchem Laut endet es?",
 	"lastsound_hint": "Sag das Wort langsam. Hör auf den letzten Laut.",
+	"lastsound_bot_hint": "Drück die Taste mit dem letzten Laut. Der Roboter scannt das Bild!",
+	"lastsound_bot_help": "Schau dir das Bild auf dem Förderband an. Sag das Wort langsam, hör auf den letzten Laut und drück dann die passende Lauttaste. Der Roboter scannt das Bild und zeigt den letzten Buchstaben!",
 	"realword_name": "Echt oder erfunden",
 	"realword_desc": "Sieh dir ein Wort an. Tippe echt oder erfunden.",
 	"realword_prompt": "Ist es ein echtes Wort?",

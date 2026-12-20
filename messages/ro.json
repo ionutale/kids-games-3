@@ -850,6 +850,8 @@
 	"lastsound_desc": "Vezi o imagine. Atinge sunetul de la final.",
 	"lastsound_prompt": "Cu ce sunet se termină?",
 	"lastsound_hint": "Spune cuvântul încet. Ascultă ultimul sunet.",
+	"lastsound_bot_hint": "Apasă butonul cu sunetul final. Robotul va scana imaginea!",
+	"lastsound_bot_help": "Uită-te la imaginea de pe banda transportoare. Spune cuvântul încet, ascultă ultimul sunet, apoi apasă butonul potrivit. Robotul scanează imaginea și arată litera finală!",
 	"realword_name": "Cuvinte reale sau inventate",
 	"realword_desc": "Vezi un cuvânt. Atinge real sau inventat.",
 	"realword_prompt": "Este un cuvânt real?",

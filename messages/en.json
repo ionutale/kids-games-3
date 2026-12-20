@@ -850,6 +850,8 @@
 	"lastsound_desc": "See a picture. Tap the ending sound.",
 	"lastsound_prompt": "What sound does it end with?",
 	"lastsound_hint": "Say the word slowly. Listen to the last sound.",
+	"lastsound_bot_hint": "Press the button with the ending sound. The robot will scan it!",
+	"lastsound_bot_help": "Look at the picture on the conveyor belt. Say the word slowly, listen to the last sound, then press the matching sound button. The robot scans the picture and shows the ending letter!",
 	"realword_name": "Real or nonsense",
 	"realword_desc": "See a word. Tap real or nonsense.",
 	"realword_prompt": "Is it a real word?",
