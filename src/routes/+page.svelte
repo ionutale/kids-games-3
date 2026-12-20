@@ -1668,7 +1668,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.howmore_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb num" aria-hidden="true">+?</span></div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.howmore_name()}</h2>
 		<p>{m.howmore_desc()}</p>

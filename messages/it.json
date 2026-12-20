@@ -834,6 +834,8 @@
 	"howmore_desc": "Due mucchi. Tocca quanti di più.",
 	"howmore_prompt": "Quanti di più?",
 	"howmore_hint": "Conta i due mucchi. Trova la differenza.",
+	"howmore_picnic_help": "Tocca un frutto sul piatto più grande per abbinarlo a un frutto sul piatto più piccolo. Continua ad abbinare finché ogni frutto sul piatto più piccolo non ha un compagno, poi conta i frutti rimasti sul piatto più grande e tocca quanti di più.",
+	"howmore_picnic_hint": "Tocca i frutti del piatto più grande per abbinarli uno a uno, poi tocca quanti ne restano.",
 	"lastsound_name": "Ultimo suono",
 	"lastsound_desc": "Guarda la figura. Tocca il suono finale.",
 	"lastsound_prompt": "Con quale suono finisce?",

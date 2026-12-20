@@ -834,6 +834,8 @@
 	"howmore_desc": "Two piles. Tap how many more.",
 	"howmore_prompt": "How many more?",
 	"howmore_hint": "Count both piles. Find the difference.",
+	"howmore_picnic_help": "Tap a fruit on the bigger plate to pair it with a fruit on the smaller plate. Keep pairing until every fruit on the smaller plate has a partner, then count the leftover fruit on the bigger plate and tap how many more.",
+	"howmore_picnic_hint": "Tap the bigger plate's fruit to pair it one-for-one, then tap how many are left over.",
 	"lastsound_name": "Last sound",
 	"lastsound_desc": "See a picture. Tap the ending sound.",
 	"lastsound_prompt": "What sound does it end with?",
