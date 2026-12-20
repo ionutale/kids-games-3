@@ -10,11 +10,11 @@ import Testing
         #expect(packs.count == 4)
         let first = try #require(packs.first)
         let reference = first.1
-        #expect(reference.games.count == 101, "reference game count")
+        #expect(reference.games.count == 100, "reference game count")
 
         for (locale, pack) in packs {
             #expect(pack.locale == locale, "\(locale) declares its own locale")
-            #expect(pack.games.count == 101, "\(locale) game count")
+            #expect(pack.games.count == 100, "\(locale) game count")
             #expect(pack.games.map(\.id) == reference.games.map(\.id), "\(locale) game order")
             #expect(pack.games.map(\.area) == reference.games.map(\.area), "\(locale) areas")
             #expect(pack.games.map(\.kind) == reference.games.map(\.kind), "\(locale) kinds")
@@ -36,7 +36,7 @@ import Testing
         }
     }
 
-    @Test func allFourPacksCarry2959RoundsAndTheWebCounts() throws {
+    @Test func allFourPacksCarry2929RoundsAndTheWebCounts() throws {
         for locale in GeneratedPack.locales {
             let pack = try GeneratedPack.pack(locale)
             let total = pack.games.reduce(0) { sum, game in
@@ -44,7 +44,7 @@ import Testing
                     levelSum + level.rounds.count
                 }
             }
-            #expect(total == 2_959, "\(locale) total rounds")
+            #expect(total == 2_929, "\(locale) total rounds")
         }
     }
 

@@ -47,7 +47,6 @@ export type GameId =
 	| 'left-right'
 	| 'jigsaw'
 	| 'one-less'
-	| 'one-more'
 	| 'months'
 	| 'skip-count'
 	| 'sort-kind'
@@ -150,7 +149,6 @@ export interface Progress {
 	'left-right': GameProgress;
 	jigsaw: GameProgress;
 	'one-less': GameProgress;
-	'one-more': GameProgress;
 	months: GameProgress;
 	'skip-count': GameProgress;
 	'sort-kind': GameProgress;
@@ -260,7 +258,6 @@ export function defaultProgress(): Progress {
 		'left-right': { cleared: 0 },
 		jigsaw: { cleared: 0 },
 		'one-less': { cleared: 0 },
-		'one-more': { cleared: 0 },
 		months: { cleared: 0 },
 		'skip-count': { cleared: 0 },
 		'sort-kind': { cleared: 0 },
@@ -383,7 +380,6 @@ export function loadProgress(storage?: KeyValueStorage | null): Progress {
 			'left-right': sanitizeGame(games['left-right']),
 			jigsaw: sanitizeGame(games.jigsaw),
 			'one-less': sanitizeGame(games['one-less']),
-			'one-more': sanitizeGame(games['one-more']),
 			months: sanitizeGame(games.months),
 			'skip-count': sanitizeGame(games['skip-count']),
 			'sort-kind': sanitizeGame(games['sort-kind']),

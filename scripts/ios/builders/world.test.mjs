@@ -1200,13 +1200,13 @@ test('the world partial pack is separate from the numbers, letters and logic pac
 });
 
 test('Numbers, Letters, Logic and the manifest are unchanged by the World builder', () => {
-	assert.equal(buildNumbers('en').length, 21);
+	assert.equal(buildNumbers('en').length, 20);
 	assert.equal(buildLetters('en').length, 16);
 	assert.equal(buildLogic('en').length, 21);
 
 	const manifest = buildManifest();
 	assert.equal(manifest.schemaVersion, 1);
-	assert.equal(Object.keys(manifest.games).length, 101);
+	assert.equal(Object.keys(manifest.games).length, 100);
 	assert.equal(manifest.games['days-week'].kind, 'mixed');
 	assert.equal(manifest.games.months.kind, 'mixed');
 	assert.equal(manifest.games['what-time'].sceneLayout, 'clock');

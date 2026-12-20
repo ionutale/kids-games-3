@@ -81,7 +81,6 @@
 	let clearedLr = $state(0);
 	let clearedJigsaw = $state(0);
 	let clearedOless = $state(0);
-	let clearedOmore = $state(0);
 	let clearedMonths = $state(0);
 	let clearedSkip = $state(0);
 	let clearedKind = $state(0);
@@ -184,7 +183,6 @@
 	const lrHref = $derived(localizeHref('/play/left-right', { locale }));
 	const jigsawHref = $derived(localizeHref('/play/jigsaw', { locale }));
 	const olessHref = $derived(localizeHref('/play/one-less', { locale }));
-	const omoreHref = $derived(localizeHref('/play/one-more', { locale }));
 	const monthsHref = $derived(localizeHref('/play/months', { locale }));
 	const skipHref = $derived(localizeHref('/play/skip-count', { locale }));
 	const kindHref = $derived(localizeHref('/play/sort-kind', { locale }));
@@ -288,7 +286,6 @@
 		clearedLr = progress['left-right'].cleared;
 		clearedJigsaw = progress.jigsaw.cleared;
 		clearedOless = progress['one-less'].cleared;
-		clearedOmore = progress['one-more'].cleared;
 		clearedMonths = progress.months.cleared;
 		clearedSkip = progress['skip-count'].cleared;
 		clearedKind = progress['sort-kind'].cleared;
@@ -900,20 +897,6 @@
 	</div>
 </section>
 
-<section class="card game-card" aria-label={m.omore_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="omore-thumb" aria-hidden="true">+1</span>
-	</div>
-	<div>
-		<h2>{m.omore_name()}</h2>
-		<p>{m.omore_desc()}</p>
-		<div class="row">
-			<a class="btn" href={omoreHref}>{m.play()}</a>
-			<span class="progress-note">{m.progress({ done: clearedOmore })}</span>
-		</div>
-	</div>
-</section>
-
 <section class="card game-card" aria-label={m.skip_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
 		<span class="skip-thumb" aria-hidden="true">2</span>
@@ -1209,210 +1192,595 @@
 </section>
 
 <section class="card game-card" aria-label={m.plantani_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="plantani-thumb" aria-hidden="true"><PlantAnimalArt subject="flower" /></span></div>
-	<div><h2>{m.plantani_name()}</h2><p>{m.plantani_desc()}</p>
-		<div class="row"><a class="btn" href={plantHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedPlant })}</span></div></div>
+	<div class="thumb">
+		<span class="plantani-thumb" aria-hidden="true"><PlantAnimalArt subject="flower" /></span>
+	</div>
+	<div>
+		<h2>{m.plantani_name()}</h2>
+		<p>{m.plantani_desc()}</p>
+		<div class="row">
+			<a class="btn" href={plantHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedPlant })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.sinkfloat_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="sinkfloat-thumb" aria-hidden="true"><SinkFloatTank object="leaf" /></span></div>
-	<div><h2>{m.sinkfloat_name()}</h2><p>{m.sinkfloat_desc()}</p>
-		<div class="row"><a class="btn" href={sinkHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedSink })}</span></div></div>
+	<div class="thumb">
+		<span class="sinkfloat-thumb" aria-hidden="true"><SinkFloatTank object="leaf" /></span>
+	</div>
+	<div>
+		<h2>{m.sinkfloat_name()}</h2>
+		<p>{m.sinkfloat_desc()}</p>
+		<div class="row">
+			<a class="btn" href={sinkHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedSink })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.dayjobs_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="dayjobs-thumb" aria-hidden="true"><DayJobsArt scene="bandage" /></span></div>
-	<div><h2>{m.dayjobs_name()}</h2><p>{m.dayjobs_desc()}</p>
-		<div class="row"><a class="btn" href={jobsHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedJobs })}</span></div></div>
+	<div class="thumb">
+		<span class="dayjobs-thumb" aria-hidden="true"><DayJobsArt scene="bandage" /></span>
+	</div>
+	<div>
+		<h2>{m.dayjobs_name()}</h2>
+		<p>{m.dayjobs_desc()}</p>
+		<div class="row">
+			<a class="btn" href={jobsHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedJobs })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.recycle_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="recycle-thumb" aria-hidden="true"><RecycleArt item="newspaper" /></span></div>
-	<div><h2>{m.recycle_name()}</h2><p>{m.recycle_desc()}</p>
-		<div class="row"><a class="btn" href={recycleHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedRecycle })}</span></div></div>
+	<div class="thumb">
+		<span class="recycle-thumb" aria-hidden="true"><RecycleArt item="newspaper" /></span>
+	</div>
+	<div>
+		<h2>{m.recycle_name()}</h2>
+		<p>{m.recycle_desc()}</p>
+		<div class="row">
+			<a class="btn" href={recycleHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedRecycle })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.hunger_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="hunger-thumb" aria-hidden="true"><HungryThirstyArt cue="apple" /></span></div>
-	<div><h2>{m.hunger_name()}</h2><p>{m.hunger_desc()}</p>
-		<div class="row"><a class="btn" href={hungerHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedHunger })}</span></div></div>
+	<div class="thumb">
+		<span class="hunger-thumb" aria-hidden="true"><HungryThirstyArt cue="apple" /></span>
+	</div>
+	<div>
+		<h2>{m.hunger_name()}</h2>
+		<p>{m.hunger_desc()}</p>
+		<div class="row">
+			<a class="btn" href={hungerHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedHunger })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.safe_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="safe-thumb" aria-hidden="true"><SafeChoiceArt scene="crosswalk" /></span></div>
-	<div><h2>{m.safe_name()}</h2><p>{m.safe_desc()}</p>
-		<div class="row"><a class="btn" href={safeHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedSafe })}</span></div></div>
+	<div class="thumb">
+		<span class="safe-thumb" aria-hidden="true"><SafeChoiceArt scene="crosswalk" /></span>
+	</div>
+	<div>
+		<h2>{m.safe_name()}</h2>
+		<p>{m.safe_desc()}</p>
+		<div class="row">
+			<a class="btn" href={safeHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedSafe })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.senses_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="senses-thumb" aria-hidden="true"><FiveSensesArt cue="rainbow" /></span></div>
-	<div><h2>{m.senses_name()}</h2><p>{m.senses_desc()}</p>
-		<div class="row"><a class="btn" href={sensesHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedSenses })}</span></div></div>
+	<div class="thumb">
+		<span class="senses-thumb" aria-hidden="true"><FiveSensesArt cue="rainbow" /></span>
+	</div>
+	<div>
+		<h2>{m.senses_name()}</h2>
+		<p>{m.senses_desc()}</p>
+		<div class="row">
+			<a class="btn" href={sensesHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedSenses })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.samenum_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="samenum-thumb" aria-hidden="true"><FruitArt fruit="apple" /></span></div>
-	<div><h2>{m.samenum_name()}</h2><p>{m.samenum_desc()}</p>
-		<div class="row"><a class="btn" href={sameNumHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedSameNum })}</span></div></div>
+	<div class="thumb">
+		<span class="samenum-thumb" aria-hidden="true"><FruitArt fruit="apple" /></span>
+	</div>
+	<div>
+		<h2>{m.samenum_name()}</h2>
+		<p>{m.samenum_desc()}</p>
+		<div class="row">
+			<a class="btn" href={sameNumHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedSameNum })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.numba_name()} style="margin-top: 1.25rem;">
 	<div class="thumb"><span class="numba-thumb" aria-hidden="true">5</span></div>
-	<div><h2>{m.numba_name()}</h2><p>{m.numba_desc()}</p>
-		<div class="row"><a class="btn" href={numBaHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedNumBa })}</span></div></div>
+	<div>
+		<h2>{m.numba_name()}</h2>
+		<p>{m.numba_desc()}</p>
+		<div class="row">
+			<a class="btn" href={numBaHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedNumBa })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.maketen_name()} style="margin-top: 1.25rem;">
 	<div class="thumb"><span class="maketen-thumb" aria-hidden="true">10</span></div>
-	<div><h2>{m.maketen_name()}</h2><p>{m.maketen_desc()}</p>
-		<div class="row"><a class="btn" href={makeTenHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedMakeTen })}</span></div></div>
+	<div>
+		<h2>{m.maketen_name()}</h2>
+		<p>{m.maketen_desc()}</p>
+		<div class="row">
+			<a class="btn" href={makeTenHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedMakeTen })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.firstsound_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="firstsound-thumb" aria-hidden="true"><FirstSoundArt word="sun" /></span></div>
-	<div><h2>{m.firstsound_name()}</h2><p>{m.firstsound_desc()}</p>
-		<div class="row"><a class="btn" href={firstSoundHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedFirstSound })}</span></div></div>
+	<div class="thumb">
+		<span class="firstsound-thumb" aria-hidden="true"><FirstSoundArt word="sun" /></span>
+	</div>
+	<div>
+		<h2>{m.firstsound_name()}</h2>
+		<p>{m.firstsound_desc()}</p>
+		<div class="row">
+			<a class="btn" href={firstSoundHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedFirstSound })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.wordlen_name()} style="margin-top: 1.25rem;">
 	<div class="thumb"><span class="wordlen-thumb" aria-hidden="true">cat</span></div>
-	<div><h2>{m.wordlen_name()}</h2><p>{m.wordlen_desc()}</p>
-		<div class="row"><a class="btn" href={wordLenHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedWordLen })}</span></div></div>
+	<div>
+		<h2>{m.wordlen_name()}</h2>
+		<p>{m.wordlen_desc()}</p>
+		<div class="row">
+			<a class="btn" href={wordLenHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedWordLen })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.sentord_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="sentord-thumb" aria-hidden="true"><SentenceOrderArt story="wash" step={0} /></span></div>
-	<div><h2>{m.sentord_name()}</h2><p>{m.sentord_desc()}</p>
-		<div class="row"><a class="btn" href={sentOrdHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedSentOrd })}</span></div></div>
+	<div class="thumb">
+		<span class="sentord-thumb" aria-hidden="true"><SentenceOrderArt story="wash" step={0} /></span>
+	</div>
+	<div>
+		<h2>{m.sentord_name()}</h2>
+		<p>{m.sentord_desc()}</p>
+		<div class="row">
+			<a class="btn" href={sentOrdHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedSentOrd })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.nearfar_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="nearfar-thumb" aria-hidden="true"><NearFarArt scene="ball-near" /></span></div>
-	<div><h2>{m.nearfar_name()}</h2><p>{m.nearfar_desc()}</p>
-		<div class="row"><a class="btn" href={nearFarHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedNearFar })}</span></div></div>
+	<div class="thumb">
+		<span class="nearfar-thumb" aria-hidden="true"><NearFarArt scene="ball-near" /></span>
+	</div>
+	<div>
+		<h2>{m.nearfar_name()}</h2>
+		<p>{m.nearfar_desc()}</p>
+		<div class="row">
+			<a class="btn" href={nearFarHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedNearFar })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.openclosed_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="openclosed-thumb" aria-hidden="true"><OpenClosedArt subject="door-open" /></span></div>
-	<div><h2>{m.openclosed_name()}</h2><p>{m.openclosed_desc()}</p>
-		<div class="row"><a class="btn" href={openHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedOpen })}</span></div></div>
+	<div class="thumb">
+		<span class="openclosed-thumb" aria-hidden="true"><OpenClosedArt subject="door-open" /></span>
+	</div>
+	<div>
+		<h2>{m.openclosed_name()}</h2>
+		<p>{m.openclosed_desc()}</p>
+		<div class="row">
+			<a class="btn" href={openHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedOpen })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.updown_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="updown-thumb" aria-hidden="true"><UpDownArt scene="balloon" /></span></div>
-	<div><h2>{m.updown_name()}</h2><p>{m.updown_desc()}</p>
-		<div class="row"><a class="btn" href={upDownHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedUpDown })}</span></div></div>
+	<div class="thumb">
+		<span class="updown-thumb" aria-hidden="true"><UpDownArt scene="balloon" /></span>
+	</div>
+	<div>
+		<h2>{m.updown_name()}</h2>
+		<p>{m.updown_desc()}</p>
+		<div class="row">
+			<a class="btn" href={upDownHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedUpDown })}
+			</span>
+		</div>
+	</div>
 </section>
 
 <section class="card game-card" aria-label={m.hotcold_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><HotColdArt scene="sun" /></span></div>
-	<div><h2>{m.hotcold_name()}</h2><p>{m.hotcold_desc()}</p>
-		<div class="row"><a class="btn" href={hotColdHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedHotCold })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true"><HotColdArt scene="sun" /></span>
+	</div>
+	<div>
+		<h2>{m.hotcold_name()}</h2>
+		<p>{m.hotcold_desc()}</p>
+		<div class="row">
+			<a class="btn" href={hotColdHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedHotCold })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.loudquiet_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="loud-quiet" scene="drum" /></span></div>
-	<div><h2>{m.loudquiet_name()}</h2><p>{m.loudquiet_desc()}</p>
-		<div class="row"><a class="btn" href={loudQuietHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedLoudQuiet })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="loud-quiet" scene="drum" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.loudquiet_name()}</h2>
+		<p>{m.loudquiet_desc()}</p>
+		<div class="row">
+			<a class="btn" href={loudQuietHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedLoudQuiet })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.fullempty_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="full-empty" scene="bowl-full" /></span></div>
-	<div><h2>{m.fullempty_name()}</h2><p>{m.fullempty_desc()}</p>
-		<div class="row"><a class="btn" href={fullEmptyHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedFullEmpty })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="full-empty" scene="bowl-full" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.fullempty_name()}</h2>
+		<p>{m.fullempty_desc()}</p>
+		<div class="row">
+			<a class="btn" href={fullEmptyHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedFullEmpty })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.stopgo_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="stop-go" scene="red-light" /></span></div>
-	<div><h2>{m.stopgo_name()}</h2><p>{m.stopgo_desc()}</p>
-		<div class="row"><a class="btn" href={stopGoHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedStopGo })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="stop-go" scene="red-light" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.stopgo_name()}</h2>
+		<p>{m.stopgo_desc()}</p>
+		<div class="row">
+			<a class="btn" href={stopGoHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedStopGo })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.living_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="living-nonliving" scene="cat" /></span></div>
-	<div><h2>{m.living_name()}</h2><p>{m.living_desc()}</p>
-		<div class="row"><a class="btn" href={livingHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedLiving })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="living-nonliving" scene="cat" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.living_name()}</h2>
+		<p>{m.living_desc()}</p>
+		<div class="row">
+			<a class="btn" href={livingHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedLiving })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.hardsoft_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="hard-soft" scene="rock" /></span></div>
-	<div><h2>{m.hardsoft_name()}</h2><p>{m.hardsoft_desc()}</p>
-		<div class="row"><a class="btn" href={hardSoftHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedHardSoft })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="hard-soft" scene="rock" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.hardsoft_name()}</h2>
+		<p>{m.hardsoft_desc()}</p>
+		<div class="row">
+			<a class="btn" href={hardSoftHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedHardSoft })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.roughsmooth_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="rough-smooth" scene="bark" /></span></div>
-	<div><h2>{m.roughsmooth_name()}</h2><p>{m.roughsmooth_desc()}</p>
-		<div class="row"><a class="btn" href={roughHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedRough })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="rough-smooth" scene="bark" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.roughsmooth_name()}</h2>
+		<p>{m.roughsmooth_desc()}</p>
+		<div class="row">
+			<a class="btn" href={roughHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedRough })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.objsize_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="object-size" scene="elephant" /></span></div>
-	<div><h2>{m.objsize_name()}</h2><p>{m.objsize_desc()}</p>
-		<div class="row"><a class="btn" href={objSizeHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedObjSize })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="object-size" scene="elephant" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.objsize_name()}</h2>
+		<p>{m.objsize_desc()}</p>
+		<div class="row">
+			<a class="btn" href={objSizeHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedObjSize })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.newold_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="new-old" scene="shiny-shoe" /></span></div>
-	<div><h2>{m.newold_name()}</h2><p>{m.newold_desc()}</p>
-		<div class="row"><a class="btn" href={newOldHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedNewOld })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="new-old" scene="shiny-shoe" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.newold_name()}</h2>
+		<p>{m.newold_desc()}</p>
+		<div class="row">
+			<a class="btn" href={newOldHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedNewOld })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.morneve_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="morning-evening" scene="sunrise" /></span></div>
-	<div><h2>{m.morneve_name()}</h2><p>{m.morneve_desc()}</p>
-		<div class="row"><a class="btn" href={mornEveHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedMornEve })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="morning-evening" scene="sunrise" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.morneve_name()}</h2>
+		<p>{m.morneve_desc()}</p>
+		<div class="row">
+			<a class="btn" href={mornEveHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedMornEve })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.cleandirty_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="clean-dirty" scene="clean-plate" /></span></div>
-	<div><h2>{m.cleandirty_name()}</h2><p>{m.cleandirty_desc()}</p>
-		<div class="row"><a class="btn" href={cleanHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedClean })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="clean-dirty" scene="clean-plate" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.cleandirty_name()}</h2>
+		<p>{m.cleandirty_desc()}</p>
+		<div class="row">
+			<a class="btn" href={cleanHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedClean })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.sharekeep_name()} style="margin-top: 1.25rem;">
 	<div class="thumb"><BatchSceneArt game="share-keep" scene="two-kids-toy" /></div>
-	<div><h2>{m.sharekeep_name()}</h2><p>{m.sharekeep_desc()}</p>
-		<div class="row"><a class="btn" href={shareHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedShare })}</span></div></div>
+	<div>
+		<h2>{m.sharekeep_name()}</h2>
+		<p>{m.sharekeep_desc()}</p>
+		<div class="row">
+			<a class="btn" href={shareHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedShare })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.askgrab_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="ask-grab" scene="raise-hand" /></span></div>
-	<div><h2>{m.askgrab_name()}</h2><p>{m.askgrab_desc()}</p>
-		<div class="row"><a class="btn" href={askHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedAsk })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="ask-grab" scene="raise-hand" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.askgrab_name()}</h2>
+		<p>{m.askgrab_desc()}</p>
+		<div class="row">
+			<a class="btn" href={askHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedAsk })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.magnet_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="magnet-or-not" scene="paperclip" /></span></div>
-	<div><h2>{m.magnet_name()}</h2><p>{m.magnet_desc()}</p>
-		<div class="row"><a class="btn" href={magnetHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedMagnet })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="magnet-or-not" scene="paperclip" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.magnet_name()}</h2>
+		<p>{m.magnet_desc()}</p>
+		<div class="row">
+			<a class="btn" href={magnetHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedMagnet })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.solidliq_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="solid-liquid" scene="block" /></span></div>
-	<div><h2>{m.solidliq_name()}</h2><p>{m.solidliq_desc()}</p>
-		<div class="row"><a class="btn" href={solidHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedSolid })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="solid-liquid" scene="block" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.solidliq_name()}</h2>
+		<p>{m.solidliq_desc()}</p>
+		<div class="row">
+			<a class="btn" href={solidHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedSolid })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.dna_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="day-night-animal" scene="rooster" /></span></div>
-	<div><h2>{m.dna_name()}</h2><p>{m.dna_desc()}</p>
-		<div class="row"><a class="btn" href={dnaHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedDna })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="day-night-animal" scene="rooster" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.dna_name()}</h2>
+		<p>{m.dna_desc()}</p>
+		<div class="row">
+			<a class="btn" href={dnaHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedDna })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.doublenum_name()} style="margin-top: 1.25rem;">
 	<div class="thumb"><span class="batch25-thumb num" aria-hidden="true">×2</span></div>
-	<div><h2>{m.doublenum_name()}</h2><p>{m.doublenum_desc()}</p>
-		<div class="row"><a class="btn" href={doubleHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedDouble })}</span></div></div>
+	<div>
+		<h2>{m.doublenum_name()}</h2>
+		<p>{m.doublenum_desc()}</p>
+		<div class="row">
+			<a class="btn" href={doubleHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedDouble })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.evenodd_name()} style="margin-top: 1.25rem;">
 	<div class="thumb"><span class="batch25-thumb num" aria-hidden="true">2</span></div>
-	<div><h2>{m.evenodd_name()}</h2><p>{m.evenodd_desc()}</p>
-		<div class="row"><a class="btn" href={evenOddHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedEvenOdd })}</span></div></div>
+	<div>
+		<h2>{m.evenodd_name()}</h2>
+		<p>{m.evenodd_desc()}</p>
+		<div class="row">
+			<a class="btn" href={evenOddHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedEvenOdd })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.howmore_name()} style="margin-top: 1.25rem;">
 	<div class="thumb"><span class="batch25-thumb num" aria-hidden="true">+?</span></div>
-	<div><h2>{m.howmore_name()}</h2><p>{m.howmore_desc()}</p>
-		<div class="row"><a class="btn" href={howMoreHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedHowMore })}</span></div></div>
+	<div>
+		<h2>{m.howmore_name()}</h2>
+		<p>{m.howmore_desc()}</p>
+		<div class="row">
+			<a class="btn" href={howMoreHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedHowMore })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.lastsound_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><FirstSoundArt word="cat" /></span></div>
-	<div><h2>{m.lastsound_name()}</h2><p>{m.lastsound_desc()}</p>
-		<div class="row"><a class="btn" href={lastSoundHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedLastSound })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true"><FirstSoundArt word="cat" /></span>
+	</div>
+	<div>
+		<h2>{m.lastsound_name()}</h2>
+		<p>{m.lastsound_desc()}</p>
+		<div class="row">
+			<a class="btn" href={lastSoundHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedLastSound })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.realword_name()} style="margin-top: 1.25rem;">
 	<div class="thumb"><span class="batch25-thumb num" aria-hidden="true">Aa</span></div>
-	<div><h2>{m.realword_name()}</h2><p>{m.realword_desc()}</p>
-		<div class="row"><a class="btn" href={realWordHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedRealWord })}</span></div></div>
+	<div>
+		<h2>{m.realword_name()}</h2>
+		<p>{m.realword_desc()}</p>
+		<div class="row">
+			<a class="btn" href={realWordHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedRealWord })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.wop_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><KindArt face="cat" /></span></div>
-	<div><h2>{m.wop_name()}</h2><p>{m.wop_desc()}</p>
-		<div class="row"><a class="btn" href={wopHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedWop })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true"><KindArt face="cat" /></span>
+	</div>
+	<div>
+		<h2>{m.wop_name()}</h2>
+		<p>{m.wop_desc()}</p>
+		<div class="row">
+			<a class="btn" href={wopHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedWop })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.inonunder_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="in-on-under" scene="ball-in" /></span></div>
-	<div><h2>{m.inonunder_name()}</h2><p>{m.inonunder_desc()}</p>
-		<div class="row"><a class="btn" href={inOnHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedInOn })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="in-on-under" scene="ball-in" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.inonunder_name()}</h2>
+		<p>{m.inonunder_desc()}</p>
+		<div class="row">
+			<a class="btn" href={inOnHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedInOn })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.frontbehind_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="front-behind" scene="ball-front" /></span></div>
-	<div><h2>{m.frontbehind_name()}</h2><p>{m.frontbehind_desc()}</p>
-		<div class="row"><a class="btn" href={frontHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedFront })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="front-behind" scene="ball-front" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.frontbehind_name()}</h2>
+		<p>{m.frontbehind_desc()}</p>
+		<div class="row">
+			<a class="btn" href={frontHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedFront })}
+			</span>
+		</div>
+	</div>
 </section>
 <section class="card game-card" aria-label={m.pushpull_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb" aria-hidden="true"><BatchSceneArt game="push-pull" scene="push-door" /></span></div>
-	<div><h2>{m.pushpull_name()}</h2><p>{m.pushpull_desc()}</p>
-		<div class="row"><a class="btn" href={pushHref}>{m.play()}</a><span class="progress-note">{m.progress({ done: clearedPush })}</span></div></div>
+	<div class="thumb">
+		<span class="batch25-thumb" aria-hidden="true">
+			<BatchSceneArt game="push-pull" scene="push-door" />
+		</span>
+	</div>
+	<div>
+		<h2>{m.pushpull_name()}</h2>
+		<p>{m.pushpull_desc()}</p>
+		<div class="row">
+			<a class="btn" href={pushHref}>{m.play()}</a><span class="progress-note">
+				{m.progress({ done: clearedPush })}
+			</span>
+		</div>
+	</div>
 </section>
-
-

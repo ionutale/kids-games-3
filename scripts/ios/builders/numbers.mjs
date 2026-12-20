@@ -38,7 +38,6 @@ import { getMissingLevel, pickRounds as pickMissingRounds } from '../../../src/l
 import { getMatchLevel, pickRounds as pickMatchRounds } from '../../../src/lib/match-count.ts';
 import { getNextLevel, pickRounds as pickNextRounds } from '../../../src/lib/next-number.ts';
 import { getOneLessLevel, pickRounds as pickOneLessRounds } from '../../../src/lib/one-less.ts';
-import { getOneMoreLevel, pickRounds as pickOneMoreRounds } from '../../../src/lib/one-more.ts';
 import { getSkipLevel, pickRounds as pickSkipRounds } from '../../../src/lib/skip-count.ts';
 import {
 	getCompareLevel,
@@ -310,34 +309,6 @@ function buildOneLess(locale, id, spec) {
 			'oless_prompt_tail'
 		);
 		const hint = message(locale, 'oless_hint');
-
-		return rounds.map((round, roundIndex) =>
-			makeRound({
-				gameId: id,
-				level,
-				roundIndex,
-				prompt,
-				hint,
-				scene: shownFruitScene(spec, config.fruit, round.shown),
-				payload: choicePayload(numberOptions(round.options), `n${round.answer}`)
-			})
-		);
-	});
-	return buildGame(locale, { id, spec, levels });
-}
-
-function buildOneMore(locale, id, spec) {
-	const levels = buildLevels(id, (level, rand) => {
-		const config = getOneMoreLevel(level);
-		if (!config) throw new Error(`one-more has no level ${level}`);
-		const rounds = pickOneMoreRounds(config, rand);
-		const prompt = leadWordTail(
-			locale,
-			'omore_prompt_lead',
-			'omore_prompt_word',
-			'omore_prompt_tail'
-		);
-		const hint = message(locale, 'omore_hint');
 
 		return rounds.map((round, roundIndex) =>
 			makeRound({
@@ -790,7 +761,6 @@ const NUMBER_BUILDERS = {
 	'match-count': buildMatchCount,
 	'next-number': buildNextNumber,
 	'one-less': buildOneLess,
-	'one-more': buildOneMore,
 	'skip-count': buildSkipCount,
 	'compare-numbers': buildCompareNumbers,
 	'same-number': buildSameNumber,

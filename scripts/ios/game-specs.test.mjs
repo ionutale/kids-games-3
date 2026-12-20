@@ -53,7 +53,7 @@ const FREE_GAME_IDS = [
 	'share-keep'
 ];
 const AREA_COUNTS = {
-	numbers: 21,
+	numbers: 20,
 	letters: 16,
 	logic: 21,
 	world: 28,
@@ -64,8 +64,8 @@ function readMessages(locale) {
 	return JSON.parse(fs.readFileSync(path.join(ROOT, 'messages', `${locale}.json`), 'utf8'));
 }
 
-test('manifest covers all 101 games and 15 free', () => {
-	assert.equal(Object.keys(GAME_SPECS).length, 101);
+test('manifest covers all 100 games and 15 free', () => {
+	assert.equal(Object.keys(GAME_SPECS).length, 100);
 	assert.equal(Object.values(GAME_SPECS).filter((g) => g.isFree).length, 15);
 	const kinds = {};
 	for (const [id, spec] of Object.entries(GAME_SPECS)) {
@@ -75,7 +75,7 @@ test('manifest covers all 101 games and 15 free', () => {
 		kinds[spec.kind] = (kinds[spec.kind] ?? 0) + 1;
 	}
 	assert.deepEqual(kinds, {
-		choice: 89,
+		choice: 88,
 		sequence: 4,
 		sort: 3,
 		memory: 1,
@@ -160,10 +160,10 @@ test('game ids match the web play routes and areas match the spec counts', () =>
 	}
 });
 
-test('generated manifest has schemaVersion 1 and 101 entries', () => {
+test('generated manifest has schemaVersion 1 and 100 entries', () => {
 	const manifest = buildManifest();
 	assert.equal(manifest.schemaVersion, 1);
-	assert.equal(Object.keys(manifest.games).length, 101);
+	assert.equal(Object.keys(manifest.games).length, 100);
 	assert.deepEqual(manifest.games, GAME_SPECS);
 });
 
@@ -176,5 +176,5 @@ test('writeManifest writes that manifest shape to disk', (t) => {
 
 	const written = JSON.parse(fs.readFileSync(file, 'utf8'));
 	assert.deepEqual(written, buildManifest());
-	assert.equal(Object.keys(written.games).length, 101);
+	assert.equal(Object.keys(written.games).length, 100);
 });

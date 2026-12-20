@@ -18,7 +18,6 @@ const NUMBERS_A_IDS = [
 	'match-count',
 	'next-number',
 	'one-less',
-	'one-more',
 	'skip-count',
 	'compare-numbers',
 	'same-number',

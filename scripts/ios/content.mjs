@@ -203,7 +203,7 @@ export function buildAllGames(locale) {
 	return games;
 }
 
-/** The full 101-game pack for one locale, in manifest order. */
+/** The full 100-game pack for one locale, in manifest order. */
 export function buildFullContentPack(locale) {
 	return buildPack(locale, buildAllGames(locale));
 }

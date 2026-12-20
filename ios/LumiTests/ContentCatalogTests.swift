@@ -88,7 +88,7 @@ struct GeneratedVoiceManifest: Decodable {
     ]
 
     static let defaultRoundsPerGame = 30
-    static let totalRounds = 2_959
+    static let totalRounds = 2_929
 
     static let freeIDs: Set<String> = [
         "count-fruit",
@@ -112,12 +112,12 @@ struct GeneratedVoiceManifest: Decodable {
 
     static let oneRoundGames: Set<String> = ["memory", "wash-hands", "brush-teeth", "bath"]
 
-    @Test func everyLocaleLoadsAll101GamesWithTenLevels() throws {
+    @Test func everyLocaleLoadsAll100GamesWithTenLevels() throws {
         for locale in GeneratedPack.locales {
             let pack = try GeneratedPack.pack(locale)
             #expect(pack.schemaVersion == 1, "\(locale) schema version")
             #expect(pack.locale == locale, "\(locale) declares its own locale")
-            #expect(pack.games.count == 101, "\(locale) game count")
+            #expect(pack.games.count == 100, "\(locale) game count")
 
             for game in pack.games {
                 #expect(game.levels.count == 10, "\(locale) \(game.id) level count")
@@ -129,8 +129,8 @@ struct GeneratedVoiceManifest: Decodable {
         }
     }
 
-    @Test func packsPassTheShared101GamesTenLevelsExpectations() throws {
-        let expectations = ContentExpectations(games: 101, levels: 10)
+    @Test func packsPassTheShared100GamesTenLevelsExpectations() throws {
+        let expectations = ContentExpectations(games: 100, levels: 10)
 
         for locale in GeneratedPack.locales {
             try ContentValidation.validate(
@@ -140,7 +140,7 @@ struct GeneratedVoiceManifest: Decodable {
         }
     }
 
-    @Test func packsCarryTheWebRoundCountsAnd2959Rounds() throws {
+    @Test func packsCarryTheWebRoundCountsAnd2929Rounds() throws {
         for locale in GeneratedPack.locales {
             let pack = try GeneratedPack.pack(locale)
             var total = 0
@@ -186,7 +186,7 @@ struct GeneratedVoiceManifest: Decodable {
         for locale in GeneratedPack.locales {
             let pack = try GeneratedPack.pack(locale)
             let counts = Dictionary(grouping: pack.games, by: \.area).mapValues(\.count)
-            #expect(counts[.numbers] == 21, "\(locale) numbers")
+            #expect(counts[.numbers] == 20, "\(locale) numbers")
             #expect(counts[.letters] == 16, "\(locale) letters")
             #expect(counts[.logic] == 21, "\(locale) logic")
             #expect(counts[.world] == 28, "\(locale) world")

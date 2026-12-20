@@ -361,9 +361,9 @@ struct PaywallView: View {
 #Preview {
     PaywallView(
         strings: UIStrings(values: [
-            "paywallTitle": "Unlock all 101 games",
+            "paywallTitle": "Unlock all 100 games",
             "paywallSubtitle": "One payment. Yours forever.",
-            "paywallFeature1": "101 games, 10 levels each",
+            "paywallFeature1": "100 games, 10 levels each",
             "paywallFeature2": "Four languages with voice-over",
             "paywallFeature3": "Offline, no ads, no subscription",
             "paywallBuy": "Buy",

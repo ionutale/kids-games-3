@@ -21,7 +21,7 @@ enum GameKind: String, Codable {
     case mixed
 }
 
-/// One of the 101 games: identity, area, free/unlocked state and all ten levels.
+/// One of the 100 games: identity, area, free/unlocked state and all ten levels.
 struct GameContent: Codable, Identifiable, Equatable {
     let id: String
     let area: Area

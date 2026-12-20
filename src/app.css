@@ -1462,7 +1462,6 @@ a.level-tile:hover {
 }
 
 .oless-thumb,
-.omore-thumb,
 .skip-thumb {
 	display: grid;
 	place-items: center;
@@ -1475,12 +1474,6 @@ a.level-tile:hover {
 	font-weight: 800;
 	font-size: 1.25rem;
 	letter-spacing: -0.02em;
-}
-
-.omore-thumb {
-	background: linear-gradient(160deg, #d8f0c8 0%, #5da85f 100%);
-	border-color: #4a8f4c;
-	color: #2f4f2f;
 }
 
 .skip-thumb {
@@ -2797,7 +2790,6 @@ a.level-tile:hover {
 }
 
 .oless-thumb.big,
-.omore-thumb.big,
 .skip-thumb.big {
 	width: 5.2rem;
 	height: 5.2rem;
@@ -2806,7 +2798,6 @@ a.level-tile:hover {
 }
 
 .game-card .oless-thumb,
-.game-card .omore-thumb,
 .game-card .skip-thumb {
 	width: 4.6rem;
 	height: 4.6rem;
@@ -2814,7 +2805,6 @@ a.level-tile:hover {
 }
 
 .level-tile .oless-thumb,
-.level-tile .omore-thumb,
 .level-tile .skip-thumb {
 	width: 2.8rem;
 	height: 2.8rem;
@@ -2822,8 +2812,7 @@ a.level-tile:hover {
 	border-width: 2px;
 }
 
-.oless-show,
-.omore-show {
+.oless-show {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -2831,8 +2820,7 @@ a.level-tile:hover {
 	margin-top: 1rem;
 }
 
-.oless-count,
-.omore-count {
+.oless-count {
 	display: grid;
 	place-items: center;
 	min-width: 3.6rem;
@@ -2848,8 +2836,7 @@ a.level-tile:hover {
 	line-height: 1;
 }
 
-.oless-pile,
-.omore-pile {
+.oless-pile {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
@@ -2857,8 +2844,7 @@ a.level-tile:hover {
 	max-width: 18rem;
 }
 
-.oless-pile svg,
-.omore-pile svg {
+.oless-pile svg {
 	width: 2.8rem;
 	height: 2.8rem;
 }
