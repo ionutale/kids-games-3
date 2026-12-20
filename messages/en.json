@@ -302,6 +302,8 @@
 	"rhyme_desc": "See a word. Tap the word that rhymes.",
 	"rhyme_prompt": "Which word rhymes?",
 	"rhyme_hint": "Say both words out loud. Do they sound the same at the end?",
+	"rhyme_shelf_hint": "Read the word on the open book, then tap the book spine whose word rhymes.",
+	"rhyme_shelf_help": "Say both words out loud. Listen to how they end — tap the spine that ends the same way.",
 	"syl_name": "Syllable clap",
 	"syl_desc": "See a word. Tap how many parts it has.",
 	"syl_prompt": "How many parts?",

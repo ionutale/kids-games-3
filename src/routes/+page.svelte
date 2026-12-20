@@ -709,7 +709,7 @@
 
 <section class="card game-card" aria-label={m.rhyme_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="tile-letter" aria-hidden="true">🐱</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.rhyme_name()}</h2>
