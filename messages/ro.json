@@ -818,6 +818,8 @@
 	"doublenum_desc": "Vezi un număr. Atinge dublul.",
 	"doublenum_prompt": "Care este dublul?",
 	"doublenum_hint": "Dublu înseamnă două grupuri cu acel număr.",
+	"doublenum_wire_help": "Dublu înseamnă două grupuri egale. Glisează mărgeaua de miere pe sârmă până la numărul care este dublul numărului de pe cartonaș.",
+	"doublenum_wire_hint": "Glisează mărgeaua de miere pe sârmă până la dublu — sau atinge sârma.",
 	"evenodd_name": "Par sau impar",
 	"evenodd_desc": "Numără grămada. Atinge par sau impar.",
 	"evenodd_prompt": "Par sau impar?",

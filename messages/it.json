@@ -818,6 +818,8 @@
 	"doublenum_desc": "Guarda un numero. Tocca il doppio.",
 	"doublenum_prompt": "Qual è il doppio?",
 	"doublenum_hint": "Doppio vuol dire due gruppi di quel numero.",
+	"doublenum_wire_help": "Doppio significa due gruppi uguali. Fai scorrere la perla di miele lungo il filo fino al numero che è il doppio del numero sulla carta.",
+	"doublenum_wire_hint": "Fai scorrere la perla di miele lungo il filo fino al doppio — oppure tocca il filo.",
 	"evenodd_name": "Pari o dispari",
 	"evenodd_desc": "Conta il mucchio. Tocca pari o dispari.",
 	"evenodd_prompt": "Pari o dispari?",

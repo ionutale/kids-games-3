@@ -818,6 +818,8 @@
 	"doublenum_desc": "See a number. Tap what is double.",
 	"doublenum_prompt": "What is double?",
 	"doublenum_hint": "Double means two groups of that number.",
+	"doublenum_wire_help": "Double means two equal groups. Slide the honey bead along the wire to the number that is twice the number on the card.",
+	"doublenum_wire_hint": "Slide the honey bead along the wire to the double — or tap the wire.",
 	"evenodd_name": "Even or odd",
 	"evenodd_desc": "Count the pile. Tap even or odd.",
 	"evenodd_prompt": "Even or odd?",
