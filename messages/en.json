@@ -676,6 +676,8 @@
 	"numba_hint": "Before means one smaller. After means one bigger.",
 	"numba_ask_before": "What comes before {n}?",
 	"numba_ask_after": "What comes after {n}?",
+	"numba_train_hint": "Read the question, then tap the platform ticket that fills the empty train wagon.",
+	"numba_train_help": "Before means one smaller, after means one bigger. Look at the middle number and pick the neighbour that fits.",
 	"maketen_name": "Make 10",
 	"maketen_desc": "See a number. Tap what makes 10.",
 	"maketen_prompt": "What makes 10?",
