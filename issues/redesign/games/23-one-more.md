@@ -3,9 +3,9 @@
 **Label:** wayfinder:prototype
 **Assignee:** main agent (this session)
 **Blocked by:** None — rolling parallel lane window 21–23 (user-authorized 2026-12-19); [Game: One less (one-less)](22-one-less.md) runs in the same lane.
-**Status:** claimed (rolling parallel lane 21–23; in progress)
+**Status:** closed (removed from Lumi as a game, `dd56ca8`)
 **Parallel lane:** round 1 starting in parallel with games 21 and 22 (user-authorized 2026-12-19).
-**Order:** 23 of 101 — remaining, area order
+**Order:** removed from Lumi on 2026-12-20 (was 23 of 101; the catalogue is now 100 games).
 
 **Area:** Numbers · **Access:** Paid
 **Current shape:** kind `choice`; native `fruitGroup`; web `src/routes/play/one-more/`; iOS builder `scripts/ios/builders/numbers.mjs`.
@@ -44,3 +44,17 @@ Then fold the chosen design into the real SvelteKit `one-more` game (page, logic
   - **C Twilight picnic ten-frame tray** — deep blue-violet dusk sky, 8 twinkling stars, glowing crescent moon, string of 5 glowing lanterns, 4 fireflies, meadow hills, red gingham picnic blanket and hamper with shared bunny `face.happy`; moon-pale wooden 5 × 2 tray with honey-lit cells, empty dashed +1 tray slot, moon blocks on a little cloth. Right → moon block glows honey in the slot, the next fruit **lantern-pops** (`tw-lantern-pop`) with a warm glow + cell mini-bounce, 6 sparks, Bunny hops.
   - Sticker/art note: no sticker assets, WebPs or art keys generated (819 keys unchanged; 518 sticker keys / 301 legacy unchanged); reuse the 10 approved shared realistic `fruit.*` stickers via `FruitArt` and shared bunny `face.happy` in A and C.
   - Verified all three iterations end-to-end (**5543 checks** across 13 sections): board rules (mirroring `ONE_MORE_LEVELS`); shell/banner/tabs/tray; A/B/C full 4-board desktop runs with wrong locks + sync probes, right holds/advances, wins + Play again; drag-specific checks per iteration (ghost/hot/calm drop-away/drop wrong/drop right); switcher/URL sync/history/tabs reset/timers; reset mid-hold and mid-drag; reduced motion (full runs, static results, hidden bursts, holds kept, Confetti 0); mobile 390×844 touch full 4-board runs (blocks ≥44 px, no overflow); locales it/ro/de (36 checks each); 11 shared sticker WebPs + assets verified. Zero page errors, zero console errors, zero HTTP ≥ 400 responses.
+
+## Resolution
+
+**Verdict:** The user chose “I don’t like this game, remove it” → **remove from Lumi entirely** (confirmed scope). **One more** (`one-more`) was removed from the product on 2026-12-20; no redesign was folded. Lumi now ships **100 games** (15 free unchanged; paywall copy updated 101 → 100 in all four locales).
+
+**Removed / changed (commit `dd56ca8` on `feat/game-redesign`):**
+
+- Web: deleted `src/routes/play/one-more/` (overview + `[level]` route and prerender), `src/lib/one-more.ts` and `src/lib/one-more.test.ts`; removed `'one-more'` from `src/lib/progress.ts` (union, map, defaults, `loadProgress` sanitize) and its fixtures/assertions in `src/lib/progress.test.ts`; removed the One more card + `omoreHref`/`clearedOmore` from `src/routes/+page.svelte`; removed the `.omore-*` CSS selectors from `src/app.css`; removed the 6 `omore_*` keys (`omore_name`, `omore_desc`, `omore_prompt_lead`, `omore_prompt_word`, `omore_prompt_tail`, `omore_hint`) from `messages/{en,it,ro,de}.json` and updated `paywallTitle` / `paywallFeature1` to 100 games (message keys now 887/locale before the three parallel folds added their 6 new keys → 893 after folds).
+- iOS/content: removed `one-more` from `scripts/ios/game-specs.mjs`; removed the One more builder/import/registry entry from `scripts/ios/builders/numbers.mjs`; updated node tests for the 100-game manifest (`scripts/ios/game-specs.test.mjs`, `content.test.mjs`, `builders/numbers.test.mjs`, `builders/world.test.mjs`, `builders/daily.test.mjs`, `voice-manifest.test.mjs`: 100 games, numbers area 20, choice kinds 88, 2,929 total rounds, voice manifest 24,252 entries / 6,063 keys); regenerated `ios/Generated/Content` (gitignored) → manifest 100 games / content.en 2,929 rounds / no `one-more`; updated Swift sources/comments and tests (`PaywallView` preview strings 100, `LevelContent`, `ContentValidation`, `GameContent`, `ContentModelsTests`, `ContentCatalogTests` (100 games, 2,929 rounds, numbers 20), `ContentParityTests`, `AppModelTests`, `ArtCatalogTests` comment, `AllGamesSmokeTests` id list/counts/comment); `GLOSSARY.md` paywall definition updated to 100 games.
+- Prototype history (throwaway, never merged): `prototype/one-more/round-1` (`44ef0fa`), `prototype/one-more/round-2` (`e3052f1`, rework detour), `prototype/one-more/round-3` (`e95abb0`, ten-frame garden row iterations).
+
+**Verification:** `vitest run` 103 files / 262 tests pass (was 104/264; only `one-more.test.ts` removed); iOS node tests 173 pass; `vite build` succeeds with no `one-more` pages in `build/` (all other games intact); `svelte-check` same pre-existing baseline (5 errors + 3 warnings in 3 unrelated files); merged Playwright smoke on `127.0.0.1:5190`: home has exactly 100 cards and no One more card/link, `/play/one-more` and `/play/one-more/1` return 404, all four locales show 100-game copy, 21/24/25 folded pages load clean. No sticker/art keys changed (819 unchanged; 518 of 819 keys have stickers, 301 legacy).
+
+**iOS impact note (batch port later):** regenerate the native content pack without `one-more` (already verified: 100 games, 2,929 rounds, 24,252 voice-manifest entries); native shells and paywall copy already read 100 games from messages; no art-key changes.
