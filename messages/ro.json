@@ -826,6 +826,8 @@
 	"evenodd_desc": "Numără grămada. Atinge par sau impar.",
 	"evenodd_prompt": "Par sau impar?",
 	"evenodd_hint": "Numerele pare fac perechi. Cele impare au unul în plus.",
+	"evenodd_porch_help": "Atinge un fruct, apoi alt fruct ca să pui o pereche de prieteni în tavă. Continuă să faci perechi până nu mai rămâne niciun fruct sau rămâne un singur fruct, apoi atinge Par sau Impar.",
+	"evenodd_porch_hint": "Atinge două fructe ca să faci o pereche de prieteni, apoi atinge Par sau Impar.",
 	"evenodd_even": "Par",
 	"evenodd_odd": "Impar",
 	"howmore_name": "Câte mai multe?",

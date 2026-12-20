@@ -826,6 +826,8 @@
 	"evenodd_desc": "Count the pile. Tap even or odd.",
 	"evenodd_prompt": "Even or odd?",
 	"evenodd_hint": "Even numbers pair up. Odd numbers have one left over.",
+	"evenodd_porch_help": "Tap one fruit, then another fruit to pack a buddy pair into the tray. Keep pairing until none or one fruit is left, then tap Even or Odd.",
+	"evenodd_porch_hint": "Tap two fruit to make a buddy pair, then tap Even or Odd.",
 	"evenodd_even": "Even",
 	"evenodd_odd": "Odd",
 	"howmore_name": "How many more?",

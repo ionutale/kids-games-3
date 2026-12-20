@@ -826,6 +826,8 @@
 	"evenodd_desc": "Conta il mucchio. Tocca pari o dispari.",
 	"evenodd_prompt": "Pari o dispari?",
 	"evenodd_hint": "I numeri pari si accoppiano. I dispari ne hanno uno in più.",
+	"evenodd_porch_help": "Tocca un frutto e poi un altro per riporre una coppia di amici nel vassoio. Continua ad accoppiare finché non resta nessun frutto o un frutto solo, poi tocca Pari o Dispari.",
+	"evenodd_porch_hint": "Tocca due frutti per formare una coppia di amici, poi tocca Pari o Dispari.",
 	"evenodd_even": "Pari",
 	"evenodd_odd": "Dispari",
 	"howmore_name": "Quanti di più?",

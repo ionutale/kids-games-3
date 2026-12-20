@@ -1656,7 +1656,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.evenodd_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb num" aria-hidden="true">2</span></div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.evenodd_name()}</h2>
 		<p>{m.evenodd_desc()}</p>
