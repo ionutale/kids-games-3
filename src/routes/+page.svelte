@@ -924,7 +924,7 @@
 
 <section class="card game-card" aria-label={m.place_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="place-thumb" aria-hidden="true">10</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.place_name()}</h2>

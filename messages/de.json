@@ -452,6 +452,8 @@
 	"place_hint_number": "Jeder lange Stab ist 10. Jeder kleine Würfel ist 1. Addiere sie.",
 	"place_hint_tens": "Zähle die langen Stäbe. Jeder ist ein Zehner.",
 	"place_hint_ones": "Zähle die kleinen Würfel. Jeder ist ein Einer.",
+	"place_tray_help": "Jeder lange Stab ist 10. Jeder kleine Würfel ist 1. Zähle die Stäbe und Würfel und tippe dann die Kachel an, die passt.",
+	"place_tray_hint": "Zähle die langen Stäbe in Zehnern und die kleinen Würfel in Einern. Tippe die Zahlenkachel an.",
 	"blend_name": "Laute verbinden",
 	"blend_desc": "Sieh zwei Lautteile. Tippe das Bild zum Wort.",
 	"blend_prompt": "Verbinde die Laute. Welches Bild ist es?",

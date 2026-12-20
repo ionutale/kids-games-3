@@ -452,6 +452,8 @@
 	"place_hint_number": "Each long rod is 10. Each small cube is 1. Add them.",
 	"place_hint_tens": "Count the long rods. Each one is a ten.",
 	"place_hint_ones": "Count the small cubes. Each one is a one.",
+	"place_tray_help": "Each long rod is 10. Each small cube is 1. Count the rods and cubes, then tap the tile that answers.",
+	"place_tray_hint": "Count the long rods by tens and the small cubes by ones. Tap the number tile.",
 	"blend_name": "Blend sounds",
 	"blend_desc": "See two sound parts. Tap the picture that makes the word.",
 	"blend_prompt": "Put the sounds together. Which picture is it?",
