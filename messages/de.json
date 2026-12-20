@@ -312,6 +312,8 @@
 	"syl_desc": "Sieh ein Wort. Tippe, wie viele Teile es hat.",
 	"syl_prompt": "Wie viele Teile?",
 	"syl_hint": "Sag das Wort langsam. Klatsch einmal für jeden Teil.",
+	"syl_clap_hint": "Klatsch mit dem Hasen, dann tippe die Zahl der Klatscher an.",
+	"syl_clap_help": "Sag das Wort langsam und klatsch einmal für jeden Teil. Zähle die Klatscher und tippe dann die passende Zahl an.",
 	"sort_name": "Nach Farbe sortieren",
 	"sort_desc": "Tippe eine Form, dann ihre Farbgruppe.",
 	"sort_prompt": "Lege jede Form in ihre Farbe.",
