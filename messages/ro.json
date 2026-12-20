@@ -699,6 +699,8 @@
 	"wordlen_ask_longer": "Care cuvânt e mai lung?",
 	"wordlen_ask_shorter": "Care cuvânt e mai scurt?",
 	"wordlen_hint": "Numără literele. Cuvintele mai lungi au mai multe litere.",
+	"wordlen_train_hint": "Numără vagoanele cu litere, apoi atinge trenul cuvântului mai lung sau mai scurt.",
+	"wordlen_train_help": "Numără vagoanele fiecărui tren. Trenul cu mai multe vagoane are cuvântul mai lung. Atinge trenul care răspunde la întrebare.",
 	"wordlen_cat": "cat",
 	"wordlen_dog": "dog",
 	"wordlen_sun": "sun",

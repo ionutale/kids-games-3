@@ -699,6 +699,8 @@
 	"wordlen_ask_longer": "Which word is longer?",
 	"wordlen_ask_shorter": "Which word is shorter?",
 	"wordlen_hint": "Count the letters. Longer words have more letters.",
+	"wordlen_train_hint": "Count the letter wagons, then tap the longer or shorter word train.",
+	"wordlen_train_help": "Count the letter wagons on each train. The train with more wagons has the longer word. Tap the train that answers the question.",
 	"wordlen_cat": "cat",
 	"wordlen_dog": "dog",
 	"wordlen_sun": "sun",

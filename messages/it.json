@@ -699,6 +699,8 @@
 	"wordlen_ask_longer": "Quale parola è più lunga?",
 	"wordlen_ask_shorter": "Quale parola è più corta?",
 	"wordlen_hint": "Conta le lettere. Le parole lunghe ne hanno di più.",
+	"wordlen_train_hint": "Conta i vagoni con le lettere, poi tocca il treno della parola più lunga o più corta.",
+	"wordlen_train_help": "Conta i vagoni di ogni treno. Il treno con più vagoni ha la parola più lunga. Tocca il treno che risponde alla domanda.",
 	"wordlen_cat": "cat",
 	"wordlen_dog": "dog",
 	"wordlen_sun": "sun",
