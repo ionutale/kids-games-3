@@ -5,26 +5,60 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_DOUBLE_NUMBER_LEVEL, DOUBLE_NUMBER_LEVELS } from '#lib/double-number.js';
 	import { loadProgress } from '#lib/progress.js';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
+
 	let cleared = $state(0);
 	const locale = $derived(getLocale() as (typeof locales)[number]);
 	const homeHref = $derived(localizeHref('/', { locale }));
-	const levelHref = $derived((level: number) => localizeHref(`/play/double-number/${level}`, { locale }));
-	onMount(() => { cleared = loadProgress(localStorage)['double-number'].cleared; });
+	const levelHref = $derived((level: number) =>
+		localizeHref(`/play/double-number/${level}`, { locale })
+	);
+	onMount(() => {
+		cleared = loadProgress(localStorage)['double-number'].cleared;
+	});
 </script>
+
 <svelte:head><title>Lumi — {m.doublenum_name()}</title></svelte:head>
 <a class="btn back-link" href={homeHref}>← Lumi</a>
 <div class="card">
 	<h2 style="margin: 0; font-size: 2rem;">{m.doublenum_name()}</h2>
 	<p style="margin: 0.25rem 0 0; color: var(--ink-soft);">{m.chooseLevel()}</p>
 	<ol class="level-path">
-		{#each DOUBLE_NUMBER_LEVELS as entry (entry.level)}
+		{#each DOUBLE_NUMBER_LEVELS as entry, i (entry.level)}
 			{@const open = isLevelOpen(cleared, entry.level)}
-			<li><a class="level-tile" class:locked={!open} href={levelHref(entry.level)}
-				aria-label={open ? m.level({ n: entry.level }) : `${m.level({ n: entry.level })} — ${m.locked()}`}>
-				{#if entry.level === cleared + 1 && cleared < MAX_DOUBLE_NUMBER_LEVEL}<span class="badge-new">{m.newLevel()}</span>{/if}
-				{#if open}<span class="batch25-thumb num" aria-hidden="true">×</span>{:else}<span class="lock">🔒</span>{/if}
-				<span>{m.level({ n: entry.level })}</span>
-			</a></li>
+			<li>
+				<a
+					class="level-tile"
+					class:locked={!open}
+					href={levelHref(entry.level)}
+					aria-label={open
+						? m.level({ n: entry.level })
+						: `${m.level({ n: entry.level })} — ${m.locked()}`}
+				>
+					{#if entry.level === cleared + 1 && cleared < MAX_DOUBLE_NUMBER_LEVEL}
+						<span class="badge-new">{m.newLevel()}</span>
+					{/if}
+					{#if open}
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
+					{:else}
+						<span class="lock">🔒</span>
+					{/if}
+					<span>{m.level({ n: entry.level })}</span>
+				</a>
+			</li>
 		{/each}
 	</ol>
 </div>

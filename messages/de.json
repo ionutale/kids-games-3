@@ -816,6 +816,8 @@
 	"doublenum_desc": "Sieh dir eine Zahl an. Tippe das Doppelte.",
 	"doublenum_prompt": "Was ist das Doppelte?",
 	"doublenum_hint": "Doppelt heißt zwei Gruppen dieser Zahl.",
+	"doublenum_wire_help": "Doppelt heißt zwei gleich große Gruppen. Schiebe die Honigperle am Draht entlang zu der Zahl, die doppelt so groß ist wie die Zahl auf der Karte.",
+	"doublenum_wire_hint": "Schiebe die Honigperle am Draht entlang zum Doppelten — oder tippe auf den Draht.",
 	"evenodd_name": "Gerade oder ungerade",
 	"evenodd_desc": "Zähle den Haufen. Tippe gerade oder ungerade.",
 	"evenodd_prompt": "Gerade oder ungerade?",
