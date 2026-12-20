@@ -444,6 +444,8 @@
 	"cmp_prompt_tail": "?",
 	"cmp_hint_bigger": "Look at both numbers. Which one is more?",
 	"cmp_hint_smaller": "Look at both numbers. Which one is less?",
+	"cmp_derby_help": "Look at both speeds on the snails. Tap the snail you think is bigger or smaller, then watch the race. The bigger number always runs faster!",
+	"cmp_derby_hint": "Compare both speeds. Tap a snail, then watch the race!",
 	"place_name": "Tens and ones",
 	"place_desc": "See tens rods and ones cubes. Tap the number — or count the tens or ones.",
 	"place_prompt_number": "What number is this?",

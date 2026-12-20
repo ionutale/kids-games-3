@@ -444,6 +444,8 @@
 	"cmp_prompt_tail": "?",
 	"cmp_hint_bigger": "Schau beide Zahlen an. Welche ist mehr?",
 	"cmp_hint_smaller": "Schau beide Zahlen an. Welche ist weniger?",
+	"cmp_derby_help": "Schau dir beide Geschwindigkeiten auf den Schnecken an. Tippe auf die Schnecke, die du für größer oder kleiner hältst, und schau dann dem Rennen zu. Die größere Zahl läuft immer schneller!",
+	"cmp_derby_hint": "Vergleiche beide Geschwindigkeiten. Tippe auf eine Schnecke und schau dann dem Rennen zu!",
 	"place_name": "Zehner und Einer",
 	"place_desc": "Sieh Zehnerstäbe und Einerwürfel. Tippe die Zahl — oder zähle Zehner oder Einer.",
 	"place_prompt_number": "Welche Zahl ist das?",

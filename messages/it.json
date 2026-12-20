@@ -444,6 +444,8 @@
 	"cmp_prompt_tail": "?",
 	"cmp_hint_bigger": "Guarda entrambi i numeri. Quale è di più?",
 	"cmp_hint_smaller": "Guarda entrambi i numeri. Quale è di meno?",
+	"cmp_derby_help": "Guarda entrambe le velocità sulle lumache. Tocca la lumaca che pensi sia più grande o più piccola, poi guarda la gara. Il numero più grande corre sempre più veloce!",
+	"cmp_derby_hint": "Confronta le due velocità. Tocca una lumaca, poi guarda la gara!",
 	"place_name": "Decine e unità",
 	"place_desc": "Vedi bastoncini da 10 e cubetti da 1. Tocca il numero — o conta le decine o le unità.",
 	"place_prompt_number": "Che numero è?",
