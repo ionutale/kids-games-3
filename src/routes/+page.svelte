@@ -1317,7 +1317,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.wordlen_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="wordlen-thumb" aria-hidden="true">cat</span></div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.wordlen_name()}</h2>
 		<p>{m.wordlen_desc()}</p>

@@ -707,6 +707,8 @@
 	"wordlen_ask_longer": "Welches Wort ist länger?",
 	"wordlen_ask_shorter": "Welches Wort ist kürzer?",
 	"wordlen_hint": "Zähle die Buchstaben. Längere Wörter haben mehr Buchstaben.",
+	"wordlen_train_hint": "Zähle die Buchstaben-Waggons und tippe dann den längeren oder kürzeren Wortzug an.",
+	"wordlen_train_help": "Zähle die Buchstaben-Waggons an jedem Zug. Der Zug mit mehr Waggons hat das längere Wort. Tippe den Zug an, der zur Frage passt.",
 	"wordlen_cat": "cat",
 	"wordlen_dog": "dog",
 	"wordlen_sun": "sun",
