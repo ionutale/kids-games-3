@@ -24,3 +24,4 @@ Then fold the chosen design into the real SvelteKit `before-after` game (page, l
 ## Round log
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/before-after/round-1` (`519bc43`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Bunny's alphabet path / Missing-letter train / Alphabet bookshelf. localized `bef_prompt_before`/`bef_prompt_after` + hints; alphabet path fills neighbor stone, letter train fills `[?][letter][letter+1]` or `[letter−1][letter][?]` wagon, bookshelf fills gap book. Verified end-to-end (**1297 checks**, zero page/console errors, zero bad responses, screenshots in `before-after-r1-shots/`).
+- **Pick (user, 2026-12-20):** chose **B Missing-letter train** from the Round-1 mechanics.

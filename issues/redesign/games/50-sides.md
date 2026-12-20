@@ -24,3 +24,4 @@ Then fold the chosen design into the real SvelteKit `sides` game (page, logic, c
 ## Round log
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/sides/round-1` (`97f03fe`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Shape garden / Geoboard workshop / Shape-bot scanner. localized `sides_prompt`; shape via existing `SidesArt`; tap the number of sides; on right honey side-markers appear one per side and the shape glows green. Verified end-to-end (**1316 checks**, zero page/console errors, zero bad responses, screenshots in `sides-r1-shots/`).
+- **Pick (user, 2026-12-20):** chose **A Shape garden** from the Round-1 mechanics.

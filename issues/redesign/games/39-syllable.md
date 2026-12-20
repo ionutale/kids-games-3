@@ -24,3 +24,4 @@ Then fold the chosen design into the real SvelteKit `syllable` game (page, logic
 ## Round log
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/syllable/round-1` (`651f4a5`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Bunny's clapping circle / Rhythm drum parade / Syllable caterpillar. localized `syl_prompt` + locale bank words/emoji; tap the number of parts and the word chunks appear one per clap/beat/segment. Verified end-to-end (**1395 checks**, zero page/console errors, zero bad responses, screenshots in `syllable-r1-shots/`).
+- **Pick (user, 2026-12-20):** chose **A Bunny's clapping circle** from the Round-1 mechanics.

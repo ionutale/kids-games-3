@@ -24,3 +24,4 @@ Then fold the chosen design into the real SvelteKit `spell-word` game (page, log
 ## Round log
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/spell-word/round-1` (`ec1b473`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Chalkboard spell / Spelling train / Spelling garden. localized `spell_prompt`/`spell_tap`; tap letters one by one into boxes; right letters lock green, wrong locks 900 ms keeping typed progress; chunks revealed on completion. Verified end-to-end (**3625 checks**, zero page/console errors, zero bad responses, screenshots in `spell-word-r1-shots/`).
+- **Pick (user, 2026-12-20):** chose **C Spelling garden** from the Round-1 mechanics.

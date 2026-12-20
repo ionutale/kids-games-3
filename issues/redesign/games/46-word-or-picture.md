@@ -24,3 +24,4 @@ Then fold the chosen design into the real SvelteKit `word-or-picture` game (page
 ## Round log
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/word-or-picture/round-1` (`408fd6d`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Storybook match / Market word baskets / Word-bot matcher. localized `wop_prompt_word`/`wop_prompt_pic`; tap matching picture/word card (both modes), honey pair link + green ring. Verified end-to-end (**1415 checks**, zero page/console errors, zero bad responses, screenshots in `word-or-picture-r1-shots/`).
+- **Pick (user, 2026-12-20):** chose **A Storybook match** from the Round-1 mechanics.

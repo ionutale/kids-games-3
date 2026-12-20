@@ -24,3 +24,4 @@ Then fold the chosen design into the real SvelteKit `blend-sounds` game (page, l
 ## Round log
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/blend-sounds/round-1` (`8930bcb`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Sound train / Bunny's sound smoothie / Sound bridge. localized `blend_prompt` + two sound-part cards; tap the picture that blends them: sound train couples cars, blender purées, sound bridge joins banks. Verified end-to-end (**1248 checks**, zero page/console errors, zero bad responses, screenshots in `blend-sounds-r1-shots/`).
+- **Pick (user, 2026-12-20):** chose **B Bunny's sound smoothie** from the Round-1 mechanics.
