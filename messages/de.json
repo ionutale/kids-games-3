@@ -711,6 +711,8 @@
 	"sentord_ask_next": "Welches Bild ist als Nächstes?",
 	"sentord_ask_last": "Welches Bild ist zuletzt?",
 	"sentord_hint": "Überlege, was am Anfang, in der Mitte und am Ende passiert.",
+	"sentord_line_hint": "Drei Polaroids hängen an der Leine. Wähle das passende aus!",
+	"sentord_line_help": "Schau dir jedes Bild an: Was passiert zuerst, danach und zuletzt in der Geschichte?",
 	"nearfar_name": "Nah oder fern",
 	"nearfar_desc": "Sieh dir einen Gegenstand an. Tippe nah oder fern.",
 	"nearfar_prompt": "Ist es nah oder fern?",

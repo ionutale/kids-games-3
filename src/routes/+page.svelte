@@ -41,7 +41,6 @@
 	import NearFarArt from '#lib/components/NearFarArt.svelte';
 	import OpenClosedArt from '#lib/components/OpenClosedArt.svelte';
 	import UpDownArt from '#lib/components/UpDownArt.svelte';
-	import SentenceOrderArt from '#lib/components/SentenceOrderArt.svelte';
 	import LumiSun from '#lib/components/LumiSun.svelte';
 
 	let cleared = $state(0);
@@ -1337,7 +1336,7 @@
 </section>
 <section class="card game-card" aria-label={m.sentord_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="sentord-thumb" aria-hidden="true"><SentenceOrderArt story="wash" step={0} /></span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.sentord_name()}</h2>

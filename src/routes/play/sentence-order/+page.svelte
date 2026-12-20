@@ -5,7 +5,20 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_SENTENCE_ORDER_LEVEL, SENTENCE_ORDER_LEVELS } from '#lib/sentence-order.js';
 	import { loadProgress } from '#lib/progress.js';
-	import SentenceOrderArt from '#lib/components/SentenceOrderArt.svelte';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
 	const locale = $derived(getLocale() as (typeof locales)[number]);
@@ -42,9 +55,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="sentord-thumb" aria-hidden="true"
-							><SentenceOrderArt story="wash" step={0} i={i} /></span
-						>
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

@@ -711,6 +711,8 @@
 	"sentord_ask_next": "Quale figura è la successiva?",
 	"sentord_ask_last": "Quale figura è l’ultima?",
 	"sentord_hint": "Pensa a inizio, mezzo e fine.",
+	"sentord_line_hint": "Tre polaroid sono appese al filo. Scegli quella giusta!",
+	"sentord_line_help": "Guarda ogni figura: cosa succede prima, poi e alla fine della storia?",
 	"nearfar_name": "Vicino o lontano",
 	"nearfar_desc": "Guarda un oggetto. Tocca vicino o lontano.",
 	"nearfar_prompt": "È vicino o lontano?",
