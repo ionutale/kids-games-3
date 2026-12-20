@@ -1,10 +1,11 @@
 # Game: Compare numbers (`compare-numbers`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Half and share (half-share)](25-half-share.md)
-**Status:** open (blocked)
-**Order:** 26 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
+**Status:** claimed (rolling parallel lane 5; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with 26 compare-numbers; 22 one-less round 5, 27 place-value, 28 double-number, 29 even-odd.
+**Order:** 26 of 100 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
 **Current shape:** kind `choice`; native `numberCard`; web `src/routes/play/compare-numbers/`; iOS builder `scripts/ios/builders/numbers.mjs`.

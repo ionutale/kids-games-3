@@ -1,10 +1,11 @@
 # Game: Tens and ones (`place-value`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Compare numbers (compare-numbers)](26-compare-numbers.md)
-**Status:** open (blocked)
-**Order:** 27 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
+**Status:** claimed (rolling parallel lane 5; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with 27 place-value; 22 one-less round 5, 26 compare-numbers, 28 double-number, 29 even-odd.
+**Order:** 27 of 100 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
 **Current shape:** kind `choice`; native `placeValue`; web `src/routes/play/place-value/`; iOS builder `scripts/ios/builders/numbers.mjs`.

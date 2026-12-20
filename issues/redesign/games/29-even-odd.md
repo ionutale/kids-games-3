@@ -1,10 +1,11 @@
 # Game: Even or odd (`even-odd`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Double it (double-number)](28-double-number.md)
-**Status:** open (blocked)
-**Order:** 29 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
+**Status:** claimed (rolling parallel lane 5; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with 29 even-odd; 22 one-less round 5, 26 compare-numbers, 27 place-value, 28 double-number.
+**Order:** 29 of 100 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
 **Current shape:** kind `choice`; native `fruitGroup`; web `src/routes/play/even-odd/`; iOS builder `scripts/ios/builders/numbers.mjs`.

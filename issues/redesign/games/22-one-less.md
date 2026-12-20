@@ -3,7 +3,7 @@
 **Label:** wayfinder:prototype
 **Assignee:** main agent (this session)
 **Blocked by:** None — rolling parallel lane window 21–23 (user-authorized 2026-12-19); [Game: What number is next? (next-number)](21-next-number.md) runs in the same lane.
-**Status:** claimed (rolling parallel lane 21–23; in progress)
+**Status:** claimed (rolling lane; round-4 farm-shop prototype picked, round-5 iterations in progress)
 **Parallel lane:** round 1 starting in parallel with games 21 and 23 (user-authorized 2026-12-19).
 **Order:** 22 of 101 — remaining, area order
 
@@ -51,3 +51,5 @@ Then fold the chosen design into the real SvelteKit `one-less` game (page, logic
   - **C Veggie-box packing bench** (`vb-`) — timber plank shed wall, window with sky/sun/clouds, shelves of seed packets/jars, hanging tools, veg basket; wooden crate on a packing bench, open delivery box with tissue/lid flaps, chalk tags on twine and a `− 1` chalkboard; right tag flaps the box lid, stamps a honey ✓ on the box, greens the crate + 6 sparks (no bunny).
   - Sticker/art note: no new art keys or messages; reuse the 10 approved shared realistic `fruit.*` stickers plus shared bunny `face.happy` in A.
   - Verified end-to-end (**5879 checks** across 10 sections, locales it/ro/de 38 each): static boards; shell/banner/tabs/tray/switcher/URL/history; desktop A/B/C full 4-board runs (tap move, drag ghost/hot/calm drop-away, wrong-tag sync lock probe, right hold, wins, Play again, resets); reduced motion full runs (static ghost/results, hidden bursts, timings kept, Confetti 0); mobile 390×844 touch full 4-board tap runs (44 px fruit/tags, no overflow); 11 shared WebPs verified. Zero page/console errors, zero bad responses. Awaiting the user's pick.
+
+- **Pick + iterate again (user, 2026-12-20):** the user picked **A — Farmer's market stall** from the round-4 farm-shop prototypes and chose to iterate again. Round-5 interaction + sticker/UI iterations of the chosen Farmer's market stall mechanic are in progress on `prototype/one-less/round-5` (dev port 5241).
