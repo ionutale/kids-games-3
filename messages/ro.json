@@ -467,6 +467,8 @@
 	"case_prompt_lower": "Găsește litera mică.",
 	"case_prompt_upper": "Găsește litera mare.",
 	"case_hint": "Aceeași literă, formă diferită. Caută perechea.",
+	"case_doors_hint": "Atinge ușița cu litera pereche.",
+	"case_doors_help": "Uită-te la litera mare de pe plăcuță. Caută aceeași literă, cu cealaltă formă, pe una dintre ușițe.",
 	"spell_name": "Scrie cuvântul",
 	"spell_desc": "Vezi o imagine. Atinge literele în căsuțe ca să scrii cuvântul.",
 	"spell_prompt": "Scrie cuvântul.",

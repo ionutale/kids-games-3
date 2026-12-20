@@ -467,6 +467,8 @@
 	"case_prompt_lower": "Find the small letter.",
 	"case_prompt_upper": "Find the capital letter.",
 	"case_hint": "Same letter, different size. Look for the matching twin.",
+	"case_doors_hint": "Tap the little door whose letter is the matching twin.",
+	"case_doors_help": "Look at the big letter on the doorplate. Find the same letter in the other case on one of the little doors.",
 	"spell_name": "Spell the word",
 	"spell_desc": "See a picture. Tap letters into the boxes to spell the word.",
 	"spell_prompt": "Spell the word.",
