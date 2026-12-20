@@ -472,6 +472,8 @@
 	"spell_prompt": "Scrie cuvântul.",
 	"spell_tap": "Atinge litera următoare.",
 	"spell_hint": "Spune cuvântul încet. Ce literă urmează?",
+	"spell_garden_hint": "Atinge semințele-literă în ordine ca să crești cuvântul în grădină.",
+	"spell_garden_help": "Privește imaginea și spune cuvântul încet. Ce literă urmează?",
 	"body_name": "Părți ale corpului",
 	"body_desc": "Un copil prietenos te așteaptă pe posterul luminat de soare. Atinge partea corpului potrivită chiar pe imagine!",
 	"body_prompt": "Unde este {part}?",

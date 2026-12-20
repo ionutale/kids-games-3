@@ -472,6 +472,8 @@
 	"spell_prompt": "Schreibe das Wort.",
 	"spell_tap": "Tippe den nächsten Buchstaben.",
 	"spell_hint": "Sag das Wort langsam. Welcher Buchstabe kommt als Nächstes?",
+	"spell_garden_hint": "Tippe die Buchstaben-Samen der Reihe nach an, um das Wort im Garten wachsen zu lassen.",
+	"spell_garden_help": "Schau das Bild an und sag das Wort langsam. Welcher Buchstabe kommt als Nächstes?",
 	"body_name": "Körperteile",
 	"body_desc": "Ein freundliches Kind wartet auf dem sonnigen Check-up-Poster. Tippe den richtigen Körperteil direkt auf dem Bild an!",
 	"body_prompt": "Wo ist {part}?",

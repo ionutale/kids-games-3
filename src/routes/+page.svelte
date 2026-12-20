@@ -965,7 +965,7 @@
 
 <section class="card game-card" aria-label={m.spell_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="spell-thumb" aria-hidden="true">abc</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.spell_name()}</h2>

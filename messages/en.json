@@ -472,6 +472,8 @@
 	"spell_prompt": "Spell the word.",
 	"spell_tap": "Tap the next letter.",
 	"spell_hint": "Say the word slowly. What letter comes next?",
+	"spell_garden_hint": "Tap the letter seeds in order to grow the word in the garden.",
+	"spell_garden_help": "Look at the picture and say the word slowly. Which letter comes next?",
 	"body_name": "Body parts",
 	"body_desc": "A friendly kid waits on the sunlit check-up poster. Tap the right body part right on the picture!",
 	"body_prompt": "Where is the {part}?",
