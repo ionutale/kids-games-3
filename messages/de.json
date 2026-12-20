@@ -440,6 +440,8 @@
 	"half_prompt_word": "zwei gleiche Teile",
 	"half_prompt_tail": ". Wie viele in jedem?",
 	"half_hint": "Teile die Menge in zwei gleiche Gruppen. Zähle eine Gruppe.",
+	"half_picnic_help": "Tippe auf die Obstplatte, um je ein Obst auf jeden Teller zu verteilen, und tippe dann die Zahl an, die zeigt, wie viele auf jedem Teller liegen.",
+	"half_picnic_hint": "Teile den Haufen in zwei gleiche Gruppen. Zähle das Obst auf einem Teller.",
 	"cmp_name": "Zahlen vergleichen",
 	"cmp_desc": "Sieh zwei Zahlen. Tippe die größere — oder die kleinere.",
 	"cmp_prompt_lead": "Welche Zahl ist ",

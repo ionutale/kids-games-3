@@ -913,7 +913,7 @@
 
 <section class="card game-card" aria-label={m.half_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="half-thumb" aria-hidden="true">½</span>
+		<FruitArt fruit="watermelon" />
 	</div>
 	<div>
 		<h2>{m.half_name()}</h2>

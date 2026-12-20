@@ -5,6 +5,7 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_HALF_LEVEL, HALF_LEVELS } from '#lib/half-share.js';
 	import { loadProgress } from '#lib/progress.js';
+	import FruitArt from '#lib/components/FruitArt.svelte';
 
 	let cleared = $state(0);
 
@@ -30,7 +31,7 @@
 	<p style="margin: 0.25rem 0 0; color: var(--ink-soft);">{m.chooseLevel()}</p>
 
 	<ol class="level-path">
-		{#each HALF_LEVELS as entry (entry.level)}
+		{#each HALF_LEVELS as entry, i (entry.level)}
 			{@const open = isLevelOpen(cleared, entry.level)}
 			<li>
 				<a
@@ -45,7 +46,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="half-thumb" aria-hidden="true">½</span>
+						<FruitArt fruit={entry.fruit} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

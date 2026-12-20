@@ -440,6 +440,8 @@
 	"half_prompt_word": "două părți egale",
 	"half_prompt_tail": ". Câte în fiecare?",
 	"half_hint": "Împarte grupul în două părți egale. Numără o parte.",
+	"half_picnic_help": "Atinge platoul cu fructe ca să pui câte un fruct pe fiecare farfurie, apoi atinge numărul care arată câte sunt pe fiecare farfurie.",
+	"half_picnic_hint": "Împarte grămada în două grupuri egale. Numără fructele de pe o farfurie.",
 	"cmp_name": "Compară numerele",
 	"cmp_desc": "Vezi două numere. Atinge pe cel mai mare — sau pe cel mai mic.",
 	"cmp_prompt_lead": "Care număr este ",

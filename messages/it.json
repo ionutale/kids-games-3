@@ -440,6 +440,8 @@
 	"half_prompt_word": "due parti uguali",
 	"half_prompt_tail": ". Quanti in ciascuna?",
 	"half_hint": "Dividi il gruppo in due parti uguali. Conta una parte.",
+	"half_picnic_help": "Tocca il vassoio della frutta per distribuire un frutto su ogni piatto, poi tocca il numero che indica quanti ce ne sono su ogni piatto.",
+	"half_picnic_hint": "Dividi il gruppo in due gruppi uguali. Conta la frutta su un piatto.",
 	"cmp_name": "Confronta i numeri",
 	"cmp_desc": "Vedi due numeri. Tocca il più grande — o il più piccolo.",
 	"cmp_prompt_lead": "Quale numero è ",

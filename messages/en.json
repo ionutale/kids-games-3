@@ -440,6 +440,8 @@
 	"half_prompt_word": "two equal parts",
 	"half_prompt_tail": ". How many in each?",
 	"half_hint": "Split the pile into two equal groups. Count one group.",
+	"half_picnic_help": "Tap the fruit platter to deal one fruit to each plate, then tap the number that shows how many are on each plate.",
+	"half_picnic_hint": "Share the pile into two equal groups. Count the fruit on one plate.",
 	"cmp_name": "Compare numbers",
 	"cmp_desc": "See two numbers. Tap the bigger one — or the smaller one.",
 	"cmp_prompt_lead": "Which number is ",
