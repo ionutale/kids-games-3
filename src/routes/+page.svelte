@@ -681,7 +681,7 @@
 
 <section class="card game-card" aria-label={m.abc_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="tile-letter">C</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.abc_name()}</h2>

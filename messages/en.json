@@ -296,6 +296,8 @@
 	"abc_desc": "Letters in a row. Tap the letter that comes next.",
 	"abc_prompt": "Which letter comes next?",
 	"abc_hint": "Say the alphabet. What comes after the last letter?",
+	"abc_chalk_hint": "Read the chalk row. Tap the chalk card that comes next.",
+	"abc_chalk_help": "Say the alphabet in order. Which letter comes right after the last one on the chalkboard?",
 	"bef_name": "Before or after",
 	"bef_desc": "See a letter. Tap the one before or after it.",
 	"bef_prompt_before": "Which letter comes before?",
