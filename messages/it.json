@@ -672,6 +672,8 @@
 	"samenum_hint": "Conta ogni mucchio. I numeri sono uguali?",
 	"samenum_same": "Uguale",
 	"samenum_different": "Diverso",
+	"samenum_tea_hint": "Conta la frutta su entrambi i vassoi, poi trascina o tocca il gettone del tè «Uguale» o «Diverso» sul vassoio.",
+	"samenum_tea_help": "Conta la frutta su entrambi i piatti. Se hanno lo stesso numero, scegli Uguale. Se su un piatto ce n'è di più, scegli Diverso.",
 	"numba_name": "Numero prima o dopo",
 	"numba_desc": "Guarda un numero. Tocca prima o dopo.",
 	"numba_prompt": "Quale numero?",

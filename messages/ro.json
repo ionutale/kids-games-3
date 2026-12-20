@@ -672,6 +672,8 @@
 	"samenum_hint": "Numără fiecare grămadă. Sunt numerele egale?",
 	"samenum_same": "La fel",
 	"samenum_different": "Diferit",
+	"samenum_tea_hint": "Numără fructele de pe ambele platouri, apoi trage sau atinge jetonul de ceai „La fel” sau „Diferit” pe tavă.",
+	"samenum_tea_help": "Numără fructele de pe ambele farfurii. Dacă ambele au același număr, alege La fel. Dacă pe o farfurie sunt mai multe, alege Diferit.",
 	"numba_name": "Număr înainte / după",
 	"numba_desc": "Vezi un număr. Atinge numărul dinainte sau de după.",
 	"numba_prompt": "Ce număr se potrivește?",

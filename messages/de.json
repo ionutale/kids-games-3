@@ -672,6 +672,8 @@
 	"samenum_hint": "Zähle jeden Haufen. Sind die Zahlen gleich?",
 	"samenum_same": "Gleich",
 	"samenum_different": "Anders",
+	"samenum_tea_hint": "Zähle das Obst auf beiden Etageren und ziehe oder tippe dann den Tee-Marker „Gleich“ oder „Anders“ auf das Tablett.",
+	"samenum_tea_help": "Zähle das Obst auf beiden Tellern. Wenn beide gleich viele haben, wähle Gleich. Wenn auf einem Teller mehr sind, wähle Anders.",
 	"numba_name": "Zahl davor / danach",
 	"numba_desc": "Sieh dir eine Zahl an. Tippe die Zahl davor oder danach.",
 	"numba_prompt": "Welche Zahl passt?",
