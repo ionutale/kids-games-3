@@ -509,10 +509,8 @@
 						<span class="eo-win-cue"><FruitArt fruit="watermelon" /></span>
 					</div>
 					<h2>{m.levelComplete()}</h2>
-					<div class="eo-pips eo-win-pips" aria-hidden="true">
-						{#each pips as done, index (index)}
-							<span class="eo-pip" class:full={done}></span>
-						{/each}
+					<div class="eo-win-stars" aria-hidden="true">
+						<span>★</span><span>★</span><span>★</span>
 					</div>
 					<p class="cheer">{m.cheer()}</p>
 					{#if levelNumber >= MAX_EVEN_ODD_LEVEL}
@@ -583,8 +581,23 @@
 		transform: scale(1.08);
 	}
 
-	.eo-win-pips {
+	.eo-win-stars {
+		display: flex;
+		justify-content: center;
+		gap: 0.3rem;
 		margin: 0.15rem 0 0.55rem;
+		color: #f5a623;
+		font-size: 1.7rem;
+		line-height: 1;
+		text-shadow: 0 0.1rem 0 rgba(186, 120, 26, 0.35);
+	}
+
+	.eo-win-stars span:nth-child(2) {
+		transform: translateY(-0.12rem) rotate(-6deg);
+	}
+
+	.eo-win-stars span:nth-child(3) {
+		transform: translateY(0.05rem) rotate(7deg);
 	}
 
 	.eo-feedback {
