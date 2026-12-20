@@ -1,10 +1,11 @@
 # Game: Real or nonsense (`real-word`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Short or long word (word-length)](44-word-length.md)
-**Status:** open (blocked)
-**Order:** 45 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — expanded parallel lane (user-authorized 15-game window, 2026-12-20); adjacent Letters tickets run in the same lane.
+**Status:** claimed (parallel lane; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with real-word; alongside make-ten, same-number, num-before-after, money-coins and read-word folds and abc-order…real-word round 1.
+**Order:** 45 of 100 — remaining, area order
 
 **Area:** Letters · **Access:** Paid
 **Current shape:** kind `choice`; native `word`; web `src/routes/play/real-word/`; iOS builder `scripts/ios/builders/letters.mjs`.
