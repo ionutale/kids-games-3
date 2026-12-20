@@ -5,7 +5,7 @@
 	 * using the shared realistic fruit.* stickers and the shared realistic
 	 * bunny face.happy in B and C:
 	 *   A Picnic pair-up          — sunny picnic meadow; pair fruit one-for-one from the bigger plate, then tap how many are left over.
-	 *   B Bunny's fill-up baskets — sunny market table; move extra fruit from the bigger basket into the smaller until both match, then tap how many moved.
+	 *   B Bunny's fill-up baskets — sunny market table; move extra fruit from the bigger basket onto the wooden Moved tray until both baskets match, then tap how many moved.
 	 *   C Bunny's hop-line        — sunny garden path number line 0–10; hop Bunny from the smaller pile's stone to the bigger pile's stone, then tap how many hops.
 	 * Never merged.
 	 */
@@ -111,9 +111,9 @@
 	let fbFlying = $state(false);
 	const fbBigSide = $derived(currentBigSide);
 	const fbMoved = $derived(fbMovedIds.length);
-	// Each move takes one extra fruit out of the bigger basket (the moved fruit
-	// collect in the smaller basket's honey moved row), so the two piles match
-	// exactly when moved === answer.
+	// Each move takes one extra fruit out of the bigger basket and sets it on the
+	// separate wooden Moved tray, so the two base baskets match exactly when
+	// moved === answer (bigger − moved === smaller).
 	const fbCounts = $derived.by(() => {
 		const small = smallCount;
 		const big = bigCount;
@@ -390,10 +390,12 @@
 			<strong>B Bunny's fill-up baskets</strong>
 			— a sunny market table with sky, sun, clouds, hills, a wooden table and the shared bunny
 			<code>face.happy</code> peeking as helper: two wicker baskets hold the fruit piles with small
-			wooden plaques. Tap a fruit in the bigger basket to move the extra fruit into the smaller
-			basket's honey moved row until both baskets match (bigger −1, smaller pile unchanged); both
-			glow honey with a <code>Same!</code> badge and the number tiles wake — tap how many fruit
-			moved.
+			wooden count plaques, and a separate wooden <code>Moved</code> tray sits on the table below.
+			Tap a fruit in the bigger basket to move the extra fruit onto the <code>Moved</code> tray
+			until both baskets match (bigger −1, smaller pile unchanged, both plaques show the same count,
+			the tray holds the moved fruit with a honey glow); both baskets glow honey with a
+			<code>Same!</code>
+			badge and the number tiles wake — tap how many fruit moved.
 			<strong>C Bunny's hop-line</strong>
 			— a sunny garden path with a wooden stepping-stone number line 0–10, the two fruit piles on grassy
 			mounds, and wooden flags above the smaller and bigger stones. Tap Bunny to hop one stone at a time
@@ -583,7 +585,7 @@
 									class:good={feedback === 'correct'}
 									data-basket={side}
 									role="group"
-									aria-label={`${side === 'left' ? 'Left' : 'Right'} basket`}
+									aria-label={`${side === 'left' ? 'Left' : 'Right'} basket with ${side === 'left' ? fbCounts.left : fbCounts.right} ${current.fruit}`}
 								>
 									<span class="fb-handle" aria-hidden="true"></span>
 									<span class="fb-rim" aria-hidden="true"></span>
@@ -598,7 +600,7 @@
 														data-fruit={current.fruit}
 														data-index={id}
 														data-side={side}
-														aria-label={`Move a ${current.fruit} to the smaller basket`}
+														aria-label={`Move a ${current.fruit} to the Moved tray`}
 														onclick={() => fbTap(side, id)}
 													>
 														<FruitArt fruit={current.fruit} {i} />
@@ -622,18 +624,32 @@
 											{/each}
 										{/if}
 									</div>
-									{#if side !== fbBigSide && fbMovedIds.length > 0}
-										<span class="fb-moved-row" aria-hidden="true">
-											{#each fbMovedIds as id, mi (id)}
-												<span class="fb-moved-fruit moved" data-moved-fruit="true" data-side={side}>
-													<FruitArt fruit={current.fruit} i={mi + 4} />
-												</span>
-											{/each}
-										</span>
-									{/if}
-									<span class="fb-plaque" aria-hidden="true"><i></i></span>
+									<span class="fb-plaque" aria-hidden="true">
+										<b class="fb-plaque-num">{side === 'left' ? fbCounts.left : fbCounts.right}</b>
+									</span>
 								</div>
 							{/each}
+						</div>
+
+						<div
+							class="fb-moved-tray"
+							class:has-moved={fbMoved > 0}
+							class:good={feedback === 'correct'}
+							data-moved-tray
+							role="group"
+							aria-label="Moved tray"
+						>
+							<span class="fb-tray-label" aria-hidden="true">Moved</span>
+							<span class="fb-tray-tokens" aria-hidden="true">
+								{#if fbMovedIds.length === 0}
+									<i class="fb-tray-empty"></i>
+								{/if}
+								{#each fbMovedIds as id, mi (id)}
+									<span class="fb-moved-fruit moved" data-moved-fruit="true">
+										<FruitArt fruit={current.fruit} i={mi + 4} />
+									</span>
+								{/each}
+							</span>
 						</div>
 
 						{@render answerTiles()}
@@ -2095,23 +2111,81 @@
 		outline-offset: 2px;
 	}
 
-	.fb-moved-row {
+	.fb-moved-tray {
+		position: relative;
+		z-index: 3;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.45rem;
+		min-height: 2.35rem;
+		margin-top: 0.75rem;
+		padding: 0.28rem 0.6rem;
+		border-radius: 0.85rem;
+		border: 2px solid #a86a2a;
+		background: linear-gradient(180deg, #f2ca8e, #d9a35c);
+		box-shadow:
+			0 0.22rem 0 #8f5a22,
+			inset 0 0.1rem 0 rgba(255, 255, 255, 0.36);
+		box-sizing: border-box;
+		transition:
+			box-shadow 180ms ease,
+			border-color 180ms ease,
+			background 180ms ease;
+	}
+
+	.fb-moved-tray.good {
+		border-color: #6fbf73;
+		background: linear-gradient(180deg, #e9f7ea, #cfe9c9);
+		box-shadow:
+			0 0 0 3px rgba(111, 191, 115, 0.4),
+			0 0 1rem rgba(111, 191, 115, 0.5);
+	}
+
+	.fb-tray-label {
+		flex: none;
+		padding: 0.08rem 0.52rem;
+		border-radius: 999px;
+		border: 1.5px solid #e0ac3e;
+		background: #ffe6a8;
+		color: #6b3f12;
+		font-size: 0.7rem;
+		font-weight: 900;
+		letter-spacing: 0.06em;
+		line-height: 1.25;
+		text-transform: uppercase;
+	}
+
+	.fb-moved-tray.good .fb-tray-label {
+		border-color: #6fbf73;
+		background: #eef9ea;
+		color: #2d6b32;
+	}
+
+	.fb-tray-tokens {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
 		align-items: center;
-		gap: 2px;
-		width: 100%;
-		max-width: calc(3 * var(--fruit) + 2 * var(--fgap));
-		margin-top: 0.3rem;
-		position: relative;
-		z-index: 4;
+		justify-content: center;
+		gap: 0.22rem;
+		min-width: 1.4rem;
+		min-height: 1.5rem;
+	}
+
+	.fb-tray-empty {
+		display: block;
+		width: 1.15rem;
+		height: 1.15rem;
+		border-radius: 0.35rem;
+		border: 2px dashed #a86a2a;
+		opacity: 0.55;
+		box-sizing: border-box;
 	}
 
 	.fb-moved-fruit {
 		display: block;
-		width: 1.25rem;
-		height: 1.25rem;
+		width: 1.35rem;
+		height: 1.35rem;
 		border-radius: 50%;
 		background: rgba(255, 214, 110, 0.45);
 		box-shadow:
@@ -2129,8 +2203,8 @@
 	.fb-plaque {
 		display: grid;
 		place-items: center;
-		width: 2rem;
-		height: 1.1rem;
+		width: 2.15rem;
+		height: 1.3rem;
 		margin-top: 0.36rem;
 		border-radius: 0.35rem;
 		border: 2px solid #8f5a22;
@@ -2140,12 +2214,12 @@
 		z-index: 3;
 	}
 
-	.fb-plaque i {
-		width: 0.55rem;
-		height: 0.55rem;
-		border-radius: 50%;
-		background: #a86a2a;
-		opacity: 0.75;
+	.fb-plaque-num {
+		color: #6b4423;
+		font-size: 0.82rem;
+		font-weight: 900;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
 	}
 
 	.fb-same {
@@ -2726,22 +2800,22 @@
 	@keyframes fb-fly-right {
 		0% {
 			opacity: 0.4;
-			transform: translateX(-3.4rem) translateY(0.2rem) scale(0.7) rotate(-10deg);
+			transform: translateX(-2.8rem) translateY(0) scale(0.7) rotate(-10deg);
 		}
 		100% {
 			opacity: 1;
-			transform: translateX(1.1rem) translateY(-0.5rem) scale(1.05) rotate(6deg);
+			transform: translateX(0) translateY(2.6rem) scale(1.05) rotate(6deg);
 		}
 	}
 
 	@keyframes fb-fly-left {
 		0% {
 			opacity: 0.4;
-			transform: translateX(3.4rem) translateY(0.2rem) scale(0.7) rotate(10deg);
+			transform: translateX(2.8rem) translateY(0) scale(0.7) rotate(10deg);
 		}
 		100% {
 			opacity: 1;
-			transform: translateX(-1.1rem) translateY(-0.5rem) scale(1.05) rotate(-6deg);
+			transform: translateX(0) translateY(2.6rem) scale(1.05) rotate(-6deg);
 		}
 	}
 
@@ -3035,9 +3109,30 @@
 			right: 10%;
 			top: 3.1rem;
 		}
+		.fb-moved-tray {
+			margin-top: 0.55rem;
+			min-height: 2.1rem;
+			padding: 0.22rem 0.45rem;
+			gap: 0.35rem;
+		}
+		.fb-tray-label {
+			font-size: 0.62rem;
+			padding: 0.06rem 0.42rem;
+		}
+		.fb-tray-tokens {
+			gap: 0.18rem;
+			min-height: 1.3rem;
+		}
 		.fb-moved-fruit {
-			width: 1.1rem;
-			height: 1.1rem;
+			width: 1.15rem;
+			height: 1.15rem;
+		}
+		.fb-plaque {
+			width: 1.95rem;
+			height: 1.2rem;
+		}
+		.fb-plaque-num {
+			font-size: 0.76rem;
 		}
 
 		/* C mobile */

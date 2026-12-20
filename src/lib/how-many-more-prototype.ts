@@ -43,11 +43,12 @@ export const PROTOTYPE_MECHANICS: PrototypeMechanic[] = [
 		tagline:
 			'Move the extra fruit into the smaller basket until both match, then tap how many more',
 		subtitle:
-			'Tap a fruit in the bigger basket to move the extra fruit into the smaller basket’s honey row. Keep moving extra fruit until both baskets match — then tap how many fruit moved.',
+			'Tap a fruit in the bigger basket to move the extra fruit onto the wooden Moved tray. Keep moving extra fruit until both baskets match — then tap how many fruit moved.',
 		doneTitle: 'Fill-up baskets complete!',
 		doneSubtitle: 'Every moved fruit showed how many more.',
 		progressLabel: 'Filled',
-		initialHelper: 'Tap a fruit in the bigger basket to move one extra fruit away.'
+		initialHelper:
+			'Tap a fruit in the bigger basket to move one extra away until both baskets match — then tap how many moved.'
 	},
 	{
 		key: 'C',
