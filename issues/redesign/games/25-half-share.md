@@ -1,9 +1,10 @@
 # Game: Half and share (`half-share`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Skip count (skip-count)](24-skip-count.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — [Game: Skip count (skip-count)](24-skip-count.md) runs in the same widened rolling lane (fold of 25 waits for 24 to close).
+**Status:** claimed (rolling parallel lane widened to 5; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with games 21–23 finishing and 24 skip-count (user-authorized 5-lane window).
 **Order:** 25 of 101 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
