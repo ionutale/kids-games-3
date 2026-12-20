@@ -694,6 +694,8 @@
 	"firstsound_desc": "Guarda la figura. Tocca il suono iniziale.",
 	"firstsound_prompt": "Con quale suono inizia?",
 	"firstsound_hint": "Dì la parola piano. Ascolta il primo suono.",
+	"firstsound_garden_hint": "Guarda la figura. Tocca il fiore con il suo primo suono.",
+	"firstsound_garden_help": "Dì piano la parola sul cartello. Ascolta il primo suono, poi tocca il fiore che mostra quella lettera al centro.",
 	"wordlen_name": "Parola corta o lunga",
 	"wordlen_desc": "Due parole. Tocca la più lunga o corta.",
 	"wordlen_ask_longer": "Quale parola è più lunga?",

@@ -694,6 +694,8 @@
 	"firstsound_desc": "Sieh dir ein Bild an. Tippe den ersten Laut.",
 	"firstsound_prompt": "Mit welchem Laut beginnt es?",
 	"firstsound_hint": "Sag das Wort langsam. Hör auf den ersten Laut.",
+	"firstsound_garden_hint": "Schau dir das Bild an. Tippe die Blume mit ihrem ersten Laut.",
+	"firstsound_garden_help": "Sag das Wort auf dem Schild langsam. Hör auf den ersten Laut und tippe dann die Blume an, in deren Mitte dieser Buchstabe steht.",
 	"wordlen_name": "Kurzes oder langes Wort",
 	"wordlen_desc": "Zwei Wörter. Tippe das längere oder kürzere.",
 	"wordlen_ask_longer": "Welches Wort ist länger?",
