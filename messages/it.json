@@ -876,6 +876,8 @@
 	"lastsound_desc": "Guarda la figura. Tocca il suono finale.",
 	"lastsound_prompt": "Con quale suono finisce?",
 	"lastsound_hint": "Dì la parola piano. Ascolta l'ultimo suono.",
+	"lastsound_bot_hint": "Premi il pulsante con il suono finale. Il robot controllerà la figura!",
+	"lastsound_bot_help": "Guarda la figura sul nastro trasportatore. Dì la parola piano, ascolta l'ultimo suono, poi premi il pulsante giusto. Il robot controlla la figura e mostra la lettera finale!",
 	"realword_name": "Parole vere o inventate",
 	"realword_desc": "Guarda una parola. Tocca vera o inventata.",
 	"realword_prompt": "È una parola vera?",

@@ -1670,7 +1670,7 @@
 </section>
 <section class="card game-card" aria-label={m.lastsound_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true"><FirstSoundArt word="cat" /></span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.lastsound_name()}</h2>
