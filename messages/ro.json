@@ -862,6 +862,8 @@
 	"realword_desc": "Vezi un cuvânt. Atinge real sau inventat.",
 	"realword_prompt": "Este un cuvânt real?",
 	"realword_hint": "Cuvintele reale înseamnă ceva. Cele inventate nu.",
+	"realword_bot_hint": "Citește cuvântul de pe cardul scannerului, apoi apasă Real sau Inventat.",
+	"realword_bot_help": "Spune cuvântul cu voce tare. Cuvintele reale înseamnă ceva. Cele inventate nu. Apasă butonul potrivit.",
 	"realword_real": "Real",
 	"realword_nonsense": "Inventat",
 	"wop_name": "Cuvânt sau imagine",

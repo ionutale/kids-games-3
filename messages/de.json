@@ -862,6 +862,8 @@
 	"realword_desc": "Sieh dir ein Wort an. Tippe echt oder erfunden.",
 	"realword_prompt": "Ist es ein echtes Wort?",
 	"realword_hint": "Echte Wörter bedeuten etwas. Erfundene nicht.",
+	"realword_bot_hint": "Lies das Wort auf der Scanner-Karte und drücke dann Echt oder Erfunden.",
+	"realword_bot_help": "Sprich das Wort laut aus. Echte Wörter bedeuten etwas. Erfundene Wörter sind ausgedacht. Drücke den passenden Knopf.",
 	"realword_real": "Echt",
 	"realword_nonsense": "Erfunden",
 	"wop_name": "Wort oder Bild",

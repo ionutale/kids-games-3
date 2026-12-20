@@ -1686,7 +1686,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.realword_name()} style="margin-top: 1.25rem;">
-	<div class="thumb"><span class="batch25-thumb num" aria-hidden="true">Aa</span></div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.realword_name()}</h2>
 		<p>{m.realword_desc()}</p>

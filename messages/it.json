@@ -862,6 +862,8 @@
 	"realword_desc": "Guarda una parola. Tocca vera o inventata.",
 	"realword_prompt": "È una parola vera?",
 	"realword_hint": "Le parole vere significano qualcosa. Quelle inventate no.",
+	"realword_bot_hint": "Leggi la parola sulla scheda dello scanner, poi premi Vera o Inventata.",
+	"realword_bot_help": "Di' la parola ad alta voce. Le parole vere significano qualcosa. Quelle inventate no. Premi il pulsante giusto.",
 	"realword_real": "Vera",
 	"realword_nonsense": "Inventata",
 	"wop_name": "Parola o figura",
