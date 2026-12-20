@@ -1,10 +1,11 @@
 # Game: How many more? (`how-many-more`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Even or odd (even-odd)](29-even-odd.md)
-**Status:** open (blocked)
-**Order:** 30 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
+**Status:** claimed (rolling parallel lane 5; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with 30 how-many-more; 26 compare-numbers round 2, 27 place-value round 2, 28 double-number round 2, 29 even-odd round 2.
+**Order:** 30 of 100 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
 **Current shape:** kind `choice`; native `fruitGroup`; web `src/routes/play/how-many-more/`; iOS builder `scripts/ios/builders/numbers.mjs`.

@@ -4,7 +4,7 @@
 **Assignee:** main agent (this session)
 **Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
 **Status:** claimed (rolling parallel lane 5; in progress)
-**Parallel lane:** round 1 starting 2026-12-20 with 29 even-odd; 22 one-less round 5, 26 compare-numbers, 27 place-value, 28 double-number.
+**Parallel lane:** 29 even-odd round 2 (buddy-crate iterations) in progress 2026-12-20, alongside the other two Numbers round-2 lanes and 30 how-many-more round 1.
 **Order:** 29 of 100 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
@@ -29,3 +29,5 @@ Then fold the chosen design into the real SvelteKit `even-odd` game (page, logic
   - **C Number-bot sorting belt** — toy robot factory with an animated conveyor belt carrying the fruit, a friendly boxy CSS number-bot (screen eyes/smile, blinking antenna, arms) and two big chutes/bins: teal **Even** and blue-coral **Odd** labelled with localized `evenodd_even()` / `evenodd_odd()`. Single phase: tap the right bin → the fruit slide along the belt into that bin (50 ms stagger), the chosen bin greens, robot smiles, 6 sparks, helper green, hold; wrong bin → chosen bin wobbles coral, robot surprised, `Try again!` + 900 ms lock (bins locked; fruit stays on belt; misses counted).
   - Sticker/art note: no new art keys or messages; reuse the 10 approved shared realistic `fruit.*` stickers via `FruitArt` and shared bunny `face.happy` in A only.
   - Verified all three variants end-to-end (**2565 checks** across 10 sections, locales it/ro/de 87 combined): board rules; shell/banner/tabs/tray/switcher/URL/keyboard/tab resets/mid-hold + mid-lock switches; desktop A/B/C full 4-board runs (exact pile counts, pairing/tray pair counts, deselect, tags waking, sync 900 ms lock probes, right results + hold, wins + Play again); reduced motion; mobile 390×844 touch full 4-board tap runs A/B/C (fruit/signs/bins ≥44 px, no overflow, win + Play again); 11 shared WebPs 200 `image/webp`. Zero page errors, zero console errors, zero bad responses.
+
+- **Pick (user, 2026-12-20):** chose **B Buddy crates**; Round-2 buddy-crate interaction + sticker/UI iterations are in progress on `prototype/even-odd/round-2`.

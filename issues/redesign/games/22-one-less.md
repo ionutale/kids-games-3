@@ -3,7 +3,7 @@
 **Label:** wayfinder:prototype
 **Assignee:** main agent (this session)
 **Blocked by:** None — rolling parallel lane window 21–23 (user-authorized 2026-12-19); [Game: What number is next? (next-number)](21-next-number.md) runs in the same lane.
-**Status:** claimed (rolling lane; round-4 farm-shop prototype picked, round-5 iterations in progress)
+**Status:** closed (removed from Lumi)
 **Parallel lane:** round 1 starting in parallel with games 21 and 23 (user-authorized 2026-12-19).
 **Order:** 22 of 101 — remaining, area order
 
@@ -60,3 +60,8 @@ Then fold the chosen design into the real SvelteKit `one-less` game (page, logic
   - **C Market cart with twine price line** — red/cream scalloped canopy on posts, `MARKET CART` sign, sky/sun/clouds, wooden cart body, two big rocking wagon wheels, extra produce + CSS veg, cart counter with crate + wicker basket, and wooden price tags **hanging from a gently swaying twine line** across the cart (sway off reduced motion); no bunny. **Twist:** right tag swings wide and flips green, a `− 1` honey pennant unfurls across the cart, crate greens, 6 sparks; wrong tag wobbles coral + 900 ms lock.
   - Sticker/art note: no new art keys or messages; reuse the 10 approved shared realistic `fruit.*` stickers via `FruitArt` plus shared bunny `face.happy` in A and B.
   - Verified end-to-end (**7259 checks** across 10 sections, 22 screenshots, locales it/ro/de 47 each): board ladder/static; shell/tabs/tray/switcher/URL/history/resets (tab switch mid-wrong lock, mid-hold switch, mid-hold reset, reset after miss/move); desktop A/B/C full 4-board runs (tap + drag with calm drop-away, wrong-tag sync lock probe, right-tag sync probe + 6 sparks + iteration flourishes + hold timing, Play again); reduced motion full 4-board runs A/B/C (static ghost, ambient off, static results, holds kept, Confetti skipped); mobile 390×844 touch full 4-board runs A/B/C (`docW 390`, ≥44 px fruit/tags, register/tray fit, Play again); 11 shared WebPs 200 `image/webp`. Zero page/console errors, zero bad responses. Awaiting the user's pick.
+
+## Resolution
+
+- **Verdict (user, 2026-12-20):** after reviewing the round-5 farm-stall iterations, the user chose **“delete the game ‘1 less’”** — **One less is removed from Lumi entirely**, like One more.
+- **Removal (`1ee2cb0`):** deleted the routes (`src/routes/play/one-less/`), rules/tests (`src/lib/one-less.ts`, `one-less.test.ts`), progress slot (`src/lib/progress.ts`/`.test.ts`), home card + `.oless-*` CSS, 6 `oless_*` keys in all four locales (893 → 887 keys/locale) and updated paywall copy 100 → 99; iOS: `scripts/ios/game-specs.mjs`, `scripts/ios/builders/numbers.mjs` (+ tests), `game-specs`, `content`, `world`/`daily` and `voice-manifest` node tests, `content.mjs` doc comment, Swift counts/comments/paywall copy/smoke game list, `GLOSSARY.md`; regenerated `ios/Generated/Content` (99 games, 2,899 rounds, 24,004 voice entries / 6,001 keys) via `node scripts/ios/content.mjs`. `vitest` 102 files / 260 tests pass; iOS node tests 173 pass; `prettier --check` clean. Prototypes `prototype/one-less/round-1`..`round-5` (`76e78e4`) remain throwaway history; no redesign was folded. iOS impact: removal-only (content counts/list and paywall copy), no new payload/art/voice needs.

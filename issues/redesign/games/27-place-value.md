@@ -4,7 +4,7 @@
 **Assignee:** main agent (this session)
 **Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
 **Status:** claimed (rolling parallel lane 5; in progress)
-**Parallel lane:** round 1 starting 2026-12-20 with 27 place-value; 22 one-less round 5, 26 compare-numbers, 28 double-number, 29 even-odd.
+**Parallel lane:** 27 place-value round 2 (simplified single design) in progress 2026-12-20, alongside the other two Numbers round-2 lanes and 30 how-many-more round 1.
 **Order:** 27 of 100 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
@@ -29,3 +29,5 @@ Then fold the chosen design into the real SvelteKit `place-value` game (page, lo
   - **C Number-bot workshop** — toy robot factory with a friendly CSS boxy number-bot (screen face, blinking antenna, arms, chest display with `data-typed`) behind a conveyor/mat holding bolt-segmented rods and hex/gear cubes. A 5 × 2 keypad `0–9` + `⌫` clear + green `Check` (disabled while empty; max 2 digits; `number` asks type 13/65, `tens`/`ones` asks type 3/7). Right Check → display/robot greens, arms raise, antenna blinks, blocks glow, 6 sparks, helper, hold; wrong Check → display/robot coral + `Try again!` + 900 ms lock keeping typed digits (then ⌫/retype), misses counted.
   - Sticker/art note: no new art keys or messages; base-ten rods/cubes are pure CSS; shared realistic `fruit.*` stickers appear in the tray and win art.
   - Verified all three variants end-to-end (**6007 checks** across 11 sections, locales it/ro/de 1161 combined): board rules; shell/banner/tabs/tray/assets; desktop A/B/C full 4-board runs (exact rod/cube counts per board, prompts per ask, synchronous 900 ms lock probes, B drag ghost/hot/calm drop-away + drop-right, C multi-digit/cingle-digit typing, ⌫ clear, Check disabled when empty, wrong-check digits kept, wins + Play again); switcher/URL/history/timers/tab resets; reduced motion full runs; mobile 390×844 touch full 4-board tap runs A/B/C (keypad/tokens/tags ≥44 px, no overflow, keypad+Check typing); zero page/console errors, zero HTTP ≥ 400 responses.
+
+- **Pick / direction (user, 2026-12-20):** the user found round 1 too complicated to play, understand and explain (“maybe we should delete this game. do you think we can make it easier to grasp?”), then chose **“Try one stripped-down design first”** — if the simplified design still feels hard to grasp, the game will be deleted. Round 2 prototypes one simplified, stripped-down **Tens & ones tray** design on `prototype/place-value/round-2` (calm mat, large tens rods + ones cubes, short prompt, plain wooden number tiles; no tabs, workshop, shed, robot, keypad or drag).

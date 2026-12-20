@@ -4,7 +4,7 @@
 **Assignee:** main agent (this session)
 **Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
 **Status:** claimed (rolling parallel lane 5; in progress)
-**Parallel lane:** round 1 starting 2026-12-20 with 28 double-number; 22 one-less round 5, 26 compare-numbers, 27 place-value, 29 even-odd.
+**Parallel lane:** 28 double-number round 2 (bead-wire iterations) in progress 2026-12-20, alongside the other two Numbers round-2 lanes and 30 how-many-more round 1.
 **Order:** 28 of 100 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
@@ -29,3 +29,5 @@ Then fold the chosen design into the real SvelteKit `double-number` game (page, 
   - **C Bunny's bead-wire double** — sunny garden with a wooden **bead-wire number line 0–20** (21 integer tick stops; prominent labels 0,2,…,20), a large honey bead with a ≥44 px chunky handle starting at 0, a card with the numeral + `shown` fruit stickers, and shared realistic bunny `face.happy` peeking near the wire end. **Drag the bead** along the wire (nearest-tick snapping; release auto-checks) **or tap anywhere on the wire** to send the bead to the nearest tick: right tick (`2 × shown`) → bead glows green, two equal groups of `shown` fruit pop out with ribbon `shown + shown = answer`, 6 sparks, helper green `Double {shown} is {answer}!`, Bunny hop, hold; wrong tick → bead stops wobble coral + `Try again!` + 900 ms lock (drag/tap ignored), then springs back to 0 (misses counted).
   - Sticker/art note: no new art keys or messages; reuse the 10 approved shared realistic `fruit.*` stickers via `FruitArt` for both equal groups, and shared bunny `face.happy` in C only.
   - Verified all three variants end-to-end (**1585 checks** across 11 sections, locales it/ro/de 34 each): static boards; shell/banner/tabs/tray/switcher/URL/history/tab resets/mid-hold + mid-drag switches; desktop A/B/C full 4-board runs (wrong + sync lock probes, right + hold, wing unfold/mirror fruit, B drag ghost/hot/calm drop-away + drop-right + tap, C wire drag snapping + wire-tap path, wins + Play again + Reset mid-hold); reduced-motion runs (A to win with Confetti 0, B/C board 1→2); mobile 390×844 touch full 4-board tap runs A/B/C; 11 shared WebPs (10 fruits + bunny) 200 `image/webp`. Zero page/console errors, zero bad responses.
+
+- **Pick (user, 2026-12-20):** chose **C Bunny's bead-wire double**; Round-2 bead-wire interaction + sticker/UI iterations are in progress on `prototype/double-number/round-2`.

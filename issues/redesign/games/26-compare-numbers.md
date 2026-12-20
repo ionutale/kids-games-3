@@ -4,7 +4,7 @@
 **Assignee:** main agent (this session)
 **Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
 **Status:** claimed (rolling parallel lane 5; in progress)
-**Parallel lane:** round 1 starting 2026-12-20 with 26 compare-numbers; 22 one-less round 5, 27 place-value, 28 double-number, 29 even-odd.
+**Parallel lane:** 26 compare-numbers round 2 (snail speed-race iterations) in progress 2026-12-20, alongside the other two Numbers round-2 lanes and 30 how-many-more round 1.
 **Order:** 26 of 100 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
@@ -29,3 +29,5 @@ Then fold the chosen design into the real SvelteKit `compare-numbers` game (page
   - **C Snail garden race** — sunny garden path (sky, sun, 2 clouds, hills, grass, 4 flowers, starting line + checkered finish flags/flowers) with two big CSS snails whose spiral shells carry the two numerals. Tap the snail that is bigger (or smaller): right → the chosen snail greens and **slides forward** along its lane to the checkered finish with a happy hop + 6 sparks + helper green + hold; wrong snail → coral wobble + `Try again!` + 900 ms lock (snails stay at the start).
   - Sticker/art note: no new art keys or messages; shared realistic `fruit.*` stickers appear in the tray and win art, shared bunny `face.happy` in A only (numbers are CSS numerals).
   - Verified all three variants end-to-end (**5825 checks** across 10 sections, two green runs, locales it/ro/de 103 combined): static board validation; shell/banner/tabs/tray/switcher/URL/history/tabs reset/timers; desktop A/B/C full 4-board runs with synchronous 900 ms lock probes, hold checks, see-saw tip toward bigger, croc aim toward bigger, snail slide; reduced motion (all three through to a completed win with Confetti 0); mobile 390×844 touch full 4-board runs A/B/C (options ≥44 px, no overflow, win + Play again); 10 fruit WebPs + bunny 200 `image/webp`. Zero page errors, zero console errors, zero HTTP ≥ 400 responses.
+
+- **Pick (user, 2026-12-20):** chose **C Snail garden race** and asked to evolve it into a **speed race**: the numbers are written on the two snails as their speeds; the child taps one snail, the two snails race, and only after the race ends does the game reveal whether the pick was right or wrong. Round-2 speed-race iterations are in progress on `prototype/compare-numbers/round-2`.
