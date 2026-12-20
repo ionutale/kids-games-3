@@ -1,10 +1,11 @@
 # Game: Money coins (`money-coins`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Number before / after (num-before-after)](33-num-before-after.md)
-**Status:** open (blocked)
-**Order:** 34 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — rolling lane window (user-authorized 5-lane rolling window, 2026-12-20); adjacent Numbers tickets run in the same lane.
+**Status:** claimed (rolling parallel lane 5; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with 34 money-coins, 31 make-ten, 32 same-number, 33 num-before-after; alongside 30 how-many-more round 2.
+**Order:** 34 of 100 — remaining, area order
 
 **Area:** Numbers · **Access:** Paid
 **Current shape:** kind `choice`; native `coin`; web `src/routes/play/money-coins/`; iOS builder `scripts/ios/builders/numbers.mjs`.
