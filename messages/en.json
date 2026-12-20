@@ -854,6 +854,8 @@
 	"realword_desc": "See a word. Tap real or nonsense.",
 	"realword_prompt": "Is it a real word?",
 	"realword_hint": "Real words mean something. Nonsense words are made up.",
+	"realword_bot_hint": "Read the word on the scanner card, then press Real or Nonsense.",
+	"realword_bot_help": "Say the word out loud. Real words mean something. Nonsense words are made up. Press the button that matches the word.",
 	"realword_real": "Real",
 	"realword_nonsense": "Nonsense",
 	"wop_name": "Word or picture",
