@@ -688,6 +688,8 @@
 	"maketen_desc": "See a number. Tap what makes 10.",
 	"maketen_prompt": "What makes 10?",
 	"maketen_hint": "Find the number that adds up to 10.",
+	"maketen_orchard_hint": "Count the fruit in the ten-frame. Tap the number that fills the rest to 10.",
+	"maketen_orchard_help": "The ten-frame holds 10. Count the fruit already there and the empty cells. Tap the tile that shows how many more fruit are needed to make 10.",
 	"firstsound_name": "First sound",
 	"firstsound_desc": "See a picture. Tap the starting sound.",
 	"firstsound_prompt": "What sound does it start with?",

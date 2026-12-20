@@ -688,6 +688,8 @@
 	"maketen_desc": "Sieh dir eine Zahl an. Tippe, was 10 ergibt.",
 	"maketen_prompt": "Was ergibt 10?",
 	"maketen_hint": "Finde die Zahl, die zusammen 10 ergibt.",
+	"maketen_orchard_hint": "Zähle das Obst im Zehnerfeld. Tippe die Zahl an, die den Rest bis 10 auffüllt.",
+	"maketen_orchard_help": "Das Zehnerfeld hat 10 Plätze. Zähle das Obst, das schon da ist, und die leeren Felder. Tippe die Kachel an, die zeigt, wie viele Früchte noch fehlen, um 10 zu erreichen.",
 	"firstsound_name": "Erster Laut",
 	"firstsound_desc": "Sieh dir ein Bild an. Tippe den ersten Laut.",
 	"firstsound_prompt": "Mit welchem Laut beginnt es?",
