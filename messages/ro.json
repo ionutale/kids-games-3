@@ -834,6 +834,8 @@
 	"howmore_desc": "Două grămezi. Atinge câte mai multe.",
 	"howmore_prompt": "Câte mai multe?",
 	"howmore_hint": "Numără ambele grămezi. Găsește diferența.",
+	"howmore_picnic_help": "Atinge un fruct de pe farfuria mai mare ca să-l împerechezi cu un fruct de pe farfuria mai mică. Continuă să împerechezi până când fiecare fruct de pe farfuria mai mică are un partener, apoi numără fructele rămase pe farfuria mai mare și atinge câte mai multe.",
+	"howmore_picnic_hint": "Atinge fructele de pe farfuria mai mare ca să le împerechezi unu la unu, apoi atinge câte au rămas.",
 	"lastsound_name": "Ultimul sunet",
 	"lastsound_desc": "Vezi o imagine. Atinge sunetul de la final.",
 	"lastsound_prompt": "Cu ce sunet se termină?",

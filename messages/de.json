@@ -834,6 +834,8 @@
 	"howmore_desc": "Zwei Haufen. Tippe, wie viele mehr.",
 	"howmore_prompt": "Wie viele mehr?",
 	"howmore_hint": "Zähle beide Haufen. Finde den Unterschied.",
+	"howmore_picnic_help": "Tippe auf eine Frucht auf dem größeren Teller, um sie mit einer Frucht auf dem kleineren Teller zu paaren. Paare weiter, bis jede Frucht auf dem kleineren Teller einen Partner hat, zähle dann die übrigen Früchte auf dem größeren Teller und tippe, wie viele mehr.",
+	"howmore_picnic_hint": "Tippe auf die Früchte des größeren Tellers, um sie eins zu eins zu paaren, und tippe dann, wie viele übrig sind.",
 	"lastsound_name": "Letzter Laut",
 	"lastsound_desc": "Sieh dir ein Bild an. Tippe den letzten Laut.",
 	"lastsound_prompt": "Mit welchem Laut endet es?",
