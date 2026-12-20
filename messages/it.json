@@ -494,6 +494,8 @@
 	"spell_prompt": "Scrivi la parola.",
 	"spell_tap": "Tocca la lettera successiva.",
 	"spell_hint": "Di' la parola piano. Quale lettera viene dopo?",
+	"spell_garden_hint": "Tocca i semi-lettera in ordine per far crescere la parola nel giardino.",
+	"spell_garden_help": "Guarda l'immagine e di' la parola piano. Quale lettera viene dopo?",
 	"body_name": "Parti del corpo",
 	"body_desc": "Un bambino simpatico ti aspetta sul poster illuminato dal sole. Tocca la parte del corpo giusta proprio sull'immagine!",
 	"body_prompt": "Dov'è {part}?",
