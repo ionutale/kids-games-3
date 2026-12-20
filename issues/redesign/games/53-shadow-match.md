@@ -25,3 +25,4 @@ Then fold the chosen design into the real SvelteKit `shadow-match` game (page, l
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/shadow-match/round-1` (`9eabd68`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Shadow puppet theater / Sunny wall shadows / Shadow-bot matcher. localized `shadow_prompt`; dark silhouette of the answer picture + colored option pictures via existing art; tap the matching picture. Verified by main-session Playwright smoke (140 checks across same-pair + shadow-match: A/B/C full 4-board runs, wrong lock probes, win card, Play again, locales, mobile 390×844 fit, zero errors; screenshots not captured).
 - **Pick (user, 2026-12-20):** chose **A Shadow puppet theater** from the Round-1 mechanics.
+- **Fold decision (user, 2026-12-20):** fold the picked mechanic into the real game now (no more iterations); fold in progress on `feat/fold-<game>` from main line `6275841` (ports 5290–5307).

@@ -25,3 +25,4 @@ Then fold the chosen design into the real SvelteKit `odd-one` game (page, logic,
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/odd-one/round-1` (`7978cf6`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Odd-one picnic / Toy shelf / Detective magnifier. localized `odd_prompt`; four pictures via FruitArt/ShapeArt/BunnyFace; tap the one that is different (3 same glow honey). Verified end-to-end (**1283 checks**, zero page/console errors, zero bad responses, screenshots in `odd-one-r1-shots/`).
 - **Pick (user, 2026-12-20):** chose **B Toy shelf** from the Round-1 mechanics.
+- **Fold decision (user, 2026-12-20):** fold the picked mechanic into the real game now (no more iterations); fold in progress on `feat/fold-<game>` from main line `6275841` (ports 5290–5307).

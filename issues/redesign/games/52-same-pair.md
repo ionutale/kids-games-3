@@ -25,3 +25,4 @@ Then fold the chosen design into the real SvelteKit `same-pair` game (page, logi
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/same-pair/round-1` (`b0a7a17`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Mirror frames / Bunny's photo booth / Twin-bot scanner. localized `same_prompt` + `same_yes`/`same_no`; two pictures via existing art; tap Same or Different; picture source kinds follow levels. Verified by main-session Playwright smoke (140 checks across same-pair + shadow-match: A/B/C full 4-board runs, wrong lock probes, win card, Play again, locales, mobile 390×844 fit, zero errors; screenshots not captured).
 - **Pick (user, 2026-12-20):** chose **A Mirror frames** from the Round-1 mechanics.
+- **Fold decision (user, 2026-12-20):** fold the picked mechanic into the real game now (no more iterations); fold in progress on `feat/fold-<game>` from main line `6275841` (ports 5290–5307).

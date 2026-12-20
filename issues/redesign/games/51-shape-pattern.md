@@ -25,3 +25,4 @@ Then fold the chosen design into the real SvelteKit `shape-pattern` game (page, 
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/shape-pattern/round-1` (`af1e3d6`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Pattern train / Shape caterpillar / Pattern bead string. localized `shp_prompt`; shapes via existing `ShapeArt`; shown pattern row with empty `?` slot; tap the shape that continues the pattern. Verified end-to-end (**1092 checks**, zero page/console errors, zero bad responses, screenshots in `shape-pattern-r1-shots/`).
 - **Pick (user, 2026-12-20):** chose **C Pattern bead string** from the Round-1 mechanics.
+- **Fold decision (user, 2026-12-20):** fold the picked mechanic into the real game now (no more iterations); fold in progress on `feat/fold-<game>` from main line `6275841` (ports 5290–5307).

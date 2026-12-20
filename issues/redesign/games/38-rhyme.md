@@ -25,3 +25,4 @@ Then fold the chosen design into the real SvelteKit `rhyme` game (page, logic, c
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/rhyme/round-1` (`29280a6`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Rhyme picnic plates / Bunny's rhyme stage / Rhyme bookshelf. localized `rhyme_prompt` + bank words/emoji per locale; tap rhyming word card on picnic plate, lyric sheet or book spine; honey link between rhyming endings. Verified end-to-end (**1284 checks**, zero page/console errors, zero bad responses, screenshots in `rhyme-r1-shots/`).
 - **Pick (user, 2026-12-20):** chose **C Rhyme bookshelf** from the Round-1 mechanics.
+- **Fold decision (user, 2026-12-20):** fold the picked mechanic into the real game now (no more iterations); fold in progress on `feat/fold-<game>` from main line `6275841` (ports 5290–5307).

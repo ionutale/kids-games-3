@@ -25,3 +25,4 @@ Then fold the chosen design into the real SvelteKit `abc-order` game (page, logi
 
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/abc-order/round-1` (`da2efa7`, pushed; dev port in 5269–5288 range; base `2520d34`). Three mechanics: Alphabet train / Bunny's chalkboard row / Alphabet caterpillar. localized `abc_prompt` + `abc_hint`; alphabet train fills a dashed wagon, chalkboard row flies card into chalk gap, caterpillar fills next segment; shaped cards, shared BunnyFace/FruitArt. Verified end-to-end (**1294 checks**, zero page/console errors, zero bad responses, screenshots in `abc-order-r1-shots/`).
 - **Pick (user, 2026-12-20):** chose **B Bunny's chalkboard row** from the Round-1 mechanics.
+- **Fold decision (user, 2026-12-20):** fold the picked mechanic into the real game now (no more iterations); fold in progress on `feat/fold-<game>` from main line `6275841` (ports 5290–5307).
