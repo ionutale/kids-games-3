@@ -310,6 +310,8 @@
 	"shadow_desc": "Vezi o siluetă. Atinge imaginea potrivită.",
 	"shadow_prompt": "Care imagine se potrivește cu umbra?",
 	"shadow_hint": "Uită-te la contur. Găsește aceeași formă.",
+	"shadow_puppet_hint": "Care figură de pe scena teatrului se potrivește cu umbra de pe ecran?",
+	"shadow_puppet_help": "Umbra arată forma fără culoare. Uită-te la conturul de pe ecranul teatrului de păpuși, apoi atinge imaginea cu același contur.",
 	"time_name": "Cât e ceasul?",
 	"time_desc": "Vezi un ceas. Atinge dimineața, ziua, noaptea — sau ora.",
 	"time_prompt_part": "E dimineață, zi sau noapte?",

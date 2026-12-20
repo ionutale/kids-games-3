@@ -310,6 +310,8 @@
 	"shadow_desc": "Sieh eine Silhouette. Tippe das passende Bild.",
 	"shadow_prompt": "Welches Bild passt zum Schatten?",
 	"shadow_hint": "Schau dir die Umrisse an. Finde die gleiche Form.",
+	"shadow_puppet_hint": "Welches Bild auf der Bühne passt zum Schatten auf der Leinwand?",
+	"shadow_puppet_help": "Der Schatten zeigt die Form ohne Farbe. Schau dir den Umriss auf der Puppentheater-Leinwand an und tippe dann das Bild mit demselben Umriss an.",
 	"time_name": "Wie spät ist es?",
 	"time_desc": "Sieh eine Uhr. Tippe Morgen, Tag, Nacht — oder die Stunde.",
 	"time_prompt_part": "Ist es Morgen, Tag oder Nacht?",
