@@ -1,10 +1,11 @@
 # Game: How many sides? (`sides`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Odd one out (odd-one)](49-odd-one.md)
-**Status:** open (blocked)
-**Order:** 50 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — expanded parallel lane (user-authorized 15-game window, 2026-12-20); adjacent Logic ticket runs in the same lane.
+**Status:** claimed (parallel lane; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with sides; rolled into the freed Make 10 fold lane alongside 36–49 round 1.
+**Order:** 50 of 100 — remaining, area order
 
 **Area:** Logic · **Access:** Paid
 **Current shape:** kind `choice`; native `shapeGroup`; web `src/routes/play/sides/`; iOS builder `scripts/ios/builders/logic.mjs`.
