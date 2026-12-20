@@ -711,6 +711,8 @@
 	"sentord_ask_next": "Care imagine e următoarea?",
 	"sentord_ask_last": "Care imagine e ultima?",
 	"sentord_hint": "Gândește-te ce se întâmplă la început, la mijloc și la sfârșit.",
+	"sentord_line_hint": "Trei poze atârnă pe sârmă. Alege-o pe cea potrivită!",
+	"sentord_line_help": "Privește fiecare imagine: ce se întâmplă prima, apoi și la finalul poveștii?",
 	"nearfar_name": "Aproape sau departe",
 	"nearfar_desc": "Vezi un obiect. Atinge aproape sau departe.",
 	"nearfar_prompt": "Este aproape sau departe?",

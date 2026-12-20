@@ -711,6 +711,8 @@
 	"sentord_ask_next": "Which picture is next?",
 	"sentord_ask_last": "Which picture is last?",
 	"sentord_hint": "Think about what happens at the start, middle, and end.",
+	"sentord_line_hint": "Three polaroids hang on the line. Pick the one that fits!",
+	"sentord_line_help": "Look at each photo: what happens first, next, and last in the story?",
 	"nearfar_name": "Near or far",
 	"nearfar_desc": "See an object. Tap near or far.",
 	"nearfar_prompt": "Is it near or far?",
