@@ -820,6 +820,8 @@
 	"evenodd_desc": "Zähle den Haufen. Tippe gerade oder ungerade.",
 	"evenodd_prompt": "Gerade oder ungerade?",
 	"evenodd_hint": "Gerade Zahlen bilden Paare. Ungerade haben einen übrig.",
+	"evenodd_porch_help": "Tippe eine Frucht und dann eine weitere an, um ein Freundespaar in die Schale zu legen. Paare weiter, bis keine oder nur noch eine Frucht übrig ist, und tippe dann auf Gerade oder Ungerade.",
+	"evenodd_porch_hint": "Tippe zwei Früchte an, um ein Freundespaar zu bilden, und tippe dann auf Gerade oder Ungerade.",
 	"evenodd_even": "Gerade",
 	"evenodd_odd": "Ungerade",
 	"howmore_name": "Wie viele mehr?",
