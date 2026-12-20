@@ -405,6 +405,8 @@
 	"skip_desc": "Conta per 2, 5 o 10. Tocca il numero successivo nella fila.",
 	"skip_prompt": "Conta per {n}. Cosa viene dopo?",
 	"skip_hint": "Aggiungi {n} ogni volta. Che numero viene dopo l'ultimo?",
+	"skip_trail_help": "Salta lungo il sentiero e conta a passi uguali. Tocca il paletto che mostra cosa viene dopo.",
+	"skip_trail_hint": "Salta un paletto alla volta e aggiungi ogni volta lo stesso numero.",
 	"kind_name": "Ordina per tipo",
 	"kind_desc": "Metti animali, cibo e giocattoli nei gruppi giusti.",
 	"kind_prompt": "Tocca un'immagine, poi il suo gruppo.",

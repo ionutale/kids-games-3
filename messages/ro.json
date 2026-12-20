@@ -405,6 +405,8 @@
 	"skip_desc": "Numără din 2 în 2, 5 sau 10. Atinge următorul număr din șir.",
 	"skip_prompt": "Numără din {n} în {n}. Ce urmează?",
 	"skip_hint": "Adaugă {n} de fiecare dată. Ce număr vine după ultimul?",
+	"skip_trail_help": "Saltă pe potecă și numără din saltul ales. Atinge țărușul care arată ce urmează.",
+	"skip_trail_hint": "Saltă câte un țăruș pe rând și adaugă de fiecare dată același număr.",
 	"kind_name": "Sortează pe tip",
 	"kind_desc": "Pune animale, mâncare și jucării în grupurile potrivite.",
 	"kind_prompt": "Atinge o imagine, apoi grupul ei.",

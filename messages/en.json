@@ -405,6 +405,8 @@
 	"skip_desc": "Count by 2s, 5s, or 10s. Tap the next number in the row.",
 	"skip_prompt": "Count by {n}. What comes next?",
 	"skip_hint": "Add {n} each time. What number comes after the last one?",
+	"skip_trail_help": "Hop along the trail and count by the step. Tap the post that shows what comes next.",
+	"skip_trail_hint": "Hop one post at a time and add the same number each time.",
 	"kind_name": "Sort by kind",
 	"kind_desc": "Put animals, food, and toys into the right groups.",
 	"kind_prompt": "Tap a picture, then tap its group.",

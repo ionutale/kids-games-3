@@ -899,7 +899,7 @@
 
 <section class="card game-card" aria-label={m.skip_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="skip-thumb" aria-hidden="true">2</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.skip_name()}</h2>
