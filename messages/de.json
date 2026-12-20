@@ -288,6 +288,8 @@
 	"abc_desc": "Buchstaben in einer Reihe. Tippe den nächsten Buchstaben.",
 	"abc_prompt": "Welcher Buchstabe kommt danach?",
 	"abc_hint": "Sag das Alphabet. Was kommt nach dem letzten Buchstaben?",
+	"abc_chalk_hint": "Lies die Kreidereihe. Tippe die Kreidekarte an, die als Nächstes kommt.",
+	"abc_chalk_help": "Sag das Alphabet der Reihe nach auf. Welcher Buchstabe kommt direkt nach dem letzten auf der Tafel?",
 	"bef_name": "Davor oder danach",
 	"bef_desc": "Sieh einen Buchstaben. Tippe den davor oder danach.",
 	"bef_prompt_before": "Welcher Buchstabe kommt davor?",
