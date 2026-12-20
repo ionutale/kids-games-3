@@ -883,6 +883,8 @@
 	"wop_prompt_word": "Which picture matches the word?",
 	"wop_prompt_pic": "Which word matches the picture?",
 	"wop_hint": "Look carefully. Find the pair that belongs together.",
+	"wop_story_hint": "Tap the card on the right page that matches the word or picture on the left page.",
+	"wop_story_help": "Look at the word or picture on the left page. Find the card on the right page that shows its match: the picture for a word, or the word for a picture.",
 	"inonunder_name": "In, on, under",
 	"inonunder_desc": "See where it is. Tap in, on, or under.",
 	"inonunder_prompt": "Where is it?",

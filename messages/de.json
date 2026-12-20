@@ -883,6 +883,8 @@
 	"wop_prompt_word": "Welches Bild passt zum Wort?",
 	"wop_prompt_pic": "Welches Wort passt zum Bild?",
 	"wop_hint": "Schau genau. Finde das Paar, das zusammengehört.",
+	"wop_story_hint": "Tippe auf die Karte auf der rechten Seite, die zum Wort oder Bild auf der linken Seite passt.",
+	"wop_story_help": "Schau dir das Wort oder Bild auf der linken Seite an. Finde auf der rechten Seite die Karte, die dazu passt: das Bild zum Wort oder das Wort zum Bild.",
 	"inonunder_name": "In, auf, unter",
 	"inonunder_desc": "Sieh, wo es ist. Tippe in, auf oder unter.",
 	"inonunder_prompt": "Wo ist es?",

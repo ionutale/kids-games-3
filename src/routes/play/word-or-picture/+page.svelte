@@ -5,7 +5,20 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_WORD_OR_PICTURE_LEVEL, WORD_OR_PICTURE_LEVELS } from '#lib/word-or-picture.js';
 	import { loadProgress } from '#lib/progress.js';
-	import KindArt from '#lib/components/KindArt.svelte';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
 	const locale = $derived(getLocale() as (typeof locales)[number]);
@@ -42,7 +55,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="batch25-thumb" aria-hidden="true"><KindArt face="cat" i={i} /></span>
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

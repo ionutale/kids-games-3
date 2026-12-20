@@ -883,6 +883,8 @@
 	"wop_prompt_word": "Ce imagine se potrivește cu cuvântul?",
 	"wop_prompt_pic": "Ce cuvânt se potrivește cu imaginea?",
 	"wop_hint": "Privește atent. Găsește perechea potrivită.",
+	"wop_story_hint": "Atinge cartea de pe pagina din dreapta care se potrivește cu cuvântul sau imaginea de pe pagina din stânga.",
+	"wop_story_help": "Privește cuvântul sau imaginea de pe pagina din stânga. Găsește pe pagina din dreapta cartea care i se potrivește: imaginea pentru un cuvânt sau cuvântul pentru o imagine.",
 	"inonunder_name": "În, pe, sub",
 	"inonunder_desc": "Vezi unde este. Atinge în, pe sau sub.",
 	"inonunder_prompt": "Unde este?",
