@@ -1,10 +1,11 @@
 # Game: Word or picture (`word-or-picture`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Real or nonsense (real-word)](45-real-word.md)
-**Status:** open (blocked)
-**Order:** 46 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — expanded parallel lane (user-authorized 15-game window, 2026-12-20); adjacent Letters tickets run in the same lane.
+**Status:** claimed (parallel lane; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with word-or-picture; rolled into the freed Money coins fold lane alongside 36–45 round 1 and 31–33/35 folds.
+**Order:** 46 of 100 — remaining, area order
 
 **Area:** Letters · **Access:** Paid
 **Current shape:** kind `choice`; native `wordOrPicture`; web `src/routes/play/word-or-picture/`; iOS builder `scripts/ios/builders/letters.mjs`.
