@@ -539,6 +539,8 @@
 	"money_prompt_value": "Quanto vale questa moneta?",
 	"money_prompt_coin": "Quale moneta vale così tanto?",
 	"money_hint": "Guarda il numero sulla moneta. Abbinalo allo stesso numero.",
+	"money_stand_hint": "Tocca il cartellino del prezzo che corrisponde alla moneta — oppure tocca la moneta che corrisponde al cartellino.",
+	"money_stand_help": "Guarda il numero sulla moneta o sul cartellino del prezzo, poi trova allo stand della frutta il numero o la moneta corrispondente.",
 	"dress_name": "Vestiti per il tempo",
 	"dress_desc": "Guarda il tempo. Tocca un cappello per il sole, un cappotto per il freddo.",
 	"dress_prompt": "Fa {weather}. Cosa ti metti?",
