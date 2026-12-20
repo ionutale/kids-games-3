@@ -452,6 +452,8 @@
 	"place_hint_number": "Fiecare bețișor lung este 10. Fiecare cub mic este 1. Adună-le.",
 	"place_hint_tens": "Numără bețișoarele lungi. Fiecare este o zece.",
 	"place_hint_ones": "Numără cuburile mici. Fiecare este o unitate.",
+	"place_tray_help": "Fiecare bețișor lung este 10. Fiecare cub mic este 1. Numără bețișoarele și cuburile, apoi atinge plăcuța care răspunde.",
+	"place_tray_hint": "Numără bețișoarele lungi din zeci și cuburile mici din unități. Atinge plăcuța cu numărul.",
 	"blend_name": "Unește sunetele",
 	"blend_desc": "Vezi două părți de sunet. Atinge imaginea cuvântului.",
 	"blend_prompt": "Unește sunetele. Care imagine e?",

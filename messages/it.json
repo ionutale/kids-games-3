@@ -452,6 +452,8 @@
 	"place_hint_number": "Ogni bastoncino lungo vale 10. Ogni cubetto vale 1. Sommali.",
 	"place_hint_tens": "Conta i bastoncini lunghi. Ognuno è una decina.",
 	"place_hint_ones": "Conta i cubetti piccoli. Ognuno è un'unità.",
+	"place_tray_help": "Ogni bastoncino lungo vale 10. Ogni cubetto vale 1. Conta i bastoncini e i cubetti, poi tocca la tessera che risponde.",
+	"place_tray_hint": "Conta i bastoncini lunghi a decine e i cubetti piccoli a unità. Tocca la tessera del numero.",
 	"blend_name": "Unisci i suoni",
 	"blend_desc": "Vedi due parti di suono. Tocca l'immagine della parola.",
 	"blend_prompt": "Unisci i suoni. Quale immagine è?",
