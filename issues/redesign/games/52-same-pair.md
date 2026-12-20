@@ -1,10 +1,11 @@
 # Game: Same or not (`same-pair`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Shape pattern (shape-pattern)](51-shape-pattern.md)
-**Status:** open (blocked)
-**Order:** 52 of 101 — remaining, area order
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — expanded parallel lane (user-authorized max-parallel window, 2026-12-20); adjacent Logic tickets run in the same lane.
+**Status:** claimed (parallel lane; in progress)
+**Parallel lane:** round 1 starting 2026-12-20 with same-pair; rolled into the lane freed by letter-case round 1 alongside 36–51 round 1.
+**Order:** 52 of 100 — remaining, area order
 
 **Area:** Logic · **Access:** Paid
 **Current shape:** kind `choice`; native `itemRow`; web `src/routes/play/same-pair/`; iOS builder `scripts/ios/builders/logic.mjs`.
