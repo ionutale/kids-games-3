@@ -5,6 +5,20 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { BEF_LEVELS, MAX_BEF_LEVEL } from '#lib/before-after.js';
 	import { loadProgress } from '#lib/progress.js';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
 
@@ -30,7 +44,7 @@
 	<p style="margin: 0.25rem 0 0; color: var(--ink-soft);">{m.chooseLevel()}</p>
 
 	<ol class="level-path">
-		{#each BEF_LEVELS as entry (entry.level)}
+		{#each BEF_LEVELS as entry, i (entry.level)}
 			{@const open = isLevelOpen(cleared, entry.level)}
 			<li>
 				<a
@@ -45,7 +59,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="tile-letter">B</span>
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

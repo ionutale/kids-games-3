@@ -302,6 +302,8 @@
 	"bef_prompt_after": "Quale lettera viene dopo?",
 	"bef_hint_before": "Dì l'alfabeto. Cosa viene appena prima?",
 	"bef_hint_after": "Dì l'alfabeto. Cosa viene appena dopo?",
+	"bef_train_hint": "Tocca il biglietto che completa il treno delle lettere.",
+	"bef_train_help": "Dì l'alfabeto. Trova la lettera appena prima o appena dopo il vagone di mezzo, poi tocca il suo biglietto.",
 	"rhyme_name": "Rima",
 	"rhyme_desc": "Vedi una parola. Tocca quella che fa rima.",
 	"rhyme_prompt": "Quale parola fa rima?",

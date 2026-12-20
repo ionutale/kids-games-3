@@ -302,6 +302,8 @@
 	"bef_prompt_after": "Welcher Buchstabe kommt danach?",
 	"bef_hint_before": "Sag das Alphabet. Was kommt direkt davor?",
 	"bef_hint_after": "Sag das Alphabet. Was kommt direkt danach?",
+	"bef_train_hint": "Tippe das Ticket, das den Buchstaben-Zug vervollständigt.",
+	"bef_train_help": "Sag das Alphabet. Finde den Buchstaben direkt vor oder nach dem mittleren Wagen und tippe dann sein Ticket.",
 	"rhyme_name": "Reimpaar",
 	"rhyme_desc": "Sieh ein Wort. Tippe das Wort, das sich reimt.",
 	"rhyme_prompt": "Welches Wort reimt sich?",
