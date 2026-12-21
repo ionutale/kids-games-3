@@ -661,6 +661,8 @@
 	"habitat_land": "Pământ",
 	"habitat_water": "Apă",
 	"habitat_air": "Aer",
+	"habitat_scene_hint": "Atinge zona unde merge: pământ, apă sau aer.",
+	"habitat_scene_help": "Pământul este malul verde, apa este iazul albastru, iar aerul este cerul. Atinge zona unde merge.",
 	"wetdry_name": "Umed sau uscat",
 	"wetdry_desc": "Vezi o scenă. Atinge umed sau uscat.",
 	"wetdry_prompt": "Este umed sau uscat?",

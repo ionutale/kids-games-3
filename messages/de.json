@@ -661,6 +661,8 @@
 	"habitat_land": "Land",
 	"habitat_water": "Wasser",
 	"habitat_air": "Luft",
+	"habitat_scene_hint": "Tippe auf die Zone, in die es gehört: Land, Wasser oder Luft.",
+	"habitat_scene_help": "Land ist die grüne Böschung, Wasser ist der blaue Teich und Luft ist der Himmel. Tippe auf die Zone, in die es gehört.",
 	"wetdry_name": "Nass oder trocken",
 	"wetdry_desc": "Schau eine Szene an. Tippe nass oder trocken.",
 	"wetdry_prompt": "Ist es nass oder trocken?",
