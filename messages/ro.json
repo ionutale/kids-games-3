@@ -648,6 +648,8 @@
 	"inout_desc": "Vezi un loc. Atinge înăuntru sau afară.",
 	"inout_prompt": "Este înăuntru sau afară?",
 	"inout_hint": "Camerele sunt înăuntru. Parcurile și curțile sunt afară.",
+	"inout_door_hint": "Atinge ușa din față pentru înăuntru sau poarta grădinii pentru afară.",
+	"inout_door_help": "Locurile dinăuntru sunt camere, ca dormitorul sau bucătăria. Locurile de afară sunt curți, parcuri și locuri de joacă.",
 	"inout_inside": "Înăuntru",
 	"inout_outside": "Afară",
 	"habitat_name": "Pământ, apă, aer",
