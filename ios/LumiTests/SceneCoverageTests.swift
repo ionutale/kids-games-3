@@ -8,7 +8,7 @@ import UIKit
 /// Task 12 pinned the Numbers and Letters layouts. This suite walks all four
 /// shipped packs, proves every `SceneLayout` the content generator can emit is
 /// implemented, and resolves every scene/payload art reference through
-/// `ArtCatalog` (the 819 exported PDF imagesets).
+/// `ArtCatalog` (the 813 exported PDF imagesets).
 @Suite struct SceneCoverageTests {
     private let catalog = ContentCatalog()
 
