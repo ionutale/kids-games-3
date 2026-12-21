@@ -5,7 +5,20 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_INSIDE_OUTSIDE_LEVEL, INSIDE_OUTSIDE_LEVELS } from '#lib/inside-outside.js';
 	import { loadProgress } from '#lib/progress.js';
-	import InsideOutsideArt from '#lib/components/InsideOutsideArt.svelte';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
 
@@ -31,7 +44,7 @@
 	<p style="margin: 0.25rem 0 0; color: var(--ink-soft);">{m.chooseLevel()}</p>
 
 	<ol class="level-path">
-		{#each INSIDE_OUTSIDE_LEVELS as entry (entry.level)}
+		{#each INSIDE_OUTSIDE_LEVELS as entry, i (entry.level)}
 			{@const open = isLevelOpen(cleared, entry.level)}
 			<li>
 				<a
@@ -46,7 +59,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="inout-thumb" aria-hidden="true"><InsideOutsideArt scene="bedroom" /></span>
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

@@ -650,6 +650,8 @@
 	"inout_desc": "See a place. Tap inside or outside.",
 	"inout_prompt": "Is it inside or outside?",
 	"inout_hint": "Rooms are inside. Parks and yards are outside.",
+	"inout_door_hint": "Tap the front door for inside or the garden gate for outside.",
+	"inout_door_help": "Inside places are rooms, like a bedroom or a kitchen. Outside places are yards, parks and playgrounds.",
 	"inout_inside": "Inside",
 	"inout_outside": "Outside",
 	"habitat_name": "Land, water, air",

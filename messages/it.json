@@ -650,6 +650,8 @@
 	"inout_desc": "Guarda un posto. Tocca dentro o fuori.",
 	"inout_prompt": "È dentro o fuori?",
 	"inout_hint": "Le stanze sono dentro. Parchi e cortili sono fuori.",
+	"inout_door_hint": "Tocca la porta di casa per dentro o il cancello del giardino per fuori.",
+	"inout_door_help": "I posti dentro sono stanze, come la cameretta o la cucina. I posti fuori sono cortili, parchi e parchi giochi.",
 	"inout_inside": "Dentro",
 	"inout_outside": "Fuori",
 	"habitat_name": "Terra, acqua, aria",

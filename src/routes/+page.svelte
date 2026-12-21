@@ -17,7 +17,6 @@
 	import ClothesArt from '#lib/components/ClothesArt.svelte';
 	import WeightArt from '#lib/components/WeightArt.svelte';
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
-	import InsideOutsideArt from '#lib/components/InsideOutsideArt.svelte';
 	import LandWaterAirArt from '#lib/components/LandWaterAirArt.svelte';
 	import WetDryArt from '#lib/components/WetDryArt.svelte';
 	import HotColdArt from '#lib/components/HotColdArt.svelte';
@@ -1107,9 +1106,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.inout_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="inout-thumb" aria-hidden="true"><InsideOutsideArt scene="bedroom" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.inout_name()}</h2>
 		<p>{m.inout_desc()}</p>

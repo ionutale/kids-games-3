@@ -650,6 +650,8 @@
 	"inout_desc": "Schau einen Ort an. Tippe drinnen oder draußen.",
 	"inout_prompt": "Ist es drinnen oder draußen?",
 	"inout_hint": "Zimmer sind drinnen. Parks und Höfe sind draußen.",
+	"inout_door_hint": "Tippe auf die Haustür für drinnen oder das Gartentor für draußen.",
+	"inout_door_help": "Drinnen sind Zimmer, wie Schlafzimmer oder Küche. Draußen sind Höfe, Parks und Spielplätze.",
 	"inout_inside": "Drinnen",
 	"inout_outside": "Draußen",
 	"habitat_name": "Land, Wasser, Luft",
