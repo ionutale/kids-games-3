@@ -807,6 +807,8 @@
 	"fullempty_hint": "Pieno ha qualcosa dentro. Vuoto no.",
 	"fullempty_full": "Pieno",
 	"fullempty_empty": "Vuoto",
+	"fullempty_picnic_hint": "Tocca la carta Pieno o Vuoto sulla coperta da picnic.",
+	"fullempty_picnic_help": "Pieno ha qualcosa dentro, vuoto non ha niente. Guarda il contenitore sul tagliere e tocca la carta giusta.",
 	"stopgo_name": "Stop o vai",
 	"stopgo_desc": "Guarda un semaforo o un cartello. Tocca stop o vai.",
 	"stopgo_prompt": "Stop o vai?",

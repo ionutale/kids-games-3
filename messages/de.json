@@ -807,6 +807,8 @@
 	"fullempty_hint": "Voll hat etwas drin. Leer nicht.",
 	"fullempty_full": "Voll",
 	"fullempty_empty": "Leer",
+	"fullempty_picnic_hint": "Tippe auf die Karte Voll oder Leer auf der Picknickdecke.",
+	"fullempty_picnic_help": "Voll hat etwas drin, leer hat nichts. Schau dir den Behälter auf dem Brett an und tippe auf die passende Karte.",
 	"stopgo_name": "Stopp oder los",
 	"stopgo_desc": "Sieh dir ein Licht oder ein Schild an. Tippe Stopp oder Los.",
 	"stopgo_prompt": "Stopp oder los?",
