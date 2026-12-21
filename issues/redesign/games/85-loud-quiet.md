@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `loud-quiet` game (page, log
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-loud-quiet` on branch `prototype/loud-quiet/round-1`, dev port 5359. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/loud-quiet/round-1` (`f05758e`, pushed; dev port 5359; base `a002c07`). Three mechanics: **A Sound pads meadow** (sunny meadow cue bubble + two big sound pads), **B Volume fader studio** (night studio, wooden fader with sliding knob), **C Sound seesaw** (garden seesaw plank with hanging pans; tapping a pan tips beam). 4 demo boards from seeded `pickRounds`; shared `BatchSceneArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1471 checks passed, zero errors; 19 shots in `loud-quiet-r1-shots/`. Try `http://100.95.171.37:5359/en/play/loud-quiet/prototype?variant=A|B|C`.
 
