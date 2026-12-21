@@ -608,6 +608,8 @@
 	"heavy_light_prompt_word": "leichter",
 	"heavy_light_prompt_tail": "?",
 	"heavy_hint": "Denk nach, was die Waage nach unten tippt. Das ist schwerer.",
+	"heavy_seesaw_hint": "Tippe auf der Wippe den Sitz an, der zur Frage passt.",
+	"heavy_seesaw_help": "Die schwerere Seite der Wippe geht nach unten, die leichtere nach oben. Tippe den Sitz an, der zur Frage passt.",
 	"heavy_feather": "Feder",
 	"heavy_balloon": "Ballon",
 	"heavy_leaf": "Blatt",
