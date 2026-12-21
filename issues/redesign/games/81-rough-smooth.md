@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `rough-smooth` game (page, l
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-rough-smooth` on branch `prototype/rough-smooth/round-1`, dev port 5355. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/rough-smooth/round-1` (`9cd85c7`, pushed; dev port 5355; base `a002c07`). Three mechanics: **A Texture table** (cosy playroom, framed surface card, bumpy cork vs glossy glass mats), **B Sorting baskets** (sunny garden, surface crate, burlap vs porcelain baskets), **C Two-way lever** (gallery wall, gilded frame, two-way needle lever). 4 demo boards (L1 bark, L4 glass, L7 pinecone, L10 marble); shared `BatchSceneArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1296 checks passed, zero errors; 19 shots in `rough-smooth-r1-shots/`. Try `http://100.95.171.37:5355/en/play/rough-smooth/prototype?variant=A|B|C`.
 
