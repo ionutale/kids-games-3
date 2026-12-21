@@ -251,6 +251,8 @@
 	"pos_hint_last": "Este în dreapta.",
 	"pos_hint_middle": "Este la mijloc.",
 	"pos_hint_second": "Numără unul din stânga.",
+	"pos_row_hint": "Atinge fructul la locul potrivit în șirul din grădina lui Bunny.",
+	"pos_row_help": "Privește șirul de la stânga la dreapta. Numără din stânga ca să găsești fructul cerut.",
 	"match_name": "La fel cu numărul",
 	"match_desc": "Vezi un număr. Atinge grupul cu atâtea fructe.",
 	"match_tap": "Atinge grupul.",

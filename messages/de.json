@@ -251,6 +251,8 @@
 	"pos_hint_last": "Er ist rechts.",
 	"pos_hint_middle": "Er ist in der Mitte.",
 	"pos_hint_second": "Zähle eins von links.",
+	"pos_row_hint": "Tippe das Obst an der richtigen Stelle in Bunnys Gartenreihe an.",
+	"pos_row_help": "Schau die Reihe von links nach rechts an. Zähle von links, um das genannte Obst zu finden.",
 	"match_name": "Gleich die Zahl",
 	"match_desc": "Sieh eine Zahl. Tippe die Gruppe mit genauso viel Obst.",
 	"match_tap": "Tippe die Gruppe.",
