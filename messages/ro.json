@@ -878,6 +878,8 @@
 	"solidliq_desc": "Vezi materia. Atinge solid sau lichid.",
 	"solidliq_prompt": "Solid sau lichid?",
 	"solidliq_hint": "Cuburile sunt solide. Apa este lichidă.",
+	"solidliq_kitchen_hint": "Atinge lada pentru solid sau borcanul pentru lichid.",
+	"solidliq_kitchen_help": "Cuburile, pietrele și gheața sunt solide — merg în ladă. Apa, sucul și laptele sunt lichide — merg în borcan.",
 	"solidliq_solid": "Solid",
 	"solidliq_liquid": "Lichid",
 	"dna_name": "Animal de zi sau de noapte",

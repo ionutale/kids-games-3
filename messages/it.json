@@ -878,6 +878,8 @@
 	"solidliq_desc": "Guarda la materia. Tocca solido o liquido.",
 	"solidliq_prompt": "Solido o liquido?",
 	"solidliq_hint": "I blocchi sono solidi. L'acqua è liquida.",
+	"solidliq_kitchen_hint": "Tocca la cassa per il solido o la giara per il liquido.",
+	"solidliq_kitchen_help": "I blocchi, i sassi e il ghiaccio sono solidi: vanno nella cassa. L'acqua, il succo e il latte sono liquidi: vanno nella giara.",
 	"solidliq_solid": "Solido",
 	"solidliq_liquid": "Liquido",
 	"dna_name": "Animale di giorno o di notte",

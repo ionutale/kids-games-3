@@ -878,6 +878,8 @@
 	"solidliq_desc": "Sieh dir einen Stoff an. Tippe fest oder flüssig.",
 	"solidliq_prompt": "Fest oder flüssig?",
 	"solidliq_hint": "Bausteine sind fest. Wasser ist flüssig.",
+	"solidliq_kitchen_hint": "Tippe auf die Kiste für fest oder auf das Glas für flüssig.",
+	"solidliq_kitchen_help": "Bausteine, Steine und Eis sind fest — sie gehören in die Kiste. Wasser, Saft und Milch sind flüssig — sie gehören ins Glas.",
 	"solidliq_solid": "Fest",
 	"solidliq_liquid": "Flüssig",
 	"dna_name": "Tag- oder Nachttier",
