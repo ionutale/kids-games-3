@@ -2,7 +2,22 @@
 	/** Scene art for batch-25 classify games: realistic sticker when available, legacy SVG otherwise. */
 	import { artKeyForComponent, stickerForKey } from '#lib/art/stickers.js';
 	import StickerImage from './StickerImage.svelte';
+	import AskGrabArt from './AskGrabArt.svelte';
+	import CleanDirtyArt from './CleanDirtyArt.svelte';
+	import DayNightAnimalArt from './DayNightAnimalArt.svelte';
+	import FrontBehindArt from './FrontBehindArt.svelte';
+	import FullEmptyArt from './FullEmptyArt.svelte';
+	import HardSoftArt from './HardSoftArt.svelte';
+	import InOnUnderArt from './InOnUnderArt.svelte';
+	import LoudQuietArt from './LoudQuietArt.svelte';
+	import MagnetOrNotArt from './MagnetOrNotArt.svelte';
+	import MorningEveningArt from './MorningEveningArt.svelte';
+	import NewOldArt from './NewOldArt.svelte';
+	import ObjectSizeArt from './ObjectSizeArt.svelte';
 	import PushPullArt from './PushPullArt.svelte';
+	import RoughSmoothArt from './RoughSmoothArt.svelte';
+	import SolidLiquidArt from './SolidLiquidArt.svelte';
+	import StopGoArt from './StopGoArt.svelte';
 
 	let { game, scene, label = '' }: { game: string; scene: string; label?: string } = $props();
 	const artKey = $derived(artKeyForComponent('BatchSceneArt', { game, scene }) ?? '');
@@ -13,8 +28,38 @@
 
 {#if sticker}
 	<StickerImage {artKey} {label} class="batch-scene-art" />
+{:else if game === 'ask-grab'}
+	<AskGrabArt {scene} />
+{:else if game === 'clean-dirty'}
+	<CleanDirtyArt {scene} />
+{:else if game === 'day-night-animal'}
+	<DayNightAnimalArt {scene} />
+{:else if game === 'front-behind'}
+	<FrontBehindArt {scene} />
+{:else if game === 'full-empty'}
+	<FullEmptyArt {scene} />
+{:else if game === 'hard-soft'}
+	<HardSoftArt {scene} />
+{:else if game === 'in-on-under'}
+	<InOnUnderArt {scene} />
+{:else if game === 'loud-quiet'}
+	<LoudQuietArt {scene} />
+{:else if game === 'magnet-or-not'}
+	<MagnetOrNotArt {scene} />
+{:else if game === 'morning-evening'}
+	<MorningEveningArt {scene} />
+{:else if game === 'new-old'}
+	<NewOldArt {scene} />
+{:else if game === 'object-size'}
+	<ObjectSizeArt {scene} />
 {:else if game === 'push-pull'}
 	<PushPullArt {scene} />
+{:else if game === 'rough-smooth'}
+	<RoughSmoothArt {scene} />
+{:else if game === 'solid-liquid'}
+	<SolidLiquidArt {scene} />
+{:else if game === 'stop-go'}
+	<StopGoArt {scene} />
 {:else}
 	<svg class="batch-scene-art" viewBox="0 0 120 120" role="img" aria-hidden="true">
 		<rect width="120" height="120" rx="18" fill={`hsl(${hue} 45% 88%)`} />
