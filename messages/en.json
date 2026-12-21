@@ -251,6 +251,8 @@
 	"pos_hint_last": "It is on the right.",
 	"pos_hint_middle": "It is in the middle.",
 	"pos_hint_second": "Count one from the left.",
+	"pos_row_hint": "Tap the fruit in the right place in Bunny's garden row.",
+	"pos_row_help": "Look at the row from left to right. Count from the left to find the named fruit.",
 	"match_name": "Match the number",
 	"match_desc": "See a number. Tap the pile with that many fruit.",
 	"match_tap": "Tap the pile.",

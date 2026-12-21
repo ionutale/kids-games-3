@@ -583,7 +583,7 @@
 
 <section class="card game-card" aria-label={m.pos_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<FruitArt fruit="banana" />
+		<FruitArt fruit="strawberry" />
 	</div>
 	<div>
 		<h2>{m.pos_name()}</h2>

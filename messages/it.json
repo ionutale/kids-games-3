@@ -251,6 +251,8 @@
 	"pos_hint_last": "È a destra.",
 	"pos_hint_middle": "È in mezzo.",
 	"pos_hint_second": "Conta uno da sinistra.",
+	"pos_row_hint": "Tocca il frutto al posto giusto nella fila dell'orto di Bunny.",
+	"pos_row_help": "Guarda la fila da sinistra a destra. Conta da sinistra per trovare il frutto indicato.",
 	"match_name": "Uguale al numero",
 	"match_desc": "Vedi un numero. Tocca il gruppo con tanti frutti.",
 	"match_tap": "Tocca il gruppo.",
