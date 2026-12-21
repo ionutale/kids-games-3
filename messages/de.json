@@ -324,6 +324,8 @@
 	"sort_desc": "Tippe eine Form, dann ihre Farbgruppe.",
 	"sort_prompt": "Lege jede Form in ihre Farbe.",
 	"sort_hint": "Tippe zuerst eine Form. Dann tippe die passende Farbe.",
+	"sort_station_hint": "Schau dir die Form auf dem Sternenfeld an und tippe auf die Rutsche mit derselben Farbe.",
+	"sort_station_help": "Die Form hat eine Farbe. Finde die Rutsche mit genau dieser Farbe und tippe darauf.",
 	"shadow_name": "Schatten finden",
 	"shadow_desc": "Sieh eine Silhouette. Tippe das passende Bild.",
 	"shadow_prompt": "Welches Bild passt zum Schatten?",
