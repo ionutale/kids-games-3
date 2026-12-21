@@ -831,6 +831,8 @@
 	"roughsmooth_hint": "Bark is rough. Glass is smooth.",
 	"roughsmooth_rough": "Rough",
 	"roughsmooth_smooth": "Smooth",
+	"roughsmooth_table_hint": "Tap the bumpy or glossy mat that matches the surface.",
+	"roughsmooth_table_help": "Bumpy cork is rough. Glossy blue glass is smooth. Tap the mat that matches the surface.",
 	"objsize_name": "Big or small",
 	"objsize_desc": "See one thing. Tap big or small.",
 	"objsize_prompt": "Is it big or small?",

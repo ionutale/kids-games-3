@@ -831,6 +831,8 @@
 	"roughsmooth_hint": "Rinde ist rau. Glas ist glatt.",
 	"roughsmooth_rough": "Rau",
 	"roughsmooth_smooth": "Glatt",
+	"roughsmooth_table_hint": "Tippe auf die knubbelige oder die glänzende Matte, die zur Oberfläche passt.",
+	"roughsmooth_table_help": "Knubbeliger Kork ist rau. Glänzendes blaues Glas ist glatt. Tippe auf die Matte, die zur Oberfläche passt.",
 	"objsize_name": "Groß oder klein",
 	"objsize_desc": "Sieh dir eine Sache an. Tippe groß oder klein.",
 	"objsize_prompt": "Ist es groß oder klein?",

@@ -831,6 +831,8 @@
 	"roughsmooth_hint": "Scoarța este aspră. Sticla este netedă.",
 	"roughsmooth_rough": "Aspru",
 	"roughsmooth_smooth": "Neted",
+	"roughsmooth_table_hint": "Atinge plăcuța cu denivelări sau pe cea lucioasă care se potrivește cu suprafața.",
+	"roughsmooth_table_help": "Pluta cu denivelări este aspră. Sticla albastră lucioasă este netedă. Atinge plăcuța care se potrivește cu suprafața.",
 	"objsize_name": "Mare sau mic",
 	"objsize_desc": "Vezi un lucru. Atinge mare sau mic.",
 	"objsize_prompt": "Este mare sau mic?",
