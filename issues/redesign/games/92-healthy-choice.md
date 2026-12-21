@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `healthy-choice` game (page,
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** final expanded parallel lane; prototype worktree `prototype-healthy-choice` on branch `prototype/healthy-choice/round-1`, dev port 5381. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/healthy-choice/round-1` (`455c6f8`, pushed; dev port 5381; base `4ceac97`). Three mechanics: **A Picnic plate pick** (sunny gingham picnic, two snacks on plates; tap the grow snack → lands in basket with ✓), **B Lunchbox pack** (sunny kitchen; pick a snack then tap open lunchbox to pack), **C Garden grow plot** (fenced garden with grow chart; tap the soil plot under the grow snack → sprout pops, chart climbs). 4 demo boards (4 healthy foods, 4 treats, both sides); shared `FoodArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1152 checks passed, zero errors; 19 shots in `healthy-choice-r1-shots/`. Try `http://100.95.171.37:5381/en/play/healthy-choice/prototype?variant=A|B|C`.
 
