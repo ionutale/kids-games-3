@@ -407,6 +407,8 @@
 	"months_drop": "Drop it on the empty spot.",
 	"months_tap_slot": "Now tap its empty spot.",
 	"months_slot": "Empty month spot",
+	"months_wheel_hint": "Pick a month seed, then plant it in the open spot on the wheel.",
+	"months_wheel_help": "Say the months in order. Which month seed grows in the open spot?",
 	"month_jan": "January",
 	"month_feb": "February",
 	"month_mar": "March",
