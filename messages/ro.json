@@ -667,6 +667,8 @@
 	"wetdry_hint": "Bălțile și ploaia sunt umede. Prosopul și nisipul sunt uscate.",
 	"wetdry_wet": "Umed",
 	"wetdry_dry": "Uscat",
+	"wetdry_pond_hint": "Privește imaginea cu iazul, apoi atinge butonul cu apă sau butonul cu soare.",
+	"wetdry_pond_help": "Picătura de apă înseamnă umed, iar soarele înseamnă uscat. Privește imaginea și atinge butonul potrivit!",
 	"plantani_name": "Plantă sau animal",
 	"plantani_desc": "Vezi o ființă. Atinge plantă sau animal.",
 	"plantani_prompt": "Este plantă sau animal?",

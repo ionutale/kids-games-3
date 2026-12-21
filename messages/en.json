@@ -667,6 +667,8 @@
 	"wetdry_hint": "Puddles and rain are wet. Towels and sand are dry.",
 	"wetdry_wet": "Wet",
 	"wetdry_dry": "Dry",
+	"wetdry_pond_hint": "Look at the pond picture, then tap the water pad or the sun pad.",
+	"wetdry_pond_help": "A water droplet means wet, a sun means dry. Look at the picture and tap the matching pad!",
 	"plantani_name": "Plant or animal",
 	"plantani_desc": "See a living thing. Tap plant or animal.",
 	"plantani_prompt": "Is it a plant or an animal?",

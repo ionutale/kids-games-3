@@ -667,6 +667,8 @@
 	"wetdry_hint": "Pfützen und Regen sind nass. Handtücher und Sand sind trocken.",
 	"wetdry_wet": "Nass",
 	"wetdry_dry": "Trocken",
+	"wetdry_pond_hint": "Schau dir das Teichbild an und tippe dann auf die Wassertaste oder die Sonnentaste.",
+	"wetdry_pond_help": "Ein Wassertropfen bedeutet nass, eine Sonne bedeutet trocken. Schau dir das Bild an und tippe auf die passende Taste!",
 	"plantani_name": "Pflanze oder Tier",
 	"plantani_desc": "Schau ein Lebewesen an. Tippe Pflanze oder Tier.",
 	"plantani_prompt": "Ist es eine Pflanze oder ein Tier?",
