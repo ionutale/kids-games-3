@@ -793,6 +793,8 @@
 	"hotcold_desc": "Guarda una scena. Tocca caldo o freddo.",
 	"hotcold_prompt": "È caldo o freddo?",
 	"hotcold_hint": "Il sole e la zuppa sono caldi. La neve e il ghiaccio sono freddi.",
+	"hotcold_thermo_hint": "Tocca Caldo o Freddo alle estremità del termometro.",
+	"hotcold_thermo_help": "Il sole e la zuppa fanno salire il mercurio: sono caldi. La neve e il ghiaccio lo fanno scendere: sono freddi.",
 	"hotcold_hot": "Caldo",
 	"hotcold_cold": "Freddo",
 	"loudquiet_name": "Forte o piano",

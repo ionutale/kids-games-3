@@ -19,7 +19,6 @@
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
 	import LandWaterAirArt from '#lib/components/LandWaterAirArt.svelte';
 	import WetDryArt from '#lib/components/WetDryArt.svelte';
-	import HotColdArt from '#lib/components/HotColdArt.svelte';
 	import BatchSceneArt from '#lib/components/BatchSceneArt.svelte';
 	import FirstSoundArt from '#lib/components/FirstSoundArt.svelte';
 	import PlantAnimalArt from '#lib/components/PlantAnimalArt.svelte';
@@ -1363,9 +1362,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.hotcold_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true"><HotColdArt scene="sun" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.hotcold_name()}</h2>
 		<p>{m.hotcold_desc()}</p>

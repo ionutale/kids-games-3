@@ -793,6 +793,8 @@
 	"hotcold_desc": "Vezi o scenă. Atinge cald sau rece.",
 	"hotcold_prompt": "Este cald sau rece?",
 	"hotcold_hint": "Soarele și supa sunt calde. Zăpada și gheața sunt reci.",
+	"hotcold_thermo_hint": "Atinge Cald sau Rece la capetele termometrului.",
+	"hotcold_thermo_help": "Soarele și supa fac mercurul să urce: sunt calde. Zăpada și gheața îl fac să coboare: sunt reci.",
 	"hotcold_hot": "Cald",
 	"hotcold_cold": "Rece",
 	"loudquiet_name": "Tare sau încet",

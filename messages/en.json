@@ -793,6 +793,8 @@
 	"hotcold_desc": "See a scene. Tap hot or cold.",
 	"hotcold_prompt": "Is it hot or cold?",
 	"hotcold_hint": "Sun and soup are hot. Snow and ice are cold.",
+	"hotcold_thermo_hint": "Tap Hot or Cold at the ends of the thermometer.",
+	"hotcold_thermo_help": "The sun and soup make the mercury rise: they are hot. Snow and ice make it drop: they are cold.",
 	"hotcold_hot": "Hot",
 	"hotcold_cold": "Cold",
 	"loudquiet_name": "Loud or quiet",
