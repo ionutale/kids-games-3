@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `living-nonliving` game (pag
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-living-nonliving` on branch `prototype/living-nonliving/round-1`, dev port 5349. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/living-nonliving/round-1` (`ce1971c`, pushed; dev port 5349; base `a002c07`). Three mechanics: **A Sorting baskets** (sunny meadow picnic, framed easel picture + woven living/nonliving baskets), **B Life detector** (Lumi's lab scanner window, swinging gauge needle + two light-up pads), **C Garden gates** (garden fork with bubble picture, dashed paths and two arched gates). 4 demo boards (cat, rock, fish, car); shared `BatchSceneArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1584 checks passed, zero errors; 19 shots in `living-nonliving-r1-shots/`. Try `http://100.95.171.37:5349/en/play/living-nonliving/prototype?variant=A|B|C`.
 
