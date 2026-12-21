@@ -10,7 +10,6 @@
 	import StepArt from '#lib/components/StepArt.svelte';
 	import BrushArt from '#lib/components/BrushArt.svelte';
 	import BathArt from '#lib/components/BathArt.svelte';
-	import ClockArt from '#lib/components/ClockArt.svelte';
 	import SeasonArt from '#lib/components/SeasonArt.svelte';
 	import WeatherArt from '#lib/components/WeatherArt.svelte';
 	import LeftRightArt from '#lib/components/LeftRightArt.svelte';
@@ -774,7 +773,7 @@
 
 <section class="card game-card" aria-label={m.time_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="time-thumb" aria-hidden="true"><ClockArt hour={8} part="morning" /></span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.time_name()}</h2>

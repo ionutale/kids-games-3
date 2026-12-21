@@ -339,6 +339,8 @@
 	"time_morning": "Morning",
 	"time_day": "Day",
 	"time_night": "Night",
+	"time_tower_hint": "Tap the wooden plaque that matches the clock.",
+	"time_tower_help": "Look at the clock tower: the sky shows morning, day or night, and the short hand shows the hour.",
 	"season_name": "Seasons",
 	"season_desc": "A seasonal postcard arrives on the golden desk. Tap or drag it into the right mailbox!",
 	"season_prompt": "Which season is this?",
