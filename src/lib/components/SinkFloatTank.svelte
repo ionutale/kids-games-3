@@ -19,21 +19,81 @@
 		class:floating={result === 'float'}
 	>
 		{#if object === 'rock'}
-			<svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="14" ry="10" fill="#8a8070" /><ellipse cx="16" cy="18" rx="5" ry="3" fill="#a09888" opacity="0.6" /></svg>
+			<svg viewBox="0 0 40 40">
+				<ellipse cx="20" cy="22" rx="14" ry="10" fill="#8a8070" /><ellipse
+					cx="16"
+					cy="18"
+					rx="5"
+					ry="3"
+					fill="#a09888"
+					opacity="0.6"
+				/>
+			</svg>
 		{:else if object === 'key'}
-			<svg viewBox="0 0 40 40"><circle cx="14" cy="14" r="7" fill="none" stroke="#c0a040" stroke-width="4" /><rect x="18" y="12" width="16" height="4" rx="1" fill="#c0a040" /><rect x="28" y="16" width="3" height="6" fill="#c0a040" /><rect x="24" y="16" width="3" height="4" fill="#c0a040" /></svg>
+			<svg viewBox="0 0 40 40">
+				<circle cx="14" cy="14" r="7" fill="none" stroke="#c0a040" stroke-width="4" /><rect
+					x="18"
+					y="12"
+					width="16"
+					height="4"
+					rx="1"
+					fill="#c0a040"
+				/><rect x="28" y="16" width="3" height="6" fill="#c0a040" /><rect
+					x="24"
+					y="16"
+					width="3"
+					height="4"
+					fill="#c0a040"
+				/>
+			</svg>
 		{:else if object === 'coin'}
-			<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="#f0c060" stroke="#d4a020" stroke-width="3" /><text x="20" y="25" text-anchor="middle" font-size="12" fill="#a07010" font-weight="700">1</text></svg>
+			<svg viewBox="0 0 40 40">
+				<circle cx="20" cy="20" r="12" fill="#f0c060" stroke="#d4a020" stroke-width="3" /><text
+					x="20"
+					y="25"
+					text-anchor="middle"
+					font-size="12"
+					fill="#a07010"
+					font-weight="700"
+				>
+					1
+				</text>
+			</svg>
 		{:else if object === 'leaf'}
-			<svg viewBox="0 0 40 40"><path d="M20,6 C32,14 32,28 20,34 C8,28 8,14 20,6 Z" fill="#6fbf73" /><path d="M20,8 V32" stroke="#4a8a4a" stroke-width="2" /></svg>
+			<svg viewBox="0 0 40 40">
+				<path d="M20,6 C32,14 32,28 20,34 C8,28 8,14 20,6 Z" fill="#6fbf73" /><path
+					d="M20,8 V32"
+					stroke="#4a8a4a"
+					stroke-width="2"
+				/>
+			</svg>
 		{:else if object === 'cork'}
-			<svg viewBox="0 0 40 40"><rect x="12" y="10" width="16" height="20" rx="3" fill="#d4a574" stroke="#b08050" stroke-width="2" /><path d="M14,16 H26 M14,22 H26" stroke="#b08050" stroke-width="1.5" /></svg>
+			<svg viewBox="0 0 40 40">
+				<rect
+					x="12"
+					y="10"
+					width="16"
+					height="20"
+					rx="3"
+					fill="#d4a574"
+					stroke="#b08050"
+					stroke-width="2"
+				/><path d="M14,16 H26 M14,22 H26" stroke="#b08050" stroke-width="1.5" />
+			</svg>
 		{:else}
-			<svg viewBox="0 0 40 40"><path d="M6,24 L34,24 L28,32 H12 Z" fill="#c45c3a" /><rect x="18" y="8" width="3" height="16" fill="#8b5a3c" /><path d="M21,10 L32,18 H21 Z" fill="#fff8e0" /></svg>
+			<svg viewBox="0 0 40 40">
+				<path d="M6,24 L34,24 L28,32 H12 Z" fill="#c45c3a" /><rect
+					x="18"
+					y="8"
+					width="3"
+					height="16"
+					fill="#8b5a3c"
+				/><path d="M21,10 L32,18 H21 Z" fill="#fff8e0" />
+			</svg>
 		{/if}
 	</div>
 	{#if result !== null}
-		<div class="sf-splash" class:splash-on></div>
+		<div class="sf-splash splash-on"></div>
 	{/if}
 	<div class="sf-water">
 		<svg class="sf-wave" viewBox="0 0 200 24" preserveAspectRatio="none">
@@ -107,10 +167,25 @@
 		background: rgba(255, 255, 255, 0.5);
 		animation: sf-bubble 2.6s ease-in infinite;
 	}
-	.sf-bubble.b1 { left: 18%; }
-	.sf-bubble.b2 { left: 40%; width: 0.35rem; height: 0.35rem; animation-delay: 0.7s; }
-	.sf-bubble.b3 { left: 62%; animation-delay: 1.3s; }
-	.sf-bubble.b4 { left: 80%; width: 0.4rem; height: 0.4rem; animation-delay: 1.9s; }
+	.sf-bubble.b1 {
+		left: 18%;
+	}
+	.sf-bubble.b2 {
+		left: 40%;
+		width: 0.35rem;
+		height: 0.35rem;
+		animation-delay: 0.7s;
+	}
+	.sf-bubble.b3 {
+		left: 62%;
+		animation-delay: 1.3s;
+	}
+	.sf-bubble.b4 {
+		left: 80%;
+		width: 0.4rem;
+		height: 0.4rem;
+		animation-delay: 1.9s;
+	}
 	.sf-object {
 		position: absolute;
 		left: 50%;
@@ -162,20 +237,44 @@
 		z-index: 5;
 	}
 	@keyframes sf-wave {
-		0%, 100% { transform: translateX(0); }
-		50% { transform: translateX(14%); }
+		0%,
+		100% {
+			transform: translateX(0);
+		}
+		50% {
+			transform: translateX(14%);
+		}
 	}
 	@keyframes sf-bubble {
-		0% { transform: translateY(0); opacity: 0; }
-		15% { opacity: 0.75; }
-		100% { transform: translateY(-5rem); opacity: 0; }
+		0% {
+			transform: translateY(0);
+			opacity: 0;
+		}
+		15% {
+			opacity: 0.75;
+		}
+		100% {
+			transform: translateY(-5rem);
+			opacity: 0;
+		}
 	}
 	@keyframes sf-bob {
-		0%, 100% { transform: translateX(-50%) translateY(0) rotate(-4deg); }
-		50% { transform: translateX(-50%) translateY(-10px) rotate(4deg); }
+		0%,
+		100% {
+			transform: translateX(-50%) translateY(0) rotate(-4deg);
+		}
+		50% {
+			transform: translateX(-50%) translateY(-10px) rotate(4deg);
+		}
 	}
 	@keyframes sf-splash {
-		0% { transform: scale(0.4); opacity: 0.9; }
-		100% { transform: scale(1.8); opacity: 0; }
+		0% {
+			transform: scale(0.4);
+			opacity: 0.9;
+		}
+		100% {
+			transform: scale(1.8);
+			opacity: 0;
+		}
 	}
 </style>

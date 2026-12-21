@@ -677,6 +677,8 @@
 	"sinkfloat_desc": "Wirf es ins Wasser. Tippe sinken oder schwimmen.",
 	"sinkfloat_prompt": "Wird es sinken oder schwimmen?",
 	"sinkfloat_hint": "Schwere Steine sinken. Blätter und Boote schwimmen.",
+	"sinkfloat_tank_hint": "Tippe auf die Wasserlinie, damit es schwimmt, oder auf den Grund, damit es sinkt.",
+	"sinkfloat_tank_help": "Schwere Dinge sinken auf den Grund. Leichte Dinge schwimmen an der Oberfläche.",
 	"sinkfloat_sink": "Sinkt",
 	"sinkfloat_float": "Schwimmt",
 	"dayjobs_name": "Berufe",

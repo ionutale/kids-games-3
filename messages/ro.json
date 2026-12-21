@@ -677,6 +677,8 @@
 	"sinkfloat_desc": "Pune-l în apă. Atinge scufundă sau plutește.",
 	"sinkfloat_prompt": "Se scufundă sau plutește?",
 	"sinkfloat_hint": "Pietrele se scufundă. Frunzele și bărcile plutesc.",
+	"sinkfloat_tank_hint": "Atinge linia apei pentru a pluti sau fundul pentru a se scufunda.",
+	"sinkfloat_tank_help": "Lucrurile grele se scufundă pe fund. Lucrurile ușoare plutesc la suprafață.",
 	"sinkfloat_sink": "Scufundă",
 	"sinkfloat_float": "Plutește",
 	"dayjobs_name": "Meserii",
