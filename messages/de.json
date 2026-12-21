@@ -339,6 +339,8 @@
 	"time_morning": "Morgen",
 	"time_day": "Tag",
 	"time_night": "Nacht",
+	"time_tower_hint": "Tippe auf das Holzschild, das zur Uhr passt.",
+	"time_tower_help": "Schau den Uhrturm an: Der Himmel zeigt Morgen, Tag oder Nacht, und der kurze Zeiger zeigt die Stunde.",
 	"season_name": "Jahreszeiten",
 	"season_desc": "Eine Jahreszeiten-Postkarte kommt auf den goldenen Schreibtisch. Tippe oder ziehe sie in den richtigen Briefkasten!",
 	"season_prompt": "Welche Jahreszeit ist das?",

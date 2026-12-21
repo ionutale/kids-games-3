@@ -339,6 +339,8 @@
 	"time_morning": "Dimineața",
 	"time_day": "Ziua",
 	"time_night": "Noaptea",
+	"time_tower_hint": "Atinge plăcuța de lemn care se potrivește cu ceasul.",
+	"time_tower_help": "Uită-te la turnul cu ceas: cerul arată dimineața, ziua sau noaptea, iar limba scurtă arată ora.",
 	"season_name": "Anotimpuri",
 	"season_desc": "O carte poștală cu anotimpuri ajunge pe biroul auriu. Atinge-o sau trage-o în cutia potrivită!",
 	"season_prompt": "Ce anotimp e?",

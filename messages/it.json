@@ -339,6 +339,8 @@
 	"time_morning": "Mattina",
 	"time_day": "Giorno",
 	"time_night": "Notte",
+	"time_tower_hint": "Tocca la targhetta di legno che corrisponde all'orologio.",
+	"time_tower_help": "Guarda la torre dell'orologio: il cielo mostra mattina, giorno o notte, e la lancetta corta mostra l'ora.",
 	"season_name": "Le stagioni",
 	"season_desc": "Una cartolina stagionale arriva sulla scrivania dorata. Toccala o trascinala nella cassetta giusta!",
 	"season_prompt": "Che stagione è?",
