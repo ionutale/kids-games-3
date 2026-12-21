@@ -624,6 +624,8 @@
 	"daynight_desc": "Guarda il cielo. Tocca giorno o notte.",
 	"daynight_prompt": "È giorno o notte?",
 	"daynight_hint": "Cerca il sole (giorno) oppure la luna e le stelle (notte).",
+	"daynight_window_hint": "Guarda dal finestrino del cielo, poi tocca Giorno o Notte qui sotto.",
+	"daynight_window_help": "Un cielo soleggiato o luminoso vuol dire Giorno. La luna o le stelle vogliono dire Notte. Tocca la persiana giusta!",
 	"daynight_day": "Giorno",
 	"daynight_night": "Notte",
 	"inout_name": "Dentro o fuori",

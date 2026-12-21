@@ -624,6 +624,8 @@
 	"daynight_desc": "Vezi cerul. Atinge zi sau noapte.",
 	"daynight_prompt": "Este zi sau noapte?",
 	"daynight_hint": "Caută soarele (zi) sau luna și stelele (noapte).",
+	"daynight_window_hint": "Privește prin fereastra cerului, apoi atinge Zi sau Noapte mai jos.",
+	"daynight_window_help": "Cerul însorit sau luminos înseamnă Zi. Luna sau stelele înseamnă Noapte. Atinge oblonul potrivit!",
 	"daynight_day": "Zi",
 	"daynight_night": "Noapte",
 	"inout_name": "Înăuntru sau afară",

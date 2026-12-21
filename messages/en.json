@@ -624,6 +624,8 @@
 	"daynight_desc": "See the sky. Tap day or night.",
 	"daynight_prompt": "Is it day or night?",
 	"daynight_hint": "Look for the sun (day) or the moon and stars (night).",
+	"daynight_window_hint": "Look through the sky window, then tap Day or Night below.",
+	"daynight_window_help": "A sunny or bright sky means Day. A moon or stars mean Night. Tap the matching shutter!",
 	"daynight_day": "Day",
 	"daynight_night": "Night",
 	"inout_name": "Inside or outside",
