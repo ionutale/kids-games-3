@@ -928,6 +928,8 @@
 	"inonunder_in": "In",
 	"inonunder_on": "On",
 	"inonunder_under": "Under",
+	"inou_kitchen_hint": "Tap a place mat — or drag the dish onto it.",
+	"inou_kitchen_help": "The pot is in, the table is on, and under the stool is under. Tap the place mat that matches the picture.",
 	"frontbehind_name": "Front or behind",
 	"frontbehind_desc": "See two things. Tap front or behind.",
 	"frontbehind_prompt": "Is it in front or behind?",

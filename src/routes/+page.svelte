@@ -1697,9 +1697,7 @@
 </section>
 <section class="card game-card" aria-label={m.inonunder_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="in-on-under" scene="ball-in" />
-		</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.inonunder_name()}</h2>

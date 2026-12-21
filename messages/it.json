@@ -928,6 +928,8 @@
 	"inonunder_in": "Dentro",
 	"inonunder_on": "Sopra",
 	"inonunder_under": "Sotto",
+	"inou_kitchen_hint": "Tocca una tovaglietta — oppure trascina il piatto sopra.",
+	"inou_kitchen_help": "La pentola è dentro, il tavolo è sopra e sotto lo sgabello è sotto. Tocca la tovaglietta che corrisponde al disegno.",
 	"frontbehind_name": "Davanti o dietro",
 	"frontbehind_desc": "Guarda due cose. Tocca davanti o dietro.",
 	"frontbehind_prompt": "È davanti o dietro?",
