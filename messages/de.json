@@ -365,6 +365,8 @@
 	"days_drop": "Lass ihn auf der leeren Stelle los.",
 	"days_tap_slot": "Jetzt tippe die leere Stelle.",
 	"days_slot": "Leere Tagesstelle",
+	"days_train_hint": "Lade die passenden Tages-Tickets in den Wochenzug.",
+	"days_train_help": "Sag die Tage der Reihe nach, Montag bis Sonntag, und lade das passende Tages-Ticket in den Zug.",
 	"day_mon": "Montag",
 	"day_tue": "Dienstag",
 	"day_wed": "Mittwoch",

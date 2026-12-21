@@ -365,6 +365,8 @@
 	"days_drop": "Lascia sullo spazio vuoto.",
 	"days_tap_slot": "Ora tocca il suo spazio vuoto.",
 	"days_slot": "Spazio giorno vuoto",
+	"days_train_hint": "Carica sul treno della settimana i biglietti dei giorni giusti.",
+	"days_train_help": "Di' i giorni in ordine, da lunedì a domenica, e carica sul treno il biglietto del giorno giusto.",
 	"day_mon": "Lunedì",
 	"day_tue": "Martedì",
 	"day_wed": "Mercoledì",
