@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `open-closed` game (page, lo
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** final expanded parallel lane; prototype worktree `prototype-open-closed` on branch `prototype/open-closed/round-1`, dev port 5377. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/open-closed/round-1` (`71ffdbf`, pushed; dev port 5377; base `4ceac97`). Three mechanics: **A Cozy porch doors** (golden-hour porch, subject in curtained window, two hinged answer doors), **B Playroom switch** (sunny playroom, subject on easel, two-way wooden light switch halves), **C Park basket toss** (sunny park, draggable subject card into two wicker baskets or tap). 4 demo boards (door/box/book, both answers/orders); shared `OpenClosedArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1289 checks passed, zero errors; 19 shots in `open-closed-r1-shots/`. Try `http://100.95.171.37:5377/en/play/open-closed/prototype?variant=A|B|C`.
 
