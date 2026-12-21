@@ -14,7 +14,6 @@
 	import BodyArt from '#lib/components/BodyArt.svelte';
 	import PlaceArt from '#lib/components/PlaceArt.svelte';
 	import FoodArt from '#lib/components/FoodArt.svelte';
-	import PathArt from '#lib/components/PathArt.svelte';
 	import ClothesArt from '#lib/components/ClothesArt.svelte';
 	import WeightArt from '#lib/components/WeightArt.svelte';
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
@@ -1030,7 +1029,7 @@
 
 <section class="card game-card" aria-label={m.path_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="path-thumb" aria-hidden="true"><PathArt layout="straight-right" /></span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.path_name()}</h2>

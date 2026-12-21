@@ -576,6 +576,8 @@
 	"path_desc": "Il blu è l'inizio. Il verde è l'arrivo. Da che parte?",
 	"path_prompt": "Da che parte adesso?",
 	"path_hint": "Segui il sentiero sabbioso dal blu al verde.",
+	"path_trail_hint": "Parti dal blu, arriva al verde.",
+	"path_trail_help": "Segui la fila di puntini dal via blu all'arrivo verde. Da che parte va il sentiero?",
 	"path_up": "su",
 	"path_down": "giù",
 	"path_left": "sinistra",
