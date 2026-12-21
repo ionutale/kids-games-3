@@ -25,3 +25,4 @@ Then fold the chosen design into the real SvelteKit `position` game (page, logic
 
 - **Round 1 builder was interrupted by the OpenCode Go weekly usage limit before writing any files; ticket stays claimed for a follow-up.**
 - **Round 1 built & pushed (2026-12-21):** three mechanics prototypes on `prototype/position/round-1` (`1c91ae5`, port 5287, never merged): **A Picnic fruit row** (gingham picnic blanket, long wooden platter of fruit, bunny guest, honey ring + arrow badge + localized label), **B Market fruit shelf** (striped-awning market stall, bunny shopkeeper, fruit tray on counter), **C Bunny's fruit row** (sunny garden trellis with hanging baskets, bunny gardener). 1322 checks passed, zero errors; shots in `position-r1-shots/`. Awaiting the user's mechanic pick (A/B/C).
+- **Pick (user, 2026-12-21):** **C Bunny's fruit row**; fold now on `feat/fold-position` from main line `54ae43d` (port 5308).
