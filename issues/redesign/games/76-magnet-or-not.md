@@ -25,4 +25,5 @@ Then fold the chosen design into the real SvelteKit `magnet-or-not` game (page, 
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-magnet-or-not` on branch `prototype/magnet-or-not/round-1`, dev port 5350. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/magnet-or-not/round-1` (`230a286`, pushed; dev port 5350; base `a002c07`). Three mechanics: **A Magnet lab** (sunny lab bench, glass dish under swinging horseshoe magnet, Magnet / Not magnet pads), **B Sorting bins** (cosy garden shed table, wooden sorting bins with magnet emblems), **C Magnet crane** (building site crane with magnet hook over crate + two chunky levers; Magnet hoists crate). 4 demo boards from seeded `pickRounds`; shared `BatchSceneArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1280 checks passed, zero errors; 19 shots in `magnet-or-not-r1-shots/`. Try `http://100.95.171.37:5350/en/play/magnet-or-not/prototype?variant=A|B|C`.
+- **Pick (user, 2026-12-21):** chose **C Magnet crane** from Round 1; fold now.
 

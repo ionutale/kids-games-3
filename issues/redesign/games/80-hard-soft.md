@@ -25,4 +25,5 @@ Then fold the chosen design into the real SvelteKit `hard-soft` game (page, logi
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-hard-soft` on branch `prototype/hard-soft/round-1`, dev port 5354. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/hard-soft/round-1` (`973d339`, pushed; dev port 5354; base `a002c07`). Three mechanics: **A Test mat** (sunny lab-garden table, framed `BatchSceneArt` object on blue-striped mat, slate Hard vs blush Soft pads), **B Sorting baskets** (garden stall, stone crate vs plush basket), **C Feel-o-meter lever** (cozy workshop lever ends + big Check button). 4 demo boards derived from seeded `pickRounds`; shared art only (no new art/messages). 1357 checks passed, zero errors; 19 shots in `hard-soft-r1-shots/`. Try `http://100.95.171.37:5354/en/play/hard-soft/prototype?variant=A|B|C`.
+- **Pick (user, 2026-12-21):** chose **A Test mat** from Round 1; fold now.
 

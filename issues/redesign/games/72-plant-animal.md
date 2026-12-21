@@ -25,4 +25,5 @@ Then fold the chosen design into the real SvelteKit `plant-animal` game (page, l
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-plant-animal` on branch `prototype/plant-animal/round-1`, dev port 5346. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/plant-animal/round-1` (`043a4c3`, pushed; dev port 5346; base `a002c07`). Three mechanics: **A Garden gate sort** (sunny garden picket fence, Plant/Animal wooden gates), **B Field guide tabs** (naturalist's desk, magnifier on taped card, Plant/Animal index tabs + honey stamp), **C Nature wheel** (radial explorer wheel with Plant/Animal halves, hub subject, swinging needle). 4 demo boards from seeded `pickRounds`; shared `PlantAnimalArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1352 checks passed, zero errors; 19 shots in `plant-animal-r1-shots/`. Try `http://100.95.171.37:5346/en/play/plant-animal/prototype?variant=A|B|C`.
+- **Pick (user, 2026-12-21):** chose **C Nature wheel** from Round 1; fold now.
 

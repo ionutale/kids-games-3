@@ -25,4 +25,5 @@ Then fold the chosen design into the real SvelteKit `day-night-animal` game (pag
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-day-night-animal` on branch `prototype/day-night-animal/round-1`, dev port 5348. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/day-night-animal/round-1` (`ff48fb1`, pushed; dev port 5348; base `a002c07`). Three mechanics: **A Peekaboo sky** (round porthole animal above hill, two big sky tiles turn window to day/night), **B Puppet doors** (wooden puppet theatre with golden arch; sun/moon doors whose curtains swing open), **C Habitat trail** (split sunny valley / moonlit forest panels; trail token flies into chosen habitat). 4 demo boards from seeded `pickRounds`; shared `BatchSceneArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1358 checks passed, zero errors; 19 shots in `day-night-animal-r1-shots/`. Try `http://100.95.171.37:5348/en/play/day-night-animal/prototype?variant=A|B|C`.
+- **Pick (user, 2026-12-21):** chose **C Habitat trail** from Round 1; fold now.
 

@@ -25,4 +25,5 @@ Then fold the chosen design into the real SvelteKit `object-size` game (page, lo
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-object-size` on branch `prototype/object-size/round-1`, dev port 5353. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/object-size/round-1` (`b26f98f`, pushed; dev port 5353; base `a002c07`). Three mechanics: **A Picture frame pick** (cosy playroom wall, framed `BatchSceneArt` scene, tap Big/Small word under frame), **B Size-lane doors** (sunny garden sign, tall arched Big door vs tiny round Small door; tap the matching door), **C Postcard stamps** (wooden desk postcard, tap Big/Small rubber ink stamp → wax seal stamped on card). 4 demo boards derived from seeded `pickRounds`; shared art only (no new art/messages). 1378 checks passed, zero errors; 19 shots in `object-size-r1-shots/`. Try `http://100.95.171.37:5353/en/play/object-size/prototype?variant=A|B|C`.
+- **Pick (user, 2026-12-21):** chose **B Size-lane doors** from Round 1; fold now.
 
