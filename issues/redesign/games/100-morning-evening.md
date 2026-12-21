@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `morning-evening` game (page
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** final expanded parallel lane; prototype worktree `prototype-morning-evening` on branch `prototype/morning-evening/round-1`, dev port 5389. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/morning-evening/round-1` (`8d6c36d`, pushed; dev port 5389; base `4ceac97`). Three mechanics: **A Sorting trays** (sunny kitchen table, routine card on easel dropped into sunrise Morning / twilight Evening felt trays), **B Routine clock dial** (playroom wall clock with routine window and hour buttons at 9 and 3; hand swings), **C Day path** (meadow signpost with routine card above dashed trail between sunrise hill stop and twilight moon stop; bunny walks path). 4 demo boards (sunrise, breakfast, pajamas, sunset); shared `BatchSceneArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1352 checks passed, zero errors; 19 shots in `morning-evening-r1-shots/`. Try `http://100.95.171.37:5389/en/play/morning-evening/prototype?variant=A|B|C`.
 
