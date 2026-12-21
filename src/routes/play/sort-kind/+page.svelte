@@ -5,7 +5,20 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_KIND_LEVEL, KIND_LEVELS } from '#lib/sort-kind.js';
 	import { loadProgress } from '#lib/progress.js';
-	import KindArt from '#lib/components/KindArt.svelte';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
 
@@ -46,9 +59,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="kind-thumb" aria-hidden="true">
-							<KindArt face="cat" i={i} />
-						</span>
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

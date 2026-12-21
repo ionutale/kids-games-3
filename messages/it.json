@@ -429,6 +429,8 @@
 	"kind_desc": "Metti animali, cibo e giocattoli nei gruppi giusti.",
 	"kind_prompt": "Tocca un'immagine, poi il suo gruppo.",
 	"kind_hint": "È un animale, cibo o un giocattolo?",
+	"kind_picnic_hint": "Scegli l'immagine, poi tocca il suo cestino.",
+	"kind_picnic_help": "Guarda l'immagine. È un animale, cibo o un giocattolo? Tocca il cestino giusto.",
 	"kind_animal": "Animali",
 	"kind_food": "Cibo",
 	"kind_toy": "Giocattoli",

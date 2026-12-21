@@ -429,6 +429,8 @@
 	"kind_desc": "Lege Tiere, Essen und Spielzeug in die richtigen Gruppen.",
 	"kind_prompt": "Tippe ein Bild, dann seine Gruppe.",
 	"kind_hint": "Ist es ein Tier, Essen oder ein Spielzeug?",
+	"kind_picnic_hint": "Wähle das Bild, dann tippe auf seinen Korb.",
+	"kind_picnic_help": "Schau dir das Bild an. Ist es ein Tier, Essen oder ein Spielzeug? Tippe auf den passenden Korb.",
 	"kind_animal": "Tiere",
 	"kind_food": "Essen",
 	"kind_toy": "Spielzeug",

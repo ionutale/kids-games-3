@@ -429,6 +429,8 @@
 	"kind_desc": "Pune animale, mâncare și jucării în grupurile potrivite.",
 	"kind_prompt": "Atinge o imagine, apoi grupul ei.",
 	"kind_hint": "E animal, mâncare sau jucărie?",
+	"kind_picnic_hint": "Alege imaginea, apoi atinge coșul ei.",
+	"kind_picnic_help": "Privește imaginea. E animal, mâncare sau jucărie? Atinge coșul potrivit.",
 	"kind_animal": "Animale",
 	"kind_food": "Mâncare",
 	"kind_toy": "Jucării",
