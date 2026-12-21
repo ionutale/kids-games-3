@@ -671,6 +671,8 @@
 	"plantani_desc": "Guarda un essere vivente. Tocca pianta o animale.",
 	"plantani_prompt": "È una pianta o un animale?",
 	"plantani_hint": "Fiori e alberi sono piante. Cani e pesci sono animali.",
+	"plantani_wheel_hint": "Tocca la metà Pianta o Animale della ruota.",
+	"plantani_wheel_help": "Le piante crescono dal terreno. Gli animali si muovono e mangiano.",
 	"plantani_plant": "Pianta",
 	"plantani_animal": "Animale",
 	"sinkfloat_name": "Affonda o galleggia",

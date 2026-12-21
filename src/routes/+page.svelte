@@ -22,7 +22,6 @@
 	import HotColdArt from '#lib/components/HotColdArt.svelte';
 	import BatchSceneArt from '#lib/components/BatchSceneArt.svelte';
 	import FirstSoundArt from '#lib/components/FirstSoundArt.svelte';
-	import PlantAnimalArt from '#lib/components/PlantAnimalArt.svelte';
 	import SinkFloatTank from '#lib/components/SinkFloatTank.svelte';
 	import DayJobsArt from '#lib/components/DayJobsArt.svelte';
 	import RecycleArt from '#lib/components/RecycleArt.svelte';
@@ -1147,7 +1146,7 @@
 
 <section class="card game-card" aria-label={m.plantani_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="plantani-thumb" aria-hidden="true"><PlantAnimalArt subject="flower" /></span>
+		<span class="plantani-thumb" aria-hidden="true"><FruitArt fruit="apple" /></span>
 	</div>
 	<div>
 		<h2>{m.plantani_name()}</h2>
