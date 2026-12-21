@@ -13,7 +13,6 @@
 	import ClockArt from '#lib/components/ClockArt.svelte';
 	import SeasonArt from '#lib/components/SeasonArt.svelte';
 	import WeatherArt from '#lib/components/WeatherArt.svelte';
-	import LeftRightArt from '#lib/components/LeftRightArt.svelte';
 	import KindArt from '#lib/components/KindArt.svelte';
 	import BodyArt from '#lib/components/BodyArt.svelte';
 	import PlaceArt from '#lib/components/PlaceArt.svelte';
@@ -844,7 +843,7 @@
 
 <section class="card game-card" aria-label={m.lr_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="lr-thumb" aria-hidden="true"><LeftRightArt side="right" cue="arrow" /></span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.lr_name()}</h2>

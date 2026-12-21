@@ -382,6 +382,8 @@
 	"lr_hint": "Guarda dove punta la freccia, o da che parte sta il frutto.",
 	"lr_left": "Sinistra",
 	"lr_right": "Destra",
+	"lr_fork_hint": "Leggi il cartello, poi tocca il sentiero giusto nel prato.",
+	"lr_fork_help": "Guarda l'indizio sul cartello di legno — la freccia o il lato del frutto. Poi tocca il sentiero a sinistra o a destra che corrisponde.",
 	"jigsaw_name": "Puzzle",
 	"jigsaw_desc": "Componi l'immagine sul tavolo dorato. Tocca o trascina ogni pezzo al suo posto!",
 	"jigsaw_prompt": "Costruisci l'immagine.",
