@@ -388,6 +388,8 @@
 	"lr_hint": "Uită-te încotro arată săgeata, sau pe ce parte e fructul.",
 	"lr_left": "Stânga",
 	"lr_right": "Dreapta",
+	"lr_fork_hint": "Citește indicatorul, apoi atinge poteca potrivită din poieniță.",
+	"lr_fork_help": "Uită-te la indiciul de pe stâlpul de lemn — săgeata sau partea fructului. Apoi atinge poteca din stânga sau din dreapta care se potrivește.",
 	"jigsaw_name": "Puzzle",
 	"jigsaw_desc": "Construiește imaginea pe măsuța aurie. Atinge sau trage fiecare piesă la locul ei!",
 	"jigsaw_prompt": "Construiește imaginea.",

@@ -388,6 +388,8 @@
 	"lr_hint": "Schau, wohin der Pfeil zeigt, oder auf welcher Seite die Frucht ist.",
 	"lr_left": "Links",
 	"lr_right": "Rechts",
+	"lr_fork_hint": "Lies den Wegweiser und tippe dann auf den passenden Wiesenweg.",
+	"lr_fork_help": "Schau auf den Hinweis am Wegweiser — Pfeil oder Fruchtseite. Tippe dann auf den linken oder rechten Weg, der dazu passt.",
 	"jigsaw_name": "Puzzle",
 	"jigsaw_desc": "Baue das Bild auf dem goldenen Tisch. Tippe oder zieh jedes Teil an seinen Platz!",
 	"jigsaw_prompt": "Baue das Bild.",

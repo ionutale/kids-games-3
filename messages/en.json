@@ -388,6 +388,8 @@
 	"lr_hint": "Look which way the arrow points, or which side the fruit is on.",
 	"lr_left": "Left",
 	"lr_right": "Right",
+	"lr_fork_hint": "Read the signpost, then tap the matching meadow path.",
+	"lr_fork_help": "Look at the cue on the wooden signpost — arrow or fruit side. Then tap the left or right path that matches.",
 	"jigsaw_name": "Jigsaw puzzle",
 	"jigsaw_desc": "Build the picture on the golden tabletop. Tap or drag each piece into place!",
 	"jigsaw_prompt": "Build the picture.",
