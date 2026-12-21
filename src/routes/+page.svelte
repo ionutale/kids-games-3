@@ -1367,11 +1367,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.loudquiet_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="loud-quiet" scene="drum" />
-		</span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.loudquiet_name()}</h2>
 		<p>{m.loudquiet_desc()}</p>
