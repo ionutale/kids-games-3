@@ -677,6 +677,8 @@
 	"plantani_desc": "See a living thing. Tap plant or animal.",
 	"plantani_prompt": "Is it a plant or an animal?",
 	"plantani_hint": "Flowers and trees are plants. Dogs and fish are animals.",
+	"plantani_wheel_hint": "Tap the Plant or Animal half of the wheel.",
+	"plantani_wheel_help": "Plants grow from the ground. Animals move around and eat.",
 	"plantani_plant": "Plant",
 	"plantani_animal": "Animal",
 	"sinkfloat_name": "Sink or float",

@@ -677,6 +677,8 @@
 	"plantani_desc": "Vezi o ființă. Atinge plantă sau animal.",
 	"plantani_prompt": "Este plantă sau animal?",
 	"plantani_hint": "Florile și copacii sunt plante. Câinii și peștii sunt animale.",
+	"plantani_wheel_hint": "Atinge jumătatea Plantă sau Animal a roții.",
+	"plantani_wheel_help": "Plantele cresc din pământ. Animalele se mișcă și mănâncă.",
 	"plantani_plant": "Plantă",
 	"plantani_animal": "Animal",
 	"sinkfloat_name": "Se scufundă sau plutește",
