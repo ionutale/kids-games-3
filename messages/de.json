@@ -628,6 +628,8 @@
 	"daynight_desc": "Schau den Himmel an. Tippe Tag oder Nacht.",
 	"daynight_prompt": "Ist es Tag oder Nacht?",
 	"daynight_hint": "Such die Sonne (Tag) oder Mond und Sterne (Nacht).",
+	"daynight_window_hint": "Schau durch das Himmelsfenster und tippe unten auf Tag oder Nacht.",
+	"daynight_window_help": "Ein sonniger oder heller Himmel heißt Tag. Mond oder Sterne heißen Nacht. Tippe auf den passenden Fensterladen!",
 	"daynight_day": "Tag",
 	"daynight_night": "Nacht",
 	"inout_name": "Drinnen oder draußen",

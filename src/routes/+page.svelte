@@ -21,7 +21,6 @@
 	import ClothesArt from '#lib/components/ClothesArt.svelte';
 	import WeightArt from '#lib/components/WeightArt.svelte';
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
-	import DayNightArt from '#lib/components/DayNightArt.svelte';
 	import InsideOutsideArt from '#lib/components/InsideOutsideArt.svelte';
 	import LandWaterAirArt from '#lib/components/LandWaterAirArt.svelte';
 	import WetDryArt from '#lib/components/WetDryArt.svelte';
@@ -1106,9 +1105,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.daynight_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="daynight-thumb" aria-hidden="true"><DayNightArt scene="sunny" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.daynight_name()}</h2>
 		<p>{m.daynight_desc()}</p>
