@@ -110,7 +110,6 @@
 	let clearedLoudQuiet = $state(0);
 	let clearedFullEmpty = $state(0);
 	let clearedStopGo = $state(0);
-	let clearedLiving = $state(0);
 	let clearedHardSoft = $state(0);
 	let clearedRough = $state(0);
 	let clearedObjSize = $state(0);
@@ -211,7 +210,6 @@
 	const loudQuietHref = $derived(localizeHref('/play/loud-quiet', { locale }));
 	const fullEmptyHref = $derived(localizeHref('/play/full-empty', { locale }));
 	const stopGoHref = $derived(localizeHref('/play/stop-go', { locale }));
-	const livingHref = $derived(localizeHref('/play/living-nonliving', { locale }));
 	const hardSoftHref = $derived(localizeHref('/play/hard-soft', { locale }));
 	const roughHref = $derived(localizeHref('/play/rough-smooth', { locale }));
 	const objSizeHref = $derived(localizeHref('/play/object-size', { locale }));
@@ -313,7 +311,6 @@
 		clearedLoudQuiet = progress['loud-quiet'].cleared;
 		clearedFullEmpty = progress['full-empty'].cleared;
 		clearedStopGo = progress['stop-go'].cleared;
-		clearedLiving = progress['living-nonliving'].cleared;
 		clearedHardSoft = progress['hard-soft'].cleared;
 		clearedRough = progress['rough-smooth'].cleared;
 		clearedObjSize = progress['object-size'].cleared;
@@ -1420,22 +1417,6 @@
 		<div class="row">
 			<a class="btn" href={stopGoHref}>{m.play()}</a><span class="progress-note">
 				{m.progress({ done: clearedStopGo })}
-			</span>
-		</div>
-	</div>
-</section>
-<section class="card game-card" aria-label={m.living_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="living-nonliving" scene="cat" />
-		</span>
-	</div>
-	<div>
-		<h2>{m.living_name()}</h2>
-		<p>{m.living_desc()}</p>
-		<div class="row">
-			<a class="btn" href={livingHref}>{m.play()}</a><span class="progress-note">
-				{m.progress({ done: clearedLiving })}
 			</span>
 		</div>
 	</div>

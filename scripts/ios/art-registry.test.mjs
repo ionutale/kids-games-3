@@ -15,15 +15,15 @@ import {
 	repoRoot
 } from './art-registry.mjs';
 
-test('the full four-locale pack resolves to 819 unique art keys', () => {
+test('the full four-locale pack resolves to 813 unique art keys', () => {
 	const registry = buildArtRegistry();
 	const counts = registryCounts(registry);
 
-	assert.equal(counts.total, 819);
+	assert.equal(counts.total, 813);
 	assert.equal(counts.jigsaw, 379);
-	assert.equal(counts.leaf, 440);
+	assert.equal(counts.leaf, 434);
 	assert.equal(counts.native, 7);
-	assert.ok(registry.size === 819);
+	assert.ok(registry.size === 813);
 });
 
 test('the four locale packs reference the same art keys', () => {
@@ -68,7 +68,7 @@ test('every descriptor names an existing component or native art', () => {
 	assert.equal(fs.existsSync(path.join(repoRoot(), 'package.json')), true);
 });
 
-test('the web sticker resolver recognizes all 819 art keys and files exist', () => {
+test('the web sticker resolver recognizes all 813 art keys and files exist', () => {
 	const registry = buildArtRegistry();
 	let withSticker = 0;
 	const missing = [];
@@ -87,7 +87,7 @@ test('the web sticker resolver recognizes all 819 art keys and files exist', () 
 		assert.ok(sticker.width > 0 && sticker.height > 0, key);
 	}
 	assert.equal(withSticker, 518);
-	assert.equal(missing.length, 301);
+	assert.equal(missing.length, 295);
 	assert.equal(missing.filter((key) => key.startsWith('jigsaw.')).length, 0);
 	assert.equal(missing.filter((key) => key.startsWith('kind.')).length, 13);
 	assert.throws(() => stickerForKey('mystery.thing'), /Unknown art key namespace/);
@@ -124,11 +124,11 @@ test('the exporter routes generated stickers to PNG and keeps legacy keys on PDF
 		if (item.source === 'legacy') legacy += 1;
 		else png += 1;
 	}
-	assert.equal(plan.size, 819);
+	assert.equal(plan.size, 813);
 	assert.equal(png, 518);
-	assert.equal(legacy, 301);
+	assert.equal(legacy, 295);
 	assert.equal(png, Object.keys(index.stickers).length);
-	assert.equal(png + legacy, 819);
+	assert.equal(png + legacy, 813);
 	assert.equal(plan.get('shape.red.circle').source, 'sticker');
 	assert.equal(plan.get('shadow.shape.red.heart').source, 'derived');
 	assert.equal(plan.get('opposite.size.apple.mid').source, 'derived');

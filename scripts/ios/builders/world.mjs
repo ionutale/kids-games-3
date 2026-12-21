@@ -5,7 +5,7 @@
  * Swift `GameContent` JSON contract. `WORLD_GAME_IDS` is derived from the
  * registry, so the pack writer and tests pick up a new game automatically.
  *
- * All 28 World games are implemented here, in manifest order: the 14 classify
+ * All 27 World games are implemented here, in manifest order: the 13 classify
  * games (one picture scene, two word answers), the two mixed day/month games,
  * the what-time clocks, the heavy/light scale and the picture-answer games.
  */
@@ -51,10 +51,6 @@ import {
 	pickRounds as pickDayNightAnimalRounds
 } from '../../../src/lib/day-night-animal.ts';
 import { getPlaceLevel, pickRounds as pickPlaceRounds } from '../../../src/lib/map-places.ts';
-import {
-	getLivingNonlivingLevel,
-	pickRounds as pickLivingNonlivingRounds
-} from '../../../src/lib/living-nonliving.ts';
 import {
 	getMagnetOrNotLevel,
 	pickRounds as pickMagnetOrNotRounds
@@ -633,7 +629,7 @@ function buildMapPlaces(locale, id, spec) {
 }
 
 /**
- * The 13 World B classify games share one web shape: a shuffled scene list,
+ * The 12 World B classify games share one web shape: a shuffled scene list,
  * two answer ids and a picture per scene. Only the message keys, the scene
  * namespace and the answer prefix differ, so one table drives all of them.
  * The namespaces follow the web components: `BatchSceneArt` keeps its
@@ -641,14 +637,6 @@ function buildMapPlaces(locale, id, spec) {
  * own namespace (`wetdry.`, `hotcold.`, `openclosed.`).
  */
 const CLASSIFY_GAMES = {
-	'living-nonliving': {
-		sceneField: 'scene',
-		scenePrefix: 'batch.living-nonliving',
-		optionPrefix: 'living',
-		promptKey: 'living_prompt',
-		hintKey: 'living_hint',
-		optionKeys: { living: 'living_living', nonliving: 'living_nonliving' }
-	},
 	'magnet-or-not': {
 		sceneField: 'scene',
 		scenePrefix: 'batch.magnet-or-not',
@@ -773,14 +761,6 @@ function buildClassify(locale, id, spec, config) {
 		});
 	});
 	return buildGame(locale, { id, spec, levels });
-}
-
-function buildLivingNonliving(locale, id, spec) {
-	return buildClassify(locale, id, spec, {
-		...CLASSIFY_GAMES['living-nonliving'],
-		getConfig: getLivingNonlivingLevel,
-		pickRounds: pickLivingNonlivingRounds
-	});
 }
 
 function buildMagnetOrNot(locale, id, spec) {
@@ -946,7 +926,6 @@ const WORLD_BUILDERS = {
 	'sink-float': buildSinkFloat,
 	'five-senses': buildFiveSenses,
 	'day-night-animal': buildDayNightAnimal,
-	'living-nonliving': buildLivingNonliving,
 	'magnet-or-not': buildMagnetOrNot,
 	'solid-liquid': buildSolidLiquid,
 	'heavy-light': buildHeavyLight,

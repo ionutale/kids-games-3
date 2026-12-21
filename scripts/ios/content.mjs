@@ -203,7 +203,7 @@ export function buildAllGames(locale) {
 	return games;
 }
 
-/** The full 99-game pack for one locale, in manifest order. */
+/** The full 98-game pack for one locale, in manifest order. */
 export function buildFullContentPack(locale) {
 	return buildPack(locale, buildAllGames(locale));
 }
@@ -251,7 +251,7 @@ export function writeLogicPack(locale, file = logicContentPath(locale), gameIds 
 	return writePack(buildLogicPack(locale, gameIds), file);
 }
 
-/** The World partial pack (all 28 games), written to `world.<locale>.json`. */
+/** The World partial pack (all 27 games), written to `world.<locale>.json`. */
 export function buildWorldPack(locale, gameIds = WORLD_GAME_IDS) {
 	return buildPack(locale, buildWorld(locale, gameIds));
 }

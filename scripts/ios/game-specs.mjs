@@ -118,7 +118,7 @@ const SPEC_ROWS = [
 	['inside-outside', 'logic', 'choice', 'image', 'InsideOutsideArt'],
 	['up-down', 'logic', 'choice', 'image', 'UpDownArt'],
 
-	// World (28)
+	// World (27)
 	['seasons', 'world', 'choice', 'image', 'SeasonArt'],
 	['weather', 'world', 'choice', 'image', 'WeatherArt'],
 	['what-time', 'world', 'choice', 'clock', null],
@@ -132,7 +132,6 @@ const SPEC_ROWS = [
 	['sink-float', 'world', 'choice', 'image', 'SinkFloatTank'],
 	['five-senses', 'world', 'choice', 'image', 'FiveSensesArt'],
 	['day-night-animal', 'world', 'choice', 'image', 'BatchSceneArt'],
-	['living-nonliving', 'world', 'choice', 'image', 'BatchSceneArt'],
 	['magnet-or-not', 'world', 'choice', 'image', 'BatchSceneArt'],
 	['solid-liquid', 'world', 'choice', 'image', 'BatchSceneArt'],
 	['heavy-light', 'world', 'choice', 'scale', null],

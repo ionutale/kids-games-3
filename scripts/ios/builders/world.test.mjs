@@ -44,11 +44,6 @@ import { getFiveSensesLevel, FIVE_SENSES_ROUNDS } from '../../../src/lib/five-se
 import { DAY_NIGHT_ANIMAL_ROUNDS } from '../../../src/lib/day-night-animal.ts';
 import { getPlaceLevel, PLACE_ROUNDS } from '../../../src/lib/map-places.ts';
 import {
-	getLivingNonlivingLevel,
-	pickRounds as pickLivingNonlivingRounds,
-	LIVING_NONLIVING_ROUNDS
-} from '../../../src/lib/living-nonliving.ts';
-import {
 	getMagnetOrNotLevel,
 	pickRounds as pickMagnetOrNotRounds,
 	MAGNET_OR_NOT_ROUNDS
@@ -136,9 +131,8 @@ const WORLD_A_IDS = [
 	'map-places'
 ];
 
-// World B: the second 14 World games, in manifest order.
+// World B: the second 13 World games, in manifest order.
 const WORLD_B_IDS = [
-	'living-nonliving',
 	'magnet-or-not',
 	'solid-liquid',
 	'heavy-light',
@@ -161,24 +155,12 @@ const MANIFEST_WORLD_IDS = Object.entries(GAME_SPECS)
 const ALL_WORLD_IDS = [...WORLD_A_IDS, ...WORLD_B_IDS].sort();
 
 /**
- * The 13 World B classify games, described the way their web modules and
+ * The 12 World B classify games, described the way their web modules and
  * components are wired: one scene picture per round, and two answer words.
  * `sceneField` is the round property the web draws; `optionKeys` maps the web
  * answer id to its localized message key.
  */
 const CLASSIFY_B_GAMES = [
-	{
-		id: 'living-nonliving',
-		getConfig: getLivingNonlivingLevel,
-		pickRounds: pickLivingNonlivingRounds,
-		rounds: LIVING_NONLIVING_ROUNDS,
-		sceneField: 'scene',
-		scenePrefix: 'batch.living-nonliving',
-		optionPrefix: 'living',
-		promptKey: 'living_prompt',
-		hintKey: 'living_hint',
-		optionKeys: { living: 'living_living', nonliving: 'living_nonliving' }
-	},
 	{
 		id: 'magnet-or-not',
 		getConfig: getMagnetOrNotLevel,
@@ -360,7 +342,6 @@ const IMAGE_KEY_PATTERNS = {
 	'land-water-air': /^landwaterair\.(dog|bunny|car|fish|duck|boat|bird|plane|bee)$/,
 	'plant-animal': /^plantanimal\.(leaf|flower|tree|dog|fish|bird)$/,
 	'sink-float': /^sinkfloat\.(rock|key|coin|leaf|cork|boat)$/,
-	'living-nonliving': /^batch\.living-nonliving\.(cat|tree|fish|rock|ball|car)$/,
 	'magnet-or-not': /^batch\.magnet-or-not\.(paperclip|key|nail|wood|plastic|paper)$/,
 	'solid-liquid': /^batch\.solid-liquid\.(block|rock|ice-cube|water|juice|milk)$/,
 	'object-size': /^batch\.object-size\.(elephant|house|truck|ant|marble|seed)$/,
@@ -655,13 +636,13 @@ function assertGameStructure(game, messages) {
 	}
 }
 
-test('the World registry covers all 28 games in manifest order', () => {
-	assert.equal(WORLD_GAME_IDS.length, 28);
+test('the World registry covers all 27 games in manifest order', () => {
+	assert.equal(WORLD_GAME_IDS.length, 27);
 	assert.deepEqual(WORLD_GAME_IDS, MANIFEST_WORLD_IDS, 'registry follows manifest order');
 	assert.deepEqual(
 		[...WORLD_A_IDS, ...WORLD_B_IDS].sort(),
 		ALL_WORLD_IDS,
-		'World A and B partition the 28 manifest games'
+		'World A and B partition the 27 manifest games'
 	);
 	assert.deepEqual(
 		MANIFEST_WORLD_IDS.filter((id) => WORLD_A_IDS.includes(id)),
@@ -723,7 +704,7 @@ for (const locale of LOCALES) {
 		for (const game of games) assertGameStructure(game, messages);
 	});
 
-	test(`World B ${locale}: 14 choice games, 10 levels, web round counts`, () => {
+	test(`World B ${locale}: 13 choice games, 10 levels, web round counts`, () => {
 		const messages = readMessages(locale);
 		const games = buildWorld(locale, WORLD_B_IDS);
 
@@ -736,20 +717,20 @@ for (const locale of LOCALES) {
 		for (const game of games) assertGameStructure(game, messages);
 	});
 
-	test(`World ${locale}: all 28 games, kinds and every round payload`, () => {
+	test(`World ${locale}: all 27 games, kinds and every round payload`, () => {
 		const messages = readMessages(locale);
 		const games = buildWorld(locale);
 
 		assert.deepEqual(
 			games.map((game) => game.id),
 			MANIFEST_WORLD_IDS,
-			`${locale}: all 28 games in manifest order`
+			`${locale}: all 27 games in manifest order`
 		);
-		assert.equal(games.length, 28, `${locale}: 28-game pack`);
+		assert.equal(games.length, 27, `${locale}: 27-game pack`);
 
 		const kinds = {};
 		for (const game of games) kinds[game.kind] = (kinds[game.kind] ?? 0) + 1;
-		assert.deepEqual(kinds, { choice: 26, mixed: 2 }, `${locale}: 26 choice, 2 mixed`);
+		assert.deepEqual(kinds, { choice: 25, mixed: 2 }, `${locale}: 25 choice, 2 mixed`);
 
 		for (const game of games) assertGameStructure(game, messages);
 	});
@@ -1183,7 +1164,7 @@ test('the world partial pack is separate from the numbers, letters and logic pac
 			MANIFEST_WORLD_IDS
 		);
 		assert.ok(pack.ui.values.level, `${locale}: level UI string`);
-		assert.equal(pack.games.length, 28, `${locale}: 28-game World pack`);
+		assert.equal(pack.games.length, 27, `${locale}: 27-game World pack`);
 	}
 
 	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lumi-world-'));
@@ -1206,7 +1187,7 @@ test('Numbers, Letters, Logic and the manifest are unchanged by the World builde
 
 	const manifest = buildManifest();
 	assert.equal(manifest.schemaVersion, 1);
-	assert.equal(Object.keys(manifest.games).length, 99);
+	assert.equal(Object.keys(manifest.games).length, 98);
 	assert.equal(manifest.games['days-week'].kind, 'mixed');
 	assert.equal(manifest.games.months.kind, 'mixed');
 	assert.equal(manifest.games['what-time'].sceneLayout, 'clock');
