@@ -547,6 +547,8 @@
 	"above_desc": "Drei Früchte übereinander. Tippe oben, unten oder dazwischen.",
 	"above_prompt": "Tippe das {place}.",
 	"above_hint": "Oben ist oben. Unten ist unten. Die mittlere ist dazwischen.",
+	"above_ladder_hint": "Tippe die Frucht an der Leiter an der genannten Stelle.",
+	"above_ladder_help": "Schau die Leiter hinauf und hinunter. Die obere Frucht ist oben, die untere ist unten und die mittlere ist dazwischen.",
 	"above_above": "oben",
 	"above_below": "unten",
 	"above_between": "dazwischen",

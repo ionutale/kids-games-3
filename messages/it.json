@@ -547,6 +547,8 @@
 	"above_desc": "Vedi tre frutti in colonna. Tocca sopra, sotto o in mezzo.",
 	"above_prompt": "Tocca quello {place}.",
 	"above_hint": "In alto è sopra. In basso è sotto. Quello di mezzo è in mezzo.",
+	"above_ladder_hint": "Tocca il frutto sulla scala nel posto indicato.",
+	"above_ladder_help": "Guarda su e giù per la scala. Il frutto in alto è sopra, quello in basso è sotto e quello di mezzo è in mezzo.",
 	"above_above": "sopra",
 	"above_below": "sotto",
 	"above_between": "in mezzo",
