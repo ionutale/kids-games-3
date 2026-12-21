@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `safe-choice` game (page, lo
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** final expanded parallel lane; prototype worktree `prototype-safe-choice` on branch `prototype/safe-choice/round-1`, dev port 5386. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/safe-choice/round-1` (`461eccd`, pushed; dev port 5386; base `4ceac97`). Three mechanics: **A Crossing guard signs** (sunny kerb, zebra crossing, crossing lamp, bunny; green Safe / coral Not safe road signs), **B Safety lanes** (street fork with green/coral lanes; scene card scoots down chosen lane), **C Traffic light verdict** (street corner with viewing hood and tall two-lamp signal housing). 4 demo boards (crosswalk→safe, mid-street→unsafe, no-helmet→unsafe, hand-adult→safe); shared `SafeChoiceArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1255 checks passed, zero errors; 19 shots in `safe-choice-r1-shots/`. Try `http://100.95.171.37:5386/en/play/safe-choice/prototype?variant=A|B|C`.
 
