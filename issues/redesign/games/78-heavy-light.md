@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `heavy-light` game (page, lo
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-heavy-light` on branch `prototype/heavy-light/round-1`, dev port 5352. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/heavy-light/round-1` (`68f6c69`, pushed; dev port 5352; base `a002c07`). Three mechanics: **A Bunny's balance meadow** (wooden `ScaleArt` balance; tap object tile matching question, scale tips), **B Seesaw park** (playground seesaw on log pivot; tap seat, plank tilts), **C Parcel sorting dock** (tap object then heavier/lighter crate; two-step). 4 demo boards from seeded `pickRounds` (L1 heavy brick/balloon, L4 heavy shoe/brick, L7 heavy apple/leaf, L10 light rock/shoe); shared `WeightArt`/`ScaleArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1155 checks passed, zero errors; 19 shots in `heavy-light-r1-shots/`. Try `http://100.95.171.37:5352/en/play/heavy-light/prototype?variant=A|B|C`.
 
