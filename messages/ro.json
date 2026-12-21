@@ -547,6 +547,8 @@
 	"above_desc": "Vezi trei fructe una peste alta. Atinge deasupra, dedesubt sau între.",
 	"above_prompt": "Atinge pe cel {place}.",
 	"above_hint": "Sus e deasupra. Jos e dedesubt. Cel din mijloc e între.",
+	"above_ladder_hint": "Atinge fructul de pe scară în locul indicat.",
+	"above_ladder_help": "Uită-te sus și jos pe scară. Fructul de sus e deasupra, cel de jos e dedesubt, iar cel din mijloc e între.",
 	"above_above": "deasupra",
 	"above_below": "dedesubt",
 	"above_between": "între",

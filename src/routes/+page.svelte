@@ -1012,7 +1012,7 @@
 
 <section class="card game-card" aria-label={m.above_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="above-thumb" aria-hidden="true"><FruitArt fruit="pear" /></span>
+		<span class="above-thumb" aria-hidden="true"><FruitArt fruit="apple" /></span>
 	</div>
 	<div>
 		<h2>{m.above_name()}</h2>
