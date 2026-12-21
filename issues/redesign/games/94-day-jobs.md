@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `day-jobs` game (page, logic
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** final expanded parallel lane; prototype worktree `prototype-day-jobs` on branch `prototype/day-jobs/round-1`, dev port 5383. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/day-jobs/round-1` (`d93209f`, pushed; dev port 5383; base `4ceac97`). Three mechanics: **A Helper board** (sunny help station, cork board, scene frame above wooden badge rail), **B Helper delivery** (sunny street; drag helper token onto drop pad or tap token), **C Helper ring** (garden ring, honey medallion with helper badges on dashed orbit). 4 demo boards (book→teacher, crops→farmer, bricks→builder, fire→firefighter; 2–5 options); shared `DayJobsArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1164 checks passed, zero errors; 19 shots in `day-jobs-r1-shots/`. Try `http://100.95.171.37:5383/en/play/day-jobs/prototype?variant=A|B|C`.
 
