@@ -1712,11 +1712,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.frontbehind_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="front-behind" scene="ball-front" />
-		</span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.frontbehind_name()}</h2>
 		<p>{m.frontbehind_desc()}</p>

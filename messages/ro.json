@@ -932,6 +932,8 @@
 	"frontbehind_desc": "Vezi două lucruri. Atinge în față sau în spate.",
 	"frontbehind_prompt": "Este în față sau în spate?",
 	"frontbehind_hint": "În față este mai aproape de tine. În spate este ascuns.",
+	"fb_theatre_hint": "Atinge cartonașul mare aurit care se potrivește cu imaginea.",
+	"fb_theatre_help": "Uită-te atent la imagine. Lucrul din față este mai aproape de tine; cel din spate este ascuns.",
 	"frontbehind_front": "În față",
 	"frontbehind_behind": "În spate",
 	"pushpull_name": "Împinge sau trage",
