@@ -608,6 +608,8 @@
 	"heavy_light_prompt_word": "lighter",
 	"heavy_light_prompt_tail": "?",
 	"heavy_hint": "Think which one would tip the scale down. That one is heavier.",
+	"heavy_seesaw_hint": "Tap the seesaw seat that matches the question.",
+	"heavy_seesaw_help": "The heavier side of the seesaw sinks and the lighter side rises. Tap the seat that matches the question.",
 	"heavy_feather": "feather",
 	"heavy_balloon": "balloon",
 	"heavy_leaf": "leaf",

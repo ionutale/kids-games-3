@@ -15,7 +15,6 @@
 	import PlaceArt from '#lib/components/PlaceArt.svelte';
 	import FoodArt from '#lib/components/FoodArt.svelte';
 	import ClothesArt from '#lib/components/ClothesArt.svelte';
-	import WeightArt from '#lib/components/WeightArt.svelte';
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
 	import LandWaterAirArt from '#lib/components/LandWaterAirArt.svelte';
 	import WetDryArt from '#lib/components/WetDryArt.svelte';
@@ -1066,9 +1065,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.heavy_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="weight-thumb" aria-hidden="true"><WeightArt object="rock" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.heavy_name()}</h2>
 		<p>{m.heavy_desc()}</p>

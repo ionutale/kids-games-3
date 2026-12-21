@@ -608,6 +608,8 @@
 	"heavy_light_prompt_word": "ușor",
 	"heavy_light_prompt_tail": "?",
 	"heavy_hint": "Gândește-te care ar lăsa balanța în jos. Acela e mai greu.",
+	"heavy_seesaw_hint": "Atinge locul de pe leagăn care se potrivește cu întrebarea.",
+	"heavy_seesaw_help": "Partea mai grea a leagănului coboară, iar cea mai ușoară se ridică. Atinge locul care se potrivește cu întrebarea.",
 	"heavy_feather": "pană",
 	"heavy_balloon": "balon",
 	"heavy_leaf": "frunză",

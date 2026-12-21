@@ -608,6 +608,8 @@
 	"heavy_light_prompt_word": "leggera",
 	"heavy_light_prompt_tail": "?",
 	"heavy_hint": "Pensa quale farebbe scendere la bilancia. Quella è più pesante.",
+	"heavy_seesaw_hint": "Tocca il seggiolino dell'altalena che corrisponde alla domanda.",
+	"heavy_seesaw_help": "Il lato più pesante dell'altalena scende e quello più leggero sale. Tocca il seggiolino che corrisponde alla domanda.",
 	"heavy_feather": "piuma",
 	"heavy_balloon": "palloncino",
 	"heavy_leaf": "foglia",
