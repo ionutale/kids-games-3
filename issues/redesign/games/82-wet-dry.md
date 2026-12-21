@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `wet-dry` game (page, logic,
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-wet-dry` on branch `prototype/wet-dry/round-1`, dev port 5356. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/wet-dry/round-1` (`cb5d578`, pushed; dev port 5356; base `a002c07`). Three mechanics: **A Pond pads** (sunny pond, taped scene on easel frame above water-droplet pad and sun pad), **B Clothesline baskets** (breezy garden washing line; scene card above blue wet tub vs wicker dry basket), **C Weather station dial** (cosy console, brass porthole scene, gauge needle + two-ended rocker switch lighting lamps). 4 demo boards (L1 puddle, L4 towel, L7 bath, L10 desert); shared `WetDryArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1358 checks passed, zero errors; 19 shots in `wet-dry-r1-shots/`. Try `http://100.95.171.37:5356/en/play/wet-dry/prototype?variant=A|B|C`.
 
