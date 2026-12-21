@@ -576,6 +576,8 @@
 	"path_desc": "Blue is start. Green is the goal. Which way next?",
 	"path_prompt": "Which way next?",
 	"path_hint": "Follow the sandy path from blue to green.",
+	"path_trail_hint": "Start on blue, finish on green.",
+	"path_trail_help": "Follow the dotted trail from blue START to green ★ GOAL. Which way does the path go next?",
 	"path_up": "up",
 	"path_down": "down",
 	"path_left": "left",

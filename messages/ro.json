@@ -576,6 +576,8 @@
 	"path_desc": "Albastru e startul. Verde e ținta. Încotro acum?",
 	"path_prompt": "Încotro acum?",
 	"path_hint": "Urmează drumul nisipos de la albastru la verde.",
+	"path_trail_hint": "Pornește de la albastru, ajunge la verde.",
+	"path_trail_help": "Urmează șirul de puncte de la startul albastru până la ținta verde. Încotro merge drumul acum?",
 	"path_up": "sus",
 	"path_down": "jos",
 	"path_left": "stânga",

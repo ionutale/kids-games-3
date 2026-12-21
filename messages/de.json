@@ -576,6 +576,8 @@
 	"path_desc": "Blau ist Start. Grün ist Ziel. Wohin als Nächstes?",
 	"path_prompt": "Wohin als Nächstes?",
 	"path_hint": "Folge dem Sandweg von blau nach grün.",
+	"path_trail_hint": "Starte bei Blau und komm bei Grün an.",
+	"path_trail_help": "Folge der gepunkteten Linie vom blauen Start bis zum grünen Ziel. Wohin führt der Weg als Nächstes?",
 	"path_up": "hoch",
 	"path_down": "runter",
 	"path_left": "links",
