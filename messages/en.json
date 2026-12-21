@@ -886,6 +886,8 @@
 	"dna_hint": "Roosters are awake by day. Owls are awake at night.",
 	"dna_day": "Day",
 	"dna_night": "Night",
+	"dna_trail_hint": "Tap the sunny valley or the moonlit forest to send the animal home.",
+	"dna_trail_help": "Roosters and butterflies are awake by day. Owls and bats are awake at night. Tap the habitat that matches when the animal is awake.",
 	"doublenum_name": "Double it",
 	"doublenum_desc": "See a number. Tap what is double.",
 	"doublenum_prompt": "What is double?",

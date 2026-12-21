@@ -886,6 +886,8 @@
 	"dna_hint": "Hähne sind tagsüber wach. Eulen sind nachts wach.",
 	"dna_day": "Tag",
 	"dna_night": "Nacht",
+	"dna_trail_hint": "Tippe auf das sonnige Tal oder den mondbeschienenen Wald, um das Tier nach Hause zu schicken.",
+	"dna_trail_help": "Hähne und Schmetterlinge sind tagsüber wach. Eulen und Fledermäuse sind nachts wach. Tippe auf den Lebensraum, der passt, wenn das Tier wach ist.",
 	"doublenum_name": "Verdopple",
 	"doublenum_desc": "Sieh dir eine Zahl an. Tippe das Doppelte.",
 	"doublenum_prompt": "Was ist das Doppelte?",

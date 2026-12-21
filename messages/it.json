@@ -886,6 +886,8 @@
 	"dna_hint": "I galli sono svegli di giorno. I gufi sono svegli di notte.",
 	"dna_day": "Giorno",
 	"dna_night": "Notte",
+	"dna_trail_hint": "Tocca la valle soleggiata o il bosco illuminato dalla luna per mandare l’animale a casa.",
+	"dna_trail_help": "I galli e le farfalle sono svegli di giorno. I gufi e i pipistrelli sono svegli di notte. Tocca l’habitat che corrisponde a quando l’animale è sveglio.",
 	"doublenum_name": "Raddoppia",
 	"doublenum_desc": "Guarda un numero. Tocca il doppio.",
 	"doublenum_prompt": "Qual è il doppio?",
