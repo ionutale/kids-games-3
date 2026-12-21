@@ -825,6 +825,8 @@
 	"hardsoft_hint": "Steine sind hart. Kissen sind weich.",
 	"hardsoft_hard": "Hart",
 	"hardsoft_soft": "Weich",
+	"hardsoft_mat_hint": "Schau dir den Gegenstand an und tippe dann auf Hart oder Weich.",
+	"hardsoft_mat_help": "Harte Dinge behalten ihre Form, wie ein Stein. Weiche Dinge geben nach, wie ein Kissen. Tippe auf das passende Feld.",
 	"roughsmooth_name": "Rau oder glatt",
 	"roughsmooth_desc": "Sieh dir eine Oberfläche an. Tippe rau oder glatt.",
 	"roughsmooth_prompt": "Ist es rau oder glatt?",
