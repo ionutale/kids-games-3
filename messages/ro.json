@@ -819,6 +819,8 @@
 	"fullempty_hint": "Plinul are ceva înăuntru. Golul nu.",
 	"fullempty_full": "Plin",
 	"fullempty_empty": "Gol",
+	"fullempty_picnic_hint": "Atinge cartea Plin sau Gol de pe pătura de picnic.",
+	"fullempty_picnic_help": "Plinul are ceva înăuntru, golul nu are nimic. Privește recipientul de pe scândură și atinge cartea potrivită.",
 	"stopgo_name": "Stop sau mergi",
 	"stopgo_desc": "Vezi un semafor sau un semn. Atinge stop sau mergi.",
 	"stopgo_prompt": "Stop sau mergi?",

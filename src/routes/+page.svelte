@@ -1380,9 +1380,7 @@
 </section>
 <section class="card game-card" aria-label={m.fullempty_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="full-empty" scene="bowl-full" />
-		</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.fullempty_name()}</h2>

@@ -819,6 +819,8 @@
 	"fullempty_hint": "Full has something inside. Empty does not.",
 	"fullempty_full": "Full",
 	"fullempty_empty": "Empty",
+	"fullempty_picnic_hint": "Tap the Full or Empty card on the picnic blanket.",
+	"fullempty_picnic_help": "Full has something inside; empty has nothing. Look at the container on the board, then tap the matching card.",
 	"stopgo_name": "Stop or go",
 	"stopgo_desc": "See a light or sign. Tap stop or go.",
 	"stopgo_prompt": "Stop or go?",
