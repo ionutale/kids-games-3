@@ -803,6 +803,8 @@
 	"hotcold_desc": "Sieh dir eine Szene an. Tippe heiß oder kalt.",
 	"hotcold_prompt": "Ist es heiß oder kalt?",
 	"hotcold_hint": "Sonne und Suppe sind heiß. Schnee und Eis sind kalt.",
+	"hotcold_thermo_hint": "Tippe an den Enden des Thermometers auf Heiß oder Kalt.",
+	"hotcold_thermo_help": "Sonne und Suppe lassen das Quecksilber steigen: Sie sind heiß. Schnee und Eis lassen es sinken: Sie sind kalt.",
 	"hotcold_hot": "Heiß",
 	"hotcold_cold": "Kalt",
 	"loudquiet_name": "Laut oder leise",
