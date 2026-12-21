@@ -799,6 +799,8 @@
 	"loudquiet_desc": "Vezi un indiciu sonor. Atinge tare sau încet.",
 	"loudquiet_prompt": "Este tare sau încet?",
 	"loudquiet_hint": "Tobele sunt tari. Șoptitul e încet.",
+	"loudquiet_fader_hint": "Atinge cursorul care se potrivește cu sunetul.",
+	"loudquiet_fader_help": "Uită-te la indiciul sonor. Tobele sunt tari, șoptitul e încet.",
 	"loudquiet_loud": "Tare",
 	"loudquiet_quiet": "Încet",
 	"fullempty_name": "Plin sau gol",

@@ -799,6 +799,8 @@
 	"loudquiet_desc": "Guarda un indizio sonoro. Tocca forte o piano.",
 	"loudquiet_prompt": "È forte o piano?",
 	"loudquiet_hint": "I tamburi sono forti. Sussurrare è piano.",
+	"loudquiet_fader_hint": "Tocca il cursore che corrisponde al suono.",
+	"loudquiet_fader_help": "Guarda l'indizio sonoro. I tamburi sono forti, sussurrare è piano.",
 	"loudquiet_loud": "Forte",
 	"loudquiet_quiet": "Piano",
 	"fullempty_name": "Pieno o vuoto",

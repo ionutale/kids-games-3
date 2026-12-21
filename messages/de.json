@@ -799,6 +799,8 @@
 	"loudquiet_desc": "Sieh dir einen Klang an. Tippe laut oder leise.",
 	"loudquiet_prompt": "Ist es laut oder leise?",
 	"loudquiet_hint": "Trommeln sind laut. Flüstern ist leise.",
+	"loudquiet_fader_hint": "Tippe auf den Regler, der zum Klang passt.",
+	"loudquiet_fader_help": "Schau dir den Klang an. Trommeln sind laut, Flüstern ist leise.",
 	"loudquiet_loud": "Laut",
 	"loudquiet_quiet": "Leise",
 	"fullempty_name": "Voll oder leer",

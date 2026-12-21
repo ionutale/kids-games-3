@@ -799,6 +799,8 @@
 	"loudquiet_desc": "See a sound cue. Tap loud or quiet.",
 	"loudquiet_prompt": "Is it loud or quiet?",
 	"loudquiet_hint": "Drums are loud. Whispering is quiet.",
+	"loudquiet_fader_hint": "Tap the fader stop that matches the sound.",
+	"loudquiet_fader_help": "Look at the sound cue. Drums are loud; whispering is quiet.",
 	"loudquiet_loud": "Loud",
 	"loudquiet_quiet": "Quiet",
 	"fullempty_name": "Full or empty",
