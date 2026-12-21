@@ -767,6 +767,8 @@
 	"updown_desc": "Guarda qualcosa che si muove. Tocca su o giù.",
 	"updown_prompt": "Va su o giù?",
 	"updown_hint": "I palloncini vanno su. Pioggia e scivoli vanno giù.",
+	"updown_lift_hint": "Tocca Su o Giù per mandare la cabina nella direzione in cui si muove la scena.",
+	"updown_lift_help": "Guarda bene la scena. Tocca Su se sale, oppure Giù se scende.",
 	"updown_up": "Su",
 	"updown_down": "Giù",
 	"hotcold_name": "Caldo o freddo",

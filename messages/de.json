@@ -767,6 +767,8 @@
 	"updown_desc": "Sieh dir etwas an, das sich bewegt. Tippe hoch oder runter.",
 	"updown_prompt": "Geht es hoch oder runter?",
 	"updown_hint": "Luftballons gehen hoch. Regen und Rutschen gehen runter.",
+	"updown_lift_hint": "Tippe hoch oder runter, um die Kabine in die Richtung der Szene zu schicken.",
+	"updown_lift_help": "Schau dir die Szene genau an. Tippe hoch, wenn sie hochgeht, oder runter, wenn sie runtergeht.",
 	"updown_up": "Hoch",
 	"updown_down": "Runter",
 	"hotcold_name": "Heiß oder kalt",

@@ -767,6 +767,8 @@
 	"updown_desc": "Vezi ceva care se mișcă. Atinge sus sau jos.",
 	"updown_prompt": "Se duce în sus sau în jos?",
 	"updown_hint": "Baloanele merg în sus. Ploaia și toboganele merg în jos.",
+	"updown_lift_hint": "Atinge Sus sau Jos ca să trimiți cabina în direcția în care se mișcă scena.",
+	"updown_lift_help": "Uită-te bine la scenă. Atinge Sus dacă urcă sau Jos dacă coboară.",
 	"updown_up": "Sus",
 	"updown_down": "Jos",
 	"hotcold_name": "Cald sau rece",

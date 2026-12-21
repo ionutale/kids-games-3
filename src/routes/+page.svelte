@@ -36,7 +36,6 @@
 	import FiveSensesArt from '#lib/components/FiveSensesArt.svelte';
 	import NearFarArt from '#lib/components/NearFarArt.svelte';
 	import OpenClosedArt from '#lib/components/OpenClosedArt.svelte';
-	import UpDownArt from '#lib/components/UpDownArt.svelte';
 	import LumiSun from '#lib/components/LumiSun.svelte';
 
 	let cleared = $state(0);
@@ -1364,7 +1363,7 @@
 </section>
 <section class="card game-card" aria-label={m.updown_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="updown-thumb" aria-hidden="true"><UpDownArt scene="balloon" /></span>
+		<span class="updown-thumb" aria-hidden="true"><FruitArt fruit="apple" /></span>
 	</div>
 	<div>
 		<h2>{m.updown_name()}</h2>
