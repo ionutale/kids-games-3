@@ -324,6 +324,8 @@
 	"sort_desc": "Tocca una figura, poi il suo gruppo di colore.",
 	"sort_prompt": "Metti ogni figura nel suo colore.",
 	"sort_hint": "Prima tocca una figura. Poi tocca il colore giusto.",
+	"sort_station_hint": "Guarda la figura sulla piattaforma e tocca il canale dello stesso colore.",
+	"sort_station_help": "La figura ha un solo colore. Trova il canale di quel colore e toccalo.",
 	"shadow_name": "Trova l'ombra",
 	"shadow_desc": "Vedi una silhouette. Tocca la figura uguale.",
 	"shadow_prompt": "Quale figura corrisponde all'ombra?",

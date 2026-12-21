@@ -734,7 +734,7 @@
 
 <section class="card game-card" aria-label={m.sort_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<ShapeArt shape="circle" color="red" />
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.sort_name()}</h2>
