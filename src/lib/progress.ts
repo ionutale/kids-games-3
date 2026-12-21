@@ -89,7 +89,6 @@ export type GameId =
 	| 'loud-quiet'
 	| 'full-empty'
 	| 'stop-go'
-	| 'living-nonliving'
 	| 'hard-soft'
 	| 'rough-smooth'
 	| 'object-size'
@@ -190,7 +189,6 @@ export interface Progress {
 	'loud-quiet': GameProgress;
 	'full-empty': GameProgress;
 	'stop-go': GameProgress;
-	'living-nonliving': GameProgress;
 	'hard-soft': GameProgress;
 	'rough-smooth': GameProgress;
 	'object-size': GameProgress;
@@ -298,7 +296,6 @@ export function defaultProgress(): Progress {
 		'loud-quiet': { cleared: 0 },
 		'full-empty': { cleared: 0 },
 		'stop-go': { cleared: 0 },
-		'living-nonliving': { cleared: 0 },
 		'hard-soft': { cleared: 0 },
 		'rough-smooth': { cleared: 0 },
 		'object-size': { cleared: 0 },
@@ -419,7 +416,6 @@ export function loadProgress(storage?: KeyValueStorage | null): Progress {
 			'loud-quiet': sanitizeGame(games['loud-quiet']),
 			'full-empty': sanitizeGame(games['full-empty']),
 			'stop-go': sanitizeGame(games['stop-go']),
-			'living-nonliving': sanitizeGame(games['living-nonliving']),
 			'hard-soft': sanitizeGame(games['hard-soft']),
 			'rough-smooth': sanitizeGame(games['rough-smooth']),
 			'object-size': sanitizeGame(games['object-size']),

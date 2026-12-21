@@ -4,7 +4,7 @@ import Foundation
 ///
 /// Task 3 validates structure with the defaults; Task 10 passes the shared
 /// `games`/`levels` expectations and asserts the per-game round counts in
-/// `ContentCatalogTests` (2,899 rounds: three per level by default, `abc-order`
+/// `ContentCatalogTests` (2,869 rounds: three per level by default, `abc-order`
 /// 3–5, and one for `memory` plus the three hygiene games).
 struct ContentExpectations: Equatable {
     var games: Int? = nil

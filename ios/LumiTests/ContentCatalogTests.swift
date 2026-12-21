@@ -88,7 +88,7 @@ struct GeneratedVoiceManifest: Decodable {
     ]
 
     static let defaultRoundsPerGame = 30
-    static let totalRounds = 2_899
+    static let totalRounds = 2_869
 
     static let freeIDs: Set<String> = [
         "count-fruit",
@@ -112,12 +112,12 @@ struct GeneratedVoiceManifest: Decodable {
 
     static let oneRoundGames: Set<String> = ["memory", "wash-hands", "brush-teeth", "bath"]
 
-    @Test func everyLocaleLoadsAll99GamesWithTenLevels() throws {
+    @Test func everyLocaleLoadsAll98GamesWithTenLevels() throws {
         for locale in GeneratedPack.locales {
             let pack = try GeneratedPack.pack(locale)
             #expect(pack.schemaVersion == 1, "\(locale) schema version")
             #expect(pack.locale == locale, "\(locale) declares its own locale")
-            #expect(pack.games.count == 99, "\(locale) game count")
+            #expect(pack.games.count == 98, "\(locale) game count")
 
             for game in pack.games {
                 #expect(game.levels.count == 10, "\(locale) \(game.id) level count")
@@ -129,8 +129,8 @@ struct GeneratedVoiceManifest: Decodable {
         }
     }
 
-    @Test func packsPassTheShared99GamesTenLevelsExpectations() throws {
-        let expectations = ContentExpectations(games: 99, levels: 10)
+    @Test func packsPassTheShared98GamesTenLevelsExpectations() throws {
+        let expectations = ContentExpectations(games: 98, levels: 10)
 
         for locale in GeneratedPack.locales {
             try ContentValidation.validate(
@@ -140,7 +140,7 @@ struct GeneratedVoiceManifest: Decodable {
         }
     }
 
-    @Test func packsCarryTheWebRoundCountsAnd2899Rounds() throws {
+    @Test func packsCarryTheWebRoundCountsAnd2869Rounds() throws {
         for locale in GeneratedPack.locales {
             let pack = try GeneratedPack.pack(locale)
             var total = 0
@@ -189,7 +189,7 @@ struct GeneratedVoiceManifest: Decodable {
             #expect(counts[.numbers] == 19, "\(locale) numbers")
             #expect(counts[.letters] == 16, "\(locale) letters")
             #expect(counts[.logic] == 21, "\(locale) logic")
-            #expect(counts[.world] == 28, "\(locale) world")
+            #expect(counts[.world] == 27, "\(locale) world")
             #expect(counts[.daily] == 15, "\(locale) daily")
         }
     }

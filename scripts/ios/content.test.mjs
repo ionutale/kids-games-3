@@ -22,10 +22,10 @@ function roundCount(game) {
 	return game.levels.reduce((sum, level) => sum + level.rounds.length, 0);
 }
 
-test('full pack has all 99 games in manifest order', () => {
+test('full pack has all 98 games in manifest order', () => {
 	assert.equal(PACK.schemaVersion, 1);
 	assert.equal(PACK.locale, 'en');
-	assert.equal(PACK.games.length, 99);
+	assert.equal(PACK.games.length, 98);
 	assert.deepEqual(
 		PACK.games.map((game) => game.id),
 		Object.keys(GAME_SPECS)
@@ -33,14 +33,14 @@ test('full pack has all 99 games in manifest order', () => {
 
 	const areas = {};
 	for (const game of PACK.games) areas[game.area] = (areas[game.area] ?? 0) + 1;
-	assert.deepEqual(areas, { numbers: 19, letters: 16, logic: 21, world: 28, daily: 15 });
+	assert.deepEqual(areas, { numbers: 19, letters: 16, logic: 21, world: 27, daily: 15 });
 });
 
-test('full pack carries the web round counts and 2,899 rounds', () => {
+test('full pack carries the web round counts and 2,869 rounds', () => {
 	const counts = Object.fromEntries(PACK.games.map((game) => [game.id, roundCount(game)]));
 	const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
 
-	assert.equal(total, 2899);
+	assert.equal(total, 2869);
 	assert.equal(counts['abc-order'], 39);
 	assert.equal(counts.memory, 10);
 	assert.equal(counts['wash-hands'], 10);
