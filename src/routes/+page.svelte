@@ -1581,11 +1581,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.solidliq_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="solid-liquid" scene="block" />
-		</span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.solidliq_name()}</h2>
 		<p>{m.solidliq_desc()}</p>

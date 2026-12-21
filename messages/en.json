@@ -878,6 +878,8 @@
 	"solidliq_desc": "See matter. Tap solid or liquid.",
 	"solidliq_prompt": "Solid or liquid?",
 	"solidliq_hint": "Blocks are solid. Water is liquid.",
+	"solidliq_kitchen_hint": "Tap the crate for solid or the jar for liquid.",
+	"solidliq_kitchen_help": "Blocks, rocks and ice are solid — they go in the crate. Water, juice and milk are liquid — they go in the jar.",
 	"solidliq_solid": "Solid",
 	"solidliq_liquid": "Liquid",
 	"dna_name": "Day or night animal",
