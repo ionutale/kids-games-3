@@ -1564,9 +1564,7 @@
 </section>
 <section class="card game-card" aria-label={m.dna_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="day-night-animal" scene="rooster" />
-		</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.dna_name()}</h2>

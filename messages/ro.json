@@ -894,6 +894,8 @@
 	"dna_hint": "Cocoșii sunt treji ziua. Bufnițele sunt treze noaptea.",
 	"dna_day": "Zi",
 	"dna_night": "Noapte",
+	"dna_trail_hint": "Atinge valea însorită sau pădurea luminată de lună ca să trimiți animalul acasă.",
+	"dna_trail_help": "Cocoșii și fluturii sunt treji ziua. Bufnițele și liliecii sunt treji noaptea. Atinge habitatul care se potrivește cu momentul în care animalul este treaz.",
 	"doublenum_name": "Dublează",
 	"doublenum_desc": "Vezi un număr. Atinge dublul.",
 	"doublenum_prompt": "Care este dublul?",
