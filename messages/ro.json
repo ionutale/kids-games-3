@@ -835,6 +835,8 @@
 	"objsize_hint": "Elefanții sunt mari. Furnicile sunt mici.",
 	"objsize_big": "Mare",
 	"objsize_small": "Mic",
+	"objsize_doors_hint": "Atinge ușa care se potrivește cu imaginea.",
+	"objsize_doors_help": "Lucrurile mari intră pe ușa înaltă cu arc. Lucrurile mici intră pe ușa mică și rotundă. Atinge ușa care se potrivește.",
 	"newold_name": "Nou sau vechi",
 	"newold_desc": "Vezi un lucru. Atinge nou sau vechi.",
 	"newold_prompt": "Este nou sau vechi?",

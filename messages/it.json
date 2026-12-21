@@ -835,6 +835,8 @@
 	"objsize_hint": "Gli elefanti sono grandi. Le formiche sono piccole.",
 	"objsize_big": "Grande",
 	"objsize_small": "Piccolo",
+	"objsize_doors_hint": "Tocca la porta che corrisponde al disegno.",
+	"objsize_doors_help": "Le cose grandi passano dalla porta alta ad arco. Le cose piccole passano dalla porta piccola rotonda. Tocca la porta giusta.",
 	"newold_name": "Nuovo o vecchio",
 	"newold_desc": "Guarda una cosa. Tocca nuovo o vecchio.",
 	"newold_prompt": "È nuovo o vecchio?",
