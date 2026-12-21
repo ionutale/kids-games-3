@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `hot-cold` game (page, logic
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-hot-cold` on branch `prototype/hot-cold/round-1`, dev port 5357. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/hot-cold/round-1` (`f09df50`, pushed; dev port 5357; base `a002c07`). Three mechanics: **A Hearth & freezer doors** (split kitchen brick oven vs frosty freezer doors), **B Thermometer weather station** (open-sky station, porthole scene card + giant thermometer; tap warm cap/icy bulb, mercury fills), **C Split weather valley** (sunny meadow half vs snowy slope half with signpost scene). 4 demo boards (L1 sun, L4 soup, L7 snow, L10 fridge); shared `HotColdArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1183 checks passed, zero errors; 19 shots in `hot-cold-r1-shots/`. Try `http://100.95.171.37:5357/en/play/hot-cold/prototype?variant=A|B|C`.
 
