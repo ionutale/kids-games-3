@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `land-water-air` game (page,
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-land-water-air` on branch `prototype/land-water-air/round-1`, dev port 5345. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/land-water-air/round-1` (`ae43391`, pushed; dev port 5345; base `a002c07`). Three mechanics: **A Habitat landscape** (sunny panorama with sky/hills/pond; tap land/water/air zone), **B Bunny's sorting gates** (sorting station conveyor + arched habitat gates that slide open), **C Bunny's postcards** (post-office desk with picture postcards per habitat; tap matching postcard). 4 demo boards derived from seeded `pickRounds`; shared art only (no new art/messages). 1185 checks passed, zero errors; 19 shots in `land-water-air-r1-shots/`. Try `http://100.95.171.37:5345/en/play/land-water-air/prototype?variant=A|B|C`.
 
