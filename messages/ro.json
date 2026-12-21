@@ -361,6 +361,8 @@
 	"days_drop": "Lasă pe locul gol.",
 	"days_tap_slot": "Acum atinge locul ei gol.",
 	"days_slot": "Loc gol pentru zi",
+	"days_train_hint": "Încarcă în trenul săptămânii biletele zilelor potrivite.",
+	"days_train_help": "Spune zilele în ordine, de luni până duminică, și încarcă în tren biletul zilei potrivite.",
 	"day_mon": "Luni",
 	"day_tue": "Marți",
 	"day_wed": "Miercuri",

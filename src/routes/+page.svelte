@@ -802,7 +802,7 @@
 
 <section class="card game-card" aria-label={m.days_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="days-thumb" aria-hidden="true">Mo</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.days_name()}</h2>

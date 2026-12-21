@@ -361,6 +361,8 @@
 	"days_drop": "Drop it on the empty spot.",
 	"days_tap_slot": "Now tap its empty spot.",
 	"days_slot": "Empty day spot",
+	"days_train_hint": "Load the matching day tickets onto the week train.",
+	"days_train_help": "Say the days in order, Monday to Sunday, and load the matching day ticket onto the train.",
 	"day_mon": "Monday",
 	"day_tue": "Tuesday",
 	"day_wed": "Wednesday",
