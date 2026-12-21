@@ -1,9 +1,10 @@
 # Game: Inside or outside (`inside-outside`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Near or far (near-far)](63-near-far.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — expanded parallel lane (user-authorized max-parallel window, 2026-12-21); adjacent Logic tickets run in the same lane.
+**Status:** claimed (parallel lane; in progress)
+**Parallel lane:** round 1 batch 56–70 starting 2026-12-21 (ports 5310–5324); prototype worktree `prototype-inside-outside` on `prototype/inside-outside/round-1`.
 **Order:** 64 of 101 — remaining, area order
 
 **Area:** Logic · **Access:** Paid
@@ -19,3 +20,7 @@ Redesign **Inside or outside** (`inside-outside`) with the Lumi per-game loop (s
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `inside-outside` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/inside-outside/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-inside-outside` on branch `prototype/inside-outside/round-1`, dev port 5318. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
