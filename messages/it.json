@@ -839,6 +839,8 @@
 	"roughsmooth_hint": "La corteccia è ruvida. Il vetro è liscio.",
 	"roughsmooth_rough": "Ruvido",
 	"roughsmooth_smooth": "Liscio",
+	"roughsmooth_table_hint": "Tocca la piastrella ruvida o quella lucida che corrisponde alla superficie.",
+	"roughsmooth_table_help": "Il sughero a bozzi è ruvido. Il vetro blu lucido è liscio. Tocca la piastrella che corrisponde alla superficie.",
 	"objsize_name": "Grande o piccolo",
 	"objsize_desc": "Guarda una cosa. Tocca grande o piccolo.",
 	"objsize_prompt": "È grande o piccolo?",
