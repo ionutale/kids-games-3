@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `push-pull` game (page, logi
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** final expanded parallel lane; prototype worktree `prototype-push-pull` on branch `prototype/push-pull/round-1`, dev port 5376. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/push-pull/round-1` (`3594dc9`, pushed; dev port 5376; base `4ceac97`). Three mechanics: **A Doorway signs** (sunny porch, magic doorway frame with `BatchSceneArt`, wooden Push/Pull plates), **B Workshop lever** (mint toy workshop with projector screen + chunky two-ended lever), **C Away-or-closer lane** (starry lavender lane where the picture card moves away for Push or closer for Pull when tapping arrow pads). 4 demo boards (L1 pull-door, L4 push-swing, L7 pull-rope, L10 push-cart); shared `BatchSceneArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1366 checks passed, zero errors; 19 shots in `push-pull-r1-shots/`. Try `http://100.95.171.37:5376/en/play/push-pull/prototype?variant=A|B|C`.
 
