@@ -837,6 +837,8 @@
 	"objsize_hint": "Elefanten sind groß. Ameisen sind klein.",
 	"objsize_big": "Groß",
 	"objsize_small": "Klein",
+	"objsize_doors_hint": "Tippe auf die Tür, die zum Bild passt.",
+	"objsize_doors_help": "Große Dinge gehen durch die hohe Bogentür. Kleine Dinge gehen durch die winzige runde Tür. Tippe auf die passende Tür.",
 	"newold_name": "Neu oder alt",
 	"newold_desc": "Sieh dir eine Sache an. Tippe neu oder alt.",
 	"newold_prompt": "Ist es neu oder alt?",

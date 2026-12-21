@@ -1474,9 +1474,7 @@
 </section>
 <section class="card game-card" aria-label={m.objsize_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="object-size" scene="elephant" />
-		</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.objsize_name()}</h2>

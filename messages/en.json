@@ -837,6 +837,8 @@
 	"objsize_hint": "Elephants are big. Ants are small.",
 	"objsize_big": "Big",
 	"objsize_small": "Small",
+	"objsize_doors_hint": "Tap the door that fits the picture.",
+	"objsize_doors_help": "Big things go through the tall arched door. Small things go through the tiny round door. Tap the door that fits.",
 	"newold_name": "New or old",
 	"newold_desc": "See a thing. Tap new or old.",
 	"newold_prompt": "Is it new or old?",
