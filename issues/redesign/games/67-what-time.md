@@ -25,3 +25,5 @@ Then fold the chosen design into the real SvelteKit `what-time` game (page, logi
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-what-time` on branch `prototype/what-time/round-1`, dev port 5321. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/what-time/round-1` (`b9889e6`, pushed; dev port 5321; base `b498a45`). Three mechanics: **A Meadow clock tower** (part-tinted sky, stone clock tower with `ClockArt` face, tap wooden plaque/medallion), **B Balloon sky dial** (conic day-cycle dial with answer balloons around rim to pop), **C Clockmaker picker** (cosy workshop with mini-clock shelf, nudge picker ◀ ▶ then confirm with honey button). 4 demo boards (L1 morning, L4 day, L7 hour 4, L10 hour 10); shared `ClockArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1187 checks passed, zero errors; 19 shots in `what-time-r1-shots/`. Try `http://100.95.171.37:5321/en/play/what-time/prototype?variant=A|B|C`.
+- **Pick (user, 2026-12-21):** chose **A Meadow clock tower** from the Round-1 mechanics; fold now.
+

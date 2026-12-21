@@ -25,3 +25,5 @@ Then fold the chosen design into the real SvelteKit `sort-kind` game (page, logi
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-sort-kind` on branch `prototype/sort-kind/round-1`, dev port 5313. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/sort-kind/round-1` (`ed8f0cd`, pushed; dev port 5313; base `b498a45`). Three mechanics: **A Picnic basket sort** (pick the picture, then tap its basket), **B Market crate drop** (sunny stall, one tap on a crate), **C Sorting station** (garden shed with chutes + lever: aim a chute then pull). Shared 4 demo boards from real seeded `pickRounds` rounds; `KindArt` stickers/SVG fallback. 1613 checks passed, zero errors; 19 shots in `sort-kind-r1-shots/`. Try `http://100.95.171.37:5313/en/play/sort-kind/prototype?variant=A|B|C`.
+- **Pick (user, 2026-12-21):** chose **A Picnic basket sort** from the Round-1 mechanics; fold now.
+

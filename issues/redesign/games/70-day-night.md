@@ -25,3 +25,5 @@ Then fold the chosen design into the real SvelteKit `day-night` game (page, logi
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-day-night` on branch `prototype/day-night/round-1`, dev port 5324. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/day-night/round-1` (`6eecc4f`, pushed; dev port 5324; base `b498a45`). Three mechanics: **A Sky window** (cosy room wall with round sky window, sunlit Day / moonlit Night shutters), **B Sky sorting baskets** (sunny market meadow, drag or tap floating sky card into Day/Night baskets), **C Sky seesaw** (garden playground wooden seesaw with sun Day seat / moon Night seat). 4 demo boards (L1 sunny, L4 stars, L7 park, L10 city night); shared `DayNightArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1374 checks passed, zero errors; 19 shots in `day-night-r1-shots/`. Try `http://100.95.171.37:5324/en/play/day-night/prototype?variant=A|B|C`.
+- **Pick (user, 2026-12-21):** chose **A Sky window** from the Round-1 mechanics; fold now.
+

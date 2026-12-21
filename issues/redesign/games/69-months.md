@@ -25,3 +25,5 @@ Then fold the chosen design into the real SvelteKit `months` game (page, logic, 
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-months` on branch `prototype/months/round-1`, dev port 5323. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/months/round-1` (`9023de6`, pushed; dev port 5323; base `b498a45`). Three mechanics: **A Month train** (sunny railway station, tap month carriage tile to couple to train or into open year-train carriage), **B Seasons garden wheel** (fenced garden with 12-station year wheel, tap/drag month seed into open spot), **C Calendar wall** (ring-bound calendar, flip month cards ◀ ▶ then confirm with `Yes!`). 4 demo boards derived from seeded `pickRounds`; shared `FruitArt`/`BunnyFace`/`Confetti`. 1349 checks passed, zero errors; 19 shots in `months-r1-shots/`. Try `http://100.95.171.37:5323/en/play/months/prototype?variant=A|B|C`.
+- **Pick (user, 2026-12-21):** chose **B Seasons garden wheel** from the Round-1 mechanics; fold now.
+

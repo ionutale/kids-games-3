@@ -25,3 +25,5 @@ Then fold the chosen design into the real SvelteKit `up-down` game (page, logic,
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-up-down` on branch `prototype/up-down/round-1`, dev port 5319. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
 - **Round 1 — mechanics (built — awaiting user pick):** `prototype/up-down/round-1` (`90d6703`, pushed; dev port 5319; base `b498a45`). Three mechanics: **A Sky Lift** (tap Up or Down to send the lift car with the scene up/down a glass tower with pulley, clouds, bunny operator), **B Sorting Garden** (drag or tap scene card into Up cloud / Down pond baskets), **C Direction Dial** (tap Up/Down pad to swing a brass weather-vane needle, 12 ticks, dial-keeper bunny). 1569 checks passed, zero errors; 19 shots in `up-down-r1-shots/`. Try `http://100.95.171.37:5319/en/play/up-down/prototype?variant=A|B|C`.
+- **Pick (user, 2026-12-21):** chose **A Sky Lift** from the Round-1 mechanics; fold now.
+
