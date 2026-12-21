@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `full-empty` game (page, log
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-full-empty` on branch `prototype/full-empty/round-1`, dev port 5358. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/full-empty/round-1` (`8a1901b`, pushed; dev port 5358; base `a002c07`). Three mechanics: **A Picnic answer cards** (sunny gingham picnic, container on wooden board, tap Full/Empty card), **B Delivery sorting bins** (parcel depot conveyor with wicker bins; parcel turns honey and slides toward chosen bin), **C Cupboard peek doors** (cosy kitchen, cupboard doors swing open to honey peek + star). 4 demo boards (L1 bowl-full, L4 glass-empty, L7 box-full, L10 box-empty); shared `BatchSceneArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1348 checks passed, zero errors; 19 shots in `full-empty-r1-shots/`. Try `http://100.95.171.37:5358/en/play/full-empty/prototype?variant=A|B|C`.
 
