@@ -932,6 +932,8 @@
 	"frontbehind_desc": "Sieh dir zwei Dinge an. Tippe vorne oder hinten.",
 	"frontbehind_prompt": "Ist es vorne oder hinten?",
 	"frontbehind_hint": "Vorne ist näher bei dir. Hinten ist versteckt.",
+	"fb_theatre_hint": "Tippe auf die große vergoldete Karte, die zum Bild passt.",
+	"fb_theatre_help": "Schau dir das Bild genau an. Was vorne ist, ist näher bei dir; was hinten ist, ist versteckt.",
 	"frontbehind_front": "Vorne",
 	"frontbehind_behind": "Hinten",
 	"pushpull_name": "Schieben oder ziehen",

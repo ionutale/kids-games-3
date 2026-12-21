@@ -932,6 +932,8 @@
 	"frontbehind_desc": "Guarda due cose. Tocca davanti o dietro.",
 	"frontbehind_prompt": "È davanti o dietro?",
 	"frontbehind_hint": "Davanti è più vicino a te. Dietro è nascosto in fondo.",
+	"fb_theatre_hint": "Tocca la grande carta dorata che corrisponde al disegno.",
+	"fb_theatre_help": "Guarda bene il disegno. La cosa davanti è più vicina a te; quella dietro è nascosta.",
 	"frontbehind_front": "Davanti",
 	"frontbehind_behind": "Dietro",
 	"pushpull_name": "Spingere o tirare",

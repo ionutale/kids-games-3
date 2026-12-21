@@ -932,6 +932,8 @@
 	"frontbehind_desc": "See two things. Tap front or behind.",
 	"frontbehind_prompt": "Is it in front or behind?",
 	"frontbehind_hint": "Front is closer to you. Behind is hidden in back.",
+	"fb_theatre_hint": "Tap the big gilded card that matches the picture.",
+	"fb_theatre_help": "Look closely at the picture. The thing in front is closer to you; the thing behind is hidden.",
 	"frontbehind_front": "Front",
 	"frontbehind_behind": "Behind",
 	"pushpull_name": "Push or pull",
