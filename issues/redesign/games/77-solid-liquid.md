@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `solid-liquid` game (page, l
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-solid-liquid` on branch `prototype/solid-liquid/round-1`, dev port 5351. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/solid-liquid/round-1` (`cbb5d9a`, pushed; dev port 5351; base `a002c07`). Three mechanics: **A Kitchen sorting bins** (sunny kitchen, wooden solid crate vs glass liquid jar flanking picture card), **B Snow-or-wave dial** (mountain lake two-half dial: snowy half solid, watery half liquid, needle swings), **C Bunny's lab lever** (garden lab specimen window + two-way lever). 4 demo boards from seeded `pickRounds`; shared `BatchSceneArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1341 checks passed, zero errors; 19 shots in `solid-liquid-r1-shots/`. Try `http://100.95.171.37:5351/en/play/solid-liquid/prototype?variant=A|B|C`.
 
