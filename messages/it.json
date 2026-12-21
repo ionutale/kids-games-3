@@ -868,6 +868,8 @@
 	"magnet_desc": "Guarda un oggetto. Tocca se il magnete lo attira.",
 	"magnet_prompt": "Il magnete lo attira?",
 	"magnet_hint": "Il metallo come la graffetta si attacca. Legno e carta no.",
+	"magnet_crane_hint": "Tira la leva Magnete se il magnete lo solleva, oppure Non magnete se no.",
+	"magnet_crane_help": "Pensa a cosa attira il magnete: il metallo si attacca, ma legno, plastica e carta restano giù.",
 	"magnet_yes": "Magnete",
 	"magnet_no": "Non magnete",
 	"solidliq_name": "Solido o liquido",

@@ -1545,9 +1545,7 @@
 </section>
 <section class="card game-card" aria-label={m.magnet_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="magnet-or-not" scene="paperclip" />
-		</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.magnet_name()}</h2>

@@ -868,6 +868,8 @@
 	"magnet_desc": "Sieh dir einen Gegenstand an. Tippe, ob ein Magnet ihn anzieht.",
 	"magnet_prompt": "Zieht ein Magnet es an?",
 	"magnet_hint": "Metall wie eine Büroklammer bleibt hängen. Holz und Papier nicht.",
+	"magnet_crane_hint": "Zieh den Hebel Magnet, wenn ein Magnet es anhebt, oder Kein Magnet, wenn nicht.",
+	"magnet_crane_help": "Überleg, was ein Magnet anzieht: Metall bleibt hängen, aber Holz, Plastik und Papier bleiben liegen.",
 	"magnet_yes": "Magnet",
 	"magnet_no": "Kein Magnet",
 	"solidliq_name": "Fest oder flüssig",
