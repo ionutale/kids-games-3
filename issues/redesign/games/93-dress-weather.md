@@ -24,4 +24,5 @@ Then fold the chosen design into the real SvelteKit `dress-weather` game (page, 
 ## Round log
 
 - **Round 1 claimed (2026-12-21):** final expanded parallel lane; prototype worktree `prototype-dress-weather` on branch `prototype/dress-weather/round-1`, dev port 5382. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+- **Round 1 — mechanics (built — awaiting user pick):** `prototype/dress-weather/round-1` (`6de67ed`, pushed; dev port 5382; base `4ceac97`). Three mechanics: **A Bunny's dressing room** (cozy interior, weather window, wardrobe rail with outfits), **B Porch pegboard** (striped-awning porch, weather sign, gear on wooden pegs), **C Trail backpack** (sunny trail, weather badge, pack fitting gear from backpack pockets). 4 demo boards from seeded `pickRounds` validated against `CLOTHES_FOR`; shared `WeatherArt`/`ClothesArt`/`BunnyFace`/`FruitArt`/`Confetti`. 1319 checks passed, zero errors; 19 shots in `dress-weather-r1-shots/`. Try `http://100.95.171.37:5382/en/play/dress-weather/prototype?variant=A|B|C`.
 
