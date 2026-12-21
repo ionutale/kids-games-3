@@ -25,3 +25,4 @@ Then fold the chosen design into the real SvelteKit `complete-set` game (page, l
 
 - **Round 1 builder was interrupted by the OpenCode Go weekly usage limit after writing only `src/lib/complete-set-prototype.ts` (no page yet); ticket stays claimed for a follow-up.**
 - **Round 1 built & pushed (2026-12-20):** three mechanics prototypes on `prototype/complete-set/round-1` (`7ada834`, port 5288, never merged): **A Picnic trio plates** (gingham picnic, two wooden plates + dashed `?` plate, option cards in picnic tray), **B Bunny's market shelf** (striped awning market shelf, dashed slot, bunny shopkeeper, option crate), **C Toy-box workshop** (pegboard workbench, 3 pegs with dashed `?`, paint pots, option box). 1313 checks passed, zero errors; shots in `complete-set-r1-shots/`. Awaiting the user's mechanic pick (A/B/C).
+- **Pick (user, 2026-12-21):** **A Picnic trio plates**.
