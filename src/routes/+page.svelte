@@ -12,7 +12,6 @@
 	import BathArt from '#lib/components/BathArt.svelte';
 	import ClockArt from '#lib/components/ClockArt.svelte';
 	import SeasonArt from '#lib/components/SeasonArt.svelte';
-	import WeatherArt from '#lib/components/WeatherArt.svelte';
 	import LeftRightArt from '#lib/components/LeftRightArt.svelte';
 	import KindArt from '#lib/components/KindArt.svelte';
 	import BodyArt from '#lib/components/BodyArt.svelte';
@@ -830,7 +829,7 @@
 
 <section class="card game-card" aria-label={m.weather_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="weather-thumb" aria-hidden="true"><WeatherArt weather="sunny" /></span>
+		<span class="weather-thumb" aria-hidden="true"><FruitArt fruit="apple" /></span>
 	</div>
 	<div>
 		<h2>{m.weather_name()}</h2>

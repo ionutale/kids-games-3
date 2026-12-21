@@ -372,6 +372,8 @@
 	"weather_desc": "See a scene. Tap sunny, rainy, cloudy, or snowy.",
 	"weather_prompt": "What is the weather?",
 	"weather_hint": "Look at the sky. Is there sun, clouds, rain, or snow?",
+	"weather_window_hint": "Tap the weather word card on the sill that matches the sky.",
+	"weather_window_help": "Look out of the sky window: is there sun, clouds, rain, or snow? Then tap the weather word card on the sill that names it.",
 	"weather_sunny": "Sunny",
 	"weather_cloudy": "Cloudy",
 	"weather_rainy": "Rainy",
