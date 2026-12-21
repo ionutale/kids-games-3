@@ -5,15 +5,26 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_UP_DOWN_LEVEL, UP_DOWN_LEVELS } from '#lib/up-down.js';
 	import { loadProgress } from '#lib/progress.js';
-	import UpDownArt from '#lib/components/UpDownArt.svelte';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
 
 	const locale = $derived(getLocale() as (typeof locales)[number]);
 	const homeHref = $derived(localizeHref('/', { locale }));
-	const levelHref = $derived((level: number) =>
-		localizeHref(`/play/up-down/${level}`, { locale })
-	);
+	const levelHref = $derived((level: number) => localizeHref(`/play/up-down/${level}`, { locale }));
 
 	onMount(() => {
 		cleared = loadProgress(localStorage)['up-down'].cleared;
@@ -31,7 +42,7 @@
 	<p style="margin: 0.25rem 0 0; color: var(--ink-soft);">{m.chooseLevel()}</p>
 
 	<ol class="level-path">
-		{#each UP_DOWN_LEVELS as entry (entry.level)}
+		{#each UP_DOWN_LEVELS as entry, i (entry.level)}
 			{@const open = isLevelOpen(cleared, entry.level)}
 			<li>
 				<a
@@ -46,7 +57,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="updown-thumb"><UpDownArt scene="balloon" /></span>
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

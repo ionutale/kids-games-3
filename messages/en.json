@@ -761,6 +761,8 @@
 	"updown_desc": "See something moving. Tap up or down.",
 	"updown_prompt": "Is it going up or down?",
 	"updown_hint": "Balloons go up. Rain and slides go down.",
+	"updown_lift_hint": "Tap Up or Down to send the lift car the way the scene is moving.",
+	"updown_lift_help": "Watch the scene closely. Tap Up if it is going up, or Down if it is going down.",
 	"updown_up": "Up",
 	"updown_down": "Down",
 	"hotcold_name": "Hot or cold",
