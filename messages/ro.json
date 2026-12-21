@@ -552,6 +552,8 @@
 	"set_desc": "Vezi două imagini la fel. Atinge pe cea care lipsește ca să fie trei.",
 	"set_prompt": "Ce completează setul?",
 	"set_hint": "Găsește imaginea care se potrivește cu cele două pe care le vezi.",
+	"set_picnic_hint": "Atinge cartea care completează trioul pe farfuriile de picnic.",
+	"set_picnic_help": "Uită-te la cele două farfurii la fel. Alege cartea cu aceeași imagine.",
 	"path_name": "Urmează drumul",
 	"path_desc": "Albastru e startul. Verde e ținta. Încotro acum?",
 	"path_prompt": "Încotro acum?",

@@ -552,6 +552,8 @@
 	"set_desc": "Zwei gleiche Bilder. Tippe das fehlende, damit es drei sind.",
 	"set_prompt": "Was vervollständigt den Satz?",
 	"set_hint": "Finde das Bild, das zu den beiden passt, die du schon siehst.",
+	"set_picnic_hint": "Tippe die Karte, die das Trio auf den Picknicktellern vervollständigt.",
+	"set_picnic_help": "Schau dir die beiden gleichen Teller an. Wähle die Karte mit dem gleichen Bild.",
 	"path_name": "Weg folgen",
 	"path_desc": "Blau ist Start. Grün ist Ziel. Wohin als Nächstes?",
 	"path_prompt": "Wohin als Nächstes?",

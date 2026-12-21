@@ -552,6 +552,8 @@
 	"set_desc": "Vedi due immagini uguali. Tocca quella che manca per farne tre.",
 	"set_prompt": "Cosa completa il gruppo?",
 	"set_hint": "Trova l'immagine uguale alle due che vedi già.",
+	"set_picnic_hint": "Tocca la carta che completa il trio nei piatti del picnic.",
+	"set_picnic_help": "Guarda i due piatti uguali. Scegli la carta con la stessa immagine.",
 	"path_name": "Segui il sentiero",
 	"path_desc": "Il blu è l'inizio. Il verde è l'arrivo. Da che parte?",
 	"path_prompt": "Da che parte adesso?",

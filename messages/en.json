@@ -552,6 +552,8 @@
 	"set_desc": "See two matching pictures. Tap the missing one to make three.",
 	"set_prompt": "What completes the set?",
 	"set_hint": "Find the picture that matches the two you already see.",
+	"set_picnic_hint": "Tap the card that completes the trio on the picnic plates.",
+	"set_picnic_help": "Look at the two matching plates. Pick the picture card that is the same.",
 	"path_name": "Follow the path",
 	"path_desc": "Blue is start. Green is the goal. Which way next?",
 	"path_prompt": "Which way next?",
