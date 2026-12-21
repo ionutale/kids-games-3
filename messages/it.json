@@ -669,6 +669,8 @@
 	"wetdry_hint": "Pozzanghere e pioggia sono bagnate. Asciugamani e sabbia sono asciutti.",
 	"wetdry_wet": "Bagnato",
 	"wetdry_dry": "Asciutto",
+	"wetdry_pond_hint": "Guarda il disegno dello stagno, poi tocca il tasto dell'acqua o il tasto del sole.",
+	"wetdry_pond_help": "La goccia d'acqua vuol dire bagnato, il sole vuol dire asciutto. Guarda il disegno e tocca il tasto giusto!",
 	"plantani_name": "Pianta o animale",
 	"plantani_desc": "Guarda un essere vivente. Tocca pianta o animale.",
 	"plantani_prompt": "È una pianta o un animale?",

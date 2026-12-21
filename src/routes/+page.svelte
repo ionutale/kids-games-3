@@ -17,7 +17,6 @@
 	import ClothesArt from '#lib/components/ClothesArt.svelte';
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
 	import LandWaterAirArt from '#lib/components/LandWaterAirArt.svelte';
-	import WetDryArt from '#lib/components/WetDryArt.svelte';
 	import HotColdArt from '#lib/components/HotColdArt.svelte';
 	import BatchSceneArt from '#lib/components/BatchSceneArt.svelte';
 	import FirstSoundArt from '#lib/components/FirstSoundArt.svelte';
@@ -1127,7 +1126,7 @@
 
 <section class="card game-card" aria-label={m.wetdry_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="wetdry-thumb" aria-hidden="true"><WetDryArt scene="puddle" /></span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.wetdry_name()}</h2>
