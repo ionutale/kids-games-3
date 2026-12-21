@@ -681,6 +681,8 @@
 	"sinkfloat_desc": "Mettilo nell'acqua. Tocca affonda o galleggia.",
 	"sinkfloat_prompt": "Affonda o galleggia?",
 	"sinkfloat_hint": "I sassi affondano. Foglie e barche galleggiano.",
+	"sinkfloat_tank_hint": "Tocca la superficie per galleggiare o il fondale per affondare.",
+	"sinkfloat_tank_help": "Le cose pesanti vanno sul fondale. Le cose leggere galleggiano in superficie.",
 	"sinkfloat_sink": "Affonda",
 	"sinkfloat_float": "Galleggia",
 	"dayjobs_name": "Mestieri",

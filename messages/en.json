@@ -681,6 +681,8 @@
 	"sinkfloat_desc": "Drop it in water. Tap sink or float.",
 	"sinkfloat_prompt": "Will it sink or float?",
 	"sinkfloat_hint": "Heavy rocks sink. Leaves and boats float.",
+	"sinkfloat_tank_hint": "Tap the waterline to float or the seabed to sink.",
+	"sinkfloat_tank_help": "Heavy things sink to the seabed. Light things float at the waterline.",
 	"sinkfloat_sink": "Sink",
 	"sinkfloat_float": "Float",
 	"dayjobs_name": "Day jobs",
