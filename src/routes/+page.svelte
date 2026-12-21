@@ -1442,9 +1442,7 @@
 </section>
 <section class="card game-card" aria-label={m.hardsoft_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="hard-soft" scene="rock" />
-		</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.hardsoft_name()}</h2>
