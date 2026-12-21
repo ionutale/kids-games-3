@@ -807,9 +807,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.months_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="months-thumb" aria-hidden="true">Ja</span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.months_name()}</h2>
 		<p>{m.months_desc()}</p>
