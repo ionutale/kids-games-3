@@ -872,6 +872,8 @@
 	"magnet_desc": "Vezi un obiect. Atinge dacă magnetul îl atrage.",
 	"magnet_prompt": "Îl atrage magnetul?",
 	"magnet_hint": "Metalul ca agrafa se lipește. Lemnul și hârtia nu.",
+	"magnet_crane_hint": "Trage de maneta Magnet dacă magnetul l-ar ridica, sau Nu e magnet dacă nu.",
+	"magnet_crane_help": "Gândește-te ce atrage magnetul: metalul se lipește, dar lemnul, plasticul și hârtia rămân pe loc.",
 	"magnet_yes": "Magnet",
 	"magnet_no": "Nu e magnet",
 	"solidliq_name": "Solid sau lichid",

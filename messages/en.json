@@ -872,6 +872,8 @@
 	"magnet_desc": "See an object. Tap if a magnet pulls it.",
 	"magnet_prompt": "Will a magnet pull it?",
 	"magnet_hint": "Metal like a paperclip sticks. Wood and paper do not.",
+	"magnet_crane_hint": "Pull the Magnet lever if a magnet would lift it, or Not magnet if not.",
+	"magnet_crane_help": "Think about what a magnet pulls: metal sticks, but wood, plastic and paper stay put.",
 	"magnet_yes": "Magnet",
 	"magnet_no": "Not magnet",
 	"solidliq_name": "Solid or liquid",
