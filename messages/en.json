@@ -767,6 +767,8 @@
 	"nearfar_desc": "See an object. Tap near or far.",
 	"nearfar_prompt": "Is it near or far?",
 	"nearfar_hint": "Near things look big. Far things look small.",
+	"nearfar_lever_hint": "Drag the brass lever toward Near or Far — or tap a stop.",
+	"nearfar_lever_help": "Look at the picture in the telescope: does the object look big (near) or small (far)?",
 	"nearfar_near": "Near",
 	"nearfar_far": "Far",
 	"openclosed_name": "Open or closed",
