@@ -378,6 +378,8 @@
 	"weather_desc": "Sieh eine Szene. Tippe sonnig, regnerisch, bewölkt oder schneereich.",
 	"weather_prompt": "Wie ist das Wetter?",
 	"weather_hint": "Schau den Himmel an. Gibt es Sonne, Wolken, Regen oder Schnee?",
+	"weather_window_hint": "Tippe die Wetterkarte auf der Fensterbank an, die zum Himmel passt.",
+	"weather_window_help": "Schau aus dem Fenster: Gibt es Sonne, Wolken, Regen oder Schnee? Tippe dann die Wetterkarte auf der Fensterbank an, die das Wetter benennt.",
 	"weather_sunny": "Sonnig",
 	"weather_cloudy": "Bewölkt",
 	"weather_rainy": "Regen",

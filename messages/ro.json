@@ -378,6 +378,8 @@
 	"weather_desc": "Vezi o scenă. Atinge soare, ploaie, nori sau zăpadă.",
 	"weather_prompt": "Ce vreme e?",
 	"weather_hint": "Uită-te la cer. E soare, nori, ploaie sau zăpadă?",
+	"weather_window_hint": "Atinge cartonașul de pe pervaz care se potrivește cu cerul.",
+	"weather_window_help": "Privește pe fereastra din perete: este soare, nori, ploaie sau zăpadă? Apoi atinge cartonașul de pe pervaz care numește vremea.",
 	"weather_sunny": "Soare",
 	"weather_cloudy": "Nori",
 	"weather_rainy": "Ploaie",
