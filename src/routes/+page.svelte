@@ -13,7 +13,6 @@
 	import SeasonArt from '#lib/components/SeasonArt.svelte';
 	import WeatherArt from '#lib/components/WeatherArt.svelte';
 	import LeftRightArt from '#lib/components/LeftRightArt.svelte';
-	import KindArt from '#lib/components/KindArt.svelte';
 	import BodyArt from '#lib/components/BodyArt.svelte';
 	import PlaceArt from '#lib/components/PlaceArt.svelte';
 	import FoodArt from '#lib/components/FoodArt.svelte';
@@ -744,9 +743,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.kind_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="kind-thumb" aria-hidden="true"><KindArt face="cat" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.kind_name()}</h2>
 		<p>{m.kind_desc()}</p>

@@ -435,6 +435,8 @@
 	"kind_desc": "Put animals, food, and toys into the right groups.",
 	"kind_prompt": "Tap a picture, then tap its group.",
 	"kind_hint": "Is it an animal, food, or a toy?",
+	"kind_picnic_hint": "Pick the picture, then tap its basket.",
+	"kind_picnic_help": "Look at the picture. Is it an animal, food, or a toy? Tap the matching basket.",
 	"kind_animal": "Animals",
 	"kind_food": "Food",
 	"kind_toy": "Toys",
