@@ -769,6 +769,8 @@
 	"nearfar_desc": "Vezi un obiect. Atinge aproape sau departe.",
 	"nearfar_prompt": "Este aproape sau departe?",
 	"nearfar_hint": "Lucrurile apropiate par mari. Cele depărtate par mici.",
+	"nearfar_lever_hint": "Trage pârghia de alamă spre Aproape sau Departe — sau atinge un capăt.",
+	"nearfar_lever_help": "Privește imaginea din telescop: obiectul pare mare (aproape) sau mic (departe)?",
 	"nearfar_near": "Aproape",
 	"nearfar_far": "Departe",
 	"openclosed_name": "Deschis sau închis",

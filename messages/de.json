@@ -769,6 +769,8 @@
 	"nearfar_desc": "Sieh dir einen Gegenstand an. Tippe nah oder fern.",
 	"nearfar_prompt": "Ist es nah oder fern?",
 	"nearfar_hint": "Nahe Dinge wirken groß. Ferne Dinge wirken klein.",
+	"nearfar_lever_hint": "Ziehe den Messinghebel zu Nah oder Fern — oder tippe auf eine Seite.",
+	"nearfar_lever_help": "Schau dir das Bild im Teleskop an: Wirkt der Gegenstand groß (nah) oder klein (fern)?",
 	"nearfar_near": "Nah",
 	"nearfar_far": "Fern",
 	"openclosed_name": "Offen oder zu",

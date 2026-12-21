@@ -769,6 +769,8 @@
 	"nearfar_desc": "Guarda un oggetto. Tocca vicino o lontano.",
 	"nearfar_prompt": "È vicino o lontano?",
 	"nearfar_hint": "Vicino sembra grande. Lontano sembra piccolo.",
+	"nearfar_lever_hint": "Trascina la leva d’ottone verso Vicino o Lontano — oppure tocca una delle due tacche.",
+	"nearfar_lever_help": "Guarda l’immagine nel cannocchiale: l’oggetto sembra grande (vicino) o piccolo (lontano)?",
 	"nearfar_near": "Vicino",
 	"nearfar_far": "Lontano",
 	"openclosed_name": "Aperto o chiuso",

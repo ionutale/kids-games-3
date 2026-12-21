@@ -30,7 +30,6 @@
 	import HungryThirstyArt from '#lib/components/HungryThirstyArt.svelte';
 	import SafeChoiceArt from '#lib/components/SafeChoiceArt.svelte';
 	import FiveSensesArt from '#lib/components/FiveSensesArt.svelte';
-	import NearFarArt from '#lib/components/NearFarArt.svelte';
 	import OpenClosedArt from '#lib/components/OpenClosedArt.svelte';
 	import LumiSun from '#lib/components/LumiSun.svelte';
 
@@ -1326,9 +1325,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.nearfar_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="nearfar-thumb" aria-hidden="true"><NearFarArt scene="ball-near" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.nearfar_name()}</h2>
 		<p>{m.nearfar_desc()}</p>
