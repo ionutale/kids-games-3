@@ -663,6 +663,8 @@
 	"habitat_land": "Terra",
 	"habitat_water": "Acqua",
 	"habitat_air": "Aria",
+	"habitat_scene_hint": "Tocca la zona dove va: terra, acqua o aria.",
+	"habitat_scene_help": "La terra è la riva verde, l’acqua è lo stagno blu e l’aria è il cielo. Tocca la zona dove va.",
 	"wetdry_name": "Bagnato o asciutto",
 	"wetdry_desc": "Guarda una scena. Tocca bagnato o asciutto.",
 	"wetdry_prompt": "È bagnato o asciutto?",

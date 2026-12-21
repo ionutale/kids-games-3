@@ -663,6 +663,8 @@
 	"habitat_land": "Land",
 	"habitat_water": "Water",
 	"habitat_air": "Air",
+	"habitat_scene_hint": "Tap the zone where it goes: land, water or air.",
+	"habitat_scene_help": "Land is the green bank, water is the blue pond, and air is the sky above. Tap the zone where it goes.",
 	"wetdry_name": "Wet or dry",
 	"wetdry_desc": "See a scene. Tap wet or dry.",
 	"wetdry_prompt": "Is it wet or dry?",
