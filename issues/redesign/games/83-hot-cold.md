@@ -1,9 +1,10 @@
 # Game: Hot or cold (`hot-cold`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Wet or dry (wet-dry)](82-wet-dry.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — expanded parallel lane (user-authorized max-parallel window, 2026-12-21); adjacent Logic tickets run in the same lane.
+**Status:** claimed (parallel lane; in progress)
+**Parallel lane:** round 1 batch 71–85 starting 2026-12-21 (ports 5345–5359); prototype worktree `prototype-hot-cold` on `prototype/hot-cold/round-1`.
 **Order:** 83 of 101 — remaining, area order
 
 **Area:** World · **Access:** Paid
@@ -19,3 +20,8 @@ Redesign **Hot or cold** (`hot-cold`) with the Lumi per-game loop (see [the map]
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `hot-cold` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/hot-cold/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-hot-cold` on branch `prototype/hot-cold/round-1`, dev port 5357. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+

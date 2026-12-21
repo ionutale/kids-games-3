@@ -1,9 +1,10 @@
 # Game: Wet or dry (`wet-dry`)
 
 **Label:** wayfinder:prototype
-**Assignee:** —
-**Blocked by:** [Game: Rough or smooth (rough-smooth)](81-rough-smooth.md)
-**Status:** open (blocked)
+**Assignee:** main agent (this session)
+**Blocked by:** None for prototyping — expanded parallel lane (user-authorized max-parallel window, 2026-12-21); adjacent Logic tickets run in the same lane.
+**Status:** claimed (parallel lane; in progress)
+**Parallel lane:** round 1 batch 71–85 starting 2026-12-21 (ports 5345–5359); prototype worktree `prototype-wet-dry` on `prototype/wet-dry/round-1`.
 **Order:** 82 of 101 — remaining, area order
 
 **Area:** World · **Access:** Paid
@@ -19,3 +20,8 @@ Redesign **Wet or dry** (`wet-dry`) with the Lumi per-game loop (see [the map](.
 3. Ask the user whether to iterate again on the selected option; repeat if yes.
 
 Then fold the chosen design into the real SvelteKit `wet-dry` game (page, logic, content, four locales/voice, content generation) and test it. Capture prototypes on `prototype/wet-dry/<round>` branches (never merged) and link them here. Before closing, record the verdict, the chosen mechanic, sticker keys generated/kept, prototype branch pointer(s), and a short iOS impact note (new payload/kind/scene/art/voice needs). Preserve the title and learning goal; keep the four locales, voice, offline/calm constraints.
+
+## Round log
+
+- **Round 1 claimed (2026-12-21):** expanded parallel lane; prototype worktree `prototype-wet-dry` on branch `prototype/wet-dry/round-1`, dev port 5356. Building three mechanics prototypes (A/B/C), reusing shared art and existing messages, no new art keys.
+
