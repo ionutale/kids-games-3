@@ -29,4 +29,29 @@ struct GameContent: Codable, Identifiable, Equatable {
     let title: String
     let kind: GameKind
     let levels: [LevelContent]
+    /// Redesigned persistent helper line shown under the prompt (the web
+    /// page's helper pill). Nil for games without the redesigned helper copy.
+    let helper: String?
+    /// Redesigned spoken/written `? Help` box copy (stage one on the web).
+    let help: String?
+
+    init(
+        id: String,
+        area: Area,
+        isFree: Bool,
+        title: String,
+        kind: GameKind,
+        levels: [LevelContent],
+        helper: String? = nil,
+        help: String? = nil
+    ) {
+        self.id = id
+        self.area = area
+        self.isFree = isFree
+        self.title = title
+        self.kind = kind
+        self.levels = levels
+        self.helper = helper
+        self.help = help
+    }
 }

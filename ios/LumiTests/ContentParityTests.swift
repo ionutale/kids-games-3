@@ -58,6 +58,37 @@ import Testing
         try ContentValidation.validateLocales(packs)
     }
 
+    @Test func redesignedHelperAndHelpCopyIsLocalizedInEveryPack() throws {
+        let packs = try GeneratedPack.locales.map { locale in
+            (locale, try GeneratedPack.pack(locale))
+        }
+        let reference = try #require(packs.first?.1)
+        let referenceHelper = reference.games.filter { $0.helper != nil }.map(\.id)
+        let referenceHelp = reference.games.filter { $0.help != nil }.map(\.id)
+        #expect(referenceHelper.count == 82, "82 games carry the redesigned helper pill")
+        #expect(referenceHelp.count == 91, "91 games carry the redesigned stage-1 help")
+
+        var newOldHelpers = Set<String>()
+        for (locale, pack) in packs {
+            #expect(pack.games.filter { $0.helper != nil }.map(\.id) == referenceHelper, "\(locale) helper coverage")
+            #expect(pack.games.filter { $0.help != nil }.map(\.id) == referenceHelp, "\(locale) help coverage")
+            for game in pack.games {
+                if let helper = game.helper {
+                    #expect(!helper.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "\(locale) \(game.id) helper")
+                }
+                if let help = game.help {
+                    #expect(!help.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "\(locale) \(game.id) help")
+                }
+            }
+            let newOld = try #require(pack.games.first { $0.id == "new-old" })
+            newOldHelpers.insert(try #require(newOld.helper))
+            #expect(newOld.help?.isEmpty == false)
+            let feelings = try #require(pack.games.first { $0.id == "feelings" })
+            #expect(feelings.helper == nil && feelings.help == nil)
+        }
+        #expect(newOldHelpers.count == 4, "new-old helper is localized in all four locales")
+    }
+
     // MARK: - Structural projections
 
     private func levelNumbers(_ pack: ContentPack) -> [String: [Int]] {

@@ -9,6 +9,7 @@ import { buildLogic, LOGIC_GAME_IDS } from './builders/logic.mjs';
 import { buildNumbers, NUMBER_GAME_IDS } from './builders/numbers.mjs';
 import { buildWorld, WORLD_GAME_IDS } from './builders/world.mjs';
 import { message, SUPPORTED_LOCALES } from './round-utils.mjs';
+import { redesignCopy } from './redesign-copy.mjs';
 import { voiceFilePath } from './voice-manifest.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -154,13 +155,31 @@ export function buildUIValues(locale) {
 	return values;
 }
 
+/**
+ * Adds the redesigned per-game helper pill and stage-1 help copy (localized)
+ * to every game that has them. Games without copy keep their exact legacy
+ * shape; `helper`/`help` are omitted rather than emitted as null so older
+ * fixtures and strict decoders stay byte-compatible.
+ */
+export function withRedesignCopy(games, locale) {
+	assertLocale(locale);
+	return games.map((game) => {
+		const copy = redesignCopy(locale, game.id);
+		if (!copy) return game;
+		const out = { ...game };
+		if (copy.helper) out.helper = copy.helper;
+		if (copy.help) out.help = copy.help;
+		return out;
+	});
+}
+
 function buildPack(locale, games) {
 	assertLocale(locale);
 	return {
 		schemaVersion: 1,
 		locale,
 		ui: { values: buildUIValues(locale) },
-		games
+		games: withRedesignCopy(games, locale)
 	};
 }
 

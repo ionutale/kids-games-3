@@ -114,3 +114,44 @@ test('writers emit the full pack and voice manifest', (t) => {
 	const voice = JSON.parse(fs.readFileSync(voiceFile, 'utf8'));
 	assert.deepEqual(voice, buildVoiceManifest([PACK]));
 });
+
+test('redesigned helper and help copy rides in every locale pack', () => {
+	const withHelper = PACK.games.filter((game) => typeof game.helper === 'string');
+	const withHelp = PACK.games.filter((game) => typeof game.help === 'string');
+	assert.equal(withHelper.length, 82);
+	assert.equal(withHelp.length, 91);
+
+	const newOld = PACK.games.find((game) => game.id === 'new-old');
+	assert.equal(newOld.helper, 'Drag a price tag onto the shop window — or just tap it.');
+	assert.equal(
+		newOld.help,
+		'Look at the item in the window. Shiny and fresh look new; worn things look old.'
+	);
+
+	const dress = PACK.games.find((game) => game.id === 'dress-weather');
+	assert.equal(dress.helper, 'Look at the window, then drag or tap the outfit that fits the weather.');
+	assert.equal('help' in dress, false);
+
+	const brush = PACK.games.find((game) => game.id === 'brush-teeth');
+	assert.equal(brush.helper, 'Drag a step card onto the sink — or just tap it — in the right order.');
+	assert.equal('help' in brush, false);
+
+	const feelings = PACK.games.find((game) => game.id === 'feelings');
+	assert.equal('helper' in feelings, false);
+	assert.equal('help' in feelings, false);
+
+	for (const locale of ['it', 'ro', 'en', 'de']) {
+		const pack = buildFullContentPack(locale);
+		const helperIds = pack.games.filter((game) => typeof game.helper === 'string').map((game) => game.id);
+		const helpIds = pack.games.filter((game) => typeof game.help === 'string').map((game) => game.id);
+		assert.deepEqual(helperIds, withHelper.map((game) => game.id), `${locale} helper coverage`);
+		assert.deepEqual(helpIds, withHelp.map((game) => game.id), `${locale} help coverage`);
+		for (const game of pack.games) {
+			if ('helper' in game) assert.ok(game.helper.trim().length > 0, `${locale} ${game.id} helper`);
+			if ('help' in game) assert.ok(game.help.trim().length > 0, `${locale} ${game.id} help`);
+		}
+	}
+
+	const localised = new Set(['it', 'ro', 'en', 'de'].map((locale) => buildFullContentPack(locale).games.find((game) => game.id === 'new-old').helper));
+	assert.equal(localised.size, 4, 'new-old helper is localized in all four locales');
+});

@@ -249,6 +249,7 @@ struct GameScreen: View {
     private var roundBody: some View {
         if let round = shell.currentRound {
             promptRow(round: round)
+            helperPill
 
             // Fill boards and small-big piles are the interactive scene; only
             // a choice round or an image-backed sequence round still needs the
@@ -309,6 +310,32 @@ struct GameScreen: View {
             .buttonStyle(CardPressStyle())
             .accessibilityIdentifier("game.speaker")
             .accessibilityLabel(strings["play"])
+        }
+    }
+
+    /// The redesigned games' persistent helper line, shown under the prompt
+    /// exactly like the web page's helper pill. Older games have no helper and
+    /// render nothing here.
+    @ViewBuilder
+    private var helperPill: some View {
+        if let helper = game.helper, !helper.isEmpty {
+            Text(helper)
+                .font(Theme.font(isRegular ? 17 : 15, weight: .semibold))
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .background {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .fill(Theme.honey.opacity(0.16))
+                }
+                .overlay {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .stroke(Theme.honey.opacity(0.45), lineWidth: 2)
+                }
+                .accessibilityIdentifier("game.helper")
         }
     }
 
