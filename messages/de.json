@@ -543,6 +543,8 @@
 	"healthy_desc": "Wähl einen Snack, der dem Körper hilft. Süßes ist auch okay — ein andermal!",
 	"healthy_prompt": "Was hilft deinem Körper zu wachsen?",
 	"healthy_hint": "Obst, Gemüse, Wasser und Milch helfen. Süßes kommt später.",
+	"healthy_meadow_hint": "Zieh einen Snack in den Korb — oder tippe auf seinen Teller.",
+	"healthy_meadow_help": "Wähl den Snack, der deinem Körper beim Wachsen hilft. Zieh ihn in den Korb oder tippe auf seinen Teller.",
 	"healthy_apple": "Apfel",
 	"healthy_banana": "Banane",
 	"healthy_carrot": "Karotte",

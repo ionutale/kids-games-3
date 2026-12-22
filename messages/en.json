@@ -543,6 +543,8 @@
 	"healthy_desc": "Pick a snack that helps your body grow. Treats are okay too — another time!",
 	"healthy_prompt": "Which helps your body grow?",
 	"healthy_hint": "Fruit, veggies, water, and milk help your body. Treats are for later.",
+	"healthy_meadow_hint": "Drag a snack to the basket — or tap its plate.",
+	"healthy_meadow_help": "Pick the snack that helps your body grow. Drag it to the basket or tap its plate.",
 	"healthy_apple": "apple",
 	"healthy_banana": "banana",
 	"healthy_carrot": "carrot",

@@ -543,6 +543,8 @@
 	"healthy_desc": "Scegli uno snack che aiuta il corpo a crescere. I dolci vanno bene un'altra volta!",
 	"healthy_prompt": "Cosa aiuta il corpo a crescere?",
 	"healthy_hint": "Frutta, verdura, acqua e latte aiutano. I dolci sono per dopo.",
+	"healthy_meadow_hint": "Trascina uno snack nel cestino — oppure tocca il suo piatto.",
+	"healthy_meadow_help": "Scegli lo snack che aiuta il corpo a crescere. Trascinalo nel cestino o tocca il suo piatto.",
 	"healthy_apple": "mela",
 	"healthy_banana": "banana",
 	"healthy_carrot": "carota",
