@@ -2,8 +2,8 @@
 
 **Label:** wayfinder:task
 **Assignee:** —
-**Blocked by:** [Game: Clean or dirty (clean-dirty)](games/101-clean-dirty.md)
-**Status:** open (blocked)
+**Blocked by:** None — unblocked 2026-12-22, after the final web game ticket closed and batch 86–101 shipped to production
+**Status:** ready-for-agent
 
 ## Question
 

@@ -3,7 +3,7 @@
 **Label:** wayfinder:prototype
 **Assignee:** main agent (this session)
 **Blocked by:** None for prototyping — final expanded parallel lane (user-authorized max-parallel window, 2026-12-21); adjacent Logic tickets run in the same lane.
-**Status:** claimed (parallel lane; in progress)
+**Status:** closed (folded Sunlit atlas desk)
 **Parallel lane:** final round-1 batch 86–101 starting 2026-12-21 (ports 5375–5390); prototype worktree `prototype-map-places` on `prototype/map-places/round-1`.
 **Order:** 89 of 101 — remaining, area order
 
