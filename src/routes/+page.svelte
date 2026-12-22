@@ -1462,11 +1462,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.morneve_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="morning-evening" scene="sunrise" />
-		</span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.morneve_name()}</h2>
 		<p>{m.morneve_desc()}</p>
