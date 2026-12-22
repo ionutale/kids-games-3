@@ -716,6 +716,8 @@
 	"safe_desc": "Sieh dir eine Straßenszene an. Tippe sicher oder nicht sicher.",
 	"safe_prompt": "Ist das sicher?",
 	"safe_hint": "Nutze den Zebrastreifen. Trag einen Helm. Halt die Hand eines Erwachsenen.",
+	"safe_crossing_hint": "Zieh ein Straßenschild auf den leuchtenden Bordstein-Sockel — oder tippe es einfach an.",
+	"safe_crossing_help": "Schau dir die Straßenszene an. Zieh das passende Straßenschild zum Bordstein oder tippe es an.",
 	"safe_safe": "Sicher",
 	"safe_unsafe": "Nicht sicher",
 	"senses_name": "Fünf Sinne",

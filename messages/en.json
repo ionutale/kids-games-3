@@ -716,6 +716,8 @@
 	"safe_desc": "See a street scene. Tap safe or not safe.",
 	"safe_prompt": "Is this safe?",
 	"safe_hint": "Use the crosswalk. Wear a helmet. Hold a grown-up's hand.",
+	"safe_crossing_hint": "Drag a road sign onto the glowing kerb socket — or just tap it.",
+	"safe_crossing_help": "Look at the street scene. Drag the matching road sign to the kerb, or tap it.",
 	"safe_safe": "Safe",
 	"safe_unsafe": "Not safe",
 	"senses_name": "Five senses",

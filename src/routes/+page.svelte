@@ -21,7 +21,6 @@
 	import DayJobsArt from '#lib/components/DayJobsArt.svelte';
 	import RecycleArt from '#lib/components/RecycleArt.svelte';
 	import HungryThirstyArt from '#lib/components/HungryThirstyArt.svelte';
-	import SafeChoiceArt from '#lib/components/SafeChoiceArt.svelte';
 	import FiveSensesArt from '#lib/components/FiveSensesArt.svelte';
 	import OpenClosedArt from '#lib/components/OpenClosedArt.svelte';
 	import LumiSun from '#lib/components/LumiSun.svelte';
@@ -1206,7 +1205,7 @@
 </section>
 <section class="card game-card" aria-label={m.safe_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="safe-thumb" aria-hidden="true"><SafeChoiceArt scene="crosswalk" /></span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.safe_name()}</h2>
