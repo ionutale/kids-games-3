@@ -535,6 +535,8 @@
 	"map_desc": "Senti un luogo. Tocca casa, scuola, parco o negozio.",
 	"map_prompt": "Dov'è {place}?",
 	"map_hint": "Guarda le immagini. Quale luogo corrisponde?",
+	"map_atlas_hint": "Tocca una carta con la foto — oppure trascina lo spillo d'ottone sulla carta.",
+	"map_atlas_help": "Guarda le carte con le foto. Tocca quella che mostra il luogo, oppure trascina lo spillo d'ottone sulla carta.",
 	"map_home": "casa",
 	"map_school": "scuola",
 	"map_park": "parco",

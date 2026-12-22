@@ -10,7 +10,6 @@
 	import StepArt from '#lib/components/StepArt.svelte';
 	import SeasonArt from '#lib/components/SeasonArt.svelte';
 	import BodyArt from '#lib/components/BodyArt.svelte';
-	import PlaceArt from '#lib/components/PlaceArt.svelte';
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
 	import BatchSceneArt from '#lib/components/BatchSceneArt.svelte';
 	import FirstSoundArt from '#lib/components/FirstSoundArt.svelte';
@@ -951,9 +950,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.map_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="place-thumb" aria-hidden="true"><PlaceArt place="home" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.map_name()}</h2>
 		<p>{m.map_desc()}</p>

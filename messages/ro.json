@@ -535,6 +535,8 @@
 	"map_desc": "Auzi un loc. Atinge casă, școală, parc sau magazin.",
 	"map_prompt": "Unde este {place}?",
 	"map_hint": "Uită-te la imagini. Care loc se potrivește?",
+	"map_atlas_hint": "Atinge o carte foto — sau trage știftul de alamă pe ea.",
+	"map_atlas_help": "Uită-te la cărțile foto. Atinge-o pe cea care arată locul sau trage știftul de alamă pe ea.",
 	"map_home": "casa",
 	"map_school": "școala",
 	"map_park": "parcul",
