@@ -879,6 +879,8 @@
 	"morneve_desc": "See a routine. Tap morning or evening.",
 	"morneve_prompt": "Morning or evening?",
 	"morneve_hint": "Breakfast is morning. Pajamas are evening.",
+	"morneve_tray_hint": "Drag the card to a felt tray — or tap a tray.",
+	"morneve_tray_help": "Sunrise and breakfast are morning. Sunset and pajamas are evening.",
 	"morneve_morning": "Morning",
 	"morneve_evening": "Evening",
 	"cleandirty_name": "Clean or dirty",

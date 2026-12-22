@@ -879,6 +879,8 @@
 	"morneve_desc": "Sieh dir eine Routine an. Tippe Morgen oder Abend.",
 	"morneve_prompt": "Morgen oder Abend?",
 	"morneve_hint": "Frühstück ist morgens. Schlafanzug ist abends.",
+	"morneve_tray_hint": "Zieh die Karte auf ein Filztablett — oder tippe auf ein Tablett.",
+	"morneve_tray_help": "Sonnenaufgang und Frühstück sind morgens. Sonnenuntergang und Schlafanzug sind abends.",
 	"morneve_morning": "Morgen",
 	"morneve_evening": "Abend",
 	"cleandirty_name": "Sauber oder schmutzig",

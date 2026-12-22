@@ -879,6 +879,8 @@
 	"morneve_desc": "Vezi o rutină. Atinge dimineață sau seară.",
 	"morneve_prompt": "Dimineață sau seară?",
 	"morneve_hint": "Micul dejun este dimineața. Pijamalele sunt seara.",
+	"morneve_tray_hint": "Trage cartonașul pe o tavă de fetru — sau atinge o tavă.",
+	"morneve_tray_help": "Răsăritul și micul dejun sunt dimineața. Apusul și pijamalele sunt seara.",
 	"morneve_morning": "Dimineață",
 	"morneve_evening": "Seară",
 	"cleandirty_name": "Curat sau murdar",

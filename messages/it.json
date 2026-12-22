@@ -879,6 +879,8 @@
 	"morneve_desc": "Guarda una routine. Tocca mattina o sera.",
 	"morneve_prompt": "Mattina o sera?",
 	"morneve_hint": "La colazione è la mattina. Il pigiama è la sera.",
+	"morneve_tray_hint": "Trascina la tessera su un vassoio di feltro — oppure tocca un vassoio.",
+	"morneve_tray_help": "L'alba e la colazione sono la mattina. Il tramonto e il pigiama sono la sera.",
 	"morneve_morning": "Mattina",
 	"morneve_evening": "Sera",
 	"cleandirty_name": "Pulito o sporco",
