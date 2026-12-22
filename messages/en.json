@@ -877,6 +877,8 @@
 	"newold_desc": "See a thing. Tap new or old.",
 	"newold_prompt": "Is it new or old?",
 	"newold_hint": "Shiny and fresh look new. Worn things look old.",
+	"newold_shop_hint": "Drag a price tag onto the shop window — or just tap it.",
+	"newold_shop_help": "Look at the item in the window. Shiny and fresh look new; worn things look old.",
 	"newold_new": "New",
 	"newold_old": "Old",
 	"morneve_name": "Morning or evening",

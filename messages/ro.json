@@ -877,6 +877,8 @@
 	"newold_desc": "Vezi un lucru. Atinge nou sau vechi.",
 	"newold_prompt": "Este nou sau vechi?",
 	"newold_hint": "Lucrurile strălucitoare par noi. Cele uzate par vechi.",
+	"newold_shop_hint": "Trage o etichetă de preț pe vitrina magazinului — sau atinge-o.",
+	"newold_shop_help": "Uită-te la obiectul din vitrină. Lucrurile strălucitoare și noi arată noi; cele uzate arată vechi.",
 	"newold_new": "Nou",
 	"newold_old": "Vechi",
 	"morneve_name": "Dimineață sau seară",

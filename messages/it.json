@@ -877,6 +877,8 @@
 	"newold_desc": "Guarda una cosa. Tocca nuovo o vecchio.",
 	"newold_prompt": "È nuovo o vecchio?",
 	"newold_hint": "Le cose lucide e fresche sembrano nuove. Le cose consumate sembrano vecchie.",
+	"newold_shop_hint": "Trascina un cartellino sulla vetrina del negozio — oppure toccalo.",
+	"newold_shop_help": "Guarda l'oggetto in vetrina. Le cose lucide e fresche sembrano nuove, quelle consumate sembrano vecchie.",
 	"newold_new": "Nuovo",
 	"newold_old": "Vecchio",
 	"morneve_name": "Mattina o sera",

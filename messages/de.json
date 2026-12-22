@@ -877,6 +877,8 @@
 	"newold_desc": "Sieh dir eine Sache an. Tippe neu oder alt.",
 	"newold_prompt": "Ist es neu oder alt?",
 	"newold_hint": "Glänzendes und Frisches sieht neu aus. Abgenutztes sieht alt aus.",
+	"newold_shop_hint": "Zieh ein Preisschild auf das Schaufenster — oder tippe es einfach an.",
+	"newold_shop_help": "Schau dir den Gegenstand im Schaufenster an. Glänzendes und Frisches sieht neu aus; Abgenutztes sieht alt aus.",
 	"newold_new": "Neu",
 	"newold_old": "Alt",
 	"morneve_name": "Morgen oder Abend",
