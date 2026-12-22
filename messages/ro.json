@@ -726,6 +726,8 @@
 	"hunger_hint": "Mâncarea înseamnă foame. Băutura înseamnă sete.",
 	"hunger_hungry": "Foame",
 	"hunger_thirsty": "Sete",
+	"hunger_plate_hint": "Atinge farfuria care se potrivește cu indiciul — sau trage farfuria indiciu peste ea.",
+	"hunger_plate_help": "Mâncarea înseamnă foame. Băutura înseamnă sete. Atinge farfuria potrivită sau trage farfuria indiciu acolo.",
 	"safe_name": "Sigur sau nu",
 	"safe_desc": "Vezi o scenă de stradă. Atinge sigur sau nu.",
 	"safe_prompt": "Este sigur?",

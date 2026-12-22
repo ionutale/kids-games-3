@@ -726,6 +726,8 @@
 	"hunger_hint": "Il cibo è fame. Le bevande sono sete.",
 	"hunger_hungry": "Fame",
 	"hunger_thirsty": "Sete",
+	"hunger_plate_hint": "Tocca il piatto che corrisponde all'indizio — oppure trascina lì il piatto indizio.",
+	"hunger_plate_help": "Il cibo è fame. Le bevande sono sete. Tocca il piatto giusto o trascina lì il piatto indizio.",
 	"safe_name": "Sicuro o no",
 	"safe_desc": "Guarda la strada. Tocca sicuro o non sicuro.",
 	"safe_prompt": "È sicuro?",

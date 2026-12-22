@@ -5,10 +5,22 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_HUNGRY_THIRSTY_LEVEL, HUNGRY_THIRSTY_LEVELS } from '#lib/hungry-thirsty.js';
 	import { loadProgress } from '#lib/progress.js';
-	import HungryThirstyArt from '#lib/components/HungryThirstyArt.svelte';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
-
 	const locale = $derived(getLocale() as (typeof locales)[number]);
 	const homeHref = $derived(localizeHref('/', { locale }));
 	const levelHref = $derived((level: number) =>
@@ -31,7 +43,7 @@
 	<p style="margin: 0.25rem 0 0; color: var(--ink-soft);">{m.chooseLevel()}</p>
 
 	<ol class="level-path">
-		{#each HUNGRY_THIRSTY_LEVELS as entry (entry.level)}
+		{#each HUNGRY_THIRSTY_LEVELS as entry, i (entry.level)}
 			{@const open = isLevelOpen(cleared, entry.level)}
 			<li>
 				<a
@@ -46,7 +58,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="hunger-thumb" aria-hidden="true"><HungryThirstyArt cue="apple" /></span>
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}
