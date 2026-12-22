@@ -869,6 +869,8 @@
 	"cleandirty_desc": "Guarda un piatto o una maglietta. Tocca pulito o sporco.",
 	"cleandirty_prompt": "È pulito o sporco?",
 	"cleandirty_hint": "Il sapone rende pulito. Il fango rende sporco.",
+	"cleandirty_yard_hint": "Tocca un cestino — oppure trascina l'immagine su uno dei due.",
+	"cleandirty_yard_help": "Guarda l'immagine. Il sapone rende pulito e il fango rende sporco. Tocca il cestino giusto — oppure trascina l'immagine su di esso.",
 	"cleandirty_clean": "Pulito",
 	"cleandirty_dirty": "Sporco",
 	"sharekeep_name": "Condividere o tenere",

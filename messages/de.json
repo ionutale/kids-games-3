@@ -869,6 +869,8 @@
 	"cleandirty_desc": "Sieh dir einen Teller oder ein Hemd an. Tippe sauber oder schmutzig.",
 	"cleandirty_prompt": "Ist es sauber oder schmutzig?",
 	"cleandirty_hint": "Seife macht sauber. Schlamm macht schmutzig.",
+	"cleandirty_yard_hint": "Tippe auf einen Korb — oder zieh das Bild auf einen der Körbe.",
+	"cleandirty_yard_help": "Sieh dir das Bild an. Seife macht sauber und Schlamm macht schmutzig. Tippe auf den passenden Korb — oder zieh das Bild hinein.",
 	"cleandirty_clean": "Sauber",
 	"cleandirty_dirty": "Schmutzig",
 	"sharekeep_name": "Teilen oder behalten",

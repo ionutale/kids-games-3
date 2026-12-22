@@ -869,6 +869,8 @@
 	"cleandirty_desc": "See a plate or shirt. Tap clean or dirty.",
 	"cleandirty_prompt": "Is it clean or dirty?",
 	"cleandirty_hint": "Soap makes things clean. Mud makes them dirty.",
+	"cleandirty_yard_hint": "Tap a basket — or drag the picture card onto one.",
+	"cleandirty_yard_help": "Look at the picture. Soap makes things clean and mud makes them dirty. Tap the matching basket — or drag the picture card onto it.",
 	"cleandirty_clean": "Clean",
 	"cleandirty_dirty": "Dirty",
 	"sharekeep_name": "Share or keep",
