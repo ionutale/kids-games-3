@@ -1029,5 +1029,16 @@
 	"resetProgress": "Azzera progressi",
 	"resetProgressMessage": "Questo cancella tutti i livelli e i giochi recenti su questo dispositivo.",
 	"reset": "Azzera",
-	"version": "Versione"
+	"version": "Versione",
+	"home_choose_room": "Scegli una stanza",
+	"home_rooms": "Tutte le stanze",
+	"home_start_here": "Inizia qui",
+	"home_games": "{n} giochi",
+	"home_levels": "{done} di {total} livelli",
+	"settings_title": "Impostazioni",
+	"settings_music": "Musica",
+	"settings_sfx": "Effetti sonori",
+	"settings_tts": "Voce",
+	"settings_tts_sample": "Ciao! Sono Lumi. Giochiamo e impariamo insieme.",
+	"settings_tts_test": "Ascolta la voce"
 }

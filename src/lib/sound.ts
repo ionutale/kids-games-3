@@ -22,6 +22,8 @@ export class SoundPlayer {
 	private musicGain: GainNode | null = null;
 	private sfxGain: GainNode | null = null;
 	private muted = false;
+	private musicVolume = 1;
+	private sfxVolume = 1;
 	private current: TrackName | null = null;
 	private nextNoteAt = 0;
 	private timer: number | null = null;
@@ -43,14 +45,47 @@ export class SoundPlayer {
 			this.master = this.ctx.createGain();
 			this.musicGain = this.ctx.createGain();
 			this.sfxGain = this.ctx.createGain();
-			this.musicGain.gain.value = MUSIC_GAIN;
-			this.sfxGain.gain.value = SFX_GAIN;
+			this.musicGain.gain.value = MUSIC_GAIN * this.musicVolume;
+			this.sfxGain.gain.value = SFX_GAIN * this.sfxVolume;
 			this.musicGain.connect(this.master);
 			this.sfxGain.connect(this.master);
 			this.master.connect(this.ctx.destination);
 			this.applyMute();
 		}
 		return true;
+	}
+
+	private applyVolumes(): void {
+		if (!this.musicGain || !this.sfxGain) return;
+		if (!this.ctx) {
+			this.musicGain.gain.value = MUSIC_GAIN * this.musicVolume;
+			this.sfxGain.gain.value = SFX_GAIN * this.sfxVolume;
+			return;
+		}
+		const now = this.ctx.currentTime;
+		this.musicGain.gain.setTargetAtTime(MUSIC_GAIN * this.musicVolume, now, 0.04);
+		this.sfxGain.gain.setTargetAtTime(SFX_GAIN * this.sfxVolume, now, 0.04);
+	}
+
+	/** Music volume as a 0..1 multiplier (default 1). */
+	setMusicVolume(volume: number): void {
+		this.musicVolume = Math.min(1, Math.max(0, Number.isFinite(volume) ? volume : 1));
+		// Do not create the AudioContext before the first user gesture.
+		if (this.ctx) this.applyVolumes();
+	}
+
+	/** Sound-effect volume as a 0..1 multiplier (default 1). */
+	setSfxVolume(volume: number): void {
+		this.sfxVolume = Math.min(1, Math.max(0, Number.isFinite(volume) ? volume : 1));
+		if (this.ctx) this.applyVolumes();
+	}
+
+	get musicVolumeLevel(): number {
+		return this.musicVolume;
+	}
+
+	get sfxVolumeLevel(): number {
+		return this.sfxVolume;
 	}
 
 	private applyMute(): void {
@@ -86,7 +121,7 @@ export class SoundPlayer {
 		this.musicGain.gain.cancelScheduledValues(now);
 		this.musicGain.gain.setValueAtTime(this.musicGain.gain.value, now);
 		this.musicGain.gain.linearRampToValueAtTime(0, now + 0.25);
-		this.musicGain.gain.linearRampToValueAtTime(MUSIC_GAIN, now + 0.55);
+		this.musicGain.gain.linearRampToValueAtTime(MUSIC_GAIN * this.musicVolume, now + 0.55);
 		this.startLoop(track);
 	}
 

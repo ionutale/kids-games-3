@@ -6,6 +6,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { getSound, trackForPath, type SoundPlayer } from '#lib/music.js';
 	import { loadMuted, saveMuted } from '#lib/progress.js';
+	import { loadAndApplyAudioSettings } from '#lib/audio-prefs.js';
 	import favicon from '#lib/assets/favicon.svg';
 	import LumiSun from '#lib/components/LumiSun.svelte';
 	import type { LayoutProps } from './$types';
@@ -60,6 +61,7 @@
 			return;
 		}
 		muted = loadMuted(localStorage);
+		loadAndApplyAudioSettings(localStorage);
 		player = getSound();
 		player.setMuted(muted);
 		window.addEventListener('pointerdown', startSound, { once: true });
@@ -114,6 +116,26 @@
 					</a>
 				{/each}
 			</nav>
+			<a
+				class="tool-btn"
+				href={hrefFor('/settings')}
+				aria-label={m.settings_title()}
+				title={m.settings_title()}
+				aria-current={pathname === '/settings' || pathname.endsWith('/settings')
+					? 'page'
+					: undefined}
+			>
+				<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2" />
+					<path
+						d="M12,3 v2.2 M12,18.8 V21 M3,12 h2.2 M18.8,12 H21 M5.6,5.6 l1.6,1.6 M16.8,16.8 l1.6,1.6 M18.4,5.6 l-1.6,1.6 M7.2,16.8 l-1.6,1.6"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+					/>
+				</svg>
+			</a>
 			<button
 				class="tool-btn"
 				type="button"

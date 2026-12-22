@@ -1029,5 +1029,16 @@
 	"resetProgress": "Resetează progresul",
 	"resetProgressMessage": "Aceasta șterge toate nivelurile și jocurile recente de pe acest dispozitiv.",
 	"reset": "Resetează",
-	"version": "Versiune"
+	"version": "Versiune",
+	"home_choose_room": "Alege o cameră",
+	"home_rooms": "Toate camerele",
+	"home_start_here": "Începe aici",
+	"home_games": "{n} jocuri",
+	"home_levels": "{done} din {total} niveluri",
+	"settings_title": "Setări",
+	"settings_music": "Muzică",
+	"settings_sfx": "Efecte sonore",
+	"settings_tts": "Voce",
+	"settings_tts_sample": "Salut! Sunt Lumi. Să jucăm și să învățăm împreună.",
+	"settings_tts_test": "Ascultă vocea"
 }

@@ -1029,5 +1029,16 @@
 	"resetProgress": "Reset progress",
 	"resetProgressMessage": "This clears every level and recent game on this device.",
 	"reset": "Reset",
-	"version": "Version"
+	"version": "Version",
+	"home_choose_room": "Choose a room",
+	"home_rooms": "All rooms",
+	"home_start_here": "Start here",
+	"home_games": "{n} games",
+	"home_levels": "{done} of {total} levels",
+	"settings_title": "Settings",
+	"settings_music": "Music",
+	"settings_sfx": "Sound effects",
+	"settings_tts": "Voice",
+	"settings_tts_sample": "Hi! I'm Lumi. Let's play and learn together.",
+	"settings_tts_test": "Hear the voice"
 }

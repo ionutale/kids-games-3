@@ -1029,5 +1029,16 @@
 	"resetProgress": "Fortschritt zurücksetzen",
 	"resetProgressMessage": "Dies löscht alle Level und zuletzt gespielten Spiele auf diesem Gerät.",
 	"reset": "Zurücksetzen",
-	"version": "Version"
+	"version": "Version",
+	"home_choose_room": "Wähle einen Raum",
+	"home_rooms": "Alle Räume",
+	"home_start_here": "Start hier",
+	"home_games": "{n} Spiele",
+	"home_levels": "{done} von {total} Stufen",
+	"settings_title": "Einstellungen",
+	"settings_music": "Musik",
+	"settings_sfx": "Soundeffekte",
+	"settings_tts": "Stimme",
+	"settings_tts_sample": "Hallo! Ich bin Lumi. Lass uns zusammen spielen und lernen.",
+	"settings_tts_test": "Stimme anhören"
 }
