@@ -829,6 +829,8 @@
 	"stopgo_hint": "Rot heißt Stopp. Grün heißt Los.",
 	"stopgo_stop": "Stopp",
 	"stopgo_go": "Los",
+	"stopgo_signal_hint": "Schau dir die Szene an und tippe dann Stopp oder Los.",
+	"stopgo_signal_help": "Schau auf die Tafel: Rotes Licht oder eine stoppende Hand heißt Stopp. Grünes Licht oder ein gehendes Kind heißt Los.",
 	"hardsoft_name": "Hart oder weich",
 	"hardsoft_desc": "Sieh dir einen Gegenstand an. Tippe hart oder weich.",
 	"hardsoft_prompt": "Ist es hart oder weich?",

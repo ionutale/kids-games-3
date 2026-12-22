@@ -829,6 +829,8 @@
 	"stopgo_hint": "Red means stop. Green means go.",
 	"stopgo_stop": "Stop",
 	"stopgo_go": "Go",
+	"stopgo_signal_hint": "Look at the scene, then tap Stop or Go.",
+	"stopgo_signal_help": "Look at the board: a red light or a stop hand means Stop. A green light or a walk sign means Go.",
 	"hardsoft_name": "Hard or soft",
 	"hardsoft_desc": "See an object. Tap hard or soft.",
 	"hardsoft_prompt": "Is it hard or soft?",

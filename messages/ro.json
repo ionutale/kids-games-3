@@ -829,6 +829,8 @@
 	"stopgo_hint": "Roșu înseamnă stop. Verde înseamnă mergi.",
 	"stopgo_stop": "Stop",
 	"stopgo_go": "Mergi",
+	"stopgo_signal_hint": "Uită-te la scenă, apoi atinge Stop sau Mergi.",
+	"stopgo_signal_help": "Uită-te la panou: lumina roșie sau mâna ridicată înseamnă Stop. Lumina verde sau pietonul care merge înseamnă Mergi.",
 	"hardsoft_name": "Tare sau moale",
 	"hardsoft_desc": "Vezi un obiect. Atinge tare sau moale.",
 	"hardsoft_prompt": "Este tare sau moale?",
