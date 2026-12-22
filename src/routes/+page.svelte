@@ -18,7 +18,6 @@
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
 	import BatchSceneArt from '#lib/components/BatchSceneArt.svelte';
 	import FirstSoundArt from '#lib/components/FirstSoundArt.svelte';
-	import DayJobsArt from '#lib/components/DayJobsArt.svelte';
 	import RecycleArt from '#lib/components/RecycleArt.svelte';
 	import HungryThirstyArt from '#lib/components/HungryThirstyArt.svelte';
 	import SafeChoiceArt from '#lib/components/SafeChoiceArt.svelte';
@@ -1164,7 +1163,7 @@
 </section>
 <section class="card game-card" aria-label={m.dayjobs_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="dayjobs-thumb" aria-hidden="true"><DayJobsArt scene="bandage" /></span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.dayjobs_name()}</h2>

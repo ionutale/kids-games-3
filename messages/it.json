@@ -693,6 +693,8 @@
 	"dayjobs_desc": "Guarda chi ha bisogno. Tocca chi aiuta.",
 	"dayjobs_prompt": "Chi aiuta qui?",
 	"dayjobs_hint": "I dottori aiutano se stai male. Gli insegnanti aiutano a imparare.",
+	"dayjobs_board_help": "Guarda la scena nella cornice. Tocca chi aiuta qui — o trascina il suo badge sulla cornice.",
+	"dayjobs_helper": "Tocca un badge aiutante — o trascinalo sulla cornice.",
 	"dayjobs_doctor": "Dottore",
 	"dayjobs_teacher": "Maestra",
 	"dayjobs_firefighter": "Pompiere",

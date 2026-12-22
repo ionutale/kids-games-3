@@ -693,6 +693,8 @@
 	"dayjobs_desc": "Vezi cine are nevoie. Atinge ajutorul.",
 	"dayjobs_prompt": "Cine ajută aici?",
 	"dayjobs_hint": "Doctorii ajută când te rănești. Învățătorii te ajută să înveți.",
+	"dayjobs_board_help": "Uită-te la scena din ramă. Atinge ajutorul care lucrează aici — sau trage insigna lui pe ramă.",
+	"dayjobs_helper": "Atinge o insignă de ajutor — sau trage-o pe ramă.",
 	"dayjobs_doctor": "Doctor",
 	"dayjobs_teacher": "Învățător",
 	"dayjobs_firefighter": "Pompier",
