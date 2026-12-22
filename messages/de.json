@@ -884,6 +884,8 @@
 	"askgrab_hint": "Fragen ist nett. Greifen nicht.",
 	"askgrab_ask": "Fragen",
 	"askgrab_grab": "Greifen",
+	"askgrab_easel_hint": "Tippe auf eine Karte — oder zieh sie hoch auf die Staffelei.",
+	"askgrab_easel_help": "Schau dir das Bild an. Fragt das Kind oder greift es?",
 	"magnet_name": "Magnet oder nicht",
 	"magnet_desc": "Sieh dir einen Gegenstand an. Tippe, ob ein Magnet ihn anzieht.",
 	"magnet_prompt": "Zieht ein Magnet es an?",

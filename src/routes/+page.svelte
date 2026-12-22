@@ -1506,11 +1506,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.askgrab_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="ask-grab" scene="raise-hand" />
-		</span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.askgrab_name()}</h2>
 		<p>{m.askgrab_desc()}</p>
