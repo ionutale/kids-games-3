@@ -970,6 +970,8 @@
 	"pushpull_desc": "Sieh dir eine Bewegung an. Tippe schieben oder ziehen.",
 	"pushpull_prompt": "Schieben oder ziehen?",
 	"pushpull_hint": "Schieben bewegt von dir weg. Ziehen bringt es näher.",
+	"pushpull_porch_hint": "Zieh ein Schild auf die magische Tür — oder tippe es einfach an.",
+	"pushpull_porch_help": "Schau dir das Bild an. Bewegt es sich von dir weg, ist es Schieben. Kommt es näher, ist es Ziehen. Zieh oder tippe das passende Schild.",
 	"pushpull_push": "Schieben",
 	"pushpull_pull": "Ziehen",
 	"grownUpsTitle": "Für Erwachsene",
