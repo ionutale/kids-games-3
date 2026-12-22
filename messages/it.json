@@ -1029,5 +1029,14 @@
 	"resetProgress": "Azzera progressi",
 	"resetProgressMessage": "Questo cancella tutti i livelli e i giochi recenti su questo dispositivo.",
 	"reset": "Azzera",
-	"version": "Versione"
+	"version": "Versione",
+	"homeproto_find": "Trova un gioco",
+	"homeproto_find_ph": "Cerca tra 98 giochi",
+	"homeproto_results": "{n} giochi",
+	"homeproto_noresults": "Nessun gioco trovato.",
+	"homeproto_games": "{n} giochi",
+	"homeproto_levels": "{done} di {total} livelli",
+	"homeproto_rooms": "Tutte le stanze",
+	"homeproto_choose_room": "Scegli una stanza",
+	"homeproto_start_here": "Inizia qui"
 }
