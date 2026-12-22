@@ -713,6 +713,8 @@
 	"recycle_desc": "Guarda l'oggetto. Tocca il cestino giusto.",
 	"recycle_prompt": "Quale cestino?",
 	"recycle_hint": "La carta va nella carta. Le bottiglie nella plastica. Gli avanzi nel rifiuto.",
+	"recycle_meadow_hint": "Guarda l'oggetto, poi tocca il suo cestino — oppure trascina l'oggetto sopra il cestino.",
+	"recycle_meadow_help": "Guarda l'oggetto. In quale cestino va? Carta, plastica o rifiuti?",
 	"recycle_paper": "Carta",
 	"recycle_plastic": "Plastica",
 	"recycle_trash": "Rifiuti",
