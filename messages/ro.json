@@ -541,6 +541,8 @@
 	"healthy_desc": "Alege o gustare care ajută corpul să crească. Dulciurile sunt ok altă dată!",
 	"healthy_prompt": "Ce ajută corpul să crească?",
 	"healthy_hint": "Fructele, legumele, apa și laptele ajută. Dulciurile sunt pentru mai târziu.",
+	"healthy_meadow_hint": "Trage o gustare în coș — sau atinge farfuria ei.",
+	"healthy_meadow_help": "Alege gustarea care ajută corpul să crească. Trage-o în coș sau atinge farfuria ei.",
 	"healthy_apple": "măr",
 	"healthy_banana": "banană",
 	"healthy_carrot": "morcov",

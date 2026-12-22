@@ -13,7 +13,6 @@
 	import SeasonArt from '#lib/components/SeasonArt.svelte';
 	import BodyArt from '#lib/components/BodyArt.svelte';
 	import PlaceArt from '#lib/components/PlaceArt.svelte';
-	import FoodArt from '#lib/components/FoodArt.svelte';
 	import ClothesArt from '#lib/components/ClothesArt.svelte';
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
 	import BatchSceneArt from '#lib/components/BatchSceneArt.svelte';
@@ -975,9 +974,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.healthy_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="food-thumb" aria-hidden="true"><FoodArt food="apple" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.healthy_name()}</h2>
 		<p>{m.healthy_desc()}</p>
