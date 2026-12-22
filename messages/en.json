@@ -994,6 +994,8 @@
 	"pushpull_desc": "See a motion. Tap push or pull.",
 	"pushpull_prompt": "Push or pull?",
 	"pushpull_hint": "Push moves away from you. Pull brings it closer.",
+	"pushpull_porch_hint": "Drag a sign plate onto the magic doorway — or just tap it.",
+	"pushpull_porch_help": "Look at the picture. If it moves away from you, that's Push. If it comes closer, that's Pull. Drag or tap the matching sign.",
 	"pushpull_push": "Push",
 	"pushpull_pull": "Pull",
 	"grownUpsTitle": "For grown-ups",

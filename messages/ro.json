@@ -994,6 +994,8 @@
 	"pushpull_desc": "Vezi o mișcare. Atinge împinge sau trage.",
 	"pushpull_prompt": "Împingi sau tragi?",
 	"pushpull_hint": "Împinsul duce departe de tine. Trasul îl aduce aproape.",
+	"pushpull_porch_hint": "Trage o plăcuță pe portița magică — sau atinge-o.",
+	"pushpull_porch_help": "Privește imaginea. Dacă se îndepărtează de tine, e Împinge. Dacă se apropie, e Trage. Trage sau atinge plăcuța potrivită.",
 	"pushpull_push": "Împinge",
 	"pushpull_pull": "Trage",
 	"grownUpsTitle": "Pentru adulți",

@@ -1633,9 +1633,7 @@
 </section>
 <section class="card game-card" aria-label={m.pushpull_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="push-pull" scene="push-door" />
-		</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.pushpull_name()}</h2>

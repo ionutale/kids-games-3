@@ -994,6 +994,8 @@
 	"pushpull_desc": "Guarda un movimento. Tocca spingi o tira.",
 	"pushpull_prompt": "Spingi o tira?",
 	"pushpull_hint": "Spingere allontana da te. Tirare avvicina.",
+	"pushpull_porch_hint": "Trascina una targhetta sul portoncino magico — oppure toccala.",
+	"pushpull_porch_help": "Guarda il disegno. Se si allontana da te, è Spingi. Se si avvicina, è Tira. Trascina o tocca il cartello giusto.",
 	"pushpull_push": "Spingi",
 	"pushpull_pull": "Tira",
 	"grownUpsTitle": "Per i grandi",
