@@ -712,6 +712,8 @@
 	"hunger_hint": "Essen heißt hungrig. Trinken heißt durstig.",
 	"hunger_hungry": "Hunger",
 	"hunger_thirsty": "Durst",
+	"hunger_plate_hint": "Tippe auf den Teller, der zum Hinweis passt — oder zieh den Hinweisteller darauf.",
+	"hunger_plate_help": "Essen heißt hungrig. Trinken heißt durstig. Tippe auf den richtigen Teller oder zieh den Hinweisteller dorthin.",
 	"safe_name": "Sicher oder nicht",
 	"safe_desc": "Sieh dir eine Straßenszene an. Tippe sicher oder nicht sicher.",
 	"safe_prompt": "Ist das sicher?",

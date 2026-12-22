@@ -712,6 +712,8 @@
 	"hunger_hint": "Food means hungry. Drinks mean thirsty.",
 	"hunger_hungry": "Hungry",
 	"hunger_thirsty": "Thirsty",
+	"hunger_plate_hint": "Tap the plate that matches the cue — or drag the cue plate onto it.",
+	"hunger_plate_help": "Food means hungry. Drinks mean thirsty. Tap the right plate or drag the cue plate there.",
 	"safe_name": "Safe or not",
 	"safe_desc": "See a street scene. Tap safe or not safe.",
 	"safe_prompt": "Is this safe?",
