@@ -1447,9 +1447,7 @@
 </section>
 <section class="card game-card" aria-label={m.newold_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="new-old" scene="shiny-shoe" />
-		</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.newold_name()}</h2>
