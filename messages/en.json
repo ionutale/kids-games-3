@@ -531,6 +531,8 @@
 	"map_desc": "Hear a place. Tap home, school, park, or store.",
 	"map_prompt": "Where is {place}?",
 	"map_hint": "Look at the pictures. Which place matches?",
+	"map_atlas_hint": "Tap a photo card — or drag the brass pin onto it.",
+	"map_atlas_help": "Look at the photo cards. Tap the one that shows the place, or drag the brass pin onto it.",
 	"map_home": "home",
 	"map_school": "school",
 	"map_park": "park",

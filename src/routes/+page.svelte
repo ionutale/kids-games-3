@@ -12,7 +12,6 @@
 	import BathArt from '#lib/components/BathArt.svelte';
 	import SeasonArt from '#lib/components/SeasonArt.svelte';
 	import BodyArt from '#lib/components/BodyArt.svelte';
-	import PlaceArt from '#lib/components/PlaceArt.svelte';
 	import FoodArt from '#lib/components/FoodArt.svelte';
 	import ClothesArt from '#lib/components/ClothesArt.svelte';
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
@@ -961,9 +960,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.map_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="place-thumb" aria-hidden="true"><PlaceArt place="home" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.map_name()}</h2>
 		<p>{m.map_desc()}</p>

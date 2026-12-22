@@ -531,6 +531,8 @@
 	"map_desc": "Hör einen Ort. Tippe Haus, Schule, Park oder Laden.",
 	"map_prompt": "Wo ist {place}?",
 	"map_hint": "Schau die Bilder an. Welcher Ort passt?",
+	"map_atlas_hint": "Tippe auf eine Fotokarte — oder ziehe die Messingnadel auf sie.",
+	"map_atlas_help": "Schau dir die Fotokarten an. Tippe auf die Karte mit dem Ort oder ziehe die Messingnadel darauf.",
 	"map_home": "Zuhause",
 	"map_school": "Schule",
 	"map_park": "Park",
