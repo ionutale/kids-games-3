@@ -526,6 +526,8 @@ struct GameScreen: View {
                 .ignoresSafeArea()
 
             VStack(spacing: 16) {
+                completionArt
+
                 Text(strings["levelComplete"])
                     .font(Theme.font(isRegular ? 40 : 32, weight: .heavy))
                     .foregroundStyle(Theme.ink)
@@ -536,6 +538,8 @@ struct GameScreen: View {
                     .font(Theme.font(19, weight: .semibold))
                     .foregroundStyle(Theme.inkSoft)
                     .multilineTextAlignment(.center)
+
+                completionStars
 
                 ProgressPips(
                     pips: shell.pips,
@@ -583,6 +587,53 @@ struct GameScreen: View {
             .shadow(color: Theme.ink.opacity(0.18), radius: 24, y: 10)
             .padding(24)
         }
+    }
+
+    /// The redesigned win card's dashed fruit frame: the realistic apple and
+    /// watermelon stickers (exported as `fruit.apple` / `fruit.watermelon`
+    /// art keys) inside a honey dashed border.
+    private var completionArt: some View {
+        let side: CGFloat = isRegular ? 62 : 52
+        return HStack(spacing: 16) {
+            if let apple = ArtCatalog.image(for: "fruit.apple") {
+                Image(uiImage: apple)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: side, height: side)
+            }
+            if let melon = ArtCatalog.image(for: "fruit.watermelon") {
+                Image(uiImage: melon)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: side, height: side)
+            }
+        }
+        .padding(.horizontal, 22)
+        .padding(.vertical, 10)
+        .background {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Theme.cream.opacity(0.75))
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(
+                    Theme.honey.opacity(0.8),
+                    style: StrokeStyle(lineWidth: 2.5, dash: [7, 5])
+                )
+        }
+        .accessibilityHidden(true)
+    }
+
+    /// The win card's three honey stars, matching every redesign's win card.
+    private var completionStars: some View {
+        HStack(spacing: 8) {
+            ForEach(0..<3, id: \.self) { _ in
+                Image(systemName: "star.fill")
+                    .font(.system(size: isRegular ? 30 : 26, weight: .bold))
+                    .foregroundStyle(Theme.honey)
+            }
+        }
+        .accessibilityHidden(true)
     }
 
     private func completionButton(
