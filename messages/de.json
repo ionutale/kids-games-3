@@ -146,6 +146,8 @@
 	"brush_prompt": "Was kommt als Nächstes?",
 	"brush_hint_first": "Zuerst kommt Wasser auf die Bürste.",
 	"brush_hint_next": "Überleg, was danach kommt.",
+	"brush_sink_help": "Ziehe eine Schrittkarte auf das Waschbecken — oder tippe sie einfach an — in der richtigen Reihenfolge.",
+	"brush_drop_sink": "Aufs Waschbecken legen",
 	"tooth_wet": "Wasser",
 	"tooth_paste": "Zahnpasta",
 	"tooth_top": "Oben",

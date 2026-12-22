@@ -8,7 +8,6 @@
 	import JigsawSceneArt from '#lib/components/JigsawSceneArt.svelte';
 	import BunnyFace from '#lib/components/BunnyFace.svelte';
 	import StepArt from '#lib/components/StepArt.svelte';
-	import BrushArt from '#lib/components/BrushArt.svelte';
 	import BathArt from '#lib/components/BathArt.svelte';
 	import SeasonArt from '#lib/components/SeasonArt.svelte';
 	import BodyArt from '#lib/components/BodyArt.svelte';
@@ -424,7 +423,7 @@
 
 <section class="card game-card" aria-label={m.brush_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<BrushArt step="paste" />
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.brush_name()}</h2>
