@@ -791,6 +791,8 @@
 	"openclosed_hint": "Deschis arată ce e înăuntru. Închis nu.",
 	"openclosed_open": "Deschis",
 	"openclosed_closed": "Închis",
+	"openclosed_porch_hint": "Atinge ușa mare care spune ce arată desenul.",
+	"openclosed_porch_help": "Uită-te la desenul din fereastră: este deschis sau închis?",
 	"updown_name": "Sus sau jos",
 	"updown_desc": "Vezi ceva care se mișcă. Atinge sus sau jos.",
 	"updown_prompt": "Se duce în sus sau în jos?",

@@ -791,6 +791,8 @@
 	"openclosed_hint": "Open shows the inside. Closed is shut.",
 	"openclosed_open": "Open",
 	"openclosed_closed": "Closed",
+	"openclosed_porch_hint": "Tap the big door that names the picture.",
+	"openclosed_porch_help": "Look at the picture in the window: is it open or closed?",
 	"updown_name": "Up or down",
 	"updown_desc": "See something moving. Tap up or down.",
 	"updown_prompt": "Is it going up or down?",

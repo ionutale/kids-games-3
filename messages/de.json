@@ -791,6 +791,8 @@
 	"openclosed_hint": "Offen zeigt das Innere. Zu ist geschlossen.",
 	"openclosed_open": "Offen",
 	"openclosed_closed": "Zu",
+	"openclosed_porch_hint": "Tippe auf die große Tür, die zum Bild passt.",
+	"openclosed_porch_help": "Schau dir das Bild im Fenster an: Ist es offen oder zu?",
 	"updown_name": "Hoch oder runter",
 	"updown_desc": "Sieh dir etwas an, das sich bewegt. Tippe hoch oder runter.",
 	"updown_prompt": "Geht es hoch oder runter?",

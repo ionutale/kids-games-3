@@ -23,7 +23,6 @@
 	import HungryThirstyArt from '#lib/components/HungryThirstyArt.svelte';
 	import SafeChoiceArt from '#lib/components/SafeChoiceArt.svelte';
 	import FiveSensesArt from '#lib/components/FiveSensesArt.svelte';
-	import OpenClosedArt from '#lib/components/OpenClosedArt.svelte';
 	import LumiSun from '#lib/components/LumiSun.svelte';
 
 	let cleared = $state(0);
@@ -1323,9 +1322,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.openclosed_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="openclosed-thumb" aria-hidden="true"><OpenClosedArt subject="door-open" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.openclosed_name()}</h2>
 		<p>{m.openclosed_desc()}</p>
