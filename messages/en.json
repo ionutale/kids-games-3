@@ -157,6 +157,8 @@
 	"bath_prompt": "What comes next?",
 	"bath_hint_first": "Start by filling the tub.",
 	"bath_hint_next": "Think what comes after that.",
+	"bath_caddy_hint": "Drag a step card to the tub-rim tray — or just tap it.",
+	"bath_caddy_help": "Drag the next step card to the tub-rim tray — or just tap it. Think which step comes next.",
 	"bath_how": "Put the steps for taking a bath in order. Tap the right one first, then the next.",
 	"bath_water": "Water",
 	"bath_undress": "Clothes off",

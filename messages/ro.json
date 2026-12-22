@@ -157,6 +157,8 @@
 	"bath_prompt": "Ce urmează?",
 	"bath_hint_first": "Începe umplând cada.",
 	"bath_hint_next": "Gândește-te ce urmează.",
+	"bath_caddy_hint": "Trage un cartonaș pe tăvița căzii — sau atinge-l.",
+	"bath_caddy_help": "Trage următorul cartonaș pe tăvița căzii — sau atinge-l. Gândește-te ce pas urmează.",
 	"bath_how": "Pune în ordine pașii pentru baie. Atinge întâi pe cel corect, apoi pe următorul.",
 	"bath_water": "Apă",
 	"bath_undress": "Hainele jos",

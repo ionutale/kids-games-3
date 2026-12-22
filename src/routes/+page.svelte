@@ -9,7 +9,6 @@
 	import BunnyFace from '#lib/components/BunnyFace.svelte';
 	import StepArt from '#lib/components/StepArt.svelte';
 	import BrushArt from '#lib/components/BrushArt.svelte';
-	import BathArt from '#lib/components/BathArt.svelte';
 	import SeasonArt from '#lib/components/SeasonArt.svelte';
 	import BodyArt from '#lib/components/BodyArt.svelte';
 	import PlaceArt from '#lib/components/PlaceArt.svelte';
@@ -437,9 +436,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.bath_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<BathArt step="water" />
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.bath_name()}</h2>
 		<p>{m.bath_desc()}</p>

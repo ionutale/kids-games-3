@@ -157,6 +157,8 @@
 	"bath_prompt": "Was kommt als Nächstes?",
 	"bath_hint_first": "Zuerst kommt Wasser in die Wanne.",
 	"bath_hint_next": "Überleg, was danach kommt.",
+	"bath_caddy_hint": "Zieh eine Schrittkarte auf die Wannenablage — oder tippe sie einfach an.",
+	"bath_caddy_help": "Zieh die nächste Schrittkarte auf die Wannenablage — oder tippe sie einfach an. Überleg, welcher Schritt als Nächstes kommt.",
 	"bath_how": "Bringe die Schritte zum Baden in die richtige Reihenfolge. Tippe zuerst den richtigen an, dann den nächsten.",
 	"bath_water": "Wasser",
 	"bath_undress": "Ausziehen",

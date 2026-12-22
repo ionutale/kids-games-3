@@ -5,8 +5,20 @@
 	import { BATH_LEVELS, MAX_BATH_LEVEL } from '#lib/bath.js';
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { loadProgress } from '#lib/progress.js';
-	import BathArt from '#lib/components/BathArt.svelte';
-	import KidBath from '#lib/components/KidBath.svelte';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
 
@@ -27,12 +39,10 @@
 
 <div class="card">
 	<h2 style="margin: 0; font-size: 2rem;">{m.bath_name()}</h2>
-	<KidBath />
-	<p class="hands-how">{m.bath_how()}</p>
-	<p class="hands-pick">{m.chooseLevel()}</p>
+	<p style="margin: 0.25rem 0 0; color: var(--ink-soft);">{m.chooseLevel()}</p>
 
 	<ol class="level-path">
-		{#each BATH_LEVELS as entry (entry.level)}
+		{#each BATH_LEVELS as entry, i (entry.level)}
 			{@const open = isLevelOpen(cleared, entry.level)}
 			<li>
 				<a
@@ -47,7 +57,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<BathArt step={entry.steps[0]} />
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

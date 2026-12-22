@@ -157,6 +157,8 @@
 	"bath_prompt": "Cosa viene dopo?",
 	"bath_hint_first": "Si comincia riempiendo la vasca.",
 	"bath_hint_next": "Pensa a cosa viene dopo.",
+	"bath_caddy_hint": "Trascina una tessera sul vassoio della vasca — oppure toccala.",
+	"bath_caddy_help": "Trascina la prossima tessera sul vassoio della vasca — oppure toccala. Pensa a quale passo viene dopo.",
 	"bath_how": "Metti in ordine i passi per farti il bagno. Tocca prima quello giusto, poi il prossimo.",
 	"bath_water": "Acqua",
 	"bath_undress": "Via i vestiti",
