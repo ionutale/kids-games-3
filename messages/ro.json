@@ -146,6 +146,8 @@
 	"brush_prompt": "Ce urmează?",
 	"brush_hint_first": "Începe udând periuța.",
 	"brush_hint_next": "Gândește-te ce urmează.",
+	"brush_sink_help": "Trage un cartonaș pe chiuvetă — sau atinge-l — în ordinea corectă.",
+	"brush_drop_sink": "Pune pe chiuvetă",
 	"tooth_wet": "Apă",
 	"tooth_paste": "Pastă",
 	"tooth_top": "Dinții de sus",

@@ -146,6 +146,8 @@
 	"brush_prompt": "Cosa viene dopo?",
 	"brush_hint_first": "Si comincia bagnando lo spazzolino.",
 	"brush_hint_next": "Pensa a cosa viene dopo.",
+	"brush_sink_help": "Trascina una carta sul lavandino — oppure toccala — nell'ordine giusto.",
+	"brush_drop_sink": "Metti sul lavandino",
 	"tooth_wet": "Acqua",
 	"tooth_paste": "Dentifricio",
 	"tooth_top": "Denti sopra",

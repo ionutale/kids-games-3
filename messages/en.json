@@ -146,6 +146,8 @@
 	"brush_prompt": "What comes next?",
 	"brush_hint_first": "Start with water on the brush.",
 	"brush_hint_next": "Think what comes after that.",
+	"brush_sink_help": "Drag a step card onto the sink — or just tap it — in the right order.",
+	"brush_drop_sink": "Drop on the sink",
 	"tooth_wet": "Water",
 	"tooth_paste": "Paste",
 	"tooth_top": "Top teeth",
