@@ -5,7 +5,20 @@
 	import { isLevelOpen } from '#lib/count-fruit.js';
 	import { MAX_SAFE_CHOICE_LEVEL, SAFE_CHOICE_LEVELS } from '#lib/safe-choice.js';
 	import { loadProgress } from '#lib/progress.js';
-	import SafeChoiceArt from '#lib/components/SafeChoiceArt.svelte';
+	import FruitArt from '#lib/components/FruitArt.svelte';
+
+	const LEVEL_FRUITS = [
+		'apple',
+		'banana',
+		'cherry',
+		'grapes',
+		'lemon',
+		'orange',
+		'peach',
+		'pear',
+		'strawberry',
+		'watermelon'
+	] as const;
 
 	let cleared = $state(0);
 
@@ -31,7 +44,7 @@
 	<p style="margin: 0.25rem 0 0; color: var(--ink-soft);">{m.chooseLevel()}</p>
 
 	<ol class="level-path">
-		{#each SAFE_CHOICE_LEVELS as entry (entry.level)}
+		{#each SAFE_CHOICE_LEVELS as entry, i (entry.level)}
 			{@const open = isLevelOpen(cleared, entry.level)}
 			<li>
 				<a
@@ -46,7 +59,7 @@
 						<span class="badge-new">{m.newLevel()}</span>
 					{/if}
 					{#if open}
-						<span class="safe-thumb" aria-hidden="true"><SafeChoiceArt scene="crosswalk" /></span>
+						<FruitArt fruit={LEVEL_FRUITS[i]} {i} />
 					{:else}
 						<span class="lock" aria-hidden="true">🔒</span>
 					{/if}

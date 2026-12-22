@@ -722,6 +722,8 @@
 	"safe_desc": "Vezi o scenă de stradă. Atinge sigur sau nu.",
 	"safe_prompt": "Este sigur?",
 	"safe_hint": "Folosește trecerea de pietoni. Poartă cască. Ține mâna unui adult.",
+	"safe_crossing_hint": "Trage un indicator rutier pe soclul luminos de la bordură — sau atinge-l.",
+	"safe_crossing_help": "Uită-te la scena străzii. Trage indicatorul potrivit la bordură sau atinge-l.",
 	"safe_safe": "Sigur",
 	"safe_unsafe": "Nu e sigur",
 	"senses_name": "Cinci simțuri",

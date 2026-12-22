@@ -722,6 +722,8 @@
 	"safe_desc": "Guarda la strada. Tocca sicuro o non sicuro.",
 	"safe_prompt": "È sicuro?",
 	"safe_hint": "Usa le strisce. Metti il casco. Tieni la mano di un adulto.",
+	"safe_crossing_hint": "Trascina un cartello stradale sulla presa luminosa del marciapiede — oppure toccalo.",
+	"safe_crossing_help": "Guarda la scena della strada. Trascina il cartello giusto sul marciapiede, oppure toccalo.",
 	"safe_safe": "Sicuro",
 	"safe_unsafe": "Non sicuro",
 	"senses_name": "Cinque sensi",
