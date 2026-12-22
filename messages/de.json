@@ -703,6 +703,8 @@
 	"recycle_desc": "Sieh dir einen Gegenstand an. Tippe den richtigen Mülleimer.",
 	"recycle_prompt": "Welcher Mülleimer?",
 	"recycle_hint": "Papier kommt ins Papier. Flaschen ins Plastik. Essensreste in den Restmüll.",
+	"recycle_meadow_hint": "Schau dir den Gegenstand an und tippe dann auf seinen Eimer — oder zieh den Gegenstand auf den Eimer.",
+	"recycle_meadow_help": "Schau dir den Gegenstand an. In welchen Eimer gehört er? Papier, Plastik oder Restmüll?",
 	"recycle_paper": "Papier",
 	"recycle_plastic": "Plastik",
 	"recycle_trash": "Restmüll",

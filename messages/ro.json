@@ -703,6 +703,8 @@
 	"recycle_desc": "Vezi un obiect. Atinge coșul potrivit.",
 	"recycle_prompt": "Care coș?",
 	"recycle_hint": "Hârtia merge la hârtie. Sticlele la plastic. Resturile la gunoi.",
+	"recycle_meadow_hint": "Privește obiectul, apoi atinge coșul lui — sau trage obiectul peste coș.",
+	"recycle_meadow_help": "Privește obiectul. În care coș merge? Hârtie, plastic sau gunoi?",
 	"recycle_paper": "Hârtie",
 	"recycle_plastic": "Plastic",
 	"recycle_trash": "Gunoi",

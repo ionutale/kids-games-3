@@ -703,6 +703,8 @@
 	"recycle_desc": "See an item. Tap the right bin.",
 	"recycle_prompt": "Which bin?",
 	"recycle_hint": "Paper goes in paper. Bottles go in plastic. Food scraps go in trash.",
+	"recycle_meadow_hint": "Look at the item, then tap its bin — or drag the item onto it.",
+	"recycle_meadow_help": "Look at the item. Which bin does it belong in — paper, plastic or trash?",
 	"recycle_paper": "Paper",
 	"recycle_plastic": "Plastic",
 	"recycle_trash": "Trash",

@@ -19,7 +19,6 @@
 	import BatchSceneArt from '#lib/components/BatchSceneArt.svelte';
 	import FirstSoundArt from '#lib/components/FirstSoundArt.svelte';
 	import DayJobsArt from '#lib/components/DayJobsArt.svelte';
-	import RecycleArt from '#lib/components/RecycleArt.svelte';
 	import HungryThirstyArt from '#lib/components/HungryThirstyArt.svelte';
 	import SafeChoiceArt from '#lib/components/SafeChoiceArt.svelte';
 	import FiveSensesArt from '#lib/components/FiveSensesArt.svelte';
@@ -1177,9 +1176,7 @@
 	</div>
 </section>
 <section class="card game-card" aria-label={m.recycle_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="recycle-thumb" aria-hidden="true"><RecycleArt item="newspaper" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.recycle_name()}</h2>
 		<p>{m.recycle_desc()}</p>
