@@ -701,6 +701,8 @@
 	"dayjobs_desc": "Sieh, wer Hilfe braucht. Tippe den Helfer.",
 	"dayjobs_prompt": "Wer hilft hier?",
 	"dayjobs_hint": "Ärzte helfen, wenn du verletzt bist. Lehrer helfen dir beim Lernen.",
+	"dayjobs_board_help": "Schau dir die Szene im Rahmen an. Tippe auf den Helfer, der hier arbeitet — oder zieh sein Abzeichen auf den Rahmen.",
+	"dayjobs_helper": "Tippe auf ein Helfer-Abzeichen — oder zieh es auf den Rahmen.",
 	"dayjobs_doctor": "Arzt",
 	"dayjobs_teacher": "Lehrer",
 	"dayjobs_firefighter": "Feuerwehr",

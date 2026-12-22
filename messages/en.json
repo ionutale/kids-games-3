@@ -701,6 +701,8 @@
 	"dayjobs_desc": "See who needs help. Tap the helper.",
 	"dayjobs_prompt": "Who helps here?",
 	"dayjobs_hint": "Doctors help when you are hurt. Teachers help you learn.",
+	"dayjobs_board_help": "Look at the scene in the frame. Tap the helper who works here — or drag their badge onto the frame.",
+	"dayjobs_helper": "Tap a helper badge — or drag it onto the frame.",
 	"dayjobs_doctor": "Doctor",
 	"dayjobs_teacher": "Teacher",
 	"dayjobs_firefighter": "Firefighter",
