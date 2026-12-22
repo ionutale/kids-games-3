@@ -896,6 +896,8 @@
 	"askgrab_hint": "Să ceri este frumos. Să iei cu forța nu.",
 	"askgrab_ask": "Cere",
 	"askgrab_grab": "Ia",
+	"askgrab_easel_hint": "Atinge un cartonaș — sau trage-l în sus pe șevalet.",
+	"askgrab_easel_help": "Uită-te la imagine. Copilul cere sau ia?",
 	"magnet_name": "Magnet sau nu",
 	"magnet_desc": "Vezi un obiect. Atinge dacă magnetul îl atrage.",
 	"magnet_prompt": "Îl atrage magnetul?",

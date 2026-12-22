@@ -896,6 +896,8 @@
 	"askgrab_hint": "Asking is kind. Grabbing is not.",
 	"askgrab_ask": "Ask",
 	"askgrab_grab": "Grab",
+	"askgrab_easel_hint": "Tap a card — or drag it up onto the easel.",
+	"askgrab_easel_help": "Look at the picture. Is the child asking or grabbing?",
 	"magnet_name": "Magnet or not",
 	"magnet_desc": "See an object. Tap if a magnet pulls it.",
 	"magnet_prompt": "Will a magnet pull it?",

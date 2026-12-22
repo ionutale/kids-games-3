@@ -896,6 +896,8 @@
 	"askgrab_hint": "Chiedere è gentile. Prendere con forza no.",
 	"askgrab_ask": "Chiedi",
 	"askgrab_grab": "Prendi",
+	"askgrab_easel_hint": "Tocca una carta — oppure trascinala sul cavalletto.",
+	"askgrab_easel_help": "Guarda l'immagine. Il bambino sta chiedendo o prendendo?",
 	"magnet_name": "Magnete o no",
 	"magnet_desc": "Guarda un oggetto. Tocca se il magnete lo attira.",
 	"magnet_prompt": "Il magnete lo attira?",
