@@ -1029,5 +1029,13 @@
 	"resetProgress": "Reset progress",
 	"resetProgressMessage": "This clears every level and recent game on this device.",
 	"reset": "Reset",
-	"version": "Version"
+	"version": "Version",
+	"homeproto_find": "Find a game",
+	"homeproto_find_ph": "Search 98 games",
+	"homeproto_results": "{n} games",
+	"homeproto_noresults": "No games found.",
+	"homeproto_games": "{n} games",
+	"homeproto_levels": "{done} of {total} levels",
+	"homeproto_rooms": "All rooms",
+	"homeproto_choose_room": "Choose a room"
 }

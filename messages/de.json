@@ -1029,5 +1029,13 @@
 	"resetProgress": "Fortschritt zurücksetzen",
 	"resetProgressMessage": "Dies löscht alle Level und zuletzt gespielten Spiele auf diesem Gerät.",
 	"reset": "Zurücksetzen",
-	"version": "Version"
+	"version": "Version",
+	"homeproto_find": "Spiel finden",
+	"homeproto_find_ph": "98 Spiele durchsuchen",
+	"homeproto_results": "{n} Spiele",
+	"homeproto_noresults": "Kein Spiel gefunden.",
+	"homeproto_games": "{n} Spiele",
+	"homeproto_levels": "{done} von {total} Stufen",
+	"homeproto_rooms": "Alle Räume",
+	"homeproto_choose_room": "Wähle einen Raum"
 }

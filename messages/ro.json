@@ -1029,5 +1029,13 @@
 	"resetProgress": "Resetează progresul",
 	"resetProgressMessage": "Aceasta șterge toate nivelurile și jocurile recente de pe acest dispozitiv.",
 	"reset": "Resetează",
-	"version": "Versiune"
+	"version": "Versiune",
+	"homeproto_find": "Găsește un joc",
+	"homeproto_find_ph": "Caută printre 98 de jocuri",
+	"homeproto_results": "{n} jocuri",
+	"homeproto_noresults": "Niciun joc găsit.",
+	"homeproto_games": "{n} jocuri",
+	"homeproto_levels": "{done} din {total} niveluri",
+	"homeproto_rooms": "Toate camerele",
+	"homeproto_choose_room": "Alege o cameră"
 }
