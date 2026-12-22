@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_wash_step_dry.pdf",
+      "filename": "art_wash_step_dry.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

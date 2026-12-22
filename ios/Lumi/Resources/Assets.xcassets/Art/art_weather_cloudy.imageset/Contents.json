@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_weather_cloudy.pdf",
+      "filename": "art_weather_cloudy.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

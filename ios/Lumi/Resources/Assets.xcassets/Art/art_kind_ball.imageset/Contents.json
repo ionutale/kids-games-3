@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_kind_ball.pdf",
+      "filename": "art_kind_ball.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

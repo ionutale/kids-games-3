@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_jigsaw_sun_2x4_1_1.pdf",
+      "filename": "art_jigsaw_sun_2x4_1_1.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

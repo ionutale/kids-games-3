@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_jigsaw_flower_5x6_2_5.pdf",
+      "filename": "art_jigsaw_flower_5x6_2_5.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

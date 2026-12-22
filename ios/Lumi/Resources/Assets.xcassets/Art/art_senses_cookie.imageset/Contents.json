@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_senses_cookie.pdf",
+      "filename": "art_senses_cookie.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

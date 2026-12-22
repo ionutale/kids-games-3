@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_jigsaw_tree_4x6_0_5.pdf",
+      "filename": "art_jigsaw_tree_4x6_0_5.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

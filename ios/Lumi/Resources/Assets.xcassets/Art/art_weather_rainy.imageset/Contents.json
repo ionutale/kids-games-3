@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_weather_rainy.pdf",
+      "filename": "art_weather_rainy.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

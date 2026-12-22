@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_batch_share_keep_two_kids_toy.pdf",
+      "filename": "art_batch_share_keep_two_kids_toy.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

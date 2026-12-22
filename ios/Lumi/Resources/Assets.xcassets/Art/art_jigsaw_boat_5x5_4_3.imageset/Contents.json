@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_jigsaw_boat_5x5_4_3.pdf",
+      "filename": "art_jigsaw_boat_5x5_4_3.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

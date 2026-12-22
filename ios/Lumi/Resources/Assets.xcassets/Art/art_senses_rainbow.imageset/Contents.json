@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_senses_rainbow.pdf",
+      "filename": "art_senses_rainbow.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

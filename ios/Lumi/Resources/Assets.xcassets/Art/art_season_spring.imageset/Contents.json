@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_season_spring.pdf",
+      "filename": "art_season_spring.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

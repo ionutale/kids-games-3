@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_face_sad.pdf",
+      "filename": "art_face_sad.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

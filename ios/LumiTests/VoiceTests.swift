@@ -42,17 +42,17 @@ struct VoiceTests {
         try VoiceManifest.load()
     }
 
-    @Test func manifestHas24500EntriesAnd6125PerLocale() throws {
+    @Test func manifestHas23756EntriesAnd5939PerLocale() throws {
         let manifest = try bundledManifest()
         #expect(manifest.schemaVersion == 1)
-        #expect(manifest.entries.count == 24_500)
+        #expect(manifest.entries.count == 23_756)
 
         var counts: [String: Int] = [:]
         for entry in manifest.entries {
             counts[entry.locale, default: 0] += 1
         }
-        #expect(counts == ["it": 6_125, "ro": 6_125, "en": 6_125, "de": 6_125])
-        #expect(Set(manifest.entries.map(\.key)).count == 6_125)
+        #expect(counts == ["it": 5_939, "ro": 5_939, "en": 5_939, "de": 5_939])
+        #expect(Set(manifest.entries.map(\.key)).count == 5_939)
     }
 
     @Test func everyKeyHasAFourLocaleClipOnDisk() throws {
@@ -83,7 +83,7 @@ struct VoiceTests {
 
         #expect(missing.isEmpty, "missing clips: \(missing.prefix(10).joined(separator: ", "))")
         #expect(mismatchedFolders.isEmpty, "wrong locale folder: \(mismatchedFolders.prefix(5))")
-        #expect(localesByKey.count == 6_125)
+        #expect(localesByKey.count == 5_939)
         for (key, locales) in localesByKey {
             #expect(locales == ["it", "ro", "en", "de"], "\(key) locales")
         }
@@ -92,7 +92,7 @@ struct VoiceTests {
     @Test func keysForLocaleAreOrderedUniqueKeys() throws {
         let manifest = try bundledManifest()
         let keys = manifest.keys(for: "it")
-        #expect(keys.count == 6_125)
+        #expect(keys.count == 5_939)
         #expect(Set(keys).count == keys.count)
         #expect(keys.first == manifest.entries.first { $0.locale == "it" }?.key)
         #expect(manifest.keys(for: "xx").isEmpty)

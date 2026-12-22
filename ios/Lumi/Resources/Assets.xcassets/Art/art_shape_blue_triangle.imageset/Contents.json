@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_shape_blue_triangle.pdf",
+      "filename": "art_shape_blue_triangle.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

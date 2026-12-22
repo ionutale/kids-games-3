@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_shadow_fruit_peach.pdf",
+      "filename": "art_shadow_fruit_peach.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

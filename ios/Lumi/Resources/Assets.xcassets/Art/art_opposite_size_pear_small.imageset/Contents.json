@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_opposite_size_pear_small.pdf",
+      "filename": "art_opposite_size_pear_small.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

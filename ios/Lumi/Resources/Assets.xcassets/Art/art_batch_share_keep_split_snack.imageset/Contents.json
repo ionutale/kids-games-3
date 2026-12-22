@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_batch_share_keep_split_snack.pdf",
+      "filename": "art_batch_share_keep_split_snack.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

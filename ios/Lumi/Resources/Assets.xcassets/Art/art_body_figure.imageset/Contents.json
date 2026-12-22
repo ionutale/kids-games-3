@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_body_figure.pdf",
+      "filename": "art_body_figure.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

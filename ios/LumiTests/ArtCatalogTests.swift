@@ -8,6 +8,8 @@ struct ArtManifest: Decodable {
     struct Asset: Decodable {
         let assetName: String
         let file: String
+        let format: String?
+        let source: String?
     }
 
     struct Counts: Decodable {
@@ -23,7 +25,8 @@ struct ArtManifest: Decodable {
 }
 
 /// The art contract between the web exporter and the native app:
-/// every key the generated content references has one PDF imageset, every
+/// every key the generated content references has one imageset (PNG for the
+/// realistic sticker masters, PDF for the legacy SVG fallbacks), every
 /// imageset is referenced, and the manifest agrees with both.
 ///
 /// The app icon and launch assets are Task 26 and deliberately excluded: they
@@ -166,7 +169,11 @@ struct ArtManifest: Decodable {
         for (key, asset) in manifest.assets {
             #expect(asset.assetName == ArtCatalog.assetName(for: key))
             #expect(asset.file.hasPrefix("Art/\(asset.assetName).imageset/"))
-            #expect(asset.file.hasSuffix(".pdf"))
+            #expect(asset.file.hasSuffix(".png") || asset.file.hasSuffix(".pdf"))
+            if let format = asset.format {
+                #expect(asset.file.hasSuffix(".\(format)"))
+                #expect(["png", "pdf"].contains(format))
+            }
         }
     }
 
@@ -182,8 +189,8 @@ struct ArtManifest: Decodable {
         let manifest = try manifest()
         let jigsaw = keys.filter { $0.hasPrefix("jigsaw.") }.count
 
-        #expect(manifest.schemaVersion == 1)
-        #expect(manifest.assetType == "pdf")
+        #expect(manifest.schemaVersion == 2)
+        #expect(manifest.assetType == "mixed")
         #expect(manifest.counts.jigsaw == jigsaw)
         #expect(manifest.counts.leaf == keys.count - jigsaw)
     }

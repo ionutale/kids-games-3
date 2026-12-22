@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_homeanimal_bear.pdf",
+      "filename": "art_homeanimal_bear.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

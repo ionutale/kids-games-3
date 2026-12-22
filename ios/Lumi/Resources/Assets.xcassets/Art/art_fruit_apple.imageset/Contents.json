@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_fruit_apple.pdf",
+      "filename": "art_fruit_apple.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

@@ -170,17 +170,21 @@ test('wrapped component prop mapping matches registry descriptors', () => {
 test('the four opposite.way variants export distinct images', () => {
 	// Regression guard: the harness used to reuse one mounted OppositeArt
 	// instance, so its `turn` snapshot stayed empty and down/left/side came out
-	// as the untransformed up arrow. Compare the committed PDFs, not just the
-	// registry props.
+	// as the untransformed up arrow. Compare the committed exported images, not
+	// just the registry props. Sticker-derived keys export PNG; legacy keys PDF.
 	const artRoot = path.join(repoRoot(), 'ios/Lumi/Resources/Assets.xcassets/Art');
 	const hashes = ['up', 'down', 'left', 'side'].map((way) => {
 		const assetName = assetNameForKey(`opposite.way.${way}`);
-		const file = path.join(artRoot, `${assetName}.imageset`, `${assetName}.pdf`);
+		const dir = path.join(artRoot, `${assetName}.imageset`);
+		const file = ['png', 'pdf']
+			.map((ext) => path.join(dir, `${assetName}.${ext}`))
+			.find((candidate) => fs.existsSync(candidate));
+		assert.ok(file, `missing exported imageset for opposite.way.${way}`);
 		return createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 	});
 	assert.equal(
 		new Set(hashes).size,
 		hashes.length,
-		`opposite.way PDFs are not distinct: ${hashes.join(', ')}`
+		`opposite.way images are not distinct: ${hashes.join(', ')}`
 	);
 });

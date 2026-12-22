@@ -1,15 +1,12 @@
 {
   "images": [
     {
-      "filename": "art_home_burrow.pdf",
+      "filename": "art_home_burrow.png",
       "idiom": "universal"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }
