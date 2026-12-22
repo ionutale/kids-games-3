@@ -603,6 +603,8 @@
 	"dress_boots": "boots",
 	"dress_scarf": "scarf",
 	"dress_sunglasses": "sunglasses",
+	"dress_room_hint": "Look at the window, then drag or tap the outfit that fits the weather.",
+	"dress_room_drag": "Drop it on Bunny's mat to try it on!",
 	"heavy_name": "Heavy or light",
 	"heavy_desc": "Two things on a scale. Tap which is heavier — later, which is lighter.",
 	"heavy_prompt_lead": "Which is ",
