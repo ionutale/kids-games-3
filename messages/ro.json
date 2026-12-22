@@ -599,6 +599,8 @@
 	"dress_boots": "cizme",
 	"dress_scarf": "fular",
 	"dress_sunglasses": "ochelari de soare",
+	"dress_room_hint": "Privește pe fereastră, apoi trage sau atinge haina potrivită vremii.",
+	"dress_room_drag": "Las-o pe covorașul lui Bunny ca s-o probeze!",
 	"heavy_name": "Greu sau ușor",
 	"heavy_desc": "Două lucruri pe o balanță. Atinge care e mai greu — apoi care e mai ușor.",
 	"heavy_prompt_lead": "Care e mai ",

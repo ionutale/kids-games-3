@@ -14,7 +14,6 @@
 	import BodyArt from '#lib/components/BodyArt.svelte';
 	import PlaceArt from '#lib/components/PlaceArt.svelte';
 	import FoodArt from '#lib/components/FoodArt.svelte';
-	import ClothesArt from '#lib/components/ClothesArt.svelte';
 	import HomeAnimalArt from '#lib/components/HomeAnimalArt.svelte';
 	import BatchSceneArt from '#lib/components/BatchSceneArt.svelte';
 	import FirstSoundArt from '#lib/components/FirstSoundArt.svelte';
@@ -1043,9 +1042,7 @@
 </section>
 
 <section class="card game-card" aria-label={m.dress_name()} style="margin-top: 1.25rem;">
-	<div class="thumb">
-		<span class="clothes-thumb" aria-hidden="true"><ClothesArt clothes="coat" /></span>
-	</div>
+	<div class="thumb"><FruitArt fruit="apple" /></div>
 	<div>
 		<h2>{m.dress_name()}</h2>
 		<p>{m.dress_desc()}</p>

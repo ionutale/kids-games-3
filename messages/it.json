@@ -599,6 +599,8 @@
 	"dress_boots": "stivali",
 	"dress_scarf": "sciarpa",
 	"dress_sunglasses": "occhiali da sole",
+	"dress_room_hint": "Guarda dalla finestra, poi trascina o tocca il vestito adatto al tempo.",
+	"dress_room_drag": "Lascialo sul tappetino di Bunny per provarlo!",
 	"heavy_name": "Pesante o leggero",
 	"heavy_desc": "Due cose su una bilancia. Tocca quale è più pesante — poi quale è più leggera.",
 	"heavy_prompt_lead": "Quale è più ",
