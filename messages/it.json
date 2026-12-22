@@ -797,6 +797,8 @@
 	"openclosed_hint": "Aperto mostra dentro. Chiuso è serrato.",
 	"openclosed_open": "Aperto",
 	"openclosed_closed": "Chiuso",
+	"openclosed_porch_hint": "Tocca la porta grande che dice come è il disegno.",
+	"openclosed_porch_help": "Guarda il disegno nella finestra: è aperto o chiuso?",
 	"updown_name": "Su o giù",
 	"updown_desc": "Guarda qualcosa che si muove. Tocca su o giù.",
 	"updown_prompt": "Va su o giù?",
