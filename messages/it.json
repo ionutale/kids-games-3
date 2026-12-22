@@ -837,6 +837,8 @@
 	"stopgo_hint": "Rosso vuol dire stop. Verde vuol dire vai.",
 	"stopgo_stop": "Stop",
 	"stopgo_go": "Vai",
+	"stopgo_signal_hint": "Guarda la scena, poi tocca Stop o Vai.",
+	"stopgo_signal_help": "Guarda il riquadro: luce rossa o mano alzata vuol dire Stop. Luce verde o pedone che cammina vuol dire Vai.",
 	"hardsoft_name": "Duro o morbido",
 	"hardsoft_desc": "Guarda un oggetto. Tocca duro o morbido.",
 	"hardsoft_prompt": "È duro o morbido?",
