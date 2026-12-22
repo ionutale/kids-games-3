@@ -1461,9 +1461,7 @@
 </section>
 <section class="card game-card" aria-label={m.cleandirty_name()} style="margin-top: 1.25rem;">
 	<div class="thumb">
-		<span class="batch25-thumb" aria-hidden="true">
-			<BatchSceneArt game="clean-dirty" scene="clean-plate" />
-		</span>
+		<FruitArt fruit="apple" />
 	</div>
 	<div>
 		<h2>{m.cleandirty_name()}</h2>

@@ -883,6 +883,8 @@
 	"cleandirty_desc": "Vezi o farfurie sau un tricou. Atinge curat sau murdar.",
 	"cleandirty_prompt": "Este curat sau murdar?",
 	"cleandirty_hint": "Săpunul curăță. Noroiul murdărește.",
+	"cleandirty_yard_hint": "Atinge un coș — sau trage imaginea pe unul dintre ele.",
+	"cleandirty_yard_help": "Privește imaginea. Săpunul curăță, iar noroiul murdărește. Atinge coșul potrivit — sau trage imaginea în el.",
 	"cleandirty_clean": "Curat",
 	"cleandirty_dirty": "Murdar",
 	"sharekeep_name": "Împarți sau păstrezi",
